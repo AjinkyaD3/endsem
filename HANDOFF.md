@@ -8,15 +8,15 @@ Five subjects, each with 8 end-semester papers (70 marks): Nov/Dec 2022, May/Jun
 
 | Folder | Subject | Sub-questions | Pages per unit (3 / 4 / 5 / 6) |
 |---|---|---|---|
-| `Deep Learning/` | Deep Learning | 136 | 30 / 33 / 31 / 26 |
-| `Information & Storage Retrieval/` | ISR | 153 | 29 / 31 / 28 / 22 |
-| `Mobile Computing - Ele III/` | Mobile Computing | 128 | 27 / 34 / 38 / 27 |
-| `Software Project Management/` | SPM | 142 | 32 / 32 / 32 / 30 |
-| `Wireless Communication - Ele IV/` | Wireless | 128 | 19 / 28 / 27 / 18 |
+| `Deep Learning/` | Deep Learning | 136 | 30 / 34 / 31 / 27 |
+| `Information & Storage Retrieval/` | ISR | 153 | 29 / 32 / 29 / 22 |
+| `Mobile Computing - Ele III/` | Mobile Computing | 128 | 27 / 34 / 38 / 28 |
+| `Software Project Management/` | SPM | 142 | 32 / 32 / 32 / 31 |
+| `Wireless Communication - Ele IV/` | Wireless | 128 | 20 / 29 / 28 / 19 |
 
-Each subject folder contains: the 8 paper PDFs (never edit them), `questions.json` (the data every build reads), `questions_master.md` (generated), four `<Subject>_UnitN_Exam_Notes.pdf`, and `src/` with `unitN.html` (source of truth for each unit) and, for some units, `suppN.html` (the "syllabus supplement", inserted by `build_pdf.py` before the FAQ). Files named `*.before_m26`, `*.before_dedupe` and `questions.before_m26.json` are editing backups. `Mobile Computing - Ele III/src/_archive/` holds old authoring fragments that nothing reads.
+Each subject folder contains: the 8 paper PDFs (never edit them), `questions.json` (the data every build reads), `questions_master.md` (generated), four `<Subject>_UnitN_Exam_Notes.pdf`, and `src/` with `unitN.html` (source of truth for each unit) and, for some units, `suppN.html` (the "syllabus supplement", inserted by `build_pdf.py` before the FAQ). Files named `*.html.before_m26` are editing backups of the HTML sources (git-ignored; still tracked). `Mobile Computing - Ele III/src/_archive/` holds old authoring fragments that nothing reads.
 
-Other files: `build_pdf.py`, `template.css` (builder and style; copies in `pipeline/` are kept in sync), `Syllabus_BE-IT-2019.pdf` / `.txt` (SPPU 2019 syllabus), `pipeline/` (spec `PIPELINE.md`, helper scripts, examples, the text of the memory aids and written answers in `content_2026-11-01/`), review reports (`Review_Summary_All_Subjects.md`, `Deep_Learning_and_ISR_May_Jun_2026_update.md`, and `<Subject>/..._review.md` for Mobile Computing, SPM and Wireless).
+Other files: `build_pdf.py`, `template.css` (builder and style; `pipeline/template.css` is kept equal to the root copy because the two were identical on `main` and differ now only because the root file was changed on this branch; `pipeline/build_pdf.py` is the older, different copy from `main`), `Syllabus_BE-IT-2019.pdf` / `.txt` (SPPU 2019 syllabus), `pipeline/` (spec `PIPELINE.md`, helper scripts, examples, the text of the memory aids and written answers in `content_2026-11-01/`), review reports (`Review_Summary_All_Subjects.md`, `Deep_Learning_and_ISR_May_Jun_2026_update.md`, and `<Subject>/..._review.md` for Mobile Computing, SPM and Wireless).
 
 ## What each unit PDF contains
 
@@ -39,7 +39,10 @@ Helper scripts in `pipeline/helpers/`: `reorder.py` (re-order topics after count
 
 ## Layout rules in force
 
-No page may be less than 55% filled except the last page of a unit and the page just before the FAQ. The tail sections (supplement, keywords, revision sheet, write-ready answers) therefore flow without forced page breaks (see the end of `template.css`); the revision sheet may continue onto a second page in some units. Do not add `section-break` or page breaks to short blocks.
+- Every unit has a one-page revision sheet: it starts on its own page and has a page break after it (`.revision` in `template.css`), and it is tuned per unit with an inline `font-size` on `<section class="revision" id="revision">` so that it fills 60% to 77% of the page. Do not remove that inline size without re-measuring.
+- No page may be less than 55% filled except the last page of a unit and the page just before the FAQ. The other tail sections (supplement, keywords, write-ready answers) flow without forced page breaks, and the order of the tail sections (summary S, keywords K, write-ready W, revision R) is chosen per unit so that the page before the revision sheet is not left short: DL5 = S W K R, DL6 = S R K W, ISR3 = K S R W, ISR4 = S W R K, SPM4 and SPM5 = S K W R, SPM6 and WC6 = S R K W, all other units S K R W. The cover rows follow the real order automatically (`SECTION_ORDER` in `build_pdf.py`).
+- Measuring: render each page at 30 dpi in gray, count a pixel as ink if its gray value is below 200, take the last ink row above 93% of the page height, fill = that row / page height. On the 20 PDFs only last pages and pages before the FAQ are under 55% (20 pages); the committed `main` PDFs had 43.
+- If you change a unit's text and the tail sections move, re-run the measurement. `pipeline/helpers/tailorder.py "<subject folder>" <unit> <order>` re-arranges the tail sections (for example SKRW) and rebuilds the unit, and `pipeline/helpers/finalize_rev.py` re-tunes the revision sheet font per unit (both use the order table above and assume the repository path set at the top of `tailorder.py`).
 
 ## Review reports and open items
 
@@ -53,4 +56,5 @@ Known open items:
 - Time advice: Deep Learning uses 1.7 minutes per mark, the other subjects about 1.45 minutes per mark (consistent inside each subject).
 - `build_pdf.py verify` prints four "MISSING" lines (Deep Learning Unit 6 May/Jun 2026 Q8 b, ISR Unit 5 May/Jun 2023 Q6 b and Nov/Dec 2023 Q6 b, ISR Unit 6 May/Jun 2026 Q8 b). They are table-wrap artefacts: the text is in the PDF.
 - Deep Learning notes contain no code (no past question asked for it).
-- Editing backups (`*.before_m26`, `*.before_dedupe`) are still tracked in git; they can be deleted.
+- `pipeline/helpers/patch_counts.py` needs the data from before a new paper was added (`questions.before_m26.json`, deleted from git). When a new paper is added, copy `questions.json` to `questions.before_m26.json` first.
+- The 24 `*.html.before_m26` backups are still tracked in git; they can be deleted.

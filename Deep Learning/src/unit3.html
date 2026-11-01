@@ -1149,7 +1149,7 @@ h<sub>0</sub> = 0; the hidden state carries information forward; the network is 
 </section>
 
 <section class="revision" id="revision">
-<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 3</h2>
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
 <div class="rv-grid">
 <div class="rv"><h4>RNN (asked 8×)</h4><ul><li>Loop; h<sub>t</sub> = tanh(W<sub>xh</sub>x<sub>t</sub>+W<sub>hh</sub>h<sub>t−1</sub>+b<sub>h</sub>)</li><li>Shared weights; BPTT; h<sub>0</sub> = 0</li><li>Draw folded + unrolled (Fig 3.1)</li><li>4 types + examples (Fig 3.2)</li></ul></div>
 <div class="rv"><h4>LSTM (8×)</h4><ul><li>Cell state C<sub>t</sub>; gates f, i, o (σ); candidate C̃ (tanh)</li><li>C<sub>t</sub> = f⊙C<sub>t−1</sub> + i⊙C̃<sub>t</sub>; h<sub>t</sub> = o⊙tanh(C<sub>t</sub>)</li><li>Params = 4[n(n+m)+n]</li><li>Uses: MT, speech, handwriting, forecasting</li></ul></div>
