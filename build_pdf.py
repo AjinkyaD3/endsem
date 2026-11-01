@@ -245,6 +245,7 @@ model answers · keywords.{inferred_cover_note(data, unit)}</div>
 
 
 HAS_SUPP = False
+SECTION_ORDER = []   # tail sections in the order they appear in the unit source
 
 
 def toc(data, unit, pages=None):
@@ -257,10 +258,12 @@ def toc(data, unit, pages=None):
                     f'<td class="c">{n}</td><td class="c"><span class="prio {cls}">{tag}</span></td>'
                     f'<td class="pg"><a href="#{anchor}">{pg}</a></td></tr>')
     extra_rows = ((("supplement", "Syllabus supplement: topics in the syllabus not yet asked in past papers"),) if HAS_SUPP else ()) + (("faq", "FAQ: every PYQ of this unit"),)
-    for anchor, label in extra_rows + (("summary", "Chapter summary"),
-                          ("keywords", "Last-minute keywords, likely questions and exam-writing tips"),
-                          ("revision", "Revision sheet"),
-                          ("writeready", "Memory aids, 30-second sketches and write-ready answers")):
+    tail = {"summary": "Chapter summary",
+            "keywords": "Last-minute keywords, likely questions and exam-writing tips",
+            "revision": "One-page revision sheet",
+            "writeready": "Memory aids, 30-second sketches and write-ready answers"}
+    tail_rows = tuple((a, tail[a]) for a in (SECTION_ORDER or list(tail)))
+    for anchor, label in extra_rows + tail_rows:
         pg = pages.get(anchor, "") if pages else "00"
         rows.append(f'<tr class="extra"><td class="c">–</td><td><a href="#{anchor}">{label}</a></td><td></td><td></td>'
                     f'<td class="pg"><a href="#{anchor}">{pg}</a></td></tr>')
@@ -368,6 +371,9 @@ def build_unit(subject_dir, unit):
         src = src.replace("<!--FAQ-->", supp.read_text(encoding="utf-8") + chr(10) + "<!--FAQ-->")
     global HAS_SUPP
     HAS_SUPP = 'id="supplement"' in src
+    global SECTION_ORDER
+    pos = {a: src.find(f'id="{a}"') for a in ("summary", "keywords", "revision", "writeready")}
+    SECTION_ORDER = [a for a, p in sorted(pos.items(), key=lambda kv: kv[1]) if p >= 0]
     out_pdf = subject_dir / f'{data["file_prefix"]}_Unit{unit}_Exam_Notes.pdf'
     title = f'{data["subject"]} - Unit {unit} Exam Notes'
 

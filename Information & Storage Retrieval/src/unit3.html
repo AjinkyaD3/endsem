@@ -792,25 +792,6 @@
 
 <!--FAQ-->
 
-<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
-<div class="summary-grid">
-<div class="pc"><h4>Core measures</h4><ul>
-<li>P = |R<sub>a</sub>|/|A| (exactness), R = |R<sub>a</sub>|/|R| (completeness); trade-off shown by the PR curve.</li>
-<li>Ranked numericals: P and R at each relevant document; 11-point interpolation; AP.</li>
-<li>Why evaluate: compare, tune, user satisfaction, benchmarks.</li></ul></div>
-<div class="pc"><h4>Single-value and graded measures</h4><ul>
-<li>F = 2PR/(P+R); F<sub>β</sub>; E = 1 − F<sub>b</sub>.</li>
-<li>MRR = mean 1/rank of first relevant.</li>
-<li>DCG = Σ rel/log<sub>2</sub>(i+1); NDCG = DCG/IDCG.</li>
-<li>Also P@k, R-precision, MAP, fallout.</li></ul></div>
-<div class="pc"><h4>User view</h4><ul>
-<li>Coverage |R<sub>k</sub>|/|U|; novelty |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|); relative recall; recall effort.</li>
-<li>Relevance judgements: assessors, pooling, kappa; pseudo RF: top-k assumed relevant, Rocchio.</li></ul></div>
-<div class="pc"><h4>Visualization</h4><ul>
-<li>Query specification: Boolean, forms/menus, NL, Venn, filter-flow, InfoCrystal, magic lens, dynamic queries.</li>
-<li>Interface support: starting points, query aids, results in context (KWIC, TileBars), feedback, history.</li></ul></div>
-</div>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -845,8 +826,27 @@
 </div>
 </section>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 3</h2>
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Core measures</h4><ul>
+<li>P = |R<sub>a</sub>|/|A| (exactness), R = |R<sub>a</sub>|/|R| (completeness); trade-off shown by the PR curve.</li>
+<li>Ranked numericals: P and R at each relevant document; 11-point interpolation; AP.</li>
+<li>Why evaluate: compare, tune, user satisfaction, benchmarks.</li></ul></div>
+<div class="pc"><h4>Single-value and graded measures</h4><ul>
+<li>F = 2PR/(P+R); F<sub>β</sub>; E = 1 − F<sub>b</sub>.</li>
+<li>MRR = mean 1/rank of first relevant.</li>
+<li>DCG = Σ rel/log<sub>2</sub>(i+1); NDCG = DCG/IDCG.</li>
+<li>Also P@k, R-precision, MAP, fallout.</li></ul></div>
+<div class="pc"><h4>User view</h4><ul>
+<li>Coverage |R<sub>k</sub>|/|U|; novelty |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|); relative recall; recall effort.</li>
+<li>Relevance judgements: assessors, pooling, kappa; pseudo RF: top-k assumed relevant, Rocchio.</li></ul></div>
+<div class="pc"><h4>Visualization</h4><ul>
+<li>Query specification: Boolean, forms/menus, NL, Venn, filter-flow, InfoCrystal, magic lens, dynamic queries.</li>
+<li>Interface support: starting points, query aids, results in context (KWIC, TileBars), feedback, history.</li></ul></div>
+</div>
+
+<section class="revision" id="revision" style="font-size:11.64pt">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
 <div class="rv-grid">
 <div class="rv"><h4>MRR, F, E (9×)</h4><ul><li>MRR = (1/|Q|)Σ 1/rank<sub>q</sub>; ex 0.611</li><li>F = 2PR/(P+R); F<sub>β</sub> = (1+β<sup>2</sup>)PR/(β<sup>2</sup>P+R)</li><li>E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P); lower better</li><li>Harmonic mean punishes imbalance</li></ul></div>
 <div class="rv"><h4>User-oriented (8×, every paper!)</h4><ul><li>Coverage = |R<sub>k</sub>|/|U|</li><li>Novelty = |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|)</li><li>Relative recall = found / expected</li><li>Recall effort = expected / examined</li></ul></div>

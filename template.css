@@ -203,4 +203,7 @@ table.faq td.n { text-align: center; font-weight: 700; color: var(--navy); }
 
 /* ---------- layout (2026-11-01): let the tail sections flow so that no page is left half empty ---------- */
 #supplement, #keywords, #writeready { break-before: auto; margin-top: 16px; }
-.revision { break-before: auto; margin-top: 16px; }
+.revision { break-before: page; break-after: page; break-inside: avoid; margin-top: 0; }
+/* write-ready section: allow the aids / sketches block to split across pages instead of leaving a gap */
+#writeready .cols2 { break-inside: auto; }
+#writeready .pc { break-inside: auto; }
