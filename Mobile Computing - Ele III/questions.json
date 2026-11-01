@@ -106,7 +106,8 @@
    "marks": 9,
    "topic": "3.6",
    "text": "i) Diagram. ii) Explanation.",
-   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6].",
+   "inferred": true
   },
   {
    "paper": "M23",
@@ -122,7 +123,8 @@
    "marks": 9,
    "topic": "3.5",
    "text": "i) Diagram. ii) Explanation.",
-   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6].",
+   "inferred": true
   },
   {
    "paper": "M23",
@@ -361,7 +363,8 @@
    "marks": 9,
    "topic": "4.3",
    "text": "i) Diagram ii) Explanation",
-   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Likely agent discovery (the 9M, diagram-based slot in Nov/Dec 2022); the DHCP question is the other candidate. Sub-marks: [3] + [6]."
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Likely agent discovery (the 9M, diagram-based slot in Nov/Dec 2022); the DHCP question is the other candidate. Sub-marks: [3] + [6].",
+   "inferred": true
   },
   {
    "paper": "M23",
@@ -587,7 +590,8 @@
    "marks": 9,
    "topic": "5.4",
    "text": "i) Explaination. ii) Features.",
-   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6].",
+   "inferred": true
   },
   {
    "paper": "M23",
@@ -603,7 +607,8 @@
    "marks": 9,
    "topic": "5.2",
    "text": "i) Architecture Diagram. ii) Explanation.",
-   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6].",
+   "inferred": true
   },
   {
    "paper": "M23",
@@ -1041,6 +1046,7 @@
   "May/Jun 2023 is printed as a marking-breakdown paper (sub-parts like 'i) Diagram. ii) Explanation.' with marks beside each). Text is copied as printed; the sub-marks are recorded in each question's note.",
   "Printed typos kept exactly as in the papers: 'Explaination', 'Constrains', 'adhoc', 'IPV4', 'Tunneling' vs 'Tunnelling', 'Resource Constraint', 'evolutions' etc.",
   "Confirmed by the user: Nov/Dec 2023 Q5 b (new mobile IP protocol requirements) stays in Unit 5 (topic 5.12) and is cross-listed to Unit 4 (4.1). May/Jun 2023 Q3 b (Diagram/Explanation, 9M) stays under Agent Advertisement and Discovery (4.3).",
-  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided)."
+  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided).",
+  "May/Jun 2023 prints no topic names for 5 sub-questions (Q1 a, Q2 a, Q3 b, Q5 a, Q6 a: only 'Diagram / Explanation / Features'); their topics are inferred from the same question slot and marks in other years and are flagged 'inferred' in this file. Re-checked on 2026-11-01 against the page images of the paper: the other 11 sub-questions name their topic in print (Q1 b 2G standards, Q2 b 3G services, Q3 a DSDV and DSR, Q4 a ad hoc issues, Q4 b tunnelling, Q5 b I-TCP and snooping TCP, Q6 b slow start / fast retransmit / fast recovery, Q7 a mobile OS, Q7 b iOS and Android SDK, Q8 a mobile payment, Q8 b Palm / Symbian / iOS / Android) and their filings were confirmed unchanged."
  ]
 }

@@ -159,13 +159,32 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
+def inferred_tag(qs):
+    """' (includes N inferred)' when some questions were filed on inference because the paper prints no topic name."""
+    k = sum(1 for q in qs if q.get("inferred"))
+    return f" (includes {k} inferred)" if k else ""
+
+
+def inferred_cover_note(data, unit):
+    """One line for the unit cover: which paper prints no topic names for some sub-questions."""
+    allq = [q for q in data["questions"] if q.get("inferred")]
+    if not allq:
+        return ""
+    unit_q = [q for q in allq if q["unit"] == unit]
+    if not unit_q:
+        return ""
+    paper = data["papers"][allq[0]["paper"]]
+    return (f'<br><b>Inferred:</b> {esc(paper)} prints no topic names for {len(allq)} sub-questions '
+            f'({len(unit_q)} here); their topics are inferred.')
+
+
 def pyq_box(data, unit, tid):
     prim, sec = appearances(data, tid)
     n = len(prim) + len(sec)
     cls, tag = priority(n)
     lines = [f'<div class="box pyq"><div class="bh">Previous-year questions</div>',
              f'<div class="stat"><b>Asked {n} time{"s" if n != 1 else ""}</b>: {esc(paper_summary(data, prim + sec))}'
-             f' <span class="prio {cls}">{tag}</span></div>', '<ol class="q">']
+             f'{inferred_tag(prim + sec)} <span class="prio {cls}">{tag}</span></div>', '<ol class="q">']
 
     def li(q, note=""):
         star = "★" if is_repeat(data, q) else ""
@@ -221,7 +240,7 @@ def cover(data, unit, pages=None):
 <span class="prio p3">Medium</span> 2 &nbsp; <span class="prio p4">One-time</span> 1 &nbsp;·&nbsp;
 <span style="color:#e08a00;font-weight:700">★</span> = repeated question. Every question is copied exactly as printed in the paper.<br>
 Each topic has: PYQs · definition · explanation · example · diagram · comparison · pros/cons · formulas · exam tips ·
-model answers · keywords.</div>
+model answers · keywords.{inferred_cover_note(data, unit)}</div>
 </section>"""
 
 
