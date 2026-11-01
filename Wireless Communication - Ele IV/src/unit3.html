@@ -1,0 +1,617 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+<!--IDX-START-->
+<h3>Syllabus-order index (SPPU 2019 syllabus)</h3>
+<table style="font-size:8.6pt">
+<colgroup><col style="width:66%"><col style="width:34%"></colgroup>
+<tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
+<tr><td>Overview of TDMA</td><td><b>3.1</b></td></tr><tr><td>CDMA</td><td><b>3.2</b></td></tr><tr><td>SDMA</td><td><b>3.5</b></td></tr><tr><td>IDMA</td><td><b>3.6</b></td></tr><tr><td>MIMO</td><td><b>3.4</b></td></tr><tr><td>OFDM and OFDMA</td><td><b>3.3</b></td></tr>
+</table>
+<!--IDX-END-->
+
+<!-- ===================================================== 3.1 -->
+<!--TOPIC 3.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>TDMA (Time Division Multiple Access)</b> is a multiple access technique in which <b>the same frequency channel is shared by several users, each being given a different time slot</b> in a repeating frame. Users transmit <b>in bursts</b> only during their own slot, so there is no interference between them in time. Data is sent digitally, and the receiver of each user listens only in its slot.</p>
+</div>
+
+<h3>Principle of TDMA</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <text x="340" y="14" text-anchor="middle" font-size="11" font-weight="600">TDMA: frequency channel shared in time (frame = N slots)</text>
+  <g stroke="#475569"><line x1="60" y1="170" x2="640" y2="170" marker-end="url(#ar)"/><line x1="60" y1="170" x2="60" y2="30" marker-end="url(#ar)"/></g>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="70" y="90" width="68" height="60" fill="#bfdbfe" stroke="#2563eb"/><text x="104" y="125">User 1</text>
+    <rect x="138" y="90" width="68" height="60" fill="#fecaca" stroke="#dc2626"/><text x="172" y="125">User 2</text>
+    <rect x="206" y="90" width="68" height="60" fill="#bbf7d0" stroke="#16a34a"/><text x="240" y="125">User 3</text>
+    <rect x="274" y="90" width="68" height="60" fill="#fde68a" stroke="#d97706"/><text x="308" y="125">User 4</text>
+    <rect x="342" y="90" width="68" height="60" fill="#bfdbfe" stroke="#2563eb"/><text x="376" y="125">User 1</text>
+    <rect x="410" y="90" width="68" height="60" fill="#fecaca" stroke="#dc2626"/><text x="444" y="125">User 2</text>
+    <rect x="478" y="90" width="68" height="60" fill="#bbf7d0" stroke="#16a34a"/><text x="512" y="125">User 3</text>
+    <rect x="546" y="90" width="68" height="60" fill="#fde68a" stroke="#d97706"/><text x="580" y="125">User 4</text>
+    <text x="206" y="80" font-size="10" fill="#5b6474">← frame 1 (4 slots) →</text><text x="480" y="80" font-size="10" fill="#5b6474">← frame 2 →</text>
+    <text x="340" y="195">time →</text><text x="38" y="100" transform="rotate(-90 38,100)">frequency (one carrier)</text>
+  </g>
+  <line x1="342" y1="60" x2="342" y2="170" stroke="#94a3b8" stroke-dasharray="4 3"/>
+</svg>
+<figcaption><b>Fig 3.1</b> Principle of TDMA: users take turns in time slots on one carrier frequency.</figcaption>
+</figure>
+<ol class="steps">
+<li>The channel (carrier) is divided into <b>frames</b>; each frame is divided into <b>N time slots</b>.</li>
+<li>The base station <b>assigns one slot per frame</b> to each user (slot position fixed for the call).</li>
+<li>The user transmits a <b>burst</b> of data in its slot; the burst contains <b>preamble/trail bits, synchronisation (training) bits, data bits and guard time</b>.</li>
+<li><b>Guard times</b> between slots prevent overlap caused by propagation-delay differences; <b>synchronisation</b> is essential.</li>
+<li>Uplink and downlink use <b>FDD</b> (different carriers) or <b>TDD</b> (different slots).</li>
+</ol>
+
+<div class="cols2">
+<div class="pc use"><h4>Frame structure of TDMA</h4><ul><li><b>Preamble</b>: address and synchronisation information</li><li><b>Information (data) bits</b></li><li><b>Trail bits</b> (tail)</li><li><b>Guard bits</b> between slots</li><li>Frame = reference bursts + N traffic slots</li></ul></div>
+<div class="pc use"><h4>Features of TDMA</h4><ul><li>Digital transmission in <b>bursts</b>; discontinuous transmission</li><li><b>Shared carrier</b> for N users</li><li>Needs <b>synchronisation</b> and guard times</li><li><b>Handoff</b> is easier (mobile can listen in idle slots)</li><li>Battery saving: transmitter off outside its slot</li><li>High <b>frame efficiency</b> if overhead is small</li><li>Flexible: more slots to a user = higher data rate</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:27%"><col style="width:27%"></colgroup>
+<tr><th>Point</th><th>FDMA</th><th>TDMA</th><th>CDMA</th></tr>
+<tr><td><b>Sharing by</b></td><td>Frequency</td><td>Time slot</td><td>Code</td></tr>
+<tr><td><b>Transmission</b></td><td>Continuous</td><td>Burst</td><td>Continuous, spread</td></tr>
+<tr><td><b>Synchronisation</b></td><td>Not needed</td><td>Needed (strict)</td><td>Needed (code)</td></tr>
+<tr><td><b>Guard</b></td><td>Guard bands</td><td>Guard times</td><td>None (soft capacity)</td></tr>
+<tr><td><b>Example</b></td><td>AMPS (1G)</td><td>GSM, IS-136</td><td>IS-95, 3G WCDMA</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Frame efficiency</div>
+<div class="eq">Frame efficiency η = (data bits per frame / total bits per frame) × 100%</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: GSM TDMA</div>
+<p>A GSM carrier (200 kHz) has frames of 4.615 ms with <b>8 slots</b>, so one slot lasts 4.615/8 = <b>0.577 ms</b>. Each slot has 156.25 bit periods, of which 114 bits are user data (2 × 57).</p>
+<p>Channel bit rate = 8 × 156.25 / 4.615 ms = <b>270.8 kb/s</b>. Frame efficiency for data = 114/156.25 = <b>72.96%</b> (the rest is tail, training and guard bits). Gross data rate per user = 114 bits / 4.615 ms = <b>24.7 kb/s</b>; <b>8 users</b> share one 200 kHz carrier.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Several users per carrier</li><li>Flexible bit rate</li><li>Power saving, easy handoff</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Strict synchronisation</li><li>Guard time overhead</li><li>Multipath/ISI at high rates, equalisers</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>GSM (2G)</li><li>Satellite systems (VSAT)</li><li>DECT cordless phones</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In a GSM network, eight callers talk on the same 200 kHz carrier: your phone sends its burst once every 4.6 ms (during its 0.577 ms slot) and sleeps otherwise, which saves battery.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>7 times</b> in two forms: "Explain the principle of TDMA. What are the different features of TDMA?" (4×) and "How TDMA is useful in wireless communication?" (3×). Draw <b>Fig 3.1</b>, list features, give frame structure and the <b>GSM example</b>. Papers print "Principal of TDMA".</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Principle and features of TDMA; usefulness of TDMA <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 a, May/Jun 2023 Q1 b, May/Jun 2025 Q1 b, Nov/Dec 2025 Q1 a (principle + features); May/Jun 2024 Q1 b and Nov/Dec 2024 Q2 a (useful in wireless communication, with example/justification); May/Jun 2026 Q1 a (9M).</p>
+<p>Definition (1) + principle and steps with Fig 3.1 (3) + frame structure (1) + features (2) + GSM numerical or example (2). For "useful/justify": add advantages, applications and comparison with FDMA/CDMA.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">time slot</span><span class="chip">frame</span><span class="chip">burst</span><span class="chip">guard time</span><span class="chip">synchronisation</span><span class="chip">preamble</span><span class="chip">frame efficiency</span><span class="chip">GSM</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.3 -->
+<!--TOPIC 3.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>OFDM (Orthogonal Frequency Division Multiplexing)</b> is a multicarrier modulation technique that <b>splits a high-rate data stream into many low-rate streams sent on closely spaced, mutually orthogonal subcarriers</b> in parallel. The subcarriers overlap in spectrum but do not interfere because the subcarrier spacing equals the reciprocal of the symbol duration. <b>OFDMA (Orthogonal Frequency Division Multiple Access)</b> is the multi-user version in which <b>different groups of subcarriers (and time slots) are assigned to different users</b>.</p>
+</div>
+
+<h3>Principle</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="650">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">(a) Conventional FDM (guard bands)</text>
+  <g fill="none" stroke="#2563eb" stroke-width="1.6">
+    <path d="M20,150 C35,150 40,60 55,60 C70,60 75,150 90,150"/><path d="M120,150 C135,150 140,60 155,60 C170,60 175,150 190,150"/><path d="M220,150 C235,150 240,60 255,60 C270,60 275,150 290,150"/>
+  </g>
+  <line x1="10" y1="150" x2="320" y2="150" stroke="#475569"/><text x="165" y="175" text-anchor="middle" font-size="10" fill="#5b6474">wasted guard bands between carriers</text>
+  <line x1="345" y1="22" x2="345" y2="190" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">(b) OFDM (orthogonal, overlapping)</text>
+  <g fill="none" stroke-width="1.6">
+    <path d="M360,150 C390,150 400,60 420,60 C440,60 450,150 480,150" stroke="#2563eb"/>
+    <path d="M400,150 C430,150 440,60 460,60 C480,60 490,150 520,150" stroke="#dc2626"/>
+    <path d="M440,150 C470,150 480,60 500,60 C520,60 530,150 560,150" stroke="#16a34a"/>
+    <path d="M480,150 C510,150 520,60 540,60 C560,60 570,150 600,150" stroke="#d97706"/>
+  </g>
+  <line x1="350" y1="150" x2="650" y2="150" stroke="#475569"/><text x="500" y="175" text-anchor="middle" font-size="10" fill="#5b6474">peak of each carrier = zeros of all others, spacing Δf = 1/T</text>
+</svg>
+<figcaption><b>Fig 3.2</b> OFDM saves bandwidth: subcarriers overlap but stay orthogonal.</figcaption>
+</figure>
+<ul>
+<li><b>Orthogonality</b>: Δf = 1/T<sub>s</sub>; at the centre of each subcarrier all others are zero, so no inter-carrier interference (ICI).</li>
+<li><b>Multipath robustness</b>: long symbols (low rate per subcarrier) plus a <b>cyclic prefix (guard interval)</b> remove inter-symbol interference.</li>
+<li><b>Implementation</b> by <b>IFFT at the transmitter and FFT at the receiver</b>.</li>
+</ul>
+
+<h3>OFDM / OFDMA transmitter and receiver</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="650">
+  <text x="340" y="14" text-anchor="middle" font-size="11" font-weight="600">OFDM(A) transmitter</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="8" y="24" width="68" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="42" y="42">Binary</text><text x="42" y="55">data</text>
+    <rect x="86" y="24" width="72" height="40" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="122" y="42">Encoder +</text><text x="122" y="55">interleaver</text>
+    <rect x="168" y="24" width="72" height="40" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="204" y="42">QAM</text><text x="204" y="55">mapper</text>
+    <rect x="250" y="24" width="72" height="40" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="286" y="42">Serial to</text><text x="286" y="55">parallel</text>
+    <rect x="332" y="24" width="82" height="40" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="373" y="42">IFFT</text><text x="373" y="55" font-size="9">(subcarrier map)</text>
+    <rect x="424" y="24" width="72" height="40" rx="5" fill="#ecfccb" stroke="#65a30d"/><text x="460" y="42">Parallel to</text><text x="460" y="55">serial</text>
+    <rect x="506" y="24" width="72" height="40" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="542" y="42">Add cyclic</text><text x="542" y="55">prefix</text>
+    <rect x="588" y="24" width="84" height="40" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="630" y="42">D/A, RF,</text><text x="630" y="55">antenna</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="76" y1="44" x2="84" y2="44" marker-end="url(#ar)"/><line x1="158" y1="44" x2="166" y2="44" marker-end="url(#ar)"/><line x1="240" y1="44" x2="248" y2="44" marker-end="url(#ar)"/><line x1="322" y1="44" x2="330" y2="44" marker-end="url(#ar)"/><line x1="414" y1="44" x2="422" y2="44" marker-end="url(#ar)"/><line x1="496" y1="44" x2="504" y2="44" marker-end="url(#ar)"/><line x1="578" y1="44" x2="586" y2="44" marker-end="url(#ar)"/></g>
+  <text x="340" y="132" text-anchor="middle" font-size="11" font-weight="600">OFDM(A) receiver</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="8" y="142" width="84" height="40" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="50" y="160">Antenna,</text><text x="50" y="173">RF, A/D</text>
+    <rect x="102" y="142" width="72" height="40" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="138" y="160">Remove</text><text x="138" y="173">cyclic prefix</text>
+    <rect x="184" y="142" width="72" height="40" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="220" y="160">Serial to</text><text x="220" y="173">parallel</text>
+    <rect x="266" y="142" width="82" height="40" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="307" y="160">FFT</text><text x="307" y="173" font-size="9">(user subcarriers)</text>
+    <rect x="358" y="142" width="72" height="40" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="394" y="160">Equaliser</text><text x="394" y="173">(1-tap)</text>
+    <rect x="440" y="142" width="72" height="40" rx="5" fill="#ecfccb" stroke="#65a30d"/><text x="476" y="160">Demapper</text><text x="476" y="173">(QAM)</text>
+    <rect x="522" y="142" width="72" height="40" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="558" y="160">Deinterleave</text><text x="558" y="173">+ decode</text>
+    <rect x="604" y="142" width="68" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="638" y="160">Binary</text><text x="638" y="173">data</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="92" y1="162" x2="100" y2="162" marker-end="url(#ar)"/><line x1="174" y1="162" x2="182" y2="162" marker-end="url(#ar)"/><line x1="256" y1="162" x2="264" y2="162" marker-end="url(#ar)"/><line x1="348" y1="162" x2="356" y2="162" marker-end="url(#ar)"/><line x1="430" y1="162" x2="438" y2="162" marker-end="url(#ar)"/><line x1="512" y1="162" x2="520" y2="162" marker-end="url(#ar)"/><line x1="594" y1="162" x2="602" y2="162" marker-end="url(#ar)"/></g>
+  <text x="340" y="215" text-anchor="middle" font-size="10" fill="#5b6474">OFDMA: the base station assigns each user its own set of subcarriers (and time) in the IFFT / FFT block;</text>
+  <text x="340" y="231" text-anchor="middle" font-size="10" fill="#5b6474">the user's receiver keeps only its subcarriers; subcarrier assignment adapts to channel quality</text>
+</svg>
+<figcaption><b>Fig 3.3</b> Block diagram of an OFDM(A) transmitter and receiver.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Block</th><th>Function</th></tr>
+<tr><td><b>Encoder and interleaver</b></td><td>Forward error correction and spreading of burst errors across subcarriers.</td></tr>
+<tr><td><b>QAM mapper</b></td><td>Maps bit groups to complex symbols (QPSK, 16-QAM, 64-QAM).</td></tr>
+<tr><td><b>Serial to parallel</b></td><td>Splits the symbol stream into N parallel streams for N subcarriers.</td></tr>
+<tr><td><b>IFFT</b></td><td>Generates the time signal as the sum of N orthogonal subcarriers; in OFDMA each user's symbols are placed on its assigned subcarriers.</td></tr>
+<tr><td><b>Cyclic prefix</b></td><td>Copy of the last part of the symbol placed in front; absorbs multipath delay spread.</td></tr>
+<tr><td><b>FFT, equaliser, demapper (receiver)</b></td><td>FFT separates subcarriers; a simple one-tap equaliser per subcarrier corrects the channel; demapper and decoder recover the bits.</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: IEEE 802.11a OFDM</div>
+<p>Bandwidth 20 MHz, FFT size N = 64 → subcarrier spacing Δf = 20 MHz / 64 = <b>312.5 kHz</b>; useful symbol time T = 1/Δf = <b>3.2 µs</b>; cyclic prefix 0.8 µs → OFDM symbol = <b>4 µs</b>. Of 64 subcarriers, 48 carry data (4 pilots, rest unused). With 64-QAM (6 bits) and code rate 3/4: bit rate = 48 × 6 × 0.75 / 4 µs = <b>54 Mb/s</b>.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages of OFDM</h4><ul><li>High spectral efficiency</li><li>Robust to multipath, simple equalisation</li><li>Efficient FFT implementation</li><li>Flexible: adaptive modulation per subcarrier</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>High peak-to-average power ratio (PAPR)</li><li>Sensitive to frequency offset and Doppler</li><li>Cyclic prefix overhead</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Wi-Fi (802.11a/g/n/ac/ax), WiMAX</li><li>4G LTE and 5G NR (OFDMA downlink)</li><li>DVB-T, DAB, ADSL</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In an LTE cell the base station gives user 1 subcarriers 1–12 in a time slot and user 2 subcarriers 13–24 (OFDMA); users with a good channel get high-order modulation, and users with a poor channel get a low-order one.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>7 times</b>: "What is OFDM technique? Also explain OFDMA transmitter and receiver" (5×), "advantages of OFDM, explain OFDM" (M24) and "OFDM with example" (N24). Draw <b>Fig 3.2 and the transmitter/receiver block diagram (Fig 3.3)</b>, explain each block, add advantages and the numerical.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: OFDM, advantages, OFDMA transmitter and receiver <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 b, May/Jun 2023 Q1 a, May/Jun 2025 Q1 a, Nov/Dec 2025 Q2 a (OFDM + OFDMA Tx/Rx); May/Jun 2024 Q1 a (advantages + OFDM); Nov/Dec 2024 Q1 b (OFDM with example); May/Jun 2026 Q2 a (9M).</p>
+<p>Definition (1) + principle with Fig 3.2 (2) + transmitter and receiver with Fig 3.3 and block table (4) + advantages/disadvantages and applications (1) + numerical or example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">orthogonal subcarriers</span><span class="chip">IFFT / FFT</span><span class="chip">cyclic prefix</span><span class="chip">OFDMA</span><span class="chip">PAPR</span><span class="chip">QAM</span><span class="chip">subcarrier spacing</span><span class="chip">multipath</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.4 -->
+<!--TOPIC 3.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>MIMO (Multiple Input Multiple Output)</b> is a wireless technique that uses <b>multiple antennas at both the transmitter and the receiver</b> to increase <b>data rate (capacity), reliability (range)</b> or both, without extra bandwidth or power. It exploits multipath propagation, treating independent paths between antenna pairs as parallel channels.</p>
+</div>
+
+<h3>Two formats (techniques) of MIMO</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">(a) Spatial multiplexing</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="60" height="30" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="40" y="49">Stream 1</text>
+    <rect x="10" y="80" width="60" height="30" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="40" y="99">Stream 2</text>
+    <text x="40" y="138" font-size="9.5">Tx antennas</text>
+    <rect x="270" y="30" width="60" height="30" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="300" y="49">Rx 1</text>
+    <rect x="270" y="80" width="60" height="30" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="99">Rx 2</text>
+    <text x="300" y="138" font-size="9.5">Rx antennas</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="70" y1="45" x2="268" y2="45" marker-end="url(#ar)"/><line x1="70" y1="45" x2="268" y2="95" marker-end="url(#ar)"/><line x1="70" y1="95" x2="268" y2="45" marker-end="url(#ar)"/><line x1="70" y1="95" x2="268" y2="95" marker-end="url(#ar)"/></g>
+  <text x="170" y="165" text-anchor="middle" font-size="10" fill="#334155">different data on each antenna</text><text x="170" y="180" text-anchor="middle" font-size="10" fill="#15803d">capacity ∝ min(Nt, Nr)</text><text x="170" y="195" text-anchor="middle" font-size="10" fill="#334155">needs rich scattering, high SNR</text>
+  <line x1="345" y1="22" x2="345" y2="215" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">(b) Spatial diversity</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="360" y="55" width="60" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="390" y="74">Data</text>
+    <rect x="600" y="30" width="60" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="630" y="49">Rx 1</text>
+    <rect x="600" y="80" width="60" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="630" y="99">Rx 2</text>
+    <rect x="440" y="30" width="60" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="470" y="49">Tx 1</text>
+    <rect x="440" y="80" width="60" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="470" y="99">Tx 2</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="420" y1="65" x2="438" y2="48" marker-end="url(#ar)"/><line x1="420" y1="75" x2="438" y2="95" marker-end="url(#ar)"/><line x1="500" y1="45" x2="598" y2="45" marker-end="url(#ar)"/><line x1="500" y1="45" x2="598" y2="95" marker-end="url(#ar)"/><line x1="500" y1="95" x2="598" y2="45" marker-end="url(#ar)"/><line x1="500" y1="95" x2="598" y2="95" marker-end="url(#ar)"/></g>
+  <text x="515" y="165" text-anchor="middle" font-size="10" fill="#334155">same data (coded, e.g., Alamouti STBC) on all antennas</text><text x="515" y="180" text-anchor="middle" font-size="10" fill="#15803d">reliability, range ↑ (fading reduced)</text><text x="515" y="195" text-anchor="middle" font-size="10" fill="#334155">diversity order Nt × Nr</text>
+</svg>
+<figcaption><b>Fig 3.4</b> The two formats of MIMO: spatial multiplexing (data rate) and spatial diversity (reliability).</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Spatial multiplexing</th><th>Spatial diversity (STBC / beamforming)</th></tr>
+<tr><td><b>Idea</b></td><td>Send independent streams on each antenna</td><td>Send the same information coded across antennas</td></tr>
+<tr><td><b>Gain</b></td><td>Higher data rate (multiplexing gain)</td><td>Higher reliability, lower BER (diversity gain)</td></tr>
+<tr><td><b>Works best</b></td><td>High SNR, rich scattering</td><td>Low SNR, cell edge</td></tr>
+<tr><td><b>Example codes</b></td><td>V-BLAST</td><td>Alamouti space-time block code</td></tr>
+</table>
+<p style="font-size:9pt"><b>MIMO configurations</b>: SISO (1×1), SIMO (1×N, receive diversity), MISO (N×1, transmit diversity) and MIMO (N×M). Another classification: <b>SU-MIMO</b> (one user gets all streams) and <b>MU-MIMO</b> (streams to several users at once), as in LTE, Wi-Fi 5/6 and 5G massive MIMO.</p>
+
+<div class="box formula"><div class="bh">MIMO capacity</div>
+<div class="eq">SISO: C = B log<sub>2</sub>(1 + SNR) &nbsp;&nbsp;&nbsp; MIMO (equal per-stream SNR): C ≈ min(N<sub>t</sub>, N<sub>r</sub>) · B log<sub>2</sub>(1 + SNR)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: capacity gain</div>
+<p>B = 20 MHz, SNR = 15 dB = 31.6. SISO: C = 20 × log<sub>2</sub>(32.6) = 20 × 5.03 ≈ <b>100.6 Mb/s</b>. 2×2 MIMO: ≈ 2 × 100.6 = <b>201 Mb/s</b>. 4×4 MIMO: ≈ <b>402 Mb/s</b>: capacity grows linearly with the number of antennas, not with extra bandwidth or power.</p>
+</div>
+
+<h3>Usefulness of MIMO in a multiple access environment (Nov/Dec 2023)</h3>
+<ul>
+<li><b>More capacity</b> for the same spectrum: many users served with higher rates.</li>
+<li><b>Spatial separation of users</b> (MU-MIMO, beamforming, SDMA): several users share the same time-frequency resource, separated by antenna patterns.</li>
+<li><b>Reduces interference</b> and fading; better coverage at the cell edge.</li>
+<li><b>Combines with OFDMA/CDMA/TDMA</b> (e.g., MIMO-OFDM in 4G/5G) for efficient multiple access.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A Wi-Fi 6 router with 4 antennas serves a phone with 2 antennas using 2 spatial streams (about double the speed of one antenna), and can serve two laptops at the same time using MU-MIMO.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>7 times</b>: "What is MIMO? Explain two formats of MIMO" (6×) and "usefulness of MIMO in multiple access environment" (Nov/Dec 2023). Define, draw <b>Fig 3.4</b>, explain <b>spatial multiplexing and spatial diversity</b>, give capacity formula and numerical.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: MIMO and its two formats <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 a, May/Jun 2024 Q2 a, Nov/Dec 2024 Q2 b, May/Jun 2025 Q2 a, Nov/Dec 2025 Q1 b; Nov/Dec 2023 Q1 b ("usefulness of MIMO in multiple access"); May/Jun 2026 Q1 b (9M).</p>
+<p>Definition (1) + configurations (1) + two formats with Fig 3.4 (4) + capacity formula and numerical (2) + advantages/applications (1). For "usefulness in multiple access" use the bullets above.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">MIMO</span><span class="chip">spatial multiplexing</span><span class="chip">spatial diversity</span><span class="chip">Alamouti STBC</span><span class="chip">beamforming</span><span class="chip">MU-MIMO</span><span class="chip">capacity</span><span class="chip">SNR</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.2 -->
+<!--TOPIC 3.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>CDMA (Code Division Multiple Access)</b> is a multiple access technique in which <b>all users transmit at the same time on the same frequency band, each user's signal being spread by a unique code</b> (spreading sequence). The receiver recovers a user's data by <b>correlating the received signal with that user's code</b>; signals with other codes appear as low-level noise. It is based on <b>direct-sequence spread spectrum (DSSS)</b>. (The papers write "implanted" for "implemented".)</p>
+</div>
+
+<h3>How CDMA is implemented while accessing a channel</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="38">User A data</text><text x="60" y="52" font-size="9.5">+1 (bit rate R)</text>
+    <rect x="10" y="70" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="88">User B data</text><text x="60" y="102" font-size="9.5">−1</text>
+    <rect x="140" y="20" width="110" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="195" y="38">× code A</text><text x="195" y="52" font-size="9.5">+ − + −  (chips)</text>
+    <rect x="140" y="70" width="110" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="195" y="88">× code B</text><text x="195" y="102" font-size="9.5">+ + − −  (chips)</text>
+    <circle cx="300" cy="65" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="70" font-size="14">Σ</text>
+    <rect x="345" y="40" width="110" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="400" y="60">Common channel</text><text x="400" y="76" font-size="9.5">all users, same band</text>
+    <rect x="490" y="20" width="110" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="545" y="38">× code A</text><text x="545" y="52" font-size="9.5">and integrate</text>
+    <rect x="490" y="70" width="110" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="545" y="88">× code B</text><text x="545" y="102" font-size="9.5">and integrate</text>
+    <rect x="620" y="20" width="55" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="647" y="45">A: +1</text>
+    <rect x="620" y="70" width="55" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="647" y="95">B: −1</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="110" y1="40" x2="138" y2="40" marker-end="url(#ar)"/><line x1="110" y1="90" x2="138" y2="90" marker-end="url(#ar)"/><line x1="250" y1="40" x2="284" y2="58" marker-end="url(#ar)"/><line x1="250" y1="90" x2="284" y2="72" marker-end="url(#ar)"/><line x1="318" y1="65" x2="343" y2="65" marker-end="url(#ar)"/><line x1="455" y1="55" x2="488" y2="40" marker-end="url(#ar)"/><line x1="455" y1="75" x2="488" y2="90" marker-end="url(#ar)"/><line x1="600" y1="40" x2="618" y2="40" marker-end="url(#ar)"/><line x1="600" y1="90" x2="618" y2="90" marker-end="url(#ar)"/></g>
+  <text x="160" y="140" font-size="10" fill="#5b6474">TRANSMITTERS: spreading</text><text x="500" y="140" font-size="10" fill="#5b6474">RECEIVERS: de-spreading</text>
+  <g font-size="10" fill="#334155"><text x="20" y="165">Walsh codes (4 chips): W2 = +1 −1 +1 −1,  W3 = +1 +1 −1 −1</text><text x="20" y="183">A sends +1 → [+1 −1 +1 −1]; B sends −1 → [−1 −1 +1 +1]; channel sum = [0 −2 +2 0]</text><text x="20" y="201">A de-spread: (0·1 + (−2)(−1) + 2·1 + 0·(−1))/4 = +1 ✓   B: (0 − 2 − 2 + 0)/4 = −1 ✓</text></g>
+</svg>
+<figcaption><b>Fig 3.5</b> CDMA: spreading with orthogonal codes at the transmitters and de-spreading at the receivers.</figcaption>
+</figure>
+<ol class="steps">
+<li>Each user is assigned a <b>unique spreading code</b> (e.g., Walsh code, PN sequence) of N chips per bit.</li>
+<li><b>Spreading</b>: data bit × code → chip stream at a rate N times higher; the bandwidth widens by N (<b>processing gain</b>).</li>
+<li>All users transmit <b>simultaneously in the same band</b>; the signals add up in the channel.</li>
+<li><b>De-spreading</b>: the receiver multiplies by the same code and integrates; the wanted bit gets a large value, other users' signals average to near zero (orthogonality).</li>
+<li><b>Power control</b> keeps all received powers equal (avoid the near-far problem); <b>RAKE receiver</b> combines multipath; <b>soft handoff</b> uses the same frequency.</li>
+</ol>
+
+<div class="box formula"><div class="bh">Processing gain</div>
+<div class="eq">G<sub>p</sub> = chip rate / data rate = W / R &nbsp;&nbsp;&nbsp; G<sub>p</sub>(dB) = 10 log<sub>10</sub>(W/R)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: spreading (Fig 3.5) and processing gain</div>
+<p>With the 4-chip Walsh codes above: A (data +1, code W2 = [+1 −1 +1 −1]) sends [+1 −1 +1 −1]; B (data −1, code W3 = [+1 +1 −1 −1]) sends [−1 −1 +1 +1]. Sum on the channel = <b>[0, −2, +2, 0]</b>. De-spreading A: [0, −2, 2, 0] · [1, −1, 1, −1] = 0 + 2 + 2 + 0 = 4 → 4/4 = <b>+1</b> (correct). De-spreading B: [0, −2, 2, 0] · [1, 1, −1, −1] = 0 − 2 − 2 + 0 = −4 → <b>−1</b> (correct).</p>
+<p>IS-95 CDMA: chip rate 1.2288 Mcps, voice data rate 9.6 kb/s → G<sub>p</sub> = 128 = <b>21 dB</b>.</p>
+</div>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>CDMA</th><th>TDMA</th></tr>
+<tr><td><b>Users separated by</b></td><td>Orthogonal codes</td><td>Time slots</td></tr>
+<tr><td><b>Frequency reuse</b></td><td>Reuse factor 1 (all cells same band)</td><td>Reuse pattern (e.g., 7)</td></tr>
+<tr><td><b>Capacity</b></td><td>Soft: interference-limited, graceful degradation</td><td>Hard: fixed slots</td></tr>
+<tr><td><b>Handoff</b></td><td>Soft handoff</td><td>Hard handoff</td></tr>
+<tr><td><b>Security and interference</b></td><td>Good (spread signal)</td><td>Moderate</td></tr>
+<tr><td><b>Complexity</b></td><td>Power control, codes, RAKE</td><td>Synchronisation, equaliser</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>High capacity, reuse 1</li><li>Soft handoff, multipath resistance</li><li>Secure, interference resistant</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Near-far problem, needs power control</li><li>Self interference with many users</li><li>Complex receivers</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>IS-95 (cdmaOne), CDMA2000</li><li>3G WCDMA / UMTS</li><li>GPS</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Like a party where many pairs talk at once in different languages: each listener understands only their own language (code) and treats other conversations as background noise. GPS satellites all transmit on the same frequency but with different codes.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "How is CDMA implemented while accessing a channel for multiple users? Support with example" (4×), "How CDMA works? Explain with suitable diagram" (Nov/Dec 2024) and CDMA vs SDMA (Nov/Dec 2023). Always give the <b>spreading/de-spreading diagram (Fig 3.5) and the Walsh-code numerical example</b> (this is the "example" asked).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: How CDMA is implemented / works, with example <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 b, May/Jun 2023 Q2 b, May/Jun 2025 Q2 b, Nov/Dec 2025 Q2 b ("implanted... with example"); Nov/Dec 2024 Q1 a ("how CDMA works with diagram"); Nov/Dec 2023 Q2 a (CDMA vs SDMA, with Topic 3.5).</p>
+<p>Definition (1) + Fig 3.5 (2) + five steps (2) + numerical example with codes (2) + processing gain, comparison with TDMA, advantages (2). For CDMA vs SDMA write the table from Topic 3.5.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">spread spectrum</span><span class="chip">spreading code</span><span class="chip">Walsh code</span><span class="chip">processing gain</span><span class="chip">orthogonality</span><span class="chip">power control</span><span class="chip">near-far problem</span><span class="chip">RAKE receiver</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.5 -->
+<!--TOPIC 3.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>SDMA (Space Division Multiple Access)</b> is a multiple access technique that <b>separates users by their spatial location or direction</b>, using <b>directional (smart, adaptive) antenna arrays and beamforming</b> to create narrow beams towards individual users. Different users in different beams can then use the <b>same frequency, time slot and code</b> at the same time.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="30" y="85" width="80" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="70" y="108" font-weight="600">Base station</text><text x="70" y="124" font-size="9.5">antenna array</text>
+    <circle cx="420" cy="30" r="14" fill="#dcfce7" stroke="#16a34a"/><text x="420" y="34">U1</text>
+    <circle cx="500" cy="110" r="14" fill="#fef3c7" stroke="#d97706"/><text x="500" y="114">U2</text>
+    <circle cx="420" cy="190" r="14" fill="#fecaca" stroke="#dc2626"/><text x="420" y="194">U3</text>
+  </g>
+  <g fill-opacity="0.25" stroke-width="1.2">
+    <polygon points="110,100 560,0 560,60" fill="#16a34a" stroke="#16a34a"/>
+    <polygon points="110,110 620,80 620,140" fill="#d97706" stroke="#d97706"/>
+    <polygon points="110,120 560,170 560,220" fill="#dc2626" stroke="#dc2626"/>
+  </g>
+  <text x="566" y="34" font-size="10" fill="#15803d">beam 1</text><text x="626" y="114" font-size="10" fill="#b45309">beam 2</text><text x="566" y="198" font-size="10" fill="#b91c1c">beam 3</text><text x="30" y="200" font-size="10" fill="#5b6474">all beams use the same frequency f1 and time slot t1</text>
+</svg>
+<figcaption><b>Fig 3.6</b> SDMA: narrow beams towards different users reuse the same frequency and time.</figcaption>
+</figure>
+
+<h3>Working and characteristics</h3>
+<ol class="steps">
+<li>The base station uses an <b>antenna array</b> with adaptive signal processing.</li>
+<li>It estimates each user's <b>direction of arrival (DoA)</b> or channel.</li>
+<li><b>Beamforming</b>: weights are applied to antenna elements to form a beam towards each user and <b>nulls</b> towards interferers.</li>
+<li>Users separated in space are served simultaneously; closely spaced users are separated by other means (TDMA/FDMA/CDMA).</li>
+</ol>
+<div class="cols2">
+<div class="pc use"><h4>Characteristics of SDMA</h4><ul><li>Uses spatial dimension; <b>frequency reuse within a cell</b></li><li>Needs <b>smart antennas</b> and DSP</li><li>Greater <b>capacity and range</b>, lower interference</li><li>Often combined with other access methods</li><li>Requires user location/channel tracking</li><li>Works well with MIMO (MU-MIMO)</li></ul></div>
+<div class="pc good"><h4>Advantages / disadvantages</h4><ul><li>+ Increases capacity without more spectrum</li><li>+ Better SNR through antenna gain (8 elements ≈ 9 dB)</li><li>+ Lower transmit power, security</li><li>− Complex hardware and algorithms</li><li>− Users close in angle cannot be separated</li><li>− Mobility makes beam tracking hard</li></ul></div>
+</div>
+
+<h3>Difference between CDMA and SDMA (Nov/Dec 2023)</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>CDMA</th><th>SDMA</th></tr>
+<tr><td><b>Users separated by</b></td><td>Unique spreading codes</td><td>Space: direction / location (beams)</td></tr>
+<tr><td><b>Resources shared</b></td><td>Same time and frequency</td><td>Same time, frequency (and even code) in different beams</td></tr>
+<tr><td><b>Key technology</b></td><td>Spread spectrum, power control, RAKE</td><td>Smart antennas, beamforming, DoA estimation</td></tr>
+<tr><td><b>Interference</b></td><td>Multiple access (self) interference</td><td>Inter-beam interference, angular overlap</td></tr>
+<tr><td><b>Bandwidth</b></td><td>Wide (spread)</td><td>Normal bandwidth</td></tr>
+<tr><td><b>Complexity</b></td><td>Codes, synchronisation</td><td>Antenna array and DSP</td></tr>
+<tr><td><b>Handoff</b></td><td>Soft handoff</td><td>Beam handoff</td></tr>
+<tr><td><b>Examples</b></td><td>IS-95, WCDMA</td><td>Smart-antenna LTE, 5G massive MIMO</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A 5G base station with a massive antenna array sends separate beams to three phones in the same cell on the same frequency at the same moment, because the phones are in different directions.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b>: "What is SDMA? Explain in detail" (May/Jun 2023 and May/Jun 2026), "Discuss SDMA and state its characteristics" and "differentiate CDMA and SDMA" (Nov/Dec 2023). Draw <b>Fig 3.6</b>, list characteristics, and keep the CDMA vs SDMA table ready.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: SDMA, characteristics and comparison with CDMA <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q2 a, Nov/Dec 2023 Q1 a (SDMA + characteristics); Nov/Dec 2023 Q2 a (CDMA vs SDMA, with Topic 3.2); May/Jun 2026 Q2 b (9M).</p>
+<p>Definition (1) + Fig 3.6 and working (3) + characteristics (2) + advantages/disadvantages (1) + example (1) + (for the comparison) table of 8 points.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SDMA</span><span class="chip">smart antenna</span><span class="chip">beamforming</span><span class="chip">direction of arrival</span><span class="chip">spatial reuse</span><span class="chip">antenna array</span><span class="chip">nulls</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.6 -->
+<!--TOPIC 3.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>IDMA (Interleave Division Multiple Access)</b> is a multiple access scheme in which <b>users are distinguished by their user-specific interleavers</b> (random permutations of the coded chips) instead of by spreading codes. All users transmit simultaneously in the same band; the receiver separates them by <b>iterative chip-by-chip multi-user detection</b>. It is considered a special case of CDMA with the advantages of low-cost receivers and flexible rates.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">Transmitter of user k</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="10" y="26" width="70" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="45" y="44">Data bits</text><text x="45" y="57">d<tspan font-size="8" dy="3">k</tspan></text>
+    <rect x="92" y="26" width="80" height="40" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="132" y="44">FEC encoder</text><text x="132" y="57">(rate r)</text>
+    <rect x="184" y="26" width="80" height="40" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="224" y="44">Spreading</text><text x="224" y="57">(repetition)</text>
+    <rect x="276" y="26" width="100" height="40" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="326" y="44" font-weight="600">Interleaver π<tspan font-size="8" dy="3">k</tspan></text><text x="326" y="57" dy="-3">(user specific)</text>
+    <rect x="388" y="26" width="70" height="40" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="423" y="44">Modulate,</text><text x="423" y="57">transmit</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="80" y1="46" x2="90" y2="46" marker-end="url(#ar)"/><line x1="172" y1="46" x2="182" y2="46" marker-end="url(#ar)"/><line x1="264" y1="46" x2="274" y2="46" marker-end="url(#ar)"/><line x1="376" y1="46" x2="386" y2="46" marker-end="url(#ar)"/></g>
+  <text x="170" y="100" text-anchor="middle" font-size="11" font-weight="600">Iterative receiver (all K users)</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="10" y="112" width="100" height="44" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="60" y="130">Elementary signal</text><text x="60" y="143">estimator (ESE)</text>
+    <rect x="130" y="112" width="90" height="44" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="175" y="130">De-interleaver</text><text x="175" y="143">π<tspan font-size="8" dy="3">k</tspan><tspan dy="-3"><tspan font-size="8" dy="-4">−1</tspan></tspan></text>
+    <rect x="240" y="112" width="100" height="44" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="290" y="130">De-spread +</text><text x="290" y="143">a posteriori decoder</text>
+    <rect x="360" y="112" width="90" height="44" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="405" y="130">Interleaver</text><text x="405" y="143">π<tspan font-size="8" dy="3">k</tspan></text>
+    <rect x="470" y="112" width="100" height="44" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="520" y="130">Decision after</text><text x="520" y="143">N iterations</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="110" y1="134" x2="128" y2="134" marker-end="url(#ar)"/><line x1="220" y1="134" x2="238" y2="134" marker-end="url(#ar)"/><line x1="340" y1="134" x2="358" y2="134" marker-end="url(#ar)"/><line x1="450" y1="134" x2="468" y2="134" marker-end="url(#ar)"/></g>
+  <path d="M405,158 C405,195 60,195 60,158" fill="none" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arg)"/>
+  <text x="235" y="212" text-anchor="middle" font-size="10" fill="#15803d">extrinsic information fed back (turbo-like iteration)</text>
+</svg>
+<figcaption><b>Fig 3.7</b> IDMA: user-specific interleavers at the transmitter and iterative chip-by-chip detection at the receiver.</figcaption>
+</figure>
+
+<ol class="steps">
+<li>Each user's data is <b>FEC-encoded</b> and spread by a <b>low-rate code or repetition</b> (all users may use the same spreading).</li>
+<li>The chips are permuted by a <b>user-specific, usually random interleaver</b> π<sub>k</sub>; the interleaver is the only user signature (the interleavers must be different and known to the base station).</li>
+<li>Users transmit <b>together in the same band</b>.</li>
+<li>The receiver uses an <b>elementary signal estimator (ESE)</b> to separate users chip by chip, then each user's de-interleaver and decoder; extrinsic information is <b>fed back for several iterations</b> until the decisions converge.</li>
+<li>Complexity grows <b>linearly</b> with the number of users, in contrast to the exponential complexity of optimal multi-user detection.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>IDMA</th><th>CDMA</th></tr>
+<tr><td><b>User signature</b></td><td>User-specific interleaver</td><td>User-specific spreading code</td></tr>
+<tr><td><b>Spreading</b></td><td>Same low-rate spreading for all users</td><td>Different codes spread the signal</td></tr>
+<tr><td><b>Receiver</b></td><td>Iterative chip-by-chip detection (low complexity)</td><td>Correlation, RAKE; multi-user detection is complex</td></tr>
+<tr><td><b>Rate flexibility</b></td><td>High (adjust coding and repetition)</td><td>Limited by code length</td></tr>
+<tr><td><b>Multipath/ISI</b></td><td>Handled by the iterative receiver</td><td>RAKE needed</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: bandwidth expansion</div>
+<p>Coding rate r = 1/2 and repetition spreading of length 16: total expansion = 1/r × 16 = <b>32</b> chips per data bit. With data rate 100 kb/s, chip rate = 100 kb/s × 32 = <b>3.2 Mcps</b>. Users are distinguished only by interleavers, so 32 is shared by every user.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Low-complexity multi-user detection</li><li>No orthogonal codes needed</li><li>Easy rate and power adaptation</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Iterations cause delay</li><li>Needs interleaver management</li><li>Performance depends on user load</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Candidate for 4G/5G uplink (NOMA family)</li><li>Satellite and sensor networks</li><li>Research systems</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Many sensors in a smart factory send short packets at the same time in the same band. Each sensor "scrambles" its bits with its own pattern (interleaver); the gateway separates all of them by iterative decoding, without assigning codes.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>twice</b> with identical wording: "What do you understand by IDMA (Interleave Division Multiple Access)? Discuss in detail." Define, draw <b>Fig 3.7</b>, explain the steps and compare with CDMA.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: IDMA in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q2 b, May/Jun 2024 Q2 b.</p>
+<p>Definition (1½) + Fig 3.7 (2½) + working steps (2) + IDMA vs CDMA table (2) + advantages and applications (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">IDMA</span><span class="chip">interleaver</span><span class="chip">chip-by-chip detection</span><span class="chip">iterative decoding</span><span class="chip">ESE</span><span class="chip">user signature</span><span class="chip">FEC</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Multiple access techniques</h4><ul>
+<li>TDMA: time slots in frames, burst transmission, guard time, sync (GSM: 8 slots, 4.615 ms).</li>
+<li>CDMA: orthogonal spreading codes, same band and time, processing gain, power control, soft handoff.</li>
+<li>SDMA: beams by direction, smart antennas; IDMA: user-specific interleavers.</li></ul></div>
+<div class="pc"><h4>OFDM and OFDMA</h4><ul>
+<li>Orthogonal subcarriers, Δf = 1/T, IFFT/FFT, cyclic prefix.</li>
+<li>OFDMA: subcarrier groups per user.</li>
+<li>802.11a: 312.5 kHz spacing, 54 Mb/s; PAPR is the main drawback.</li></ul></div>
+<div class="pc"><h4>MIMO</h4><ul>
+<li>Spatial multiplexing (rate) and spatial diversity (reliability).</li>
+<li>C ≈ min(Nt, Nr) · B log<sub>2</sub>(1 + SNR); 20 MHz, 15 dB: 100 → 201 → 402 Mb/s.</li>
+<li>SU-MIMO, MU-MIMO, beamforming.</li></ul></div>
+<div class="pc"><h4>Comparison</h4><ul>
+<li>FDMA frequency, TDMA time, CDMA code, SDMA space, IDMA interleaver, OFDMA subcarriers.</li>
+<li>CDMA: soft capacity; TDMA: hard slots.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>TDMA</b></td><td>Users share a carrier by transmitting in different time slots.</td></tr>
+<tr><td><b>CDMA</b></td><td>Users share the same band and time, separated by spreading codes.</td></tr>
+<tr><td><b>OFDM</b></td><td>Many orthogonal overlapping subcarriers carry low-rate streams in parallel.</td></tr>
+<tr><td><b>OFDMA</b></td><td>OFDM where different users get different subcarrier sets.</td></tr>
+<tr><td><b>MIMO</b></td><td>Multiple antennas at both ends for higher rate or reliability.</td></tr>
+<tr><td><b>SDMA</b></td><td>Users separated by narrow beams from an antenna array.</td></tr>
+<tr><td><b>IDMA</b></td><td>Users separated by their own interleavers; iterative detection.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 3 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Saying TDMA users transmit continuously.</li><li>Forgetting guard time and synchronisation in TDMA.</li><li>Writing CDMA without codes, spreading and de-spreading.</li><li>Missing cyclic prefix and IFFT in the OFDM block diagram.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the diagram first, label it, then explain.</li><li>Give a numerical (GSM, Walsh codes, 54 Mb/s, MIMO capacity).</li><li>Compare with the other access techniques in a table.</li><li>Name real systems (GSM, IS-95, LTE, Wi-Fi).</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
+<div class="rv-grid">
+<div class="rv"><h4>TDMA (7×)</h4><ul><li>Frame, N slots, burst, guard time</li><li>Features: sync, sleep, handoff</li><li>GSM: 8 slots, 0.577 ms, 270.8 kb/s</li><li>Frame efficiency 114/156.25 = 73%</li></ul></div>
+<div class="rv"><h4>CDMA (6×)</h4><ul><li>DSSS, orthogonal codes, same band</li><li>Spread, add, de-spread</li><li>Gp = W/R (128 = 21 dB)</li><li>Power control, RAKE, soft handoff</li></ul></div>
+<div class="rv"><h4>OFDM / OFDMA (7×)</h4><ul><li>Δf = 1/T, IFFT/FFT, cyclic prefix</li><li>Tx: encode, QAM, S/P, IFFT, CP, RF</li><li>Rx: reverse, 1-tap equaliser</li><li>11a: 312.5 kHz, 4 µs, 54 Mb/s</li></ul></div>
+<div class="rv"><h4>MIMO (7×)</h4><ul><li>Multiplexing: rate; diversity: reliability</li><li>SISO, SIMO, MISO, MIMO</li><li>C ≈ min(Nt, Nr) B log<sub>2</sub>(1+SNR)</li><li>MU-MIMO, beamforming</li></ul></div>
+<div class="rv"><h4>SDMA (4×)</h4><ul><li>Beams by direction; smart antenna</li><li>Same f, t, code in different beams</li><li>CDMA vs SDMA: code vs space</li></ul></div>
+<div class="rv"><h4>IDMA (2×)</h4><ul><li>User-specific interleaver</li><li>Chip-by-chip iterative detection</li><li>Complexity linear in users</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>3.1 TDMA frame · 3.2 OFDM spectrum · 3.3 OFDM(A) Tx/Rx · 3.4 MIMO formats · 3.5 CDMA spread/de-spread · 3.6 SDMA beams · 3.7 IDMA Tx/Rx</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>TDMA</b>: time slots</div><div><b>Burst</b>: data in slot</div><div><b>Guard time</b>: no overlap</div>
+<div><b>Frame</b>: group of slots</div><div><b>CDMA</b>: codes</div><div><b>Spreading</b>: bit × code</div>
+<div><b>Processing gain</b>: W / R</div><div><b>Walsh code</b>: orthogonal code</div><div><b>Near-far</b>: strong user swamps weak</div>
+<div><b>RAKE</b>: multipath combiner</div><div><b>OFDM</b>: orthogonal subcarriers</div><div><b>IFFT / FFT</b>: Tx / Rx transform</div>
+<div><b>Cyclic prefix</b>: guard against ISI</div><div><b>OFDMA</b>: subcarriers per user</div><div><b>PAPR</b>: peak/average power</div>
+<div><b>MIMO</b>: multi-antenna</div><div><b>Multiplexing</b>: more rate</div><div><b>Diversity</b>: more reliability</div>
+<div><b>STBC</b>: Alamouti code</div><div><b>MU-MIMO</b>: many users at once</div><div><b>Beamforming</b>: steer beams</div>
+<div><b>SDMA</b>: space division</div><div><b>Smart antenna</b>: adaptive array</div><div><b>DoA</b>: direction of arrival</div>
+<div><b>IDMA</b>: interleave division</div><div><b>Interleaver</b>: user signature</div><div><b>ESE</b>: elementary signal estimator</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Principle and features of TDMA; usefulness in wireless</td><td class="c">7×</td><td>3.1</td></tr>
+<tr><td>CDMA: how implemented, with example and diagram</td><td class="c">6×</td><td>3.2</td></tr>
+<tr><td>OFDM and OFDMA transmitter and receiver</td><td class="c">7×</td><td>3.3</td></tr>
+<tr><td>MIMO and its two formats</td><td class="c">7×</td><td>3.4</td></tr>
+<tr><td>SDMA; CDMA vs SDMA</td><td class="c">4×</td><td>3.5 (+3.2)</td></tr>
+<tr><td>IDMA in detail</td><td class="c">2×</td><td>3.6</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 3</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition (expand TDMA, CDMA, OFDM, MIMO)</li><li>Neat labelled diagram</li><li>Working in numbered steps</li><li>Numerical or example</li><li>Advantages, disadvantages, applications</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Name the codes, slots or subcarriers in the figure.</li><li>Write formulas: Gp, Δf = 1/T, MIMO capacity.</li><li>Compare techniques in a table for "differentiate" questions.</li><li>9 marks ≈ 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<!--WR-START-->
+<section class="section-break" id="writeready">
+<h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<div class="cols2">
+<div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>Multiple access F-T-C-S</b> = <b>F</b>requency (FDMA), <b>T</b>ime (TDMA), <b>C</b>ode (CDMA), <b>S</b>pace (SDMA); IDMA = <b>I</b>nterleaver, OFDMA = <b>O</b>rthogonal subcarriers per user.</li><li><b>GSM TDMA numbers</b>: 200 kHz carrier, 8 slots, frame 4.615 ms, slot 0.577 ms, 156.25 bit periods per slot, 270.8 kb/s.</li><li><b>OFDM in one line</b>: subcarrier spacing &Delta;f = 1/T, so each subcarrier's peak falls on the zeros of the others (orthogonal). <b>Transmitter: IFFT + cyclic prefix; receiver: remove prefix + FFT.</b></li><li><b>Cyclic prefix guards against inter-symbol interference</b>; drawback of OFDM is a high peak-to-average power ratio (PAPR).</li><li><b>MIMO: multiplexing = more speed, diversity = more reliability.</b> Capacity grows about linearly with min(N<sub>t</sub>, N<sub>r</sub>).</li><li><b>CDMA: spread, add, de-spread</b>; users share the same band and time; codes are orthogonal (Walsh).</li></ul></div>
+<div class="pc good"><h4>30-second sketches</h4><ul><li><b>TDMA frame (15 s)</b>: a long box divided into 8 slots with 'User 1 ... User 8'; write 'frame = 4.615 ms' and 'guard time' between slots.</li><li><b>OFDM spectrum (20 s)</b>: five overlapping sinc-shaped humps, each peak sitting where the others cross zero.</li><li><b>OFDM transmitter (30 s)</b>: Data &rarr; Encoder &rarr; QAM mapper &rarr; Serial-to-parallel &rarr; IFFT &rarr; Add cyclic prefix &rarr; D/A &rarr; RF; the receiver is the same chain reversed.</li></ul></div>
+</div>
+<h3>Write-ready answers</h3>
+<div class="answer"><div class="ah">Q: What is TDMA? Explain how TDMA is useful in wireless communication with a suitable example <span class="mk">9 marks</span></div><div class="ab"><p><b>Definition.</b> Time Division Multiple Access is a multiple-access technique in which <b>one frequency channel is shared by several users, each given a different time slot</b> in a repeating frame. A user transmits a short burst only in its own slot; the digital data is compressed in time.</p>
+<p><b>Working (draw the frame).</b> (1) The carrier is divided into <b>frames</b>, each with N <b>slots</b>. (2) The base station assigns one slot per frame to each user. (3) The user sends a <b>burst</b> containing preamble, tail bits, training (synchronisation) bits, data and a <b>guard time</b>. (4) Guard times prevent overlap caused by different propagation delays; strict <b>synchronisation</b> is required. (5) Uplink and downlink use different carriers (FDD) or different slots (TDD).</p>
+<p><b>Features / usefulness.</b> Digital, burst transmission; many users on one carrier (higher capacity than FDMA); <b>battery saving</b> because the transmitter is off outside its slot; <b>easier handoff</b> because the mobile can monitor neighbouring cells in its idle slots; flexible data rate by giving more slots; no inter-user interference in time.</p>
+<p><b>Example: GSM.</b> A 200 kHz carrier is divided into frames of 4.615 ms with 8 slots, so a slot lasts 0.577 ms and holds 156.25 bit periods; the channel rate is 8 &times; 156.25 / 4.615 ms = 270.8 kb/s and 8 users share one carrier.</p>
+<p><b>Disadvantages:</b> synchronisation overhead, guard-time loss, multipath problems at high rates. Compare briefly with FDMA and CDMA.</p></div></div>
+<div class="answer"><div class="ah">Q: What is OFDM? Also explain the OFDMA transmitter and receiver <span class="mk">9 marks</span></div><div class="ab"><p><b>Definition.</b> Orthogonal Frequency Division Multiplexing splits a high-rate data stream into <b>many low-rate streams sent in parallel on closely spaced orthogonal subcarriers</b>. The subcarrier spacing is &Delta;f = 1/T (T = useful symbol time), so the spectrum of each subcarrier is zero at the centre of every other subcarrier and the subcarriers can overlap without interference. Long symbols make OFDM tolerant to multipath fading.</p>
+<p><b>Transmitter (draw the blocks).</b> Data bits &rarr; channel coding &rarr; <b>modulation</b> (QPSK / 16-QAM / 64-QAM) &rarr; <b>serial-to-parallel</b> conversion &rarr; <b>IFFT</b> (creates the time-domain OFDM symbol from the subcarrier values) &rarr; <b>add cyclic prefix</b> (a copy of the symbol's end placed in front, as a guard against inter-symbol interference) &rarr; parallel-to-serial &rarr; D/A converter &rarr; RF up-conversion and antenna.</p>
+<p><b>Receiver.</b> RF down-conversion &rarr; A/D &rarr; <b>remove cyclic prefix</b> &rarr; serial-to-parallel &rarr; <b>FFT</b> &rarr; <b>one-tap equaliser</b> per subcarrier &rarr; demodulation &rarr; decoding &rarr; data.</p>
+<p><b>OFDMA.</b> Orthogonal Frequency Division Multiple Access is the multi-user form of OFDM: the subcarriers are <b>divided into groups and different groups (or time slots) are assigned to different users</b>, according to their channel quality. The base station's transmitter maps each user's data to its own subcarriers before the IFFT; each user's receiver demodulates only its own subcarriers. Used in LTE downlink, Wi-Fi 6 and WiMAX.</p>
+<p><b>Numerical (802.11a).</b> 20 MHz / 64 = 312.5 kHz spacing; T = 3.2 &micro;s; with 0.8 &micro;s prefix the symbol is 4 &micro;s; 48 data subcarriers &times; 6 bits &times; 3/4 / 4 &micro;s = 54 Mb/s.</p>
+<p><b>Advantages:</b> robust to multipath, efficient spectrum, simple equalisation with FFT. <b>Disadvantages:</b> high PAPR, sensitive to frequency offset, cyclic prefix overhead.</p></div></div>
+</section>
+<!--WR-END-->

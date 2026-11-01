@@ -1,0 +1,342 @@
+<!-- ===================================================== 5.7 -->
+<!--TOPIC 5.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>I-TCP, Snooping TCP and M-TCP</b> are three <b>classical enhancements of TCP for mobile networks</b>. All three put an intelligent element (access point, base-station agent or supervisory host) between the fixed host and the mobile host to stop wireless errors and disconnections from being interpreted as congestion. They differ in <b>how the connection is divided</b>, whether <b>end-to-end semantics</b> are kept, and <b>what they do on loss and on disconnection</b>.</p>
+</div>
+
+<h3>Structure of the three schemes</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <g font-size="10.5" font-weight="700"><text x="8" y="40">I-TCP</text><text x="8" y="115">Snooping TCP</text><text x="8" y="190">M-TCP</text></g>
+  <g font-size="10" text-anchor="middle">
+    <rect x="130" y="22" width="60" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="160" y="40">FH</text>
+    <rect x="360" y="22" width="90" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="405" y="40">AP (proxy)</text>
+    <rect x="610" y="22" width="60" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="40">MH</text>
+    <rect x="130" y="97" width="60" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="160" y="115">FH</text>
+    <rect x="360" y="97" width="90" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="405" y="115">BS + snoop</text>
+    <rect x="610" y="97" width="60" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="115">MH</text>
+    <rect x="130" y="172" width="60" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="160" y="190">FH</text>
+    <rect x="360" y="172" width="90" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="405" y="190">SH</text>
+    <rect x="610" y="172" width="60" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="190">MH</text>
+  </g>
+  <g stroke-width="2.2"><line x1="190" y1="36" x2="358" y2="36" stroke="#2563eb" marker-start="url(#arb)" marker-end="url(#arb)"/><line x1="450" y1="36" x2="608" y2="36" stroke="#16a34a" marker-start="url(#arg)" marker-end="url(#arg)"/>
+  <line x1="190" y1="111" x2="358" y2="111" stroke="#7c3aed" marker-start="url(#ar)"/><line x1="450" y1="111" x2="608" y2="111" stroke="#7c3aed" marker-end="url(#ar)"/>
+  <line x1="190" y1="186" x2="358" y2="186" stroke="#475569" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="450" y1="186" x2="608" y2="186" stroke="#16a34a" stroke-dasharray="6 4" marker-start="url(#arg)" marker-end="url(#arg)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="275" y="28">TCP 1</text><text x="530" y="28">TCP 2 (tuned)</text><text x="400" y="14" fill="#6d28d9">AP acknowledges early: semantics lost</text>
+  <text x="400" y="85" fill="#6d28d9">ONE connection; agent caches, retransmits locally, drops duplicate ACKs</text><text x="400" y="138" fill="#b91c1c">local retransmission on wireless link</text>
+  <text x="275" y="178">unmodified TCP</text><text x="530" y="178">M-TCP</text><text x="400" y="222" fill="#b91c1c">SH withholds last ACK: window = 0 on disconnection, sender frozen</text></g>
+</svg>
+<figcaption><b>Fig 5.6</b> Comparison of the structure of I-TCP, Snooping TCP and M-TCP.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:19%"><col style="width:27%"><col style="width:27%"><col style="width:27%"></colgroup>
+<tr><th>Point</th><th>I-TCP</th><th>Snooping TCP</th><th>M-TCP</th></tr>
+<tr><td><b>Idea</b></td><td>Split into two TCP connections at the AP</td><td>Transparent agent snoops and retransmits locally</td><td>Supervisory host freezes sender with zero window</td></tr>
+<tr><td><b>Connections</b></td><td>Two</td><td>One</td><td>Two parts (SH), semantics kept</td></tr>
+<tr><td><b>End-to-end semantics</b></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><b>Wireless loss</b></td><td>AP retransmits</td><td>Agent retransmits from cache</td><td>Original sender retransmits</td></tr>
+<tr><td><b>Disconnection</b></td><td>AP buffers data</td><td>Not handled well (sender may time out)</td><td>Handled well: persist mode, resume at once</td></tr>
+<tr><td><b>Handover</b></td><td>Connection state must be moved</td><td>Simple, buffered data dropped</td><td>Simple, no SH buffer</td></tr>
+<tr><td><b>Changes needed</b></td><td>Fixed network (AP); MH optional</td><td>BS agent only (NACK at MH for uplink)</td><td>SH and MH TCP</td></tr>
+<tr><td><b>With IPsec</b></td><td>Breaks (AP reads TCP)</td><td>Breaks (cannot snoop)</td><td>Works for ACK control, no data inspection</td></tr>
+<tr><td><b>Weakness</b></td><td>Latency, AP crash loses data</td><td>Wireless not fully hidden</td><td>Assumes low bit-error rate; end-to-end recovery</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formula: recovery delay of one wireless loss</div>
+<div class="eq">Local recovery &asymp; wireless RTT &nbsp;&nbsp; End-to-end recovery &asymp; total RTT (fast retransmit) or RTO &ge; 1 s (timeout)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: recovery of one lost packet</div>
+<p>Wireless RTT = 10 ms, wired RTT = 100 ms. <b>I-TCP</b>: the AP retransmits after about <b>10 ms</b>. <b>Snooping TCP</b>: the agent retransmits from its cache after a local timer or duplicate ACK, about <b>10 to 20 ms</b>. <b>M-TCP</b>: the sender must detect the loss by 3 duplicate ACKs (about one total RTT, <b>110 ms</b>) and retransmit, and its window is reduced. <b>Plain TCP</b> if the loss is detected only by timeout: RTO of at least <b>1 s</b>, then slow start. So local schemes recover about 100 times faster than a plain TCP timeout.</p>
+</div>
+
+<div class="cols3">
+<div class="pc use"><h4>Choose I-TCP when</h4><ul><li>The wireless link needs a special protocol</li><li>End-to-end semantics are not critical</li></ul></div>
+<div class="pc use"><h4>Choose Snooping when</h4><ul><li>Transparency and semantics matter</li><li>Losses are short and frequent</li></ul></div>
+<div class="pc use"><h4>Choose M-TCP when</h4><ul><li>Long disconnections occur (tunnels, handover)</li><li>Wireless bit-error rate is low</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A courier chain: I-TCP is a local depot that signs for your parcel and then delivers it separately; Snooping TCP is a helper at the last depot who re-delivers if the courier drops a parcel without telling the sender; M-TCP is a depot that tells the sender "pause, the receiver is unavailable" and asks to continue when the receiver is back.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> as the same question: "Compare I-TCP, Snooping TCP and (Mobile TCP / M-TCP)" (M24 9M, N24 8M, N25 9M, M26 8M). A comparison table with at least 8 rows is the core of the answer; add <b>Fig 5.6</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Compare I-TCP, Snooping TCP and M-TCP <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q6 b, N24 Q5 b, N25 Q6 b, M26 Q5 b.</p>
+<p>One line on each scheme and the problem solved (2) + Fig 5.6 (2) + table of 8 points (4) + conclusion on when to use which (1). For 9M add the advantages and disadvantages of each in one line.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">I-TCP</span><span class="chip">Snooping TCP</span><span class="chip">M-TCP</span><span class="chip">end-to-end semantics</span><span class="chip">proxy</span><span class="chip">supervisory host</span><span class="chip">zero window</span><span class="chip">local retransmission</span><span class="chip">comparison</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.3 -->
+<!--TOPIC 5.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>WAP protocol stack</b> is a <b>layered set of protocols</b> designed for wireless devices: <b>WAE</b> (application environment), <b>WSP</b> (session), <b>WTP</b> (transaction), <b>WTLS</b> (security), <b>WDP</b> (datagram / transport) over the <b>bearers</b> (SMS, CSD, GPRS, CDMA, USSD). It is the wireless counterpart of the Internet stack (HTML, HTTP, TLS, TCP, IP). <b>WTP (Wireless Transaction Protocol)</b> is the lightweight request / response transaction protocol that gives <b>reliability without the connection set-up of TCP</b>.</p>
+</div>
+
+<h3>WAP protocol stack</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 265" width="650">
+  <g font-size="11" font-weight="700" text-anchor="middle"><text x="140" y="22" fill="#15803d">WAP stack</text><text x="340" y="22" fill="#475569">layer</text><text x="540" y="22" fill="#1d4ed8">Internet stack</text></g>
+  <g font-size="10" text-anchor="middle">
+    <rect x="30" y="32" width="220" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="52">WAE: WML, WMLScript, WTA</text>
+    <rect x="30" y="68" width="220" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="88">WSP: Wireless Session Protocol</text>
+    <rect x="30" y="104" width="220" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="124">WTP: Wireless Transaction Protocol</text>
+    <rect x="30" y="140" width="220" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="160">WTLS: Wireless Transport Layer Security</text>
+    <rect x="30" y="176" width="220" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="196">WDP: Wireless Datagram Protocol</text>
+    <rect x="30" y="212" width="220" height="32" fill="#bbf7d0" stroke="#16a34a"/><text x="140" y="232">Bearers: SMS, CSD, USSD, GPRS, CDMA</text>
+    <text x="340" y="52" fill="#475569">Application</text><text x="340" y="88" fill="#475569">Session</text><text x="340" y="124" fill="#475569">Transaction</text><text x="340" y="160" fill="#475569">Security</text><text x="340" y="196" fill="#475569">Transport</text><text x="340" y="232" fill="#475569">Network / bearer</text>
+    <rect x="430" y="32" width="220" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="52">HTML, JavaScript</text>
+    <rect x="430" y="68" width="220" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="88">HTTP</text>
+    <rect x="430" y="104" width="220" height="32" fill="#f1f5f9" stroke="#94a3b8"/><text x="540" y="124" fill="#64748b">(none: TCP gives reliability)</text>
+    <rect x="430" y="140" width="220" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="160">TLS / SSL</text>
+    <rect x="430" y="176" width="220" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="196">TCP / UDP</text>
+    <rect x="430" y="212" width="220" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="232">IP and network interface</text>
+  </g>
+</svg>
+<figcaption><b>Fig 5.7</b> WAP protocol stack compared with the Internet protocol stack.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:14%"><col style="width:86%"></colgroup>
+<tr><th>Layer</th><th>Function</th></tr>
+<tr><td><b>WAE</b></td><td>Application environment: <b>micro-browser</b>, <b>WML</b> (markup), <b>WMLScript</b> (client scripting), <b>WTA</b> (telephony: make calls, access address book), content formats (WBMP images, vCard, vCalendar).</td></tr>
+<tr><td><b>WSP</b></td><td>Session: binary form of HTTP/1.1 (Get, Post), <b>connection-oriented</b> (over WTP) and <b>connectionless</b> (over WDP) services, <b>suspend / resume</b> of sessions, capability negotiation, push.</td></tr>
+<tr><td><b>WTP</b></td><td>Transaction: lightweight <b>request / response</b> reliability with 3 classes, retransmission, segmentation and reassembly, duplicate detection, no connection set-up.</td></tr>
+<tr><td><b>WTLS</b></td><td>Security: based on TLS; <b>privacy</b> (encryption), <b>integrity</b> (MAC), <b>authentication</b> (certificates), protection against denial of service; optional.</td></tr>
+<tr><td><b>WDP</b></td><td>Transport: datagram service (UDP-like) with port numbers; <b>adaptation layer for bearers</b> (e.g. SMS segmentation); WCMP for error reports.</td></tr>
+<tr><td><b>Bearers</b></td><td>The actual wireless networks: SMS, USSD, CSD, GPRS, CDMA, etc.</td></tr>
+</table>
+
+<h3>WTP: Wireless Transaction Protocol</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 195" width="650">
+  <g font-size="11" text-anchor="middle" font-weight="700"><text x="130" y="18">Initiator (client)</text><text x="550" y="18">Responder (server)</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="130" y1="26" x2="130" y2="185"/><line x1="550" y1="26" x2="550" y2="185"/></g>
+  <g stroke-width="1.8"><line x1="132" y1="55" x2="548" y2="55" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="90" x2="132" y2="90" stroke="#7c3aed" stroke-dasharray="5 3" marker-end="url(#ar)"/><line x1="548" y1="125" x2="132" y2="125" stroke="#16a34a" marker-end="url(#arg)"/><line x1="132" y1="160" x2="548" y2="160" stroke="#475569" marker-end="url(#ar)"/></g>
+  <g font-size="10" fill="#334155" text-anchor="middle"><text x="340" y="47" font-weight="700" fill="#1d4ed8">1 Invoke PDU (class 2, TID, user data = request)</text><text x="340" y="82" fill="#6d28d9">2 Ack (optional hold-on acknowledgement)</text><text x="340" y="117" font-weight="700" fill="#15803d">3 Result PDU (response data)</text><text x="340" y="152">4 Ack (completes the transaction)</text></g>
+</svg>
+<figcaption><b>Fig 5.8</b> WTP class 2 transaction: reliable request / result with acknowledgement.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:18%"><col style="width:30%"><col style="width:52%"></colgroup>
+<tr><th>WTP class</th><th>Type</th><th>Messages and use</th></tr>
+<tr><td><b>Class 0</b></td><td>Unreliable invoke, no result</td><td>Invoke only, no ACK, no retransmission (e.g. unconfirmed push)</td></tr>
+<tr><td><b>Class 1</b></td><td>Reliable invoke, no result</td><td>Invoke, then ACK (e.g. confirmed push)</td></tr>
+<tr><td><b>Class 2</b></td><td>Reliable invoke with reliable result</td><td>Invoke, (ACK), Result, ACK: the normal request / response (Get)</td></tr>
+</table>
+<ul>
+<li><b>WTP features</b>: message-oriented, <b>transaction ID (TID)</b> for duplicate detection, retransmission until ACK, <b>segmentation and reassembly</b>, concatenation of PDUs, optional <b>user acknowledgement</b> and <b>abort</b> to cancel a transaction.</li>
+<li><b>Why WTP and not TCP</b>: TCP needs a 3-way handshake and 4-message teardown for one short transaction; on a slow, high-latency link this is wasteful.</li>
+</ul>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Light, efficient on slow links</li><li>Bearer independent (SMS to GPRS)</li><li>Fewer messages than TCP / HTTP</li><li>Session suspend / resume</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Needs a gateway to reach the Web</li><li>WTLS to TLS translation exposes data at the gateway</li><li>Another protocol family to maintain</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>WAP browsing and push</li><li>Mobile banking, ticketing</li><li>Telephony apps via WTA</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Packets per transaction</div>
+<div class="eq">TCP / HTTP = 3 (handshake) + 1 (request) + 1 (response) + 4 (teardown) = 9 packets minimum &nbsp;&nbsp; WTP class 2 = Invoke + Result + Ack = 3 packets</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: transaction cost over a slow link</div>
+<p>Round-trip time on a GSM link = 1 s (typical). A TCP / HTTP exchange needs the handshake (1 RTT) before the request, so the first response arrives after about <b>2 RTT = 2 s</b>, with <b>9 packets</b>. A WTP class 2 transaction sends the request in the first (Invoke) packet: response after about <b>1 RTT = 1 s</b>, with <b>3 packets</b> (the final ACK is sent after the result). So WTP takes <b>half the time</b> and one third of the packets.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Sending a short WAP request for the day's weather: instead of opening a TCP connection (3 messages) just to send a 100-byte request, the phone sends one WTP Invoke with the request inside; the gateway answers with a Result; the phone acknowledges. Three packets in total.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Describe briefly WAP protocol stack in details" (M24, N25 9M) and "Explain WTP Protocol. Can we use Snooping TCP as a transparent TCP?" (N23 9M; WTP half filed here, snooping half in 5.5). Draw <b>Fig 5.7</b> and give one paragraph for each layer. For WTP: 3 classes, <b>Fig 5.8</b>, features and why it is better than TCP.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: WAP protocol stack in detail; WTP <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: N23 Q5 a (WTP part), M24 Q5 b, N25 Q5 b.</p>
+<p><b>Protocol stack:</b> definition (1) + Fig 5.7 (2) + layer table with function of each (5) + comparison with Internet stack (1). <b>N23 (WTP + snooping):</b> WTP (about 5 marks): definition, 3 classes, Fig 5.8, features; Snooping TCP as transparent TCP (about 4 marks): see 5.5.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">WAE</span><span class="chip">WSP</span><span class="chip">WTP</span><span class="chip">WTLS</span><span class="chip">WDP</span><span class="chip">bearer</span><span class="chip">WTP class 0 / 1 / 2</span><span class="chip">Invoke / Result / Ack</span><span class="chip">TID</span><span class="chip">WCMP</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.8 -->
+<!--TOPIC 5.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Traditional TCP (Transmission Control Protocol)</b> is the <b>connection-oriented, reliable, byte-stream transport protocol</b> of the Internet (RFC 793). It provides <b>reliable in-order delivery</b> using sequence numbers, acknowledgements and retransmission, <b>flow control</b> with a sliding window, and <b>congestion control</b> (slow start, congestion avoidance, fast retransmit, fast recovery). It was designed for <b>wired networks</b> where packet loss almost always means congestion.</p>
+</div>
+
+<h3>TCP segment format</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <g font-size="9" fill="#475569" text-anchor="middle"><text x="100" y="26">0</text><text x="340" y="26">16</text><text x="580" y="26">31</text></g>
+  <g font-size="10" text-anchor="middle">
+    <rect x="100" y="32" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="220" y="48">Source port (16)</text>
+    <rect x="340" y="32" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="460" y="48">Destination port (16)</text>
+    <rect x="100" y="56" width="480" height="24" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="72">Sequence number (32)</text>
+    <rect x="100" y="80" width="480" height="24" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="96">Acknowledgement number (32)</text>
+    <rect x="100" y="104" width="60" height="24" fill="#fef3c7" stroke="#d97706"/><text x="130" y="120" font-size="9">Hdr len</text>
+    <rect x="160" y="104" width="90" height="24" fill="#f1f5f9" stroke="#94a3b8"/><text x="205" y="120" font-size="9">Reserved</text>
+    <rect x="250" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="265" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="280" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="295" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="310" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="325" y="104" width="15" height="24" fill="#fde68a" stroke="#d97706"/>
+    <text x="257" y="120" font-size="9">U</text><text x="272" y="120" font-size="9">A</text><text x="287" y="120" font-size="9">P</text><text x="302" y="120" font-size="9">R</text><text x="317" y="120" font-size="9">S</text><text x="332" y="120" font-size="9">F</text>
+    <rect x="340" y="104" width="240" height="24" fill="#fef3c7" stroke="#d97706"/><text x="460" y="120">Window size (16)</text>
+    <rect x="100" y="128" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="220" y="144">Checksum (16)</text>
+    <rect x="340" y="128" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="460" y="144">Urgent pointer (16)</text>
+    <rect x="100" y="152" width="480" height="24" fill="#f1f5f9" stroke="#94a3b8"/><text x="340" y="168">Options (MSS, window scale, SACK, timestamps) + padding</text>
+    <rect x="100" y="176" width="480" height="24" fill="#e2e8f0" stroke="#64748b"/><text x="340" y="192">Data (application bytes)</text>
+  </g>
+  <text x="12" y="96" font-size="9.5" fill="#475569">header:</text><text x="12" y="108" font-size="9.5" fill="#475569">20 bytes min.</text>
+  <text x="100" y="218" font-size="9.5" fill="#334155">Flags: U urgent, A acknowledgement valid, P push, R reset, S synchronise (open), F finish (close).</text>
+</svg>
+<figcaption><b>Fig 5.9</b> TCP segment format (32-bit words).</figcaption>
+</figure>
+
+<h3>TCP operations: connection, data transfer, termination</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 270" width="650">
+  <g font-size="11.5" text-anchor="middle" font-weight="700"><text x="130" y="16">Client</text><text x="550" y="16">Server</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="130" y1="24" x2="130" y2="262"/><line x1="550" y1="24" x2="550" y2="262"/></g>
+  <g stroke-width="1.8"><line x1="132" y1="42" x2="548" y2="42" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="70" x2="132" y2="70" stroke="#16a34a" marker-end="url(#arg)"/><line x1="132" y1="98" x2="548" y2="98" stroke="#2563eb" marker-end="url(#arb)"/>
+  <line x1="132" y1="172" x2="548" y2="172" stroke="#dc2626" marker-end="url(#arr)"/><line x1="548" y1="194" x2="132" y2="194" stroke="#475569" marker-end="url(#ar)"/><line x1="548" y1="216" x2="132" y2="216" stroke="#dc2626" marker-end="url(#arr)"/><line x1="132" y1="238" x2="548" y2="238" stroke="#475569" marker-end="url(#ar)"/></g>
+  <g font-size="10" fill="#334155" text-anchor="middle"><text x="340" y="36" fill="#1d4ed8" font-weight="700">1 SYN, seq = x</text><text x="340" y="64" fill="#15803d" font-weight="700">2 SYN + ACK, seq = y, ack = x + 1</text><text x="340" y="92" fill="#1d4ed8" font-weight="700">3 ACK, ack = y + 1</text>
+  <text x="340" y="164" fill="#b91c1c" font-weight="700">4 FIN</text><text x="340" y="188">5 ACK</text><text x="340" y="210" fill="#b91c1c" font-weight="700">6 FIN</text><text x="340" y="232">7 ACK</text></g>
+  <rect x="140" y="112" width="400" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="340" y="128" text-anchor="middle" font-size="10">data transfer: sequence numbers, cumulative ACKs,</text><text x="340" y="142" text-anchor="middle" font-size="10">sliding window (rwnd, cwnd), retransmission on timeout</text>
+  <text x="20" y="72" font-size="9.5" fill="#475569">connection set-up</text><text x="20" y="84" font-size="9.5" fill="#475569">(3-way handshake)</text><text x="20" y="205" font-size="9.5" fill="#475569">termination</text>
+</svg>
+<figcaption><b>Fig 5.10</b> TCP connection set-up (3-way handshake), data transfer and termination.</figcaption>
+</figure>
+
+<ol class="steps">
+<li><b>Connection set-up</b>: three-way handshake SYN, SYN + ACK, ACK; initial sequence numbers and window sizes are exchanged.</li>
+<li><b>Reliable data transfer</b>: every byte has a <b>sequence number</b>; the receiver sends <b>cumulative ACKs</b>; unacknowledged data is <b>retransmitted after a timeout (RTO)</b> or after 3 duplicate ACKs.</li>
+<li><b>Flow control</b>: the receiver advertises its window (rwnd); the sender never has more than min(rwnd, cwnd) bytes outstanding (sliding window).</li>
+<li><b>Congestion control</b>: slow start, congestion avoidance, fast retransmit, fast recovery (5.1).</li>
+<li><b>RTT estimation</b>: smoothed RTT and variance give the timer: <b>RTO = SRTT + 4 &times; RTTVAR</b>.</li>
+<li><b>Termination</b>: FIN / ACK in each direction (four messages).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>TCP in a wired network</th><th>Implications on mobility: TCP in a wireless / mobile network</th></tr>
+<tr><td><b>Loss cause</b></td><td>Congestion (buffer overflow)</td><td>Bit errors, fading, handover, disconnection</td></tr>
+<tr><td><b>TCP reaction</b></td><td>Correct: reduce window</td><td>Wrong: window reduced, slow start</td></tr>
+<tr><td><b>RTT</b></td><td>Stable</td><td>Highly variable, causing spurious timeouts</td></tr>
+<tr><td><b>Throughput</b></td><td>Good</td><td>Poor: low utilisation</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Reliable, ordered delivery</li><li>Flow and congestion control</li><li>Universal, well understood</li></ul></div>
+<div class="pc bad"><h4>Disadvantages (mobile)</h4><ul><li>Treats all loss as congestion</li><li>Slow start after every timeout</li><li>Long disconnections cause back-off and idle time</li><li>Handshake and header overhead on slow links</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Web (HTTP), e-mail, FTP</li><li>Remote login, file transfer</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">RTO = SRTT + 4 &times; RTTVAR &nbsp;&nbsp; SRTT = 0.875 SRTT + 0.125 R &nbsp;&nbsp; RTTVAR = 0.75 RTTVAR + 0.25 |SRTT - R| &nbsp;&nbsp; Window needed = bandwidth &times; RTT</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: RTO and window size</div>
+<p>SRTT = 100 ms, RTTVAR = 20 ms: RTO = 100 + 4 &times; 20 = <b>180 ms</b>. A new RTT sample R = 140 ms: RTTVAR = 0.75 &times; 20 + 0.25 &times; |100 - 140| = <b>25 ms</b>; SRTT = 0.875 &times; 100 + 0.125 &times; 140 = <b>105 ms</b>; new RTO = 105 + 4 &times; 25 = <b>205 ms</b> (in practice RTO is at least 1 s). For a 10 Mb/s link with RTT = 100 ms, the window needed to keep the pipe full = 10 &times; 10<sup>6</sup> &times; 0.1 = 1 Mbit = <b>125,000 bytes</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Opening a web page: your browser does the 3-way handshake with the server, requests the page, receives numbered segments that it acknowledges, and finally closes with FIN / ACK. If a packet is lost the sender resends it. On a shaky mobile connection TCP wrongly decides the network is congested and slows down, so the page loads slowly.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Explain Traditional TCP in detail" (M25 9M) and "Explain / Discuss TCP mechanisms with its operations, advantages and disadvantages" (N24, M26 10M). Cover connection set-up and termination (<b>Fig 5.10</b>), segment format (<b>Fig 5.9</b>), reliability, flow and congestion control, advantages and the problems in wireless networks.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Traditional TCP: mechanisms, operations, advantages and disadvantages <span class="mk">9 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q5 a, M25 Q5 a, M26 Q5 a.</p>
+<p>Definition and features (1) + Fig 5.9 and Fig 5.10 (3) + mechanisms in 6 steps (3) + wireless-network problems table (1) + advantages and disadvantages (1) + numerical RTO (1, for 10M). For "Traditional TCP in detail" (9M) skip the numerical and expand congestion control with Fig 5.4.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">TCP</span><span class="chip">3-way handshake</span><span class="chip">sequence number</span><span class="chip">cumulative ACK</span><span class="chip">sliding window</span><span class="chip">flow control</span><span class="chip">congestion control</span><span class="chip">RTO</span><span class="chip">FIN</span><span class="chip">byte stream</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.10 -->
+<!--TOPIC 5.10-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Mobile WWW (World Wide Web) system architecture</b> is the set of components that lets a mobile device access web content over a wireless network. In <b>WAP-based web access</b> the device uses a <b>micro-browser and WAP protocols</b> to reach a <b>WAP gateway</b>, which fetches content from the web server over HTTP; in <b>traditional web access</b> a full browser talks <b>HTTP over TCP/IP directly</b> to the web server with no gateway.</p>
+</div>
+
+<h3>WAP-based access vs traditional access</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="650">
+  <text x="10" y="18" font-size="11" font-weight="700" fill="#1d4ed8">(a) Traditional web access</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="150" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="50" font-weight="700">PC / laptop</text><text x="85" y="66" font-size="9.5">full browser (HTML)</text>
+    <rect x="500" y="30" width="170" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="585" y="50" font-weight="700">Web server</text><text x="585" y="66" font-size="9.5">HTML pages, scripts</text>
+  </g>
+  <g stroke-width="2"><line x1="160" y1="55" x2="498" y2="55" stroke="#2563eb" marker-start="url(#arb)" marker-end="url(#arb)"/></g>
+  <text x="330" y="48" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="700">HTTP / TCP / IP over the Internet (heavy protocols)</text>
+  <text x="10" y="122" font-size="11" font-weight="700" fill="#15803d">(b) WAP-based web access (mobile WWW architecture)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="134" width="125" height="64" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="72" y="154" font-weight="700">Mobile device</text><text x="72" y="170" font-size="9.5">micro-browser (WML)</text><text x="72" y="184" font-size="9.5">WAE, WSP, WTP, WDP</text>
+    <rect x="270" y="134" width="130" height="64" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="335" y="154" font-weight="700">WAP gateway</text><text x="335" y="170" font-size="9.5">encode / decode, compile</text><text x="335" y="184" font-size="9.5">WSP/WTP to HTTP</text>
+    <rect x="540" y="134" width="130" height="64" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="605" y="154" font-weight="700">Web server</text><text x="605" y="170" font-size="9.5">WML or HTML</text><text x="605" y="184" font-size="9.5">application, database</text>
+  </g>
+  <g stroke-width="2"><line x1="135" y1="166" x2="268" y2="166" stroke="#16a34a" stroke-dasharray="6 4" marker-start="url(#arg)" marker-end="url(#arg)"/><line x1="400" y1="166" x2="538" y2="166" stroke="#d97706" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="201" y="158" fill="#15803d" font-weight="700">wireless: binary WML,</text><text x="201" y="190" fill="#15803d">light WAP protocols</text><text x="469" y="158" fill="#b45309" font-weight="700">wired: HTTP</text><text x="469" y="190" fill="#b45309">TCP / IP</text></g>
+  <text x="340" y="228" text-anchor="middle" font-size="10" fill="#475569">The gateway adapts the content for the small, slow mobile device; in WAP 2.0 the device may also use XHTML / HTTP / TCP directly.</text>
+</svg>
+<figcaption><b>Fig 5.11</b> Traditional web access (a) and WAP-based web access / mobile WWW architecture (b).</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>Traditional web access</th><th>WAP-based web access</th></tr>
+<tr><td><b>Client</b></td><td>Full browser on PC</td><td>Micro-browser on mobile device</td></tr>
+<tr><td><b>Markup / script</b></td><td>HTML, JavaScript</td><td>WML, WMLScript (compiled to binary)</td></tr>
+<tr><td><b>Protocols</b></td><td>HTTP, TLS, TCP, IP</td><td>WSP, WTP, WTLS, WDP</td></tr>
+<tr><td><b>Gateway</b></td><td>None (direct to server)</td><td>WAP gateway / proxy (converts, compresses)</td></tr>
+<tr><td><b>Content format</b></td><td>Text, scripts: large</td><td>Binary tokenised, compact</td></tr>
+<tr><td><b>Navigation</b></td><td>Page by page; one request per page</td><td>Deck of cards; several cards per request</td></tr>
+<tr><td><b>Network</b></td><td>Broadband, reliable</td><td>Low bandwidth, high latency, error-prone</td></tr>
+<tr><td><b>Display</b></td><td>Large</td><td>Small, limited input</td></tr>
+<tr><td><b>Security</b></td><td>End-to-end TLS</td><td>WTLS to gateway, TLS from gateway (gap at gateway)</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages of WAP access</h4><ul><li>Efficient on slow links</li><li>Works on simple phones</li><li>Content adapted to the device</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Gateway dependency and delay</li><li>Weak end-to-end security</li><li>Separate WML content</li></ul></div>
+<div class="pc use"><h4>Mobile WWW uses</h4><ul><li>Mobile portals, news, banking</li><li>Push alerts</li><li>Location-based services</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: page download time</div>
+<div class="eq">Time = latency overhead + (page bytes &times; 8) / bit rate</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: download time of a page (illustrative)</div>
+<p>On a 9.6 kb/s link with a 1500-byte HTML page, transmission time = 1500 &times; 8 / 9600 = <b>1.25 s</b>; the same content as a 400-byte compiled WML deck = 400 &times; 8 / 9600 = <b>0.33 s</b>. Adding the TCP handshake (1 RTT of 1 s) in traditional access gives 1 + 1.25 = <b>2.25 s</b>, while WAP with WTP (request in the first packet) gives about 0.33 + 1 = <b>1.33 s</b>, roughly <b>40% faster</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Opening a news site on a laptop on broadband fetches a 2 MB page directly from the server; opening the same news on an old WAP phone goes via the operator's gateway, which returns a small text-only deck of 400 bytes that the phone can show immediately.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Illustrate how is WAP based web access is different from Traditional Web access" (N24, M26 8M) and "Explain the Mobile WWW System Architecture in brief" (M25 9M). Draw <b>Fig 5.11</b>, give a 9-row comparison table and explain the gateway's role.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: WAP-based vs traditional web access; mobile WWW architecture <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q6 b, M25 Q5 b, M26 Q6 b.</p>
+<p><b>8M (illustrate how different):</b> Fig 5.11 a and b (3) + explanation of each flow (2) + table of 8 points (3). <b>9M (Mobile WWW architecture):</b> Fig 5.11 b (3) + components: device, wireless network, WAP gateway, web / application servers (3) + request / response flow (2) + advantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile WWW</span><span class="chip">micro-browser</span><span class="chip">WAP gateway</span><span class="chip">HTTP / TCP</span><span class="chip">WML</span><span class="chip">binary encoding</span><span class="chip">content adaptation</span><span class="chip">WAP 2.0</span><span class="chip">XHTML</span></div>
+<hr class="topic-end">
+

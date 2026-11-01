@@ -1,0 +1,130 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Syllabus supplement: topics not yet asked in past papers</h2>
+<div class="supp-intro">The topics below are listed in the SPPU 2019 syllabus for Unit III (Activity Planning and Risk Management) but did not appear in the past papers as separate questions: <b>risk assessment, risk planning and control, the risk tools (SpiraPlan, Risk Management Studio, GRC Cloud) and the Online Shopping System case study</b>. They can still come in the exam. (Tool descriptions list typical features; check the vendor documentation for exact details.)</div>
+
+<h3 class="supp">S3.1 Risk assessment: probability, impact and risk exposure <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Risk assessment</b> is the part of risk management that <b>identifies</b> the risks, <b>analyses</b> each one (how likely it is and how much damage it causes) and <b>prioritises</b> them so that effort goes to the most important. The usual measure is <b>risk exposure (RE) = probability of the event &times; loss if it happens</b>.</p></div>
+<figure class="fig">
+<svg viewBox="0 0 680 245" width="650">
+  <text x="190" y="14" text-anchor="middle" font-size="11" font-weight="700">Probability - impact matrix (3 x 3)</text>
+  <g stroke="#fff" stroke-width="2">
+    <rect x="70" y="24" width="90" height="56" fill="#fde68a"/><rect x="160" y="24" width="90" height="56" fill="#fca5a5"/><rect x="250" y="24" width="90" height="56" fill="#f87171"/>
+    <rect x="70" y="80" width="90" height="56" fill="#bbf7d0"/><rect x="160" y="80" width="90" height="56" fill="#fde68a"/><rect x="250" y="80" width="90" height="56" fill="#fca5a5"/>
+    <rect x="70" y="136" width="90" height="56" fill="#dcfce7"/><rect x="160" y="136" width="90" height="56" fill="#bbf7d0"/><rect x="250" y="136" width="90" height="56" fill="#fde68a"/>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#334155"><text x="115" y="206">Low</text><text x="205" y="206">Medium</text><text x="295" y="206">High</text><text x="205" y="222" font-weight="700">Impact (loss)</text>
+  <text x="62" y="156" text-anchor="end">Low</text><text x="62" y="108" text-anchor="end">Medium</text><text x="62" y="52" text-anchor="end">High</text><text x="14" y="108" transform="rotate(-90 14,108)" font-weight="700">Probability</text></g>
+  <g font-size="11" font-weight="700" text-anchor="middle"><circle cx="295" cy="108" r="13" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="295" y="112">R1</text><circle cx="115" cy="52" r="13" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="115" y="56">R3</text><circle cx="295" cy="164" r="13" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="295" y="168">R2</text></g>
+  <g font-size="10" fill="#334155"><text x="370" y="44" font-weight="700">Risks of the example</text><text x="370" y="64">R1: key developer leaves (P = 0.4, L = Rs 5,00,000)</text><text x="370" y="80">R2: requirements change late (P = 0.1, L = Rs 20,00,000)</text><text x="370" y="96">R3: vendor delay (P = 0.6, L = Rs 1,00,000)</text>
+  <text x="370" y="126" font-weight="700">Colour = priority</text><text x="370" y="142" fill="#b91c1c">red: act now (high exposure)</text><text x="370" y="158" fill="#b45309">yellow: plan and monitor</text><text x="370" y="174" fill="#15803d">green: accept / watch</text></g>
+</svg>
+<figcaption><b>Fig 3.11</b> Probability-impact matrix used to prioritise risks.</figcaption></figure>
+<ol class="steps">
+<li><b>Identify</b> risks (checklists, brainstorming, past projects).</li>
+<li><b>Estimate probability</b> (0 to 1 or low / medium / high) and <b>impact</b> (cost, time, quality loss).</li>
+<li><b>Compute exposure</b> RE = P &times; L, or place the risk on the matrix.</li>
+<li><b>Rank</b> the risks (top-10 list) and decide the response (avoid, reduce, transfer, accept).</li>
+</ol>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Approach</th><th>Qualitative</th><th>Quantitative</th></tr>
+<tr><td><b>Scale</b></td><td>Low / medium / high, 1 to 5 scores</td><td>Probabilities and money / days</td></tr>
+<tr><td><b>Result</b></td><td>Risk matrix, ranking</td><td>Risk exposure, expected monetary value, simulation</td></tr>
+<tr><td><b>Effort / accuracy</b></td><td>Fast, subjective</td><td>Slower, needs data</td></tr>
+</table>
+<div class="box formula"><div class="bh">Formulas</div><div class="eq">RE = P &times; L &nbsp;&nbsp; Risk reduction leverage RRL = (RE<sub>before</sub> - RE<sub>after</sub>) / cost of risk reduction</div></div>
+<div class="box numerical"><div class="bh">Solved numerical: exposure and leverage</div>
+<p>R1: 0.4 &times; 5,00,000 = <b>Rs 2,00,000</b>; R2: 0.1 &times; 20,00,000 = <b>Rs 2,00,000</b>; R3: 0.6 &times; 1,00,000 = <b>Rs 60,000</b>. R1 and R2 are equally important although R2 is unlikely. A retention bonus costing Rs 50,000 reduces R1's probability to 0.1: RE<sub>after</sub> = 0.1 &times; 5,00,000 = Rs 50,000; RRL = (2,00,000 - 50,000) / 50,000 = <b>3.0</b>. An RRL above 1 means the action is worth its cost.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 9 marks)</div><p>Definition (1) + assessment steps (2) + Fig 3.11 (2) + qualitative vs quantitative (1) + formulas and numerical (2) + relation to risk identification and prioritisation (topic 3.7).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">risk assessment</span><span class="chip">probability</span><span class="chip">impact</span><span class="chip">risk exposure</span><span class="chip">risk matrix</span><span class="chip">RRL</span><span class="chip">qualitative / quantitative</span></div>
+
+<h3 class="supp">S3.2 Risk planning and risk control <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Risk planning</b> decides <b>what will be done</b> about each important risk: it produces a <b>risk register</b>, response actions, contingency (fallback) plans, owners and reserves. <b>Risk control</b> (monitoring) <b>tracks the risks during the project</b>, watches for <b>triggers</b>, carries out the responses, re-assesses and closes risks.</p></div>
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="60" width="110" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="65" y="82" font-weight="700">Identify</text><text x="65" y="98" font-size="9.5">list risks</text>
+    <rect x="150" y="60" width="110" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="205" y="82" font-weight="700">Analyse</text><text x="205" y="98" font-size="9.5">P, impact, RE</text>
+    <rect x="290" y="60" width="110" height="52" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="345" y="82" font-weight="700">Plan</text><text x="345" y="98" font-size="9.5">register, responses</text>
+    <rect x="430" y="60" width="110" height="52" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="485" y="82" font-weight="700">Implement</text><text x="485" y="98" font-size="9.5">act on triggers</text>
+    <rect x="570" y="60" width="100" height="52" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="620" y="82" font-weight="700">Monitor</text><text x="620" y="98" font-size="9.5">review, report</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" fill="none"><line x1="120" y1="86" x2="148" y2="86" marker-end="url(#ar)"/><line x1="260" y1="86" x2="288" y2="86" marker-end="url(#ar)"/><line x1="400" y1="86" x2="428" y2="86" marker-end="url(#ar)"/><line x1="540" y1="86" x2="568" y2="86" marker-end="url(#ar)"/><path d="M620 112 C620 170 65 170 65 114" marker-end="url(#ar)"/></g>
+  <text x="340" y="160" text-anchor="middle" font-size="10" fill="#475569">control loop: new and changed risks are fed back to identification</text>
+  <text x="290" y="40" font-size="10" fill="#b45309" font-weight="700">RISK PLANNING</text><text x="500" y="40" font-size="10" fill="#15803d" font-weight="700">RISK CONTROL</text>
+</svg>
+<figcaption><b>Fig 3.12</b> Risk planning and the risk control loop.</figcaption></figure>
+<table>
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<tr><th>Item</th><th>Content</th></tr>
+<tr><td><b>Risk register</b></td><td>ID, description, category, probability, impact, exposure, <b>owner</b>, response strategy, <b>trigger</b>, contingency plan, status.</td></tr>
+<tr><td><b>Responses (strategies)</b></td><td>Avoid, reduce / mitigate, transfer (insurance, contract), accept (see topic 3.8); each with a cost.</td></tr>
+<tr><td><b>Contingency plan</b></td><td>What to do if the risk occurs (fallback vendor, extra staff, scope cut).</td></tr>
+<tr><td><b>Reserves</b></td><td>Time and cost reserve sized from the exposures of accepted risks.</td></tr>
+<tr><td><b>Risk control</b></td><td>Regular risk reviews, top-10 risk list, trigger watching, status in progress reports, escalate to the sponsor, close risks that passed.</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: contingency reserve</div>
+<p>R2 (Rs 2,00,000) and R3 (Rs 60,000) are accepted, with active control only on R1. Cost reserve = sum of exposures of accepted risks = 2,00,000 + 60,000 = <b>Rs 2,60,000</b>. For a Rs 50,00,000 budget this is 2,60,000 / 50,00,000 = <b>5.2%</b>, a typical reserve level. If a trigger fires for R3 (vendor is 1 week late) the contingency plan (second vendor) is started and the reserve is drawn.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definitions (1) + Fig 3.12 (2) + risk register fields (2) + control activities (2) + numerical or example (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">risk planning</span><span class="chip">risk register</span><span class="chip">contingency plan</span><span class="chip">trigger</span><span class="chip">risk owner</span><span class="chip">reserve</span><span class="chip">risk monitoring</span></div>
+
+<h3 class="supp">S3.3 Risk management tools: SpiraPlan, Risk Management Studio, GRC Cloud <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>Risk management tools <b>store the risk register, score risks, assign owners and actions, and produce reports and dashboards</b> so the process of S3.1 and S3.2 can be run for many risks and projects. The syllabus names <b>SpiraPlan (Inflectra)</b>, <b>Risk Management Studio</b> and <b>GRC Cloud</b>.</p></div>
+<table>
+<colgroup><col style="width:17%"><col style="width:27%"><col style="width:28%"><col style="width:28%"></colgroup>
+<tr><th>Point</th><th>SpiraPlan</th><th>Risk Management Studio</th><th>GRC Cloud</th></tr>
+<tr><td><b>Type</b></td><td>Integrated project / ALM platform with a risk module</td><td>Dedicated risk assessment and register tool</td><td>Cloud governance, risk and compliance platform</td></tr>
+<tr><td><b>Typical risk features</b></td><td>Risk register, probability and impact scoring, risk matrix, mitigation tasks, owners</td><td>Risk identification and scoring, treatment plans, risk reports</td><td>Enterprise risk registers, control library, audits, policies, compliance mapping</td></tr>
+<tr><td><b>Links to project</b></td><td>Strong: requirements, tasks, tests, defects, sprints in one tool</td><td>Mostly stand-alone</td><td>Organisation-wide, many projects and departments</td></tr>
+<tr><td><b>Reports</b></td><td>Dashboards, risk exposure and trends</td><td>Standard risk reports</td><td>Compliance and risk dashboards</td></tr>
+<tr><td><b>Best use</b></td><td>Software projects needing risk next to requirements and tests</td><td>Small teams doing formal risk assessments</td><td>Large organisations with audit and compliance needs</td></tr>
+</table>
+<ul><li><b>Common features</b>: risk register, scoring (probability &times; impact), risk matrix heat-map, workflows and notifications, history and audit trail, reports, role-based access.</li><li><b>Benefits</b>: one place for all risks, consistent scoring, accountability, visibility to managers.</li></ul>
+<div class="box formula"><div class="bh">Typical tool scoring</div><div class="eq">Risk score = probability (1 to 5) &times; impact (1 to 5) &nbsp;&nbsp; e.g. low 1 to 6, medium 7 to 14, high 15 to 25</div></div>
+<div class="box numerical"><div class="bh">Solved numerical: scoring in a tool</div>
+<p>"Payment gateway API changes": probability 4, impact 5, score = 4 &times; 5 = <b>20</b>, so the tool marks it <b>High</b> and assigns an owner and mitigation task. "Colour change request": 2 &times; 1 = <b>2</b>, Low. With 40 risks in the register, the tool sorts by score and the manager reviews only those with score at least 15 each week.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Need for tools (1) + three tools in the table (4) + common features (2) + a worked scoring example (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SpiraPlan</span><span class="chip">Inflectra</span><span class="chip">Risk Management Studio</span><span class="chip">GRC Cloud</span><span class="chip">risk register</span><span class="chip">heat map</span><span class="chip">compliance</span></div>
+
+<h3 class="supp">S3.4 Case study: Online Shopping System (activity plan and risks) <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Case</div>
+<p>A team builds an <b>Online Shopping System</b> (catalogue, cart, payment, orders). The case applies <b>activity planning</b> (network model, forward pass, backward pass, critical path) and <b>risk management</b> to one project.</p></div>
+<table>
+<colgroup><col style="width:10%"><col style="width:46%"><col style="width:16%"><col style="width:28%"></colgroup>
+<tr><th>Id</th><th>Activity</th><th>Duration (weeks)</th><th>Predecessor</th></tr>
+<tr><td>A</td><td>Requirements and SRS</td><td>3</td><td>-</td></tr>
+<tr><td>B</td><td>System and database design</td><td>4</td><td>A</td></tr>
+<tr><td>C</td><td>Front-end development (catalogue, cart UI)</td><td>5</td><td>B</td></tr>
+<tr><td>D</td><td>Back-end development (orders, database)</td><td>6</td><td>B</td></tr>
+<tr><td>E</td><td>Payment gateway integration</td><td>3</td><td>D</td></tr>
+<tr><td>F</td><td>Integration and testing</td><td>4</td><td>C, E</td></tr>
+<tr><td>G</td><td>Deployment and training</td><td>2</td><td>F</td></tr>
+</table>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="10" y="80" width="70" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="45" y="98" font-weight="700">A (3)</text><text x="45" y="114" font-size="9">ES 0 · EF 3</text>
+    <rect x="110" y="80" width="70" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="145" y="98" font-weight="700">B (4)</text><text x="145" y="114" font-size="9">ES 3 · EF 7</text>
+    <rect x="215" y="20" width="76" height="46" rx="4" fill="#eef4ff" stroke="#2563eb"/><text x="253" y="38" font-weight="700">C (5)</text><text x="253" y="54" font-size="9">7 · 12, float 4</text>
+    <rect x="215" y="140" width="76" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="253" y="158" font-weight="700">D (6)</text><text x="253" y="174" font-size="9">ES 7 · EF 13</text>
+    <rect x="330" y="140" width="76" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="368" y="158" font-weight="700">E (3)</text><text x="368" y="174" font-size="9">ES 13 · EF 16</text>
+    <rect x="445" y="80" width="76" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="483" y="98" font-weight="700">F (4)</text><text x="483" y="114" font-size="9">ES 16 · EF 20</text>
+    <rect x="560" y="80" width="76" height="46" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="598" y="98" font-weight="700">G (2)</text><text x="598" y="114" font-size="9">ES 20 · EF 22</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none"><line x1="80" y1="103" x2="108" y2="103" marker-end="url(#ar)"/><line x1="180" y1="95" x2="213" y2="50" marker-end="url(#ar)"/><line x1="180" y1="112" x2="213" y2="158" marker-end="url(#ar)"/><line x1="291" y1="163" x2="328" y2="163" marker-end="url(#ar)"/><line x1="406" y1="155" x2="443" y2="115" marker-end="url(#ar)"/><line x1="291" y1="48" x2="443" y2="90" marker-end="url(#ar)"/><line x1="521" y1="103" x2="558" y2="103" marker-end="url(#ar)"/></g>
+  <text x="340" y="208" text-anchor="middle" font-size="10" fill="#b91c1c">Red = critical path A - B - D - E - F - G = 3 + 4 + 6 + 3 + 4 + 2 = 22 weeks</text>
+</svg>
+<figcaption><b>Fig 3.13</b> Activity network of the Online Shopping System with the critical path.</figcaption></figure>
+<table>
+<colgroup><col style="width:8%"><col style="width:42%"><col style="width:12%"><col style="width:12%"><col style="width:26%"></colgroup>
+<tr><th>Risk</th><th>Description</th><th>P</th><th>Impact (weeks)</th><th>Exposure and response</th></tr>
+<tr><td>R1</td><td>Payment gateway API changes during E (on the critical path)</td><td>0.3</td><td>3</td><td>0.9 week; reduce: early sandbox test</td></tr>
+<tr><td>R2</td><td>Security breach found in testing (F)</td><td>0.2</td><td>4</td><td>0.8 week; reduce: security review</td></tr>
+<tr><td>R3</td><td>Front-end delay (C has 4 weeks float)</td><td>0.4</td><td>2</td><td>0.8 week, absorbed by float; accept</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: schedule and risk reserve</div>
+<p>Forward pass gives <b>project duration = 22 weeks</b>. Backward pass: <b>C has float 4 weeks</b> (EF 12, LF 16); all other activities have float 0. Total expected delay from R1 and R2 (critical) = 0.9 + 0.8 = <b>1.7 weeks</b>; R3 is absorbed by C's float. A schedule reserve of 2 weeks gives a planned completion of <b>24 weeks</b>. Tracking would use Gantt charts and Git for versions (topic S4.3).</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div><p>Activity table (2) + network diagram Fig 3.13 (2) + forward / backward pass and critical path (2) + risk register with exposure (2) + conclusion with reserve (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">online shopping system</span><span class="chip">activity network</span><span class="chip">critical path</span><span class="chip">float</span><span class="chip">risk register</span><span class="chip">schedule reserve</span></div>

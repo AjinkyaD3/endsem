@@ -1,0 +1,876 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+
+<!-- ===================================================== 3.2 -->
+<!--TOPIC 3.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Project scheduling</b> is the process of deciding <b>which activities will be done, in what order, when they start and finish, and with which resources</b>, so that the project is completed within the given time. <b>Scheduling techniques</b> are the tools used to prepare and present such a schedule (Gantt chart, milestone chart, CPM, PERT, and so on). <b>CPM</b> (Critical Path Method) and <b>PERT</b> (Program Evaluation and Review Technique) are the two classic <b>network-based</b> techniques that find the <b>critical path</b>, the longest path through the activity network, which decides the minimum project duration.</p>
+</div>
+
+<h3>Project scheduling techniques</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup>
+<tr><th>Technique</th><th>Idea</th><th>Best used for</th></tr>
+<tr><td><b>Gantt (bar) chart</b></td><td>Horizontal bars on a time axis, one per task; shows start, finish, overlap and progress.</td><td>Presenting and tracking a schedule</td></tr>
+<tr><td><b>Milestone chart</b></td><td>Lists key events (milestones) with planned dates; no durations.</td><td>Reporting to management</td></tr>
+<tr><td><b>Network diagram: CPM</b></td><td>Activity network with a <b>single (deterministic)</b> duration per activity; finds critical path and float.</td><td>Repetitive work, construction, well-known tasks</td></tr>
+<tr><td><b>Network diagram: PERT</b></td><td>Activity network with <b>three-point (probabilistic)</b> estimates; gives probability of meeting a date.</td><td>Research, software, new work with uncertainty</td></tr>
+<tr><td><b>Precedence Diagramming Method (PDM)</b></td><td>Activity-on-node network with FS, SS, FF, SF dependencies and lags.</td><td>Modern tools (MS Project)</td></tr>
+<tr><td><b>Critical chain (CCPM)</b></td><td>Schedule that also considers resource limits and uses project/feeding buffers instead of padding each task.</td><td>Resource-constrained projects</td></tr>
+<tr><td><b>Resource-levelled schedule / Line of balance</b></td><td>Adjusts the schedule to remove resource over-allocation.</td><td>Limited staff or equipment</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 232" width="650"><g font-size="10.5"><line x1="120" y1="24" x2="120" y2="174" stroke="#e2e8f0"/><text x="120" y="18" text-anchor="middle" fill="#5b6474">W0</text><line x1="158" y1="24" x2="158" y2="174" stroke="#e2e8f0"/><line x1="196" y1="24" x2="196" y2="174" stroke="#e2e8f0"/><text x="196" y="18" text-anchor="middle" fill="#5b6474">W2</text><line x1="234" y1="24" x2="234" y2="174" stroke="#e2e8f0"/><line x1="272" y1="24" x2="272" y2="174" stroke="#e2e8f0"/><text x="272" y="18" text-anchor="middle" fill="#5b6474">W4</text><line x1="310" y1="24" x2="310" y2="174" stroke="#e2e8f0"/><line x1="348" y1="24" x2="348" y2="174" stroke="#e2e8f0"/><text x="348" y="18" text-anchor="middle" fill="#5b6474">W6</text><line x1="386" y1="24" x2="386" y2="174" stroke="#e2e8f0"/><line x1="424" y1="24" x2="424" y2="174" stroke="#e2e8f0"/><text x="424" y="18" text-anchor="middle" fill="#5b6474">W8</text><line x1="462" y1="24" x2="462" y2="174" stroke="#e2e8f0"/><line x1="500" y1="24" x2="500" y2="174" stroke="#e2e8f0"/><text x="500" y="18" text-anchor="middle" fill="#5b6474">W10</text><line x1="538" y1="24" x2="538" y2="174" stroke="#e2e8f0"/><line x1="576" y1="24" x2="576" y2="174" stroke="#e2e8f0"/><text x="576" y="18" text-anchor="middle" fill="#5b6474">W12</text><line x1="614" y1="24" x2="614" y2="174" stroke="#e2e8f0"/><line x1="652" y1="24" x2="652" y2="174" stroke="#e2e8f0"/><text x="652" y="18" text-anchor="middle" fill="#5b6474">W14</text><text x="112" y="47" text-anchor="end">Requirements</text><rect x="120" y="35" width="114" height="18" rx="3" fill="#2563eb" opacity="0.85"/><text x="112" y="75" text-anchor="end">Design</text><rect x="196" y="63" width="152" height="18" rx="3" fill="#7c3aed" opacity="0.85"/><text x="112" y="103" text-anchor="end">Coding</text><rect x="310" y="91" width="228" height="18" rx="3" fill="#d97706" opacity="0.85"/><text x="112" y="131" text-anchor="end">Testing</text><rect x="462" y="119" width="152" height="18" rx="3" fill="#dc2626" opacity="0.85"/><text x="112" y="159" text-anchor="end">Deployment</text><rect x="576" y="147" width="76" height="18" rx="3" fill="#16a34a" opacity="0.85"/><text x="120" y="224" fill="#5b6474">bars show start and finish; overlaps show tasks running in parallel (Design starts before Requirements ends)</text><polygon points="614,180 621,187 614,194 607,187" fill="#0f172a"/><text x="600" y="191" fill="#0f172a" text-anchor="end">milestone: release</text></g></svg>
+<figcaption><b>Fig 3.1</b> A Gantt chart of a small software project (bars on a week scale) with a release milestone.</figcaption>
+</figure>
+
+<h3>Difference between CPM and PERT</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>CPM</th><th>PERT</th></tr>
+<tr><td><b>Full form</b></td><td>Critical Path Method</td><td>Program Evaluation and Review Technique</td></tr>
+<tr><td><b>Origin</b></td><td>1957, DuPont (chemical plant maintenance)</td><td>1958, US Navy (Polaris missile programme)</td></tr>
+<tr><td><b>Time estimate</b></td><td>One deterministic duration</td><td>Three estimates: optimistic (o), most likely (m), pessimistic (p)</td></tr>
+<tr><td><b>Nature</b></td><td>Deterministic</td><td>Probabilistic</td></tr>
+<tr><td><b>Orientation</b></td><td>Activity-oriented (activities and costs)</td><td>Event-oriented (events and milestones)</td></tr>
+<tr><td><b>Focus</b></td><td>Time-cost trade-off (crashing)</td><td>Time only; chance of meeting the deadline</td></tr>
+<tr><td><b>Suitable for</b></td><td>Projects with known, repeatable activities</td><td>Projects with high uncertainty (R&amp;D, software)</td></tr>
+<tr><td><b>Distribution</b></td><td>Not used</td><td>Beta distribution (t<sub>e</sub> = (o + 4m + p)/6)</td></tr>
+<tr><td><b>Output</b></td><td>Critical path, float, cost of speeding up</td><td>Expected time, variance, probability of completion</td></tr>
+<tr><td><b>Software example</b></td><td>Installing a known package at 20 sites</td><td>Building a new product with new technology</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">PERT three-point estimate</div>
+<div class="eq">t<sub>e</sub> = (o + 4m + p) / 6 &nbsp;&nbsp;&nbsp; σ = (p − o) / 6 &nbsp;&nbsp;&nbsp; variance = σ<sup>2</sup> &nbsp;&nbsp;&nbsp; Z = (T − T<sub>E</sub>) / σ<sub>project</sub></div>
+<p style="font-size:9pt">T<sub>E</sub> = sum of t<sub>e</sub> on the critical path; σ<sub>project</sub> = √(sum of the variances on the critical path); T = target date. Z is looked up in the normal table to get the probability.</p>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: one PERT activity</div>
+<p>Activity "Design database": o = 2, m = 4, p = 12 weeks. t<sub>e</sub> = (2 + 4×4 + 12)/6 = <b>5.0 weeks</b>; σ = (12 − 2)/6 = <b>1.67</b> weeks; variance = <b>2.78</b>. The activity is expected to take 5 weeks, not 4, because the pessimistic estimate is far from the most likely value. The full project example is in Topic 3.9.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A bridge contractor knows how long each pour of concrete takes, so he uses <b>CPM</b> and spends extra money to shorten the critical activities. A software company building an app with a new AI module is unsure about each estimate, so it uses <b>PERT</b> to find the probability of finishing before the launch date.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages of network techniques</h4><ul><li>Show dependencies clearly</li><li>Identify critical activities and float</li><li>Support what-if analysis</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Need detailed activity list</li><li>PERT estimates are subjective</li><li>Resource limits are ignored</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Construction, defence</li><li>Software release planning</li><li>Plant shutdowns, events</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>The <b>most repeated Unit 3 question (6 times)</b>. Always give: techniques list (with Fig 3.1) and a <b>CPM vs PERT table of 8+ rows</b>. Write the PERT formula to show depth.</li>
+<li>Nov/Dec 2023 (8M) also asks the <b>network model and the early/late dates</b>: add Topics 3.3 and 3.5 (network figure with ES/EF/LS/LF).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Project scheduling techniques and the difference between CPM and PERT <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 b, May/Jun 2023 Q1 a, May/Jun 2024 Q2 b, May/Jun 2025 Q1 b, Nov/Dec 2025 Q2 b (9M each); Nov/Dec 2023 Q1 a (8M, combined).</p>
+<p><b>9M:</b> definition (1) + techniques table with Gantt chart Fig 3.1 (3) + CPM vs PERT table, 8–10 rows (4) + PERT formula (1).</p>
+<p><b>8M combined (Nov/Dec 2023 Q1 a):</b> CPM vs PERT table (3) + network model (2, Topic 3.3) + forward/backward pass table with the four dates for each activity (3, Topic 3.5).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Gantt chart</span><span class="chip">milestone</span><span class="chip">CPM</span><span class="chip">PERT</span><span class="chip">critical path</span><span class="chip">three-point estimate</span><span class="chip">beta distribution</span><span class="chip">deterministic vs probabilistic</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.1 -->
+<!--TOPIC 3.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Activity planning</b> is the process of <b>identifying all the activities needed to complete a project, deciding their order and timing, and assigning resources</b>, producing a detailed project schedule that the team can follow and the manager can control. The <b>objectives</b> are the things a good activity plan must achieve: it should show whether the project is feasible in the available time and give a basis for allocating, costing, coordinating and controlling the work.</p>
+</div>
+
+<h3>Objectives of activity planning</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <ellipse cx="340" cy="125" rx="95" ry="42" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="340" y="121" font-weight="600">Activity</text><text x="340" y="136" font-weight="600">planning</text>
+    <rect x="20" y="14" width="170" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="105" y="34" font-weight="600">Feasibility assessment</text><text x="105" y="49" font-size="9.5">can we finish by the date?</text>
+    <rect x="255" y="8" width="170" height="46" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="28" font-weight="600">Resource allocation</text><text x="340" y="43" font-size="9.5">right people, right time</text>
+    <rect x="490" y="14" width="170" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="575" y="34" font-weight="600">Detailed costing</text><text x="575" y="49" font-size="9.5">cost per activity and period</text>
+    <rect x="20" y="190" width="170" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="105" y="210" font-weight="600">Motivation</text><text x="105" y="225" font-size="9.5">clear targets for the team</text>
+    <rect x="255" y="196" width="170" height="46" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="340" y="216" font-weight="600">Co-ordination</text><text x="340" y="231" font-size="9.5">of people and projects</text>
+    <rect x="490" y="190" width="170" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="575" y="210" font-weight="600">Control</text><text x="575" y="225" font-size="9.5">schedule = baseline to track</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="190" y1="50" x2="265" y2="100" marker-end="url(#ar)"/><line x1="340" y1="54" x2="340" y2="81" marker-end="url(#ar)"/><line x1="490" y1="50" x2="415" y2="100" marker-end="url(#ar)"/><line x1="190" y1="200" x2="265" y2="150" marker-end="url(#ar)"/><line x1="340" y1="196" x2="340" y2="169" marker-end="url(#ar)"/><line x1="490" y1="200" x2="415" y2="150" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 3.2</b> Six objectives of activity planning.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<tr><th>Objective</th><th>Explanation</th></tr>
+<tr><td><b>Feasibility assessment</b></td><td>Check whether the project can be finished by the required date with the available resources; an early warning that the target is unrealistic.</td></tr>
+<tr><td><b>Resource allocation</b></td><td>Decide who works on which activity and when, so that people and equipment are used efficiently and not over-booked.</td></tr>
+<tr><td><b>Detailed costing</b></td><td>When the activities and their timing are known, the cost can be estimated per activity and per period, for cash-flow planning.</td></tr>
+<tr><td><b>Motivation</b></td><td>Staff work better when they know clear targets and deadlines (and see progress against them).</td></tr>
+<tr><td><b>Co-ordination of staff and projects</b></td><td>Shows when specialists are needed, and how this project interacts with other projects sharing the same staff.</td></tr>
+<tr><td><b>Control</b></td><td>The plan is the baseline; progress is compared with it to detect delays and take corrective action early.</td></tr>
+</table>
+
+<h3>Steps of activity planning</h3>
+<ol class="steps">
+<li><b>Identify activities</b> (Work Breakdown Structure: product-based or activity-based).</li>
+<li><b>Estimate the effort/duration</b> of each activity.</li>
+<li><b>Identify dependencies</b> (predecessors and successors).</li>
+<li><b>Draw the network / sequence</b> the activities and find the critical path.</li>
+<li><b>Allocate resources</b>, level overloads and prepare the schedule (Gantt chart).</li>
+<li><b>Baseline the plan</b>, then monitor and update it.</li>
+</ol>
+
+<h3>Approaches used in identifying activities</h3>
+<p>A project is broken down into activities in one of three ways. The result is a <b>Work Breakdown Structure (WBS)</b>: a hierarchy that splits the whole project into smaller and smaller pieces until each piece can be estimated, assigned and tracked.</p>
+<table>
+<colgroup><col style="width:18%"><col style="width:34%"><col style="width:24%"><col style="width:24%"></colgroup>
+<tr><th>Approach</th><th>How it works</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td><b>Activity-based</b></td><td>List the <b>tasks to be done</b>, then break each into smaller tasks (top-down), e.g. Design, Code, Test, Install. Often reuses a checklist from a similar past project.</td><td>Simple and quick; fits repeat-type projects.</td><td>Easy to <b>miss an activity</b>; no check that every deliverable is covered.</td></tr>
+<tr><td><b>Product-based</b></td><td>First list the <b>products (deliverables)</b> in a <b>Product Breakdown Structure (PBS)</b>, draw a <b>Product Flow Diagram (PFD)</b> showing the order of creation, then add the activities needed to make each product (as in PRINCE2).</td><td>Nothing is forgotten if all products are listed; focuses on results.</td><td>Needs a clear product list early; more effort to prepare.</td></tr>
+<tr><td><b>Hybrid</b></td><td><b>Products at the top levels, activities at the lower levels</b>: for example, level 1 = project, level 2 = modules (products), level 3 = design / code / test activities for each module.</td><td>Combines both strengths; the most common in practice.</td><td>Needs discipline to keep the two levels consistent.</td></tr>
+</table>
+<p style="font-size:9pt"><b>Rules of a good WBS</b>: the lowest-level activities should have a clear deliverable, be assignable to one person or team, take roughly a few days to a few weeks (not months), and together cover 100% of the work.</p>
+
+<div class="box example"><div class="bh">Real-life example: online shopping app</div>
+<p>A 6-month project: <b>Feasibility</b>: the plan shows the release date is 3 weeks too early, so the scope is reduced. <b>Resources</b>: the single UI designer is needed in months 1-2 only, so another project can use her later. <b>Costing</b>: monthly payroll and cloud costs are computed. <b>Control</b>: at the end of month 2 the team compares actual progress with the baseline and sees that the payment module is 1 week late.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>. List <b>six objectives</b> (feasibility assessment, resource allocation, detailed costing, motivation, co-ordination, control), explain each with a line, draw Fig 3.2 and give an <b>example</b> (the question says "with suitable example").</li>
+<li>Nov/Dec 2023 (10M) also asks the types of project schedules and the sequencing/scheduling steps: add Topic 3.10.</li>
+<li>May/Jun 2026 Q1 a (9M) asks the objectives <b>and</b> the "different approaches used in identifying activities": write the six objectives (4M) and the three approaches (activity-based, product-based, hybrid) with a WBS sketch (4M).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Objectives of activity planning with suitable example <span class="mk">9–10 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 a, May/Jun 2024 Q2 a, May/Jun 2025 Q1 a, Nov/Dec 2025 Q1 b (9M); Nov/Dec 2023 Q1 b (10M, combined with Topic 3.10); May/Jun 2026 Q1 a (9M).</p>
+<p><b>9M:</b> definition (1) + six objectives with explanation, table (4) + Fig 3.2 (1) + steps (1) + example (2).</p>
+<p><b>9M with "approaches to identifying activities" (May/Jun 2026):</b> definition (1) + six objectives briefly with Fig 3.2 (3) + three approaches in the table with a small WBS (4) + one-line example (1).</p>
+<p><b>10M combined:</b> objectives (4), types of project schedules (3, Topic 3.10), sequencing and scheduling steps (3, Topic 3.10).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">feasibility assessment</span><span class="chip">resource allocation</span><span class="chip">detailed costing</span><span class="chip">motivation</span><span class="chip">co-ordination</span><span class="chip">control</span><span class="chip">baseline</span><span class="chip">WBS</span><span class="chip">activity-based</span><span class="chip">product-based (PBS, PFD)</span><span class="chip">hybrid approach</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.5 -->
+<!--TOPIC 3.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>forward pass</b> moves through the activity network <b>from start to finish</b> and calculates, for every activity, the <b>earliest start (ES)</b> and <b>earliest finish (EF)</b> times; it also gives the <b>project duration</b>. The <b>backward pass</b> moves <b>from finish to start</b> and calculates the <b>latest finish (LF)</b> and <b>latest start (LS)</b> times that do not delay the project. The difference between late and early times is the <b>float (slack)</b>; activities with zero float form the <b>critical path</b>.</p>
+</div>
+
+<h3>Rules</h3>
+<div class="cols2">
+<div class="pc use"><h4>Forward pass</h4><ol>
+<li>ES of the first activity = 0.</li>
+<li>EF = ES + duration.</li>
+<li>ES of an activity = <b>maximum</b> of the EFs of all its predecessors.</li>
+<li>Project duration = largest EF of the last activity.</li></ol></div>
+<div class="pc use"><h4>Backward pass</h4><ol>
+<li>LF of the last activity = project duration (= its EF).</li>
+<li>LS = LF − duration.</li>
+<li>LF of an activity = <b>minimum</b> of the LSs of all its successors.</li>
+<li>Float = LS − ES (or LF − EF); critical activities have float 0.</li></ol></div>
+</div>
+
+<h3>Worked example</h3>
+<p>Activities and dependencies: A (3, none), B (4, after A), C (2, after A), D (5, after B), E (4, after C), F (3, after D and E), G (2, after F). Durations in days.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 240" width="650"><g font-size="10.5" text-anchor="middle">
+<rect x="10" y="84" width="92" height="62" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="10" y1="104" x2="102" y2="104" stroke="#dc2626"/><line x1="10" y1="126" x2="102" y2="126" stroke="#dc2626"/><line x1="56.0" y1="84" x2="56.0" y2="104" stroke="#dc2626"/><line x1="56.0" y1="126" x2="56.0" y2="146" stroke="#dc2626"/><text x="33.0" y="98">0</text><text x="79.0" y="98">3</text><text x="56.0" y="119" font-weight="600">A (3)</text><text x="33.0" y="140">0</text><text x="79.0" y="140">3</text>
+<rect x="140" y="20" width="92" height="62" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="140" y1="40" x2="232" y2="40" stroke="#dc2626"/><line x1="140" y1="62" x2="232" y2="62" stroke="#dc2626"/><line x1="186.0" y1="20" x2="186.0" y2="40" stroke="#dc2626"/><line x1="186.0" y1="62" x2="186.0" y2="82" stroke="#dc2626"/><text x="163.0" y="34">3</text><text x="209.0" y="34">7</text><text x="186.0" y="55" font-weight="600">B (4)</text><text x="163.0" y="76">3</text><text x="209.0" y="76">7</text>
+<rect x="140" y="150" width="92" height="62" rx="5" fill="#eef4ff" stroke="#2563eb" stroke-width="1.4"/><line x1="140" y1="170" x2="232" y2="170" stroke="#2563eb"/><line x1="140" y1="192" x2="232" y2="192" stroke="#2563eb"/><line x1="186.0" y1="150" x2="186.0" y2="170" stroke="#2563eb"/><line x1="186.0" y1="192" x2="186.0" y2="212" stroke="#2563eb"/><text x="163.0" y="164">3</text><text x="209.0" y="164">5</text><text x="186.0" y="185" font-weight="600">C (2)</text><text x="163.0" y="206">6</text><text x="209.0" y="206">8</text>
+<rect x="270" y="20" width="92" height="62" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="270" y1="40" x2="362" y2="40" stroke="#dc2626"/><line x1="270" y1="62" x2="362" y2="62" stroke="#dc2626"/><line x1="316.0" y1="20" x2="316.0" y2="40" stroke="#dc2626"/><line x1="316.0" y1="62" x2="316.0" y2="82" stroke="#dc2626"/><text x="293.0" y="34">7</text><text x="339.0" y="34">12</text><text x="316.0" y="55" font-weight="600">D (5)</text><text x="293.0" y="76">7</text><text x="339.0" y="76">12</text>
+<rect x="270" y="150" width="92" height="62" rx="5" fill="#eef4ff" stroke="#2563eb" stroke-width="1.4"/><line x1="270" y1="170" x2="362" y2="170" stroke="#2563eb"/><line x1="270" y1="192" x2="362" y2="192" stroke="#2563eb"/><line x1="316.0" y1="150" x2="316.0" y2="170" stroke="#2563eb"/><line x1="316.0" y1="192" x2="316.0" y2="212" stroke="#2563eb"/><text x="293.0" y="164">5</text><text x="339.0" y="164">9</text><text x="316.0" y="185" font-weight="600">E (4)</text><text x="293.0" y="206">8</text><text x="339.0" y="206">12</text>
+<rect x="400" y="84" width="92" height="62" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="400" y1="104" x2="492" y2="104" stroke="#dc2626"/><line x1="400" y1="126" x2="492" y2="126" stroke="#dc2626"/><line x1="446.0" y1="84" x2="446.0" y2="104" stroke="#dc2626"/><line x1="446.0" y1="126" x2="446.0" y2="146" stroke="#dc2626"/><text x="423.0" y="98">12</text><text x="469.0" y="98">15</text><text x="446.0" y="119" font-weight="600">F (3)</text><text x="423.0" y="140">12</text><text x="469.0" y="140">15</text>
+<rect x="530" y="84" width="92" height="62" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="530" y1="104" x2="622" y2="104" stroke="#dc2626"/><line x1="530" y1="126" x2="622" y2="126" stroke="#dc2626"/><line x1="576.0" y1="84" x2="576.0" y2="104" stroke="#dc2626"/><line x1="576.0" y1="126" x2="576.0" y2="146" stroke="#dc2626"/><text x="553.0" y="98">15</text><text x="599.0" y="98">17</text><text x="576.0" y="119" font-weight="600">G (2)</text><text x="553.0" y="140">15</text><text x="599.0" y="140">17</text>
+</g>
+<line x1="102" y1="115" x2="138" y2="51" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="102" y1="115" x2="138" y2="181" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="232" y1="51" x2="268" y2="51" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="232" y1="181" x2="268" y2="181" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="362" y1="51" x2="398" y2="115" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="362" y1="181" x2="398" y2="115" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="492" y1="115" x2="528" y2="115" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+<g font-size="9.5" fill="#5b6474"><text x="40" y="22">ES = early start</text><text x="40" y="34">EF = early finish</text><text x="560" y="30" text-anchor="start">LS = late start</text><text x="560" y="42" text-anchor="start">LF = late finish</text><text x="560" y="54" text-anchor="start">red = critical path</text></g>
+</svg>
+<figcaption><b>Fig 3.3</b> Activity-on-node network with forward and backward pass; each box shows ES, EF (top), activity (duration) and LS, LF (bottom). Red = critical path A-B-D-F-G.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:14%"><col style="width:14%"></colgroup>
+<tr><th>Activity</th><th class="c">Duration</th><th class="c">ES</th><th class="c">EF</th><th class="c">LS</th><th class="c">LF</th><th class="c">Float</th><th>Critical?</th></tr>
+<tr><td>A</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td><td>Yes</td></tr>
+<tr><td>B</td><td class="c">4</td><td class="c">3</td><td class="c">7</td><td class="c">3</td><td class="c">7</td><td class="c">0</td><td>Yes</td></tr>
+<tr><td>C</td><td class="c">2</td><td class="c">3</td><td class="c">5</td><td class="c">6</td><td class="c">8</td><td class="c">3</td><td>No</td></tr>
+<tr><td>D</td><td class="c">5</td><td class="c">7</td><td class="c">12</td><td class="c">7</td><td class="c">12</td><td class="c">0</td><td>Yes</td></tr>
+<tr><td>E</td><td class="c">4</td><td class="c">5</td><td class="c">9</td><td class="c">8</td><td class="c">12</td><td class="c">3</td><td>No</td></tr>
+<tr><td>F</td><td class="c">3</td><td class="c">12</td><td class="c">15</td><td class="c">12</td><td class="c">15</td><td class="c">0</td><td>Yes</td></tr>
+<tr><td>G</td><td class="c">2</td><td class="c">15</td><td class="c">17</td><td class="c">15</td><td class="c">17</td><td class="c">0</td><td>Yes</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: reading the table</div>
+<p><b>Forward pass</b>: F can start only when both D (EF = 12) and E (EF = 9) are done, so ES(F) = max(12, 9) = <b>12</b>; project duration = EF(G) = <b>17 days</b>. <b>Backward pass</b>: LF(G) = 17, LS(G) = 15; LF(F) = 15, LS(F) = 12; LF(D) = LF(E) = LS(F) = 12; LS(E) = 12 − 4 = 8; LF(C) = LS(E) = 8, LS(C) = 6; LF(A) = min(LS(B), LS(C)) = min(3, 6) = <b>3</b>.</p>
+<p><b>Critical path</b> = A → B → D → F → G = 3 + 4 + 5 + 3 + 2 = <b>17 days</b>. Path A → C → E → F → G is only 14 days, so C and E have <b>3 days float</b>: they may be delayed by 3 days without delaying the project.</p>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Forward pass</th><th>Backward pass</th></tr>
+<tr><td><b>Direction</b></td><td>Start → finish</td><td>Finish → start</td></tr>
+<tr><td><b>Calculates</b></td><td>ES and EF</td><td>LS and LF</td></tr>
+<tr><td><b>Starting value</b></td><td>ES of first activity = 0</td><td>LF of last activity = project duration</td></tr>
+<tr><td><b>Merge rule</b></td><td>Maximum of predecessors' EF</td><td>Minimum of successors' LS</td></tr>
+<tr><td><b>Gives</b></td><td>Project duration</td><td>Float and critical path (with forward pass)</td></tr>
+<tr><td><b>Formula</b></td><td>EF = ES + D</td><td>LS = LF − D</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Building a wedding stage: decoration (E) can proceed in parallel with sound set-up (C) but the show (F) cannot begin until both are finished. A delay in the lighting chain B-D delays the show; a 3-day delay in the sound chain does not, because it has float.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b> (5 times as the main question: "Explain with suitable example forward and backward pass", "Difference between forward pass and backward pass").</li>
+<li>Always <b>draw a network with a table of ES, EF, LS, LF and float</b>, mark the critical path, and write the rules (max in forward, min in backward).</li>
+<li>For the "difference" question give the 6-row table above plus a mini example.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Forward pass and backward pass with example / difference <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 b, May/Jun 2025 Q2 b, Nov/Dec 2025 Q1 a ("with example"); Nov/Dec 2024 Q2 a ("difference"); part of Nov/Dec 2023 Q1 a; May/Jun 2026 Q2 a (9M).</p>
+<p><b>Example version:</b> definition (1) + rules (2) + network figure Fig 3.3 (2) + table (2) + critical path and float interpretation (2).</p>
+<p><b>Difference version:</b> definitions (2) + six-row comparison table (3) + small example with results (3) + float/critical path (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">forward pass</span><span class="chip">backward pass</span><span class="chip">ES / EF</span><span class="chip">LS / LF</span><span class="chip">float (slack)</span><span class="chip">critical path</span><span class="chip">project duration</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.3 -->
+<!--TOPIC 3.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>network model</b> (activity network, project network diagram) is a <b>graphical representation of the project's activities and their dependencies</b>, drawn as nodes and arrows, used for planning, scheduling and control. <b>Formulating a network model</b> means converting the list of activities and their precedence relations into such a diagram, following construction rules. There are two conventions: <b>Activity-on-Arrow (AOA, ADM)</b>, where arrows are activities and nodes are events, and <b>Activity-on-Node (AON, PDM)</b>, where nodes are activities and arrows show dependencies.</p>
+</div>
+
+<h3>Steps in formulating a network model</h3>
+<ol class="steps">
+<li><b>List all activities</b> (from the WBS) with their durations.</li>
+<li><b>Find the immediate predecessors</b> of each activity.</li>
+<li><b>Draw the network</b> from left to right: a single start and a single end node; arrows show precedence.</li>
+<li><b>Add dummy activities</b> (AOA only) where needed.</li>
+<li><b>Number the events</b> (AOA) so that the head of an arrow has a larger number than its tail.</li>
+<li><b>Do the forward and backward pass</b> and mark the critical path (Topic 3.5).</li>
+</ol>
+
+<h3>Construction rules</h3>
+<ul>
+<li>A network has <b>one start and one end</b> node.</li>
+<li>An activity cannot start until <b>all its predecessors are finished</b>.</li>
+<li>No <b>loops (cycles)</b>: the diagram must be acyclic.</li>
+<li>In AOA, two activities must not have the same start and end events; a <b>dummy activity</b> (dashed arrow, zero duration) is used to show dependency or to keep events unique.</li>
+<li>Arrows are not drawn to scale; the length has no meaning.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <text x="170" y="16" text-anchor="middle" font-size="11.5" font-weight="600">(a) Activity-on-Arrow (AOA)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <circle cx="30" cy="110" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="30" y="114">1</text>
+    <circle cx="130" cy="60" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="130" y="64">2</text>
+    <circle cx="130" cy="170" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="130" y="174">3</text>
+    <circle cx="240" cy="110" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="240" y="114">4</text>
+    <circle cx="330" cy="110" r="16" fill="#dcfce7" stroke="#16a34a"/><text x="330" y="114">5</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" font-size="10.5">
+    <line x1="44" y1="102" x2="115" y2="68" marker-end="url(#ar)"/><text x="68" y="76" stroke="none" fill="#334155">A (3)</text>
+    <line x1="44" y1="118" x2="115" y2="162" marker-end="url(#ar)"/><text x="62" y="156" stroke="none" fill="#334155">B (4)</text>
+    <line x1="145" y1="66" x2="226" y2="102" marker-end="url(#ar)"/><text x="196" y="76" stroke="none" fill="#334155">C (5)</text>
+    <line x1="145" y1="164" x2="226" y2="120" marker-end="url(#ar)"/><text x="196" y="160" stroke="none" fill="#334155">D (2)</text>
+    <line x1="256" y1="110" x2="312" y2="110" marker-end="url(#ar)"/><text x="276" y="102" stroke="none" fill="#334155">E (3)</text>
+    <line x1="130" y1="78" x2="130" y2="152" stroke-dasharray="4 3" marker-end="url(#ar)"/><text x="88" y="118" stroke="none" fill="#5b6474" font-size="9.5">dummy</text>
+  </g>
+  <line x1="345" y1="22" x2="345" y2="222" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="16" text-anchor="middle" font-size="11.5" font-weight="600">(b) Activity-on-Node (AON)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="365" y="86" width="56" height="48" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="393" y="106">Start</text>
+    <rect x="445" y="30" width="60" height="40" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="475" y="54">A (3)</text>
+    <rect x="445" y="150" width="60" height="40" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="475" y="174">B (4)</text>
+    <rect x="525" y="30" width="60" height="40" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="555" y="54">C (5)</text>
+    <rect x="525" y="150" width="60" height="40" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="555" y="174">D (2)</text>
+    <rect x="605" y="86" width="60" height="48" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="635" y="114">E (3)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="421" y1="98" x2="443" y2="62" marker-end="url(#ar)"/><line x1="421" y1="122" x2="443" y2="158" marker-end="url(#ar)"/>
+    <line x1="505" y1="50" x2="523" y2="50" marker-end="url(#ar)"/><line x1="505" y1="170" x2="523" y2="170" marker-end="url(#ar)"/>
+    <line x1="585" y1="58" x2="607" y2="94" marker-end="url(#ar)"/><line x1="585" y1="162" x2="607" y2="126" marker-end="url(#ar)"/>
+    <line x1="500" y1="70" x2="535" y2="151" marker-end="url(#ar)"/>
+  </g>
+  <text x="515" y="214" text-anchor="middle" font-size="9.5" fill="#5b6474">nodes = activities, arrows = dependencies (no dummies needed)</text>
+  <text x="170" y="214" text-anchor="middle" font-size="9.5" fill="#5b6474">arrows = activities, circles = events</text>
+</svg>
+<figcaption><b>Fig 3.4</b> The same small project drawn as (a) activity-on-arrow with one dummy activity and (b) activity-on-node.</figcaption>
+</figure>
+<p style="font-size:9pt">In both diagrams A and B start the project; C follows A; D follows A and B (the dummy in AOA shows that D also needs A); E follows C and D.</p>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>AOA (ADM)</th><th>AON (PDM)</th></tr>
+<tr><td><b>Activity shown by</b></td><td>Arrow</td><td>Node (box)</td></tr>
+<tr><td><b>Node/event meaning</b></td><td>Event (start/finish moment)</td><td>The activity itself</td></tr>
+<tr><td><b>Dummy activities</b></td><td>Often needed</td><td>Not needed</td></tr>
+<tr><td><b>Dependency types</b></td><td>Finish-to-start only</td><td>FS, SS, FF, SF with lags</td></tr>
+<tr><td><b>Used in</b></td><td>Traditional CPM/PERT</td><td>MS Project, Primavera</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>For "organise a college fest": Fix date (A) → book venue (C) and print posters (B) in parallel → registration open (D, needs venue and posters) → event day (E). The network shows that the venue and posters can proceed in parallel but registration needs both.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Clear picture of the logic</li><li>Finds critical path</li><li>Helps communication</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Large networks become complex</li><li>Needs accurate dependencies</li><li>No resource view</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Construction, IT projects</li><li>Event planning</li><li>Product launches</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> as "What is network model? Explain with neat sketch" / "With the neat sketch explain formulating a network model". Give the definition, <b>steps, rules, Fig 3.4</b> (draw at least an AON or AOA network with 5-6 activities and a dummy) and the AOA/AON table.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Network model / formulating a network model with neat sketch <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 a, May/Jun 2025 Q2 a, Nov/Dec 2024 Q1 b; also part of Nov/Dec 2023 Q1 a; May/Jun 2026 Q1 b (9M).</p>
+<p>Definition and purpose (1½) + steps (2) + rules (1½) + neat network sketch Fig 3.4 with legend (3) + AOA vs AON and example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">network diagram</span><span class="chip">AOA / ADM</span><span class="chip">AON / PDM</span><span class="chip">event</span><span class="chip">dummy activity</span><span class="chip">precedence</span><span class="chip">acyclic</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.4 -->
+<!--TOPIC 3.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Network diagrams help project planning</b> by showing, in a single picture, <b>all the activities of the project, the order in which they must be done, and which of them can be done together</b>. In a network diagram: a <b>predecessor</b> is an activity that <b>must finish (or start) before another activity can start</b>; a <b>successor</b> is an activity that <b>can start only after</b> its predecessor; and <b>parallel (concurrent) activities</b> are activities that have <b>no dependency on each other and can be done at the same time</b>.</p>
+</div>
+
+<h3>How network diagrams help in project planning</h3>
+<ul>
+<li><b>Show dependencies</b> and the logical sequence of work.</li>
+<li><b>Find the critical path</b> and thus the minimum project duration.</li>
+<li><b>Calculate float</b>: which activities can slip without delaying the project.</li>
+<li><b>Identify parallel work</b> to shorten the schedule (fast-tracking).</li>
+<li><b>Allocate resources</b> and detect overload when parallel activities need the same people.</li>
+<li><b>Support what-if analysis</b> and control: effect of any delay is visible at once.</li>
+<li><b>Improve communication</b> between team, client and management.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="75" width="110" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="65" y="97" font-weight="600">Lay foundation</text><text x="65" y="112" font-size="9.5">predecessor of all</text>
+    <rect x="170" y="20" width="120" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="230" y="42" font-weight="600">Build walls</text><text x="230" y="57" font-size="9.5">successor of foundation</text>
+    <rect x="170" y="130" width="120" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="230" y="152" font-weight="600">Buy fittings</text><text x="230" y="167" font-size="9.5">parallel to walls</text>
+    <rect x="340" y="20" width="120" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="400" y="42" font-weight="600">Roofing</text><text x="400" y="57" font-size="9.5">successor of walls</text>
+    <rect x="340" y="130" width="120" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="400" y="152" font-weight="600">Electrical wiring</text><text x="400" y="167" font-size="9.5">needs walls + fittings</text>
+    <rect x="520" y="75" width="150" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="595" y="97" font-weight="600">Painting / finishing</text><text x="595" y="112" font-size="9.5">after roofing and wiring</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="120" y1="88" x2="168" y2="50" marker-end="url(#ar)"/><line x1="120" y1="112" x2="168" y2="150" marker-end="url(#ar)"/>
+    <line x1="290" y1="45" x2="338" y2="45" marker-end="url(#ar)"/><line x1="290" y1="155" x2="338" y2="155" marker-end="url(#ar)"/><line x1="260" y1="70" x2="350" y2="132" marker-end="url(#ar)"/>
+    <line x1="460" y1="48" x2="518" y2="88" marker-end="url(#ar)"/><line x1="460" y1="152" x2="518" y2="112" marker-end="url(#ar)"/>
+  </g>
+  </svg>
+<figcaption><b>Fig 3.5</b> A small house-building network showing predecessors, successors and parallel activities.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup>
+<tr><th>Term</th><th>Definition</th><th>Real-world example (house building)</th></tr>
+<tr><td><b>Predecessor</b></td><td>Activity that must be completed (or started) before a given activity can start</td><td>Laying the foundation is the predecessor of building the walls</td></tr>
+<tr><td><b>Successor</b></td><td>Activity that follows and depends on a predecessor</td><td>Building the walls is the successor of the foundation; roofing is the successor of walls</td></tr>
+<tr><td><b>Parallel (concurrent) activities</b></td><td>Activities with no mutual dependency that can run at the same time</td><td>While walls are built, the owner buys the fittings; electrical wiring can proceed in parallel with roofing</td></tr>
+</table>
+<p style="font-size:9pt"><b>Dependency types</b>: Finish-to-Start (most common: walls finish, then roofing starts), Start-to-Start, Finish-to-Finish, Start-to-Finish.</p>
+
+<div class="box example"><div class="bh">Real-life example (software)</div>
+<p>Predecessor: <i>Requirements approval</i> → successor: <i>Design</i>. Parallel: <i>Front-end coding</i> and <i>Back-end coding</i> run together; both are predecessors of <i>Integration testing</i>.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b> with identical wording: "How do network diagrams help in project planning? Define predecessor, successor and parallel activities. Give a real-world example of each." All three parts are needed: <b>benefits list, three definitions, one example each</b> (use the table).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: How network diagrams help; predecessor, successor, parallel activities <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q2 b, May/Jun 2024 Q1 b, Nov/Dec 2025 Q2 a.</p>
+<p>Benefits of network diagrams (3) + three definitions with example table (3) + Fig 3.5 (2) + dependency types (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">predecessor</span><span class="chip">successor</span><span class="chip">parallel activity</span><span class="chip">dependency</span><span class="chip">finish-to-start</span><span class="chip">critical path</span><span class="chip">fast-tracking</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.6 -->
+<!--TOPIC 3.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>risk</b> is an <b>uncertain event or condition that, if it occurs, has a positive or negative effect on project objectives</b> (time, cost, scope, quality). <b>Project risk management</b> is the <b>systematic process of identifying, analysing, planning responses to, and monitoring risks</b> throughout the project, so that the probability and impact of adverse events are reduced and opportunities are exploited.</p>
+</div>
+
+<h3>Why manage risk?</h3>
+<ul>
+<li>Software projects commonly overrun time and cost because of changing requirements, new technology and staff turnover.</li>
+<li>Problems found early are cheap to fix; <b>proactive</b> management replaces <b>fire-fighting</b>.</li>
+<li>It gives realistic schedules, contingency reserves and confidence to stakeholders.</li>
+</ul>
+
+<h3>The risk management process (stages)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="50" width="115" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="67" y="72" font-weight="600">1. Risk planning</text><text x="67" y="88" font-size="9.5">policy, roles,</text><text x="67" y="100" font-size="9.5">risk register</text>
+    <rect x="145" y="50" width="115" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="202" y="72" font-weight="600">2. Identification</text><text x="202" y="88" font-size="9.5">find and list</text><text x="202" y="100" font-size="9.5">possible risks</text>
+    <rect x="280" y="50" width="115" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="337" y="72" font-weight="600">3. Analysis and</text><text x="337" y="86" font-weight="600">prioritisation</text><text x="337" y="102" font-size="9.5">probability × impact</text>
+    <rect x="415" y="50" width="115" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="472" y="72" font-weight="600">4. Response</text><text x="472" y="86" font-weight="600">planning</text><text x="472" y="102" font-size="9.5">avoid, mitigate…</text>
+    <rect x="550" y="50" width="120" height="60" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="610" y="72" font-weight="600">5. Monitoring</text><text x="610" y="86" font-weight="600">and control</text><text x="610" y="102" font-size="9.5">track, review, update</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="125" y1="80" x2="143" y2="80" marker-end="url(#ar)"/><line x1="260" y1="80" x2="278" y2="80" marker-end="url(#ar)"/><line x1="395" y1="80" x2="413" y2="80" marker-end="url(#ar)"/><line x1="530" y1="80" x2="548" y2="80" marker-end="url(#ar)"/></g>
+  <path d="M610,112 C610,170 202,170 202,112" fill="none" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arg)"/>
+  <text x="406" y="166" font-size="10" fill="#15803d" text-anchor="middle">repeat: new risks appear, existing ones change</text>
+</svg>
+<figcaption><b>Fig 3.6</b> The risk management process: a continuous cycle of five stages.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Stage</th><th>What is done</th></tr>
+<tr><td><b>1. Risk planning</b></td><td>Decide the approach, roles, budget, risk categories and scoring scales; create the <b>risk register</b>.</td></tr>
+<tr><td><b>2. Risk identification</b></td><td>Find what could go wrong, using checklists, brainstorming, Delphi, interviews, SWOT, past projects. Output: list of risks with causes.</td></tr>
+<tr><td><b>3. Risk analysis and prioritisation</b></td><td><b>Qualitative</b>: rate probability and impact (high/medium/low, risk matrix). <b>Quantitative</b>: risk exposure, expected monetary value, simulation. Rank the risks.</td></tr>
+<tr><td><b>4. Risk response planning</b></td><td>For the top risks choose avoid / mitigate / transfer / accept; define contingency plans and reserves (Topic 3.8).</td></tr>
+<tr><td><b>5. Risk monitoring and control</b></td><td>Track triggers, check that responses work, find new risks, update the register and report.</td></tr>
+</table>
+<p style="font-size:9pt">Textbook (Hughes and Cotterell) groups these as <b>risk identification, risk analysis and prioritisation, risk planning, risk monitoring</b>; PMBOK adds a separate "plan risk management" and splits analysis into qualitative and quantitative.</p>
+
+<div class="box formula"><div class="bh">Risk exposure</div>
+<div class="eq">Risk exposure (RE) = probability of loss P(L) × size of loss S(L)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: ranking risks by exposure</div>
+<p>R1 "key developer leaves": P = 0.4, loss = ₹50,000 → RE = <b>₹20,000</b>. R2 "server crash before demo": P = 0.1, loss = ₹3,00,000 → RE = <b>₹30,000</b>. R3 "minor requirement change": P = 0.7, loss = ₹10,000 → RE = <b>₹7,000</b>.</p>
+<p>Priority: <b>R2 (30,000) &gt; R1 (20,000) &gt; R3 (7,000)</b>. The most probable risk (R3) is the least important; a rare but costly risk (R2) needs attention first.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A hospital app project lists "the third-party payment API may change" (identification), rates it probability medium, impact high (analysis), agrees to wrap the API behind an adapter (response), and checks the API vendor's release notes monthly (monitoring).</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Fewer surprises</li><li>Realistic reserves</li><li>Better decisions</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Time and effort</li><li>Estimates are subjective</li><li>Can create false confidence</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>All large IT projects</li><li>Fixed-price contracts</li><li>Safety-critical software</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> (May/Jun 2023 Q1 b, Nov/Dec 2023 Q2 b, Nov/Dec 2024 Q1 a "Write short note on Risk management", May/Jun 2026 Q2 b "Describe Risk Identification, Risk Planning and Risk Control"). Write <b>definition of risk and RM, the five stages with Fig 3.6, risk exposure formula</b>.</li>
+<li>Nov/Dec 2023 (10M) adds <b>identification and prioritisation techniques</b>: use Topic 3.7.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Project risk management and its processes <span class="mk">9–10 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q1 b (9M), Nov/Dec 2024 Q1 a (9M, short note), Nov/Dec 2023 Q2 b (10M, combined with Topic 3.7); May/Jun 2026 Q2 b (9M).</p>
+<p>Definition of risk and RM (1½) + need (1) + five stages, Fig 3.6 and table (4) + risk exposure example (1½) + example/advantages (1). For 10M add identification and prioritisation techniques (3, Topic 3.7).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">risk</span><span class="chip">risk register</span><span class="chip">identification</span><span class="chip">probability × impact</span><span class="chip">risk exposure</span><span class="chip">contingency</span><span class="chip">monitoring</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.7 -->
+<!--TOPIC 3.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Risk identification</b> is the stage of risk management in which all the <b>possible threats (and opportunities) to an IT project are discovered, described and recorded</b>. An <b>IT project risk identification framework</b> is the structured approach for doing this: it combines <b>risk categories (a taxonomy or checklist), identification techniques and a risk register</b>, so that no important area is missed. <b>Risk types</b> are the groups into which IT project risks are classified.</p>
+</div>
+
+<h3>IT project risk identification framework</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="120" height="70" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="70" y="52" font-weight="600">1. Context</text><text x="70" y="68" font-size="9.5">scope, goals,</text><text x="70" y="80" font-size="9.5">constraints, plan</text>
+    <rect x="150" y="30" width="125" height="70" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="212" y="52" font-weight="600">2. Risk categories</text><text x="212" y="68" font-size="9.5">taxonomy and</text><text x="212" y="80" font-size="9.5">checklists</text>
+    <rect x="295" y="30" width="125" height="70" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="357" y="52" font-weight="600">3. Techniques</text><text x="357" y="68" font-size="9.5">brainstorming, Delphi,</text><text x="357" y="80" font-size="9.5">interviews, SWOT</text>
+    <rect x="440" y="30" width="110" height="70" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="495" y="52" font-weight="600">4. Document</text><text x="495" y="68" font-size="9.5">risk register</text><text x="495" y="80" font-size="9.5">(ID, cause, owner)</text>
+    <rect x="570" y="30" width="100" height="70" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="620" y="52" font-weight="600">5. Review</text><text x="620" y="68" font-size="9.5">at every milestone,</text><text x="620" y="80" font-size="9.5">update list</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="130" y1="65" x2="148" y2="65" marker-end="url(#ar)"/><line x1="275" y1="65" x2="293" y2="65" marker-end="url(#ar)"/><line x1="420" y1="65" x2="438" y2="65" marker-end="url(#ar)"/><line x1="550" y1="65" x2="568" y2="65" marker-end="url(#ar)"/></g>
+  <g font-size="10.5" text-anchor="middle">
+    <text x="340" y="132" font-weight="600" fill="#334155">Sample categories used as a checklist</text>
+    <rect x="30" y="144" width="100" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="80" y="165">Requirements</text>
+    <rect x="140" y="144" width="100" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="190" y="165">Technology</text>
+    <rect x="250" y="144" width="100" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="300" y="165">People</text>
+    <rect x="360" y="144" width="100" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="410" y="165">Estimation</text>
+    <rect x="470" y="144" width="100" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="520" y="165">Organisation</text>
+    <rect x="580" y="144" width="90" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="625" y="165">External</text>
+  </g>
+</svg>
+<figcaption><b>Fig 3.7</b> IT project risk identification framework: context, categories, techniques, documentation and review.</figcaption>
+</figure>
+
+<h3>Types of risk in IT projects (with examples)</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:40%"><col style="width:36%"></colgroup>
+<tr><th>Type of risk</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Requirements risk</b></td><td>Requirements are unclear, incomplete or keep changing (scope creep).</td><td>Client adds mobile support in month 5</td></tr>
+<tr><td><b>Technical / technology risk</b></td><td>New, immature or complex technology; performance or integration problems.</td><td>New database cannot handle 10,000 users</td></tr>
+<tr><td><b>Estimation (schedule and cost) risk</b></td><td>Effort, time or cost estimates are wrong.</td><td>Coding takes 8 weeks instead of 5</td></tr>
+<tr><td><b>People / resource risk</b></td><td>Key staff leave, lack skills, or are unavailable.</td><td>Lead architect resigns</td></tr>
+<tr><td><b>Project management risk</b></td><td>Poor planning, tracking, communication, or unrealistic deadlines.</td><td>No progress tracking, delays discovered late</td></tr>
+<tr><td><b>Organisational risk</b></td><td>Management support, funding or priorities change.</td><td>Budget cut by 20% mid-project</td></tr>
+<tr><td><b>External risk</b></td><td>Suppliers, laws, market and natural events.</td><td>Vendor delivers servers late; new data-protection law</td></tr>
+<tr><td><b>Quality / product risk</b></td><td>Defects, security holes, poor usability.</td><td>Security breach found after release</td></tr>
+</table>
+<p style="font-size:9pt">Another classification is by <b>effect</b>: schedule risk, cost risk, performance (quality) risk, and business risk; and by <b>knowledge</b>: known risks and unknown risks. Boehm's well-known "top 10 software risks" include personnel shortfalls, unrealistic schedules and budgets, wrong functions, wrong user interface, gold-plating, requirement changes, external component failures, real-time performance shortfalls and straining computer-science capabilities.</p>
+
+<h3>Techniques for risk identification and prioritisation</h3>
+<div class="cols2">
+<div class="pc use"><h4>Identification techniques</h4><ul><li><b>Brainstorming</b> with the team</li><li><b>Delphi technique</b> (anonymous expert rounds)</li><li><b>Checklists</b> from past projects</li><li><b>Interviews</b> with stakeholders and experts</li><li><b>SWOT analysis</b></li><li><b>Assumption and constraint analysis</b></li><li><b>Prototyping</b> and document review</li></ul></div>
+<div class="pc use"><h4>Prioritisation techniques</h4><ul><li><b>Probability-impact matrix</b> (high/medium/low)</li><li><b>Risk exposure</b> = P × loss, rank the list</li><li><b>Expected monetary value</b> and decision trees</li><li><b>Pareto (80/20)</b>: focus on the few top risks</li><li><b>Simulation</b> (Monte Carlo) for schedule/cost</li></ul></div>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="560">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">Probability-impact matrix</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="70" y="24" width="90" height="42" fill="#fde68a"/><text x="115" y="49">Medium</text>
+    <rect x="160" y="24" width="90" height="42" fill="#fca5a5"/><text x="205" y="49">High</text>
+    <rect x="250" y="24" width="90" height="42" fill="#f87171"/><text x="295" y="49">Very high</text>
+    <rect x="70" y="66" width="90" height="42" fill="#bbf7d0"/><text x="115" y="91">Low</text>
+    <rect x="160" y="66" width="90" height="42" fill="#fde68a"/><text x="205" y="91">Medium</text>
+    <rect x="250" y="66" width="90" height="42" fill="#fca5a5"/><text x="295" y="91">High</text>
+    <rect x="70" y="108" width="90" height="42" fill="#dcfce7"/><text x="115" y="133">Very low</text>
+    <rect x="160" y="108" width="90" height="42" fill="#bbf7d0"/><text x="205" y="133">Low</text>
+    <rect x="250" y="108" width="90" height="42" fill="#fde68a"/><text x="295" y="133">Medium</text>
+    <text x="115" y="166">Low impact</text><text x="205" y="166">Medium impact</text><text x="295" y="166">High impact</text>
+    <text x="40" y="49">High</text><text x="40" y="91">Med</text><text x="40" y="133">Low</text>
+    <text x="40" y="14" font-size="9.5" fill="#5b6474">prob.</text>
+  </g>
+  <g font-size="10.5" text-anchor="start">
+    <text x="380" y="40" font-weight="600">Risk register entry (example)</text>
+    <text x="380" y="62">ID: R7   Category: People</text>
+    <text x="380" y="80">Risk: lead developer may resign</text>
+    <text x="380" y="98">Probability: Medium   Impact: High</text>
+    <text x="380" y="116">Response: mitigate (knowledge transfer)</text>
+    <text x="380" y="134">Owner: project manager   Trigger: notice period</text>
+  </g>
+</svg>
+<figcaption><b>Fig 3.7(b)</b> A 3 × 3 probability-impact matrix for prioritising risks and a risk register entry.</figcaption>
+</figure>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>For a banking app, a workshop with business analysts, developers and testers uses a checklist to list 25 risks; a probability-impact matrix shows that "regulatory change in KYC rules" and "payment gateway integration failure" are in the red zone and get response plans first.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>twice as the main question</b> (May/Jun 2023 Q2 a, May/Jun 2024 Q1 a, 9M) plus as part of Nov/Dec 2023 Q2 b and May/Jun 2026 Q2 b ("Risk Identification, Risk Planning and Risk Control", 9M). Give <b>framework (Fig 3.7), types table with examples (at least 6), techniques</b>.</li>
+<li>The wording "IT Project Risk Identification Framework" may follow a specific textbook; the five-step framework with categories, techniques and register is a standard way to present it.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: IT project risk identification framework; types of risk with examples <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q2 a, May/Jun 2024 Q1 a; part of Nov/Dec 2023 Q2 b (identification and prioritisation techniques); part of May/Jun 2026 Q2 b.</p>
+<p>Definition (1) + framework with Fig 3.7 and steps (3) + types of risk table with examples (4) + techniques/risk register (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">risk identification</span><span class="chip">checklist</span><span class="chip">brainstorming</span><span class="chip">Delphi</span><span class="chip">SWOT</span><span class="chip">risk register</span><span class="chip">probability-impact matrix</span><span class="chip">scope creep</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.9 -->
+<!--TOPIC 3.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Evaluating the effect of risk on the project schedule</b> means finding out <b>how uncertainty in activity durations affects the project completion date and the probability of meeting a target date</b>. PERT does this by replacing each single estimate by a <b>three-point estimate (optimistic o, most likely m, pessimistic p)</b>, calculating the <b>expected duration and standard deviation</b> of each activity, adding them along the <b>critical path</b>, and using the <b>normal distribution</b> to get the probability of finishing by a given date.</p>
+</div>
+
+<h3>Method (steps)</h3>
+<ol class="steps">
+<li>Obtain <b>o, m, p</b> for every activity (the risk in each estimate is the spread between o and p).</li>
+<li>Calculate <b>expected time</b> t<sub>e</sub> = (o + 4m + p)/6 and <b>standard deviation</b> σ = (p − o)/6.</li>
+<li>Do the forward and backward pass with t<sub>e</sub> to find the <b>critical path</b> and the expected project duration T<sub>E</sub> = Σ t<sub>e</sub>.</li>
+<li>Project variance = Σ σ<sup>2</sup> of the critical-path activities; σ<sub>project</sub> = √variance.</li>
+<li>For a target date T compute <b>Z = (T − T<sub>E</sub>) / σ<sub>project</sub></b> and read the probability from the normal table.</li>
+<li>If the probability is too low, <b>reduce risk</b> (add resources, shorten critical activities, add buffer) or negotiate the date.</li>
+</ol>
+
+<div class="box numerical"><div class="bh">Solved numerical: probability of meeting a deadline</div>
+<p>Critical path of four activities in sequence (weeks):</p>
+<table>
+<colgroup><col style="width:16%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:24%"><col style="width:12%"><col style="width:12%"></colgroup>
+<tr><th>Activity</th><th class="c">o</th><th class="c">m</th><th class="c">p</th><th class="c">t<sub>e</sub> = (o + 4m + p)/6</th><th class="c">σ</th><th class="c">σ<sup>2</sup></th></tr>
+<tr><td>A</td><td class="c">2</td><td class="c">4</td><td class="c">6</td><td class="c">4.0</td><td class="c">0.67</td><td class="c">0.44</td></tr>
+<tr><td>B</td><td class="c">3</td><td class="c">5</td><td class="c">13</td><td class="c">6.0</td><td class="c">1.67</td><td class="c">2.78</td></tr>
+<tr><td>C</td><td class="c">4</td><td class="c">6</td><td class="c">8</td><td class="c">6.0</td><td class="c">0.67</td><td class="c">0.44</td></tr>
+<tr><td>D</td><td class="c">2</td><td class="c">3</td><td class="c">10</td><td class="c">4.0</td><td class="c">1.33</td><td class="c">1.78</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td></td><td class="c"><b>T<sub>E</sub> = 20</b></td><td></td><td class="c"><b>5.44</b></td></tr>
+</table>
+<p>σ<sub>project</sub> = √5.44 = <b>2.33 weeks</b>. Target T = 22 weeks: Z = (22 − 20)/2.33 = <b>0.86</b>, so P ≈ <b>0.80</b> (80%). For T = 18 weeks: Z = −0.86, P ≈ <b>0.20</b>. For 95% confidence, T = 20 + 1.645 × 2.33 ≈ <b>23.8 ≈ 24 weeks</b>.</p>
+<p>Interpretation: there is a 20% risk of missing a 22-week target. Activity B (o = 3, p = 13) contributes half of the variance, so reducing the uncertainty of B reduces the schedule risk most.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="620"><path d="M40.0,150 L40.0,149.7 L49.4,149.5 L58.8,149.3 L68.1,149.0 L77.5,148.7 L86.9,148.2 L96.2,147.5 L105.6,146.7 L115.0,145.6 L124.4,144.2 L133.8,142.5 L143.1,140.5 L152.5,137.9 L161.9,134.9 L171.2,131.3 L180.6,127.2 L190.0,122.4 L199.4,117.0 L208.8,111.0 L218.1,104.5 L227.5,97.5 L236.9,90.1 L246.2,82.4 L255.6,74.6 L265.0,66.9 L274.4,59.4 L283.8,52.4 L293.1,46.0 L302.5,40.5 L311.9,36.0 L321.2,32.7 L330.6,30.7 L340.0,30.0 L349.4,30.7 L358.8,32.7 L368.1,36.0 L377.5,40.5 L386.9,46.0 L396.2,52.4 L405.6,59.4 L415.0,66.9 L415.0,150 Z" fill="#bfdbfe" opacity="0.7"/><path d="M40.0,149.7 L49.4,149.5 L58.8,149.3 L68.1,149.0 L77.5,148.7 L86.9,148.2 L96.2,147.5 L105.6,146.7 L115.0,145.6 L124.4,144.2 L133.8,142.5 L143.1,140.5 L152.5,137.9 L161.9,134.9 L171.2,131.3 L180.6,127.2 L190.0,122.4 L199.4,117.0 L208.8,111.0 L218.1,104.5 L227.5,97.5 L236.9,90.1 L246.2,82.4 L255.6,74.6 L265.0,66.9 L274.4,59.4 L283.8,52.4 L293.1,46.0 L302.5,40.5 L311.9,36.0 L321.2,32.7 L330.6,30.7 L340.0,30.0 L349.4,30.7 L358.8,32.7 L368.1,36.0 L377.5,40.5 L386.9,46.0 L396.2,52.4 L405.6,59.4 L415.0,66.9 L424.4,74.6 L433.8,82.4 L443.1,90.1 L452.5,97.5 L461.9,104.5 L471.2,111.0 L480.6,117.0 L490.0,122.4 L499.4,127.2 L508.8,131.3 L518.1,134.9 L527.5,137.9 L536.9,140.5 L546.2,142.5 L555.6,144.2 L565.0,145.6 L574.4,146.7 L583.8,147.5 L593.1,148.2 L602.5,148.7 L611.9,149.0 L621.2,149.3 L630.6,149.5 L640.0,149.7" fill="none" stroke="#2563eb" stroke-width="2"/><line x1="40" y1="150" x2="640" y2="150" stroke="#475569"/><line x1="340.0" y1="150" x2="340.0" y2="28" stroke="#16a34a" stroke-dasharray="5 4"/><line x1="415.0" y1="150" x2="415.0" y2="70" stroke="#dc2626" stroke-width="1.6"/><g font-size="10.5" text-anchor="middle"><line x1="115.0" y1="150" x2="115.0" y2="154" stroke="#475569"/><text x="115.0" y="166">14</text><line x1="190.0" y1="150" x2="190.0" y2="154" stroke="#475569"/><text x="190.0" y="166">16</text><line x1="265.0" y1="150" x2="265.0" y2="154" stroke="#475569"/><text x="265.0" y="166">18</text><line x1="340.0" y1="150" x2="340.0" y2="154" stroke="#475569"/><text x="340.0" y="166">20</text><line x1="415.0" y1="150" x2="415.0" y2="154" stroke="#475569"/><text x="415.0" y="166">22</text><line x1="490.0" y1="150" x2="490.0" y2="154" stroke="#475569"/><text x="490.0" y="166">24</text><line x1="565.0" y1="150" x2="565.0" y2="154" stroke="#475569"/><text x="565.0" y="166">26</text><text x="340.0" y="22" fill="#15803d">mean T<tspan font-size="8" dy="3">E</tspan><tspan dy="-3"> = 20 weeks</tspan></text><text x="477.0" y="68" fill="#b91c1c" text-anchor="start">target 22 weeks</text><text x="250.0" y="136" fill="#1e40af">P(finish ≤ 22) ≈ 0.80</text><text x="340" y="184" fill="#5b6474">project duration (weeks)</text></g></svg>
+<figcaption><b>Fig 3.8</b> Distribution of project duration (mean 20 weeks, σ = 2.33 weeks); the shaded area is the probability of finishing within 22 weeks.</figcaption>
+</figure>
+
+<h3>Other ways to evaluate schedule risk</h3>
+<ul>
+<li><b>Monte Carlo simulation</b>: repeat the schedule thousands of times with random durations to get a distribution of finish dates.</li>
+<li><b>Near-critical paths</b>: several paths with small float can all become critical when estimates vary; PERT using only one path <b>underestimates</b> the risk.</li>
+<li><b>Schedule reserves/buffers</b> and <b>sensitivity analysis</b>.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A company promises a client a software release in 22 weeks. The PERT analysis says the chance is only 80%. The manager adds one more tester on the risky activity B, which lowers its pessimistic estimate to 9 weeks and raises the confidence of meeting the date.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked twice (Nov/Dec 2024 Q2 b "Describe with an example how the effect of risk on project schedule is evaluated using PERT"; Nov/Dec 2023 Q2 a, with response strategies). The <b>example with the table and Z value</b> is mandatory.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Effect of risk on the project schedule using PERT <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q2 b (9M); second part of Nov/Dec 2023 Q2 a (8M, with Topic 3.8).</p>
+<p>Idea of three-point estimates (1½) + formulas (1½) + steps (2) + worked example table with Z and probability (3) + Fig 3.8 and interpretation (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">three-point estimate</span><span class="chip">expected time</span><span class="chip">standard deviation</span><span class="chip">critical path</span><span class="chip">Z value</span><span class="chip">normal distribution</span><span class="chip">Monte Carlo</span><span class="chip">buffer</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.8 -->
+<!--TOPIC 3.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Risk response strategies</b> are the actions chosen to deal with an identified and analysed risk: <b>avoid</b> it, <b>mitigate</b> (reduce) it, <b>transfer</b> it to someone else, or <b>accept</b> it. For opportunities (positive risks) the strategies are <b>exploit, enhance, share and accept</b>. The aim is to reduce the probability and/or impact of threats and increase those of opportunities, within the cost and time available.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="155" height="76" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="87" y="42" font-weight="600">AVOID</text><text x="87" y="60" font-size="9.5">remove the cause or</text><text x="87" y="73" font-size="9.5">change the plan</text><text x="87" y="88" font-size="9.5" fill="#b91c1c">prob. → 0</text>
+    <rect x="180" y="20" width="155" height="76" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="257" y="42" font-weight="600">MITIGATE</text><text x="257" y="60" font-size="9.5">reduce probability</text><text x="257" y="73" font-size="9.5">and/or impact</text><text x="257" y="88" font-size="9.5" fill="#b45309">smaller exposure</text>
+    <rect x="350" y="20" width="155" height="76" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="427" y="42" font-weight="600">TRANSFER</text><text x="427" y="60" font-size="9.5">shift the impact to a</text><text x="427" y="73" font-size="9.5">third party</text><text x="427" y="88" font-size="9.5" fill="#1d4ed8">insurance, contract</text>
+    <rect x="520" y="20" width="150" height="76" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="595" y="42" font-weight="600">ACCEPT</text><text x="595" y="60" font-size="9.5">do nothing now;</text><text x="595" y="73" font-size="9.5">keep reserve / plan B</text><text x="595" y="88" font-size="9.5" fill="#15803d">active or passive</text>
+    <rect x="10" y="116" width="660" height="70" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="340" y="136" font-weight="600">Opportunities (positive risks):  EXPLOIT  ·  ENHANCE  ·  SHARE  ·  ACCEPT</text>
+    <text x="340" y="156" font-size="9.5">Also: ESCALATE (to a higher authority)  ·  contingency reserve (time/cost)  ·  contingency plan with trigger</text>
+    <text x="340" y="173" font-size="9.5">Residual risk = what remains after the response; secondary risk = new risk created by the response</text>
+  </g>
+</svg>
+<figcaption><b>Fig 3.9</b> Four main risk response strategies for threats, and the strategies for opportunities.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+<tr><th>Strategy</th><th>Meaning</th><th>Software project example</th></tr>
+<tr><td><b>Avoid</b></td><td>Eliminate the risk by changing scope, plan or approach</td><td>Drop an unproven technology; use the proven framework</td></tr>
+<tr><td><b>Mitigate</b></td><td>Take early action to reduce probability or impact</td><td>Build a prototype, add testers, cross-train staff, daily builds</td></tr>
+<tr><td><b>Transfer</b></td><td>Pass the consequence to another party (cost is still borne)</td><td>Fixed-price contract with a vendor, insurance, outsource the module</td></tr>
+<tr><td><b>Accept (passive/active)</b></td><td>Acknowledge the risk and do not act now; may create a contingency reserve</td><td>Keep 10% schedule buffer for minor requirement changes</td></tr>
+<tr><td><b>Exploit / Enhance / Share</b></td><td>Make an opportunity happen / increase its chance / share the benefit</td><td>Use early delivery to enter market; partner with a vendor</td></tr>
+</table>
+
+<h3>How to evaluate the risk to the schedule (second part of the question)</h3>
+<ul>
+<li><b>Identify schedule-sensitive items</b>: critical-path and near-critical activities, uncertain estimates.</li>
+<li><b>Use PERT</b> or Monte Carlo simulation to find the probability of meeting the target date (Topic 3.9, with the worked example).</li>
+<li><b>Compute risk exposure for delays</b> (probability × delay in days), and add a schedule contingency or buffer for the high-exposure items.</li>
+<li><b>Choose a response</b>: add resources (mitigate), re-sequence or remove work (avoid), fixed-delivery vendor contract (transfer), accept a small slip.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Risk: "third-party SMS gateway may be delayed". Avoid: use only an in-house gateway. Mitigate: integrate a mock gateway and test early. Transfer: contract with penalty clause. Accept: if the delay is only a week, live with it using a 1-week buffer.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2023 Q2 a, 8M) with two parts: <b>response strategies</b> and <b>evaluating the risk to the schedule</b>. Give Fig 3.9 + table for the first part, and PERT/exposure/contingency (Topic 3.9) for the second.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Risk response strategies and how to evaluate the risk to the schedule <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q2 a; part of May/Jun 2026 Q2 b.</p>
+<p>Definition (1) + four strategies with Fig 3.9 and table (3) + opportunities, contingency, residual risk (1) + evaluation of schedule risk with PERT example (3).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">avoid</span><span class="chip">mitigate</span><span class="chip">transfer</span><span class="chip">accept</span><span class="chip">exploit</span><span class="chip">contingency reserve</span><span class="chip">residual risk</span><span class="chip">secondary risk</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.10 -->
+<!--TOPIC 3.10-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>project schedule</b> is the <b>timetable of the project</b>: the list of activities with their planned start and finish dates, durations, dependencies and responsible resources. <b>Sequencing</b> activities means <b>putting them in a logical order</b> according to their dependencies; <b>scheduling</b> means <b>assigning start and finish dates</b> to the sequenced activities, considering durations and resource availability.</p>
+</div>
+
+<h3>Types of project schedules</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="215" y="10" width="250" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="340" y="28" font-weight="600">Master / summary schedule</text><text x="340" y="42" font-size="9.5">whole project, phases, key milestones</text>
+    <rect x="150" y="70" width="380" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="88" font-weight="600">Milestone schedule</text><text x="340" y="102" font-size="9.5">key events and approval dates</text>
+    <rect x="85" y="130" width="510" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="148" font-weight="600">Detailed schedule: Gantt chart / network / work package</text><text x="340" y="162" font-size="9.5">activities, durations, dependencies, resources, weekly tasks</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="340" y1="50" x2="340" y2="68" marker-end="url(#ar)"/><line x1="340" y1="110" x2="340" y2="128" marker-end="url(#ar)"/></g>
+  <text x="672" y="30" font-size="9.5" fill="#5b6474" text-anchor="end">top management</text>
+  <text x="672" y="152" font-size="9.5" fill="#5b6474" text-anchor="end">team members</text>
+</svg>
+<figcaption><b>Fig 3.10</b> Levels of project schedules, from summary to detail.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Type of schedule</th><th>Description</th></tr>
+<tr><td><b>Master (summary) schedule</b></td><td>Single page; phases and major deliverables; for top management and clients.</td></tr>
+<tr><td><b>Milestone schedule</b></td><td>Only key events (design approved, UAT done, go-live) with dates.</td></tr>
+<tr><td><b>Detailed (work-package) schedule</b></td><td>All activities with start, finish, duration, owner; used by team leaders.</td></tr>
+<tr><td><b>Bar chart / Gantt schedule</b></td><td>Time-scaled bars; easy to read and update.</td></tr>
+<tr><td><b>Network (CPM/PERT) schedule</b></td><td>Shows logic and critical path.</td></tr>
+<tr><td><b>Resource schedule</b></td><td>Who is needed when; resource histogram and levelling.</td></tr>
+<tr><td><b>Baseline vs current schedule</b></td><td>Baseline = approved plan; current = updated forecast with actual progress.</td></tr>
+</table>
+
+<h3>Steps in sequencing and scheduling activities</h3>
+<ol class="steps">
+<li><b>Define activities</b> from the WBS.</li>
+<li><b>Sequence activities</b>: decide dependencies (mandatory, discretionary, external) and relationship types (FS, SS, FF, SF) with <b>lead and lag</b>; draw the network.</li>
+<li><b>Estimate resources and durations</b> (expert judgement, analogous, three-point).</li>
+<li><b>Develop the schedule</b>: forward and backward pass, critical path, float.</li>
+<li><b>Resolve resource conflicts</b> (resource levelling) and <b>compress</b> the schedule if needed: <b>crashing</b> (add resources at extra cost) or <b>fast-tracking</b> (do activities in parallel, with more risk).</li>
+<li><b>Baseline, publish, then control</b> the schedule (update progress, manage changes).</li>
+</ol>
+
+<div class="box formula"><div class="bh">Crashing: cost slope</div>
+<div class="eq">Cost slope = (crash cost − normal cost) / (normal time − crash time)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: which activity to crash first?</div>
+<p>Critical activity X: normal 10 days at ₹1,00,000; crash 7 days at ₹1,60,000 → slope = 60,000 / 3 = <b>₹20,000 per day</b>. Critical activity Y: normal 8 days at ₹80,000; crash 6 days at ₹1,20,000 → slope = 40,000 / 2 = <b>₹20,000 per day</b>. Critical activity Z: normal 6 days at ₹60,000; crash 4 days at ₹70,000 → slope = 10,000 / 2 = <b>₹5,000 per day</b>.</p>
+<p>Crash <b>Z first</b> (cheapest per day saved), then X or Y. Only critical activities are crashed, since shortening others does not shorten the project.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>For a mobile-app project the CEO sees a one-page master schedule (Requirements, Design, Build, Test, Launch). The project manager keeps the detailed Gantt chart with 120 tasks. The testers receive a weekly work-package schedule listing the test cycles and who runs them.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once as part of Nov/Dec 2023 Q1 b (10M: objectives + types of schedules + sequencing/scheduling steps). Give about 3 marks to types of schedules and 3 to the steps.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Types of project schedules; steps in sequencing and scheduling <span class="mk">6 of 10 marks</span></div><div class="ab">
+<p class="lead">Fits: part of Nov/Dec 2023 Q1 b (10M, together with Topic 3.1).</p>
+<p>Definition (1) + types of schedules with Fig 3.10 (2) + six steps of sequencing and scheduling (3).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">master schedule</span><span class="chip">milestone schedule</span><span class="chip">Gantt chart</span><span class="chip">sequencing</span><span class="chip">scheduling</span><span class="chip">lead and lag</span><span class="chip">crashing</span><span class="chip">fast-tracking</span><span class="chip">baseline</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Activity planning and scheduling</h4><ul>
+<li>Objectives: feasibility, resources, costing, motivation, co-ordination, control.</li>
+<li>Techniques: Gantt, milestone, CPM, PERT, PDM, critical chain.</li>
+<li>CPM deterministic and activity-oriented; PERT probabilistic and event-oriented.</li>
+<li>Schedules: master, milestone, detailed; sequence then schedule; crash or fast-track.</li></ul></div>
+<div class="pc"><h4>Network models</h4><ul>
+<li>AOA (arrows = activities, dummies) and AON (nodes = activities).</li>
+<li>Predecessor, successor, parallel activities.</li>
+<li>Forward pass: ES, EF (max). Backward pass: LF, LS (min). Float = LS − ES.</li>
+<li>Critical path = zero float = longest path.</li></ul></div>
+<div class="pc"><h4>Risk management</h4><ul>
+<li>Stages: planning, identification, analysis, response, monitoring.</li>
+<li>RE = P × S; probability-impact matrix; risk register.</li>
+<li>Types: requirements, technical, estimation, people, management, organisational, external.</li>
+<li>Responses: avoid, mitigate, transfer, accept.</li></ul></div>
+<div class="pc"><h4>Risk and schedule</h4><ul>
+<li>PERT: t<sub>e</sub> = (o + 4m + p)/6; σ = (p − o)/6.</li>
+<li>T<sub>E</sub> = Σ t<sub>e</sub> on critical path; Z = (T − T<sub>E</sub>)/σ.</li>
+<li>Example: T<sub>E</sub> = 20, σ = 2.33, P(≤ 22 weeks) ≈ 0.80.</li>
+<li>Monte Carlo and buffers for near-critical paths.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>Critical path</b></td><td>The longest path through the network; zero float; fixes the minimum project duration.</td></tr>
+<tr><td><b>Float (slack)</b></td><td>The time an activity can be delayed without delaying the project (LS − ES).</td></tr>
+<tr><td><b>Predecessor / successor</b></td><td>Activity that must precede / follow another in the logic of the network.</td></tr>
+<tr><td><b>Dummy activity</b></td><td>Zero-duration dashed arrow in AOA that shows a dependency.</td></tr>
+<tr><td><b>Risk exposure</b></td><td>Probability of a loss multiplied by the size of the loss.</td></tr>
+<tr><td><b>Mitigation</b></td><td>Action taken beforehand to reduce the probability or impact of a risk.</td></tr>
+<tr><td><b>Fast-tracking / crashing</b></td><td>Doing activities in parallel / adding resources to shorten critical activities.</td></tr>
+</table>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
+<div class="rv-grid">
+<div class="rv"><h4>CPM vs PERT (6×)</h4><ul><li>CPM: one time, activity-oriented, cost-time</li><li>PERT: o, m, p; event-oriented; probability</li><li>t<sub>e</sub> = (o + 4m + p)/6</li><li>Techniques: Gantt, milestone, network, PDM</li></ul></div>
+<div class="rv"><h4>Objectives of activity planning (6×)</h4><ul><li>Feasibility assessment</li><li>Resource allocation</li><li>Detailed costing</li><li>Motivation, co-ordination, control</li></ul></div>
+<div class="rv"><h4>Forward / backward pass (6×)</h4><ul><li>Forward: ES = max(pred EF); EF = ES + D</li><li>Backward: LF = min(succ LS); LS = LF − D</li><li>Float = LS − ES; critical = 0</li><li>Example: 17 days, A-B-D-F-G</li></ul></div>
+<div class="rv"><h4>Network model (5×)</h4><ul><li>AOA (dummy) vs AON</li><li>One start, one end, no loops</li><li>Steps: list, predecessors, draw, number, passes</li></ul></div>
+<div class="rv"><h4>Network diagram terms (3×)</h4><ul><li>Predecessor before; successor after</li><li>Parallel = independent, same time</li><li>FS, SS, FF, SF</li><li>Benefits: critical path, float, communication</li></ul></div>
+<div class="rv"><h4>Risk management (4×)</h4><ul><li>Plan, identify, analyse, respond, monitor</li><li>RE = P × S</li><li>Risk register, matrix</li></ul></div>
+<div class="rv"><h4>Risk identification framework (4×)</h4><ul><li>Context, categories, techniques, register, review</li><li>Types: requirements, technical, estimation, people, management, organisational, external</li><li>Brainstorming, Delphi, SWOT, checklist</li></ul></div>
+<div class="rv"><h4>PERT and schedule risk (2×)</h4><ul><li>σ = (p − o)/6; Z = (T − T<sub>E</sub>)/σ</li><li>20 weeks, σ 2.33: P(22) ≈ 0.80</li><li>Monte Carlo; near-critical paths</li></ul></div>
+<div class="rv"><h4>Response strategies (1×) + schedules (1×)</h4><ul><li>Avoid, mitigate, transfer, accept</li><li>Exploit, enhance, share (opportunities)</li><li>Master, milestone, detailed schedules; crashing slope</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures and numbers to practise</h4><ul><li>Fig 3.1 Gantt · 3.2 objectives · 3.3 network with ES/EF/LS/LF · 3.4 AOA/AON · 3.5 predecessor/successor · 3.6 RM cycle · 3.7 risk framework and matrix · 3.8 PERT curve · 3.9 responses · 3.10 schedule levels</li><li>Numbers: network duration 17 days, float 3 for C and E · RE ranking 30,000 &gt; 20,000 &gt; 7,000 · PERT 20 weeks, σ 2.33, 0.80 · crash slope ₹5,000/day cheapest</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>Activity planning</b>: what, when, who</div><div><b>Feasibility</b>: can we finish in time?</div><div><b>Baseline</b>: approved plan</div>
+<div><b>Gantt chart</b>: time-scaled bars</div><div><b>Milestone</b>: key event, zero duration</div><div><b>CPM</b>: deterministic network</div>
+<div><b>PERT</b>: three-point estimates</div><div><b>t<sub>e</sub></b>: (o + 4m + p)/6</div><div><b>σ</b>: (p − o)/6</div>
+<div><b>AOA / ADM</b>: arrows = activities</div><div><b>AON / PDM</b>: nodes = activities</div><div><b>Dummy</b>: zero-time dependency</div>
+<div><b>ES / EF</b>: early start / finish</div><div><b>LS / LF</b>: late start / finish</div><div><b>Float</b>: LS − ES</div>
+<div><b>Critical path</b>: zero float</div><div><b>Predecessor</b>: comes before</div><div><b>Successor</b>: comes after</div>
+<div><b>Risk exposure</b>: P × loss</div><div><b>Risk register</b>: list of risks</div><div><b>Probability-impact matrix</b>: ranking</div>
+<div><b>Delphi</b>: anonymous expert rounds</div><div><b>Avoid</b>: remove the risk</div><div><b>Mitigate</b>: reduce the risk</div>
+<div><b>Transfer</b>: shift to third party</div><div><b>Accept</b>: live with it</div><div><b>Monte Carlo</b>: random simulation</div>
+<div><b>Crashing</b>: add resources</div><div><b>Fast-tracking</b>: parallel work</div><div><b>Lead / lag</b>: overlap / delay</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Scheduling techniques; difference between CPM and PERT</td><td class="c">6×</td><td>3.2</td></tr>
+<tr><td>Objectives of activity planning with example</td><td class="c">6×</td><td>3.1</td></tr>
+<tr><td>Forward pass and backward pass with example / difference</td><td class="c">6×</td><td>3.5</td></tr>
+<tr><td>Network model with neat sketch</td><td class="c">5×</td><td>3.3</td></tr>
+<tr><td>Network diagrams: predecessor, successor, parallel activities</td><td class="c">3×</td><td>3.4</td></tr>
+<tr><td>Project risk management and its processes</td><td class="c">4×</td><td>3.6</td></tr>
+<tr><td>IT project risk identification framework; types of risk</td><td class="c">4×</td><td>3.7</td></tr>
+<tr><td>Effect of risk on schedule using PERT</td><td class="c">2×</td><td>3.9</td></tr>
+<tr><td>Risk response strategies; types of schedules</td><td class="c">1× each</td><td>3.8, 3.10</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 3</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition (expand CPM, PERT, AOA, AON)</li><li>Diagram or network first</li><li>Steps or rules, numbered</li><li>Table (comparison) and formula</li><li>Worked example and conclusion</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Show ES/EF/LS/LF in a table, not only on the diagram.</li><li>Forward pass uses maximum; backward pass uses minimum.</li><li>Write the PERT formula; mention beta distribution.</li><li>9 marks ≈ 13 minutes; draw neat, labelled figures.</li></ul></div>
+</div>
+</section>

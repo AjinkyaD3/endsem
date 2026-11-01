@@ -1,0 +1,141 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Syllabus supplement: topics not yet asked in past papers</h2>
+<div class="supp-intro">The topics below are listed in the SPPU 2019 syllabus for Unit IV (Mobile Network Layer) but have <b>not appeared in the 8 past papers</b>, so they are not in the PYQ sections. They can still come in the exam. Each has a definition, working, table, a solved numerical and an answer plan.</div>
+
+<h3 class="supp">S4.1 AODV: Ad hoc On-demand Distance Vector routing <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>AODV (RFC 3561)</b> is a <b>reactive (on-demand) distance-vector</b> routing protocol for ad hoc networks. Routes are discovered only when needed by flooding a Route Request, and are kept as <b>hop-by-hop next-hop entries in routing tables</b> (no source route in packets), made loop-free and fresh by <b>destination sequence numbers</b>.</p></div>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <g stroke="#94a3b8" stroke-width="1.6"><line x1="68" y1="95" x2="162" y2="52"/><line x1="68" y1="105" x2="162" y2="148"/><line x1="198" y1="52" x2="312" y2="92"/><line x1="198" y1="148" x2="312" y2="108"/><line x1="348" y1="100" x2="462" y2="100"/></g>
+  <g stroke="#16a34a" stroke-width="2.2" fill="none"><line x1="460" y1="106" x2="350" y2="106" marker-end="url(#arg)"/><line x1="312" y1="94" x2="198" y2="56" marker-end="url(#arg)"/><line x1="162" y1="48" x2="70" y2="92" marker-end="url(#arg)"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="50" cy="100" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="50" y="104">S</text>
+    <circle cx="180" cy="50" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="54">A</text>
+    <circle cx="180" cy="150" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="154">B</text>
+    <circle cx="330" cy="100" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="330" y="104">C</text>
+    <circle cx="480" cy="100" r="20" fill="#fef3c7" stroke="#d97706"/><text x="480" y="104">D</text>
+  </g>
+  <g font-size="9.5" fill="#1d4ed8" font-weight="700" text-anchor="middle"><text x="100" y="62">RREQ</text><text x="100" y="146">RREQ</text><text x="264" y="66">RREQ</text><text x="264" y="146">RREQ</text><text x="410" y="90">RREQ</text></g>
+  <g font-size="9.5" fill="#15803d" font-weight="700" text-anchor="middle"><text x="410" y="124">RREP</text><text x="262" y="92">RREP</text><text x="108" y="84">RREP</text></g>
+  <g font-size="9.5" fill="#334155"><text x="530" y="80" font-weight="700">Routing tables after the RREP</text><text x="530" y="96">(dest, next hop, hops):</text><text x="530" y="114">at S:  D via A, 3 hops</text><text x="530" y="128">at A:  D via C, 2 hops</text><text x="530" y="142">at C:  D via D, 1 hop</text><text x="530" y="160" fill="#475569">reverse routes (to S) were set</text><text x="530" y="173" fill="#475569">by the RREQ on A, B, C, D</text></g>
+  <text x="340" y="215" text-anchor="middle" font-size="10" fill="#475569">Blue: RREQ flood (reverse path set up at every node). Green: RREP unicast back along the reverse path (forward route set up).</text>
+</svg>
+<figcaption><b>Fig 4.14</b> AODV route discovery: RREQ flooding and RREP along the reverse path.</figcaption></figure>
+<ol class="steps">
+<li><b>Route Request (RREQ)</b> is broadcast with source address and sequence number, <b>broadcast id</b>, destination address and last known destination sequence number, hop count. Each node <b>records the reverse route</b> to the source (next hop = the neighbour it came from) and drops duplicates (same source and broadcast id).</li>
+<li>The destination, or an intermediate node with a <b>fresh enough route</b> (destination sequence number at least as large), answers with a <b>Route Reply (RREP)</b> sent <b>unicast along the reverse path</b>; each node on the way installs the <b>forward route</b> to the destination.</li>
+<li>Data is forwarded <b>hop by hop</b> using the next-hop entries; unused routes expire after the <b>active route timeout</b>.</li>
+<li><b>Route maintenance</b>: nodes detect a broken link by <b>HELLO messages</b> or link-layer feedback and send a <b>Route Error (RERR)</b> to the <b>precursors</b> (nodes that use that route); the source re-discovers if still needed.</li>
+<li><b>Expanding ring search</b> limits RREQ flooding by increasing the TTL step by step.</li>
+</ol>
+<table>
+<colgroup><col style="width:20%"><col style="width:27%"><col style="width:27%"><col style="width:26%"></colgroup>
+<tr><th>Point</th><th>AODV</th><th>DSR</th><th>DSDV</th></tr>
+<tr><td><b>Type</b></td><td>Reactive, distance vector</td><td>Reactive, source routing</td><td>Proactive, distance vector</td></tr>
+<tr><td><b>Route stored</b></td><td>Next hop in each node's table</td><td>Full route in packet header, route cache</td><td>Table of all destinations</td></tr>
+<tr><td><b>Packet overhead</b></td><td>None (no route in header)</td><td>Grows with route length</td><td>None</td></tr>
+<tr><td><b>Control traffic</b></td><td>On demand plus HELLO</td><td>On demand only</td><td>Periodic and triggered</td></tr>
+<tr><td><b>Loop freedom</b></td><td>Destination sequence numbers</td><td>Route in header</td><td>Destination sequence numbers</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: discovery cost and header saving</div>
+<p>In Fig 4.14 (same topology as the DSR example) S sends 1 RREQ broadcast, A and B rebroadcast (2), C rebroadcasts once (1) = <b>4 RREQ transmissions</b>; the RREP travels D-C-A-S = <b>3 unicasts</b>; total <b>7 packets</b>. AODV data packets carry <b>no route</b>, DSR packets carry 12 bytes (4 + 2 &times; 4); for a flow of 1000 packets AODV saves 1000 &times; 12 = <b>12 KB</b>, but every node keeps a table entry.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div>
+<p>Definition (1) + Fig 4.14 (3) + RREQ / RREP / RERR / HELLO steps (3) + comparison with DSR and DSDV (2).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">AODV</span><span class="chip">RREQ / RREP / RERR</span><span class="chip">destination sequence number</span><span class="chip">reverse path</span><span class="chip">HELLO</span><span class="chip">precursor list</span><span class="chip">expanding ring search</span></div>
+
+<h3 class="supp">S4.2 ODMRP: On-Demand Multicast Routing Protocol <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Multicast routing</b> delivers one packet to a group of receivers. <b>ODMRP</b> is a <b>mesh-based, on-demand multicast protocol</b> for MANETs: the source periodically floods a <b>JOIN QUERY</b>; group members answer with a <b>JOIN REPLY</b> along reverse paths; the nodes on these paths form the <b>forwarding group (FG)</b> that forwards the multicast data. Group membership is <b>soft state</b> (it expires if not refreshed).</p></div>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g stroke="#94a3b8" stroke-width="1.5"><line x1="70" y1="105" x2="190" y2="55"/><line x1="70" y1="105" x2="190" y2="155"/><line x1="190" y1="55" x2="330" y2="55"/><line x1="190" y1="155" x2="330" y2="155"/><line x1="190" y1="55" x2="330" y2="155"/><line x1="190" y1="155" x2="330" y2="55"/><line x1="330" y1="55" x2="470" y2="30"/><line x1="330" y1="55" x2="470" y2="105"/><line x1="330" y1="155" x2="470" y2="105"/><line x1="330" y1="155" x2="470" y2="180"/></g>
+  <g stroke="#16a34a" stroke-width="2.4"><line x1="70" y1="105" x2="190" y2="55"/><line x1="70" y1="105" x2="190" y2="155"/><line x1="190" y1="55" x2="330" y2="55"/><line x1="190" y1="155" x2="330" y2="155"/><line x1="190" y1="55" x2="330" y2="155"/><line x1="330" y1="55" x2="470" y2="30"/><line x1="330" y1="55" x2="470" y2="105"/><line x1="330" y1="155" x2="470" y2="105"/><line x1="330" y1="155" x2="470" y2="180"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="50" cy="105" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="50" y="109" font-weight="700">S</text>
+    <circle cx="190" cy="55" r="18" fill="#bbf7d0" stroke="#16a34a"/><text x="190" y="59">F1</text>
+    <circle cx="190" cy="155" r="18" fill="#bbf7d0" stroke="#16a34a"/><text x="190" y="159">F2</text>
+    <circle cx="330" cy="55" r="18" fill="#bbf7d0" stroke="#16a34a"/><text x="330" y="59">F3</text>
+    <circle cx="330" cy="155" r="18" fill="#bbf7d0" stroke="#16a34a"/><text x="330" y="159">F4</text>
+    <circle cx="490" cy="30" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="490" y="34">R1</text>
+    <circle cx="490" cy="105" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="490" y="109">R2</text>
+    <circle cx="490" cy="180" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="490" y="184">R3</text>
+  </g>
+  <g font-size="9.5" fill="#334155"><text x="530" y="40" font-weight="700">S: multicast source</text><text x="530" y="56">F1 to F4: forwarding group</text><text x="530" y="72">R1 to R3: group receivers</text><text x="530" y="96" fill="#15803d" font-weight="700">Green mesh: several paths,</text><text x="530" y="110" fill="#15803d">so one link break does not</text><text x="530" y="124" fill="#15803d">stop delivery.</text></g>
+</svg>
+<figcaption><b>Fig 4.15</b> ODMRP: multicast mesh of forwarding-group nodes from source S to receivers R1 to R3.</figcaption></figure>
+<ol class="steps">
+<li>The source with data to send <b>floods a JOIN QUERY</b> (and piggybacks data); every node records the upstream node (reverse path).</li>
+<li>A receiver that gets the query builds a <b>JOIN TABLE</b> and sends a <b>JOIN REPLY</b> to the upstream node; each node on the way sets its <b>FG flag</b> and forwards the reply, forming a mesh.</li>
+<li>FG nodes <b>forward multicast data</b> (duplicates are discarded); the source <b>refreshes</b> the mesh by a new JOIN QUERY every refresh interval; unrefreshed FG flags <b>time out</b> (soft state, no explicit leave message).</li>
+</ol>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>ODMRP (mesh)</th><th>Tree-based (e.g. MAODV)</th></tr>
+<tr><td><b>Structure</b></td><td>Mesh, multiple paths</td><td>Single tree</td></tr>
+<tr><td><b>Mobility</b></td><td>Robust: redundancy</td><td>Tree breaks, needs repair</td></tr>
+<tr><td><b>Data overhead</b></td><td>Higher: redundant forwarding</td><td>Lower</td></tr>
+<tr><td><b>Control</b></td><td>Periodic flooding of JOIN QUERY</td><td>Tree maintenance messages</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: refresh overhead (illustrative)</div>
+<p>A network of 50 nodes with a refresh interval of 3 s: each JOIN QUERY flood costs about 50 transmissions, so the control load is 50 / 3 = <b>16.7 transmissions per second</b> for one source; with 4 sources it is 4 &times; 16.7 = <b>66.7 per second</b>. The FG timeout is usually set to about 3 refresh intervals = <b>9 s</b>, so a node that stops being refreshed leaves the forwarding group after 9 s.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div>
+<p>Multicast and why it is needed (1) + ODMRP definition (1) + Fig 4.15 (3) + three steps with JOIN QUERY / REPLY and forwarding group (3) + mesh versus tree table (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ODMRP</span><span class="chip">multicast</span><span class="chip">JOIN QUERY / REPLY</span><span class="chip">forwarding group</span><span class="chip">mesh</span><span class="chip">soft state</span></div>
+
+<h3 class="supp">S4.3 IPv6, Mobile IPv6 and DHCPv6 <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>IPv6</b> uses <b>128-bit addresses</b> (vs 32-bit IPv4), a fixed 40-byte header, built-in autoconfiguration and IPsec. <b>Mobile IPv6 (RFC 6275)</b> gives mobility support in IPv6: a mobile node keeps its <b>home address</b>, gets a <b>care-of address</b> in each visited network, and <b>registers it with its home agent</b> and with correspondents using <b>Binding Updates</b>. <b>DHCPv6</b> (RFC 8415) is the stateful way to give an IPv6 host its address and options.</p></div>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Mobile IPv4</th><th>Mobile IPv6</th></tr>
+<tr><td><b>Foreign agent</b></td><td>Needed for FA-COA</td><td>Not needed: always a co-located COA</td></tr>
+<tr><td><b>COA acquisition</b></td><td>Agent advertisement or DHCP</td><td>Stateless autoconfiguration (router advertisement) or DHCPv6</td></tr>
+<tr><td><b>Route optimisation</b></td><td>Optional extension</td><td>Built in (Binding Update to the CN, return-routability)</td></tr>
+<tr><td><b>Triangular routing</b></td><td>Yes by default</td><td>Avoided after optimisation</td></tr>
+<tr><td><b>Ingress filtering</b></td><td>Needs reverse tunnel</td><td>Source is the COA, home address in a Home Address option, so no problem</td></tr>
+<tr><td><b>Security</b></td><td>Authentication extensions</td><td>IPsec between MN and HA; return routability for the CN</td></tr>
+<tr><td><b>Packets</b></td><td>IP-in-IP (20 B)</td><td>IPv6-in-IPv6 tunnel (40 B) or Type 2 routing header (24 B)</td></tr>
+</table>
+<ol class="steps">
+<li><b>Movement detection</b> with IPv6 Neighbor Discovery (router advertisements); the MN forms a <b>COA</b> from the visited prefix (stateless) or obtains it with <b>DHCPv6</b>.</li>
+<li><b>Home registration</b>: the MN sends a <b>Binding Update</b> to the HA (protected by IPsec); the HA replies with a <b>Binding Acknowledgement</b> and tunnels packets (IPv6-in-IPv6).</li>
+<li><b>Route optimisation</b>: after a <b>return-routability test</b> (home test + care-of test) the MN sends a Binding Update to the CN; the CN then sends packets <b>directly to the COA</b> using a <b>Type 2 routing header</b>; the MN sends with its COA as source and the <b>Home Address option</b>.</li>
+<li><b>DHCPv6 (stateful)</b>: client sends <b>SOLICIT</b>, server replies <b>ADVERTISE</b>, client sends <b>REQUEST</b>, server sends <b>REPLY</b> with address, lease and DNS (4 messages, like DORA).</li>
+</ol>
+<div class="box numerical"><div class="bh">Solved numerical: tunnel versus route-optimised overhead</div>
+<p>A 100-byte payload in an IPv6 packet is 40 + 100 = 140 bytes. <b>IPv6-in-IPv6 tunnelling</b> adds a 40-byte header: 40 / (140 + 40) = <b>22.2%</b> overhead. <b>Route optimisation</b> adds a Type 2 routing header of 24 bytes (8-byte header + 16-byte home address): 24 / (140 + 24) = <b>14.6%</b>, and the path is also direct. IPv6 address space is 2<sup>128</sup> &asymp; 3.4 &times; 10<sup>38</sup> addresses.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div>
+<p>IPv6 features (2) + Mobile IPv6 working with the 3 steps (3) + Mobile IPv4 vs IPv6 table (3) + DHCPv6 messages (1). This also supports the "requirements for new mobile IP protocol" question of topic 5.12.</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">IPv6</span><span class="chip">Mobile IPv6</span><span class="chip">Binding Update</span><span class="chip">return routability</span><span class="chip">Home Address option</span><span class="chip">Type 2 routing header</span><span class="chip">DHCPv6</span><span class="chip">SLAAC</span></div>
+
+<h3 class="supp">S4.4 MANET vs VANET and VANET security <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>MANET</b> is a general self-organising network of mobile nodes; a <b>VANET</b> is a MANET specialised for vehicles (see topic 4.7). <b>VANET security</b> protects safety messages against attackers: because wrong or delayed messages can cause accidents, the network must provide <b>authentication, integrity, privacy, non-repudiation and availability</b> within <b>real-time limits</b>.</p></div>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>MANET</th><th>VANET</th></tr>
+<tr><td><b>Nodes</b></td><td>Laptops, phones, sensors</td><td>Vehicles (OBU) and roadside units</td></tr>
+<tr><td><b>Mobility</b></td><td>Random, slow, low predictability</td><td>High speed, road-constrained, predictable</td></tr>
+<tr><td><b>Topology change</b></td><td>Moderate</td><td>Very fast (links last seconds)</td></tr>
+<tr><td><b>Power and processing</b></td><td>Battery limited</td><td>Vehicle power, strong processors</td></tr>
+<tr><td><b>Positioning</b></td><td>Usually absent</td><td>GPS and digital maps; position-based routing</td></tr>
+<tr><td><b>Density</b></td><td>Fairly uniform, small</td><td>Very variable: traffic jam versus empty road</td></tr>
+<tr><td><b>Security concern</b></td><td>Routing attacks, battery exhaustion</td><td>Life-critical messages, location privacy, large scale</td></tr>
+<tr><td><b>Standards</b></td><td>Generic (802.11, AODV, DSR)</td><td>802.11p, IEEE 1609 WAVE, C-V2X</td></tr>
+</table>
+<table>
+<colgroup><col style="width:25%"><col style="width:40%"><col style="width:35%"></colgroup>
+<tr><th>Attack</th><th>Effect</th><th>Counter-measure</th></tr>
+<tr><td><b>Message forgery / false information</b></td><td>Fake accident or jam message</td><td>Digital signatures, plausibility check</td></tr>
+<tr><td><b>Impersonation, Sybil</b></td><td>One attacker appears as many vehicles</td><td>PKI certificates, trusted authority</td></tr>
+<tr><td><b>Replay</b></td><td>Old valid message re-sent</td><td>Timestamps, sequence numbers</td></tr>
+<tr><td><b>DoS / jamming</b></td><td>Channel flooded, safety messages blocked</td><td>Channel hopping, rate limits, multi-channel</td></tr>
+<tr><td><b>Location tracking (privacy)</b></td><td>Vehicle followed through its beacons</td><td>Pseudonym certificates, changed often</td></tr>
+<tr><td><b>Black hole / wormhole</b></td><td>Packets dropped or tunnelled</td><td>Secure routing, geographic checks</td></tr>
+<tr><td><b>GPS spoofing</b></td><td>Wrong position</td><td>Sensor fusion, position verification</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: signature verification load</div>
+<p>A vehicle has 100 neighbours, each sending 10 beacons per second, all signed: 100 &times; 10 = <b>1000 verifications per second</b>. If one ECDSA verification takes 1 ms, the processor needs 1000 &times; 1 ms = <b>1 s of work per second = 100% of one core</b>. So VANET security needs <b>fast cryptographic hardware</b>, batch verification, or verification only of relevant messages.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div>
+<p>MANET versus VANET table (3) + security requirements (2) + attacks with counter-measures (3) + PKI, pseudonyms and trusted authority (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">MANET vs VANET</span><span class="chip">PKI</span><span class="chip">pseudonym</span><span class="chip">Sybil attack</span><span class="chip">replay</span><span class="chip">trusted authority</span><span class="chip">IEEE 1609.2</span></div>

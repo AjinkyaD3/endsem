@@ -1,0 +1,1004 @@
+{
+ "subject": "Software Project Management",
+ "file_prefix": "Software_Project_Management",
+ "course": "B.E. (Information Technology) - 2019 Pattern - Semester VII - (414442)",
+ "papers": {
+  "N22": "Nov/Dec 2022",
+  "M23": "May/Jun 2023",
+  "N23": "Nov/Dec 2023",
+  "M24": "May/Jun 2024",
+  "N24": "Nov/Dec 2024",
+  "M25": "May/Jun 2025",
+  "N25": "Nov/Dec 2025"
+ },
+ "units": {
+  "3": {
+   "title": "Activity Planning and Risk Management",
+   "topics": {
+    "3.1": "Objectives of Activity Planning",
+    "3.2": "Project Scheduling Techniques; Difference between CPM and PERT",
+    "3.3": "Network Model: Formulating a Network Model",
+    "3.4": "Network Diagrams in Project Planning: Predecessor, Successor and Parallel Activities",
+    "3.5": "Forward Pass and Backward Pass",
+    "3.6": "Project Risk Management and the Risk Management Process",
+    "3.7": "IT Project Risk Identification Framework, Types of Risk, Identification and Prioritization Techniques",
+    "3.8": "Risk Response Strategies",
+    "3.9": "Effect of Risk on Project Schedule (PERT)",
+    "3.10": "Types of Project Schedules; Sequencing and Scheduling Activities"
+   }
+  },
+  "4": {
+   "title": "Project Monitoring and Control",
+   "topics": {
+    "4.1": "Tools and Methods for Monitoring and Regulating Project Operations",
+    "4.2": "Methods and Tools for Visualizing Progress",
+    "4.3": "Project Control and Types of Control Mechanism",
+    "4.4": "Plan-Monitor-Control Cycle",
+    "4.5": "Version Control, Change Control and Change Requests in SCM",
+    "4.6": "Software Configuration Management: Tasks and Tools",
+    "4.7": "Earned Value Analysis: SPI, CPI and Collecting Project Data",
+    "4.8": "Framework for Monitoring and Control",
+    "4.9": "Contracts: Types and Terms",
+    "4.10": "Team Structure and Virtual Team"
+   }
+  },
+  "5": {
+   "title": "Managing People and Organizing Teams",
+   "topics": {
+    "5.1": "Oldham-Hackman Job Characteristics Model",
+    "5.2": "Leadership: Approaches and Styles",
+    "5.3": "Selecting the Right Person; Recruitment Process",
+    "5.4": "Management vs Leadership",
+    "5.5": "Stages of Team Development (Team Formation Model)",
+    "5.6": "Types of Teams, Team Structure and Virtual Teams",
+    "5.7": "Objectives of Managing People and Organizing Teams",
+    "5.8": "Organizational Behaviour: Theories and Factors Affecting Performance",
+    "5.9": "Motivation and Methods to Improve Motivation",
+    "5.10": "Factors in Making a Team and Team Characteristics"
+   }
+  },
+  "6": {
+   "title": "DevOps, Azure DevOps, ALM and Agile Metrics",
+   "topics": {
+    "6.1": "Visibility in DevOps and Azure DevOps",
+    "6.2": "Application Lifecycle Management (ALM) Tools",
+    "6.3": "Application Lifecycle and ALM Process",
+    "6.4": "Azure Boards",
+    "6.5": "Metrics for Developer Practices",
+    "6.6": "Reports for Metrics in Agile Projects",
+    "6.7": "Agile Project Management in Azure DevOps and TFS",
+    "6.8": "Features and Fundamental Components of Azure DevOps",
+    "6.9": "Methodologies and Process Templates in Azure DevOps",
+    "6.10": "Branching and Merging in Azure DevOps",
+    "6.11": "Azure Pipelines: CI/CD",
+    "6.12": "Traceability and Collaboration in Azure DevOps",
+    "6.13": "Best Practices for Agile Management"
+   }
+  }
+ },
+ "questions": [
+  {
+   "paper": "N22",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain objectives of activity planning in detail with suitable example."
+  },
+  {
+   "paper": "N22",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "List different project scheduling Techniques? Explain the Difference between CPM and PERT."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is network Model? Explain with neat sketch."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Explain with suitable example forward pass and Backward Pass."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What are the different tools and methods used for monitoring and regulating project operations?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different methods used in visualizing progress. Explain in detail?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is project control? Explain the different types of control mechanism in details."
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Explain plan monitor control cycle used in the project in detail with example."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "How to select a right person for the job? Explain the recruitment process in detail."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Explain Different approaches of leadership."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Oldham-Hackman job characteristic model."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain five fundamental stages of development"
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 a",
+   "marks": 6,
+   "topic": "6.1",
+   "text": "What is visibility in Devops? What are the different ways to enable the visibility in Azure Devops?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.2",
+   "text": "Define Application Lifecycle Management (ALM) tools? What feature should be considered while choosing an ALM Tools? List some examples of ALM tools?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 c",
+   "marks": 5,
+   "topic": "6.4",
+   "text": "What is Azure Board? Explain with suitable example?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 a",
+   "marks": 6,
+   "topic": "6.3",
+   "text": "Explain application life cycle with its phases?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.5",
+   "text": "Explain any four metrics used for developer practices?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 c",
+   "marks": 5,
+   "topic": "6.6",
+   "text": "List any four examples of reports for metrics in agile projects?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "Explain various Project Scheduling Techniques. Explain the difference between CPM and PERT."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "What is Project Risk Management? What are the RM Processes?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.7",
+   "text": "Describe IT Project Risk Identification Framework. Explain the types of risk with examples."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "How do Network Diagrams help in Project Planning? Define Predecessor, Successor, and Parallel Activities. Give a real-world example of each."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Draw and explain the flowchart for change control function in SCM."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.3",
+   "text": "What is project control? Explain the different types of control mechanism in details."
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.10",
+   "text": "Write short notes on Team Structure and Virtual Team in a Software Project.",
+   "also": [
+    "5.6"
+   ]
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Describe the plan monitor control cycle used in the project."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Explain Different approaches of Leadership."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.6",
+   "text": "Explain briefly the FOUR (4) types of teams in an organization."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Oldham-Hackman job characteristic model."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.7",
+   "text": "What are the objectives of managing people and organizing teams?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 a",
+   "marks": 5,
+   "topic": "6.8",
+   "text": "Feature of Azure DevOps Project Management."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.7",
+   "text": "Explain the Agile Project Management in Azure DevOps and TFS."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 c",
+   "marks": 6,
+   "topic": "6.9",
+   "text": "Which methodologies are supported by Azure DevOps server to implement Agile project practices?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 a",
+   "marks": 5,
+   "topic": "6.1",
+   "text": "Discuss three primary ways of enabling visibility in Azure DevOps."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.3",
+   "text": "Describe in brief application lifecycle management."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 c",
+   "marks": 6,
+   "topic": "6.9",
+   "text": "Explain the Customizing the Process Template in Azure DevOps."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 a",
+   "marks": 8,
+   "topic": "3.2",
+   "text": "Explain the difference between the Critical Path Method (CPM) and the Program Evaluation and Review Technique (PERT) Formulate a network model for a simple project using either CPM or PERT, and calculate the early start, early finish, late start, and late finish dates for each activity.",
+   "also": [
+    "3.3",
+    "3.5"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 b",
+   "marks": 10,
+   "topic": "3.1",
+   "text": "Explain the objectives of activity planning and discuss the different types of project schedules. Describe the steps involved in sequencing and Scheduling activities.",
+   "also": [
+    "3.10"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 a",
+   "marks": 8,
+   "topic": "3.8",
+   "text": "Explain the different risk response strategies and how to evaluate the risk to the schedule.",
+   "also": [
+    "3.9"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 b",
+   "marks": 10,
+   "topic": "3.6",
+   "text": "Define risk management and explain the different stages of the risk management process. Discuss the different techniques for risk identification and prioritization.",
+   "also": [
+    "3.7"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 a",
+   "marks": 7,
+   "topic": "4.2",
+   "text": "Explain the data visualization tools: Kanban boards, project calendars, and earned value charts. What are the two main components of project tracking and control?",
+   "also": [
+    "4.7",
+    "4.8"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 b",
+   "marks": 10,
+   "topic": "4.5",
+   "text": "Discuss the different change request types and the change approval process."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 a",
+   "marks": 7,
+   "topic": "4.7",
+   "text": "What are common methods of collecting project data from stakeholder. Explain how to calculate earned value and use it to calculate Schedule Performance Index (SPI) and cost performance index (CPI)."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 b",
+   "marks": 10,
+   "topic": "4.6",
+   "text": "Explain the different SCM tools and how they are used to track and manage changes to software artifacts.",
+   "also": [
+    "4.5"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "How to select a right person for the job? Explain the recruitment process in detail"
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.8",
+   "text": "Discuss the different theories of organizational behaviour and their implications for software project management. Explain how the different factors that influence individual and team behaviour in software projects, such as motivation, personality, and group dynamics, can impact project performance.",
+   "also": [
+    "5.9"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Apply the Oldham-Hackman Job Characteristics Model to a software development role and discuss how the job design could be improved to increase job satisfaction and motivation.",
+   "also": [
+    "5.9"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "With relevant examples, differentiate between management and leadership"
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 a",
+   "marks": 7,
+   "topic": "6.7",
+   "text": "What is Agile Project Management? List two benefits of using Azure DevOps for Agile Project Management"
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 b",
+   "marks": 10,
+   "topic": "6.10",
+   "text": "Explain the concept of branching and merging in Azure DevOps and how it is used to support Agile Project Management."
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 a",
+   "marks": 7,
+   "topic": "6.3",
+   "text": "What are the different stages of the application lifecycle management (ALM) process? What are the key features of Azure DevOps that support ALM?",
+   "also": [
+    "6.8"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 b",
+   "marks": 10,
+   "topic": "6.11",
+   "text": "Explain how to use Azure Pipelines to implement continuous integration and continuous delivery (CI/CD) in an Agile project. Discuss the different ways to manage work items in Azure Boards.",
+   "also": [
+    "6.4"
+   ]
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.7",
+   "text": "Describe IT Project Risk Identification Framework. Explain the types of risk with examples."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "How do Network Diagrams help in Project Planning? Define Predecessor, Successor, and Parallel Activities. Give a real-world example of each."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain objectives of activity planning in detail with suitable example."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "List different project scheduling Techniques? Explain the Difference between CPM and PERT."
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What are the different tools and methods used for monitoring and regulating project operations?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different methods used in visualizing progress. Explain in detail"
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain version control and change control process in SCM with neat diagram."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Explain plan monitor control cycle used in the project in detail with example."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "How to select a right person for the job? Explain the recruitment process in detail."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Explain Different approaches of leadership."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Oldham-Hackman job characteristic model."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "With relevant examples, differentiate between management and leadership."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 a",
+   "marks": 6,
+   "topic": "6.5",
+   "text": "Explain any four metrics used for developer practices?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.2",
+   "text": "Define Application Lifecycle Management (ALM) tools? What feature should be considered while choosing an ALM Tools? List some examples of ALM tools?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 c",
+   "marks": 5,
+   "topic": "6.6",
+   "text": "List any four examples of reports for metrics in agile projects?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 a",
+   "marks": 6,
+   "topic": "6.3",
+   "text": "Explain application life cycle with its phases?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.1",
+   "text": "What is visibility in DevOps? What are the different ways to enable the visibility in Azure DevOps?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 c",
+   "marks": 5,
+   "topic": "6.4",
+   "text": "What is Azure Borad? Explain with suitable example?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "Write short note on Risk management."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "With the neat sketch explain formulating a network model."
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Difference between forward pass and backward pass."
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.9",
+   "text": "Describe with an example how the effect of risk on project schedule is evaluated using PERT."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.9",
+   "text": "Explain the different types of contracts? List the various typical terms of a contract?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.8",
+   "text": "Explain in detail about creating the framework for monitoring & control."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.2",
+   "text": "What are the techniques used in visualizing progress, explain in detail?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.6",
+   "text": "What is Software Configuration Management? Explain Tasks in SCM Process."
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Write a note on Leadership styles."
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Describe the Oldham-Hackman Job Characteristics Model."
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.10",
+   "text": "List the factors that are involved in making a team. Explain the characteristics."
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Write down the stages of team formation model. What are the methods used to improve motivation?",
+   "also": [
+    "5.9"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 a",
+   "marks": 6,
+   "topic": "6.13",
+   "text": "Explain best practices for Agile management.",
+   "also": [
+    "6.7"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.8",
+   "text": "Write short note on fundamental components of Azure DevOps."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 c",
+   "marks": 5,
+   "topic": "6.6",
+   "text": "Explain Metrics in Agile Practice and Metrics for Project Management.",
+   "also": [
+    "6.5"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 a",
+   "marks": 6,
+   "topic": "6.7",
+   "text": "Explain Agile Project Management in Azure DevOps and TFS."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.12",
+   "text": "Write a short note on: i) Traceability ii) Visibility iii) Collaboration",
+   "also": [
+    "6.1"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 c",
+   "marks": 5,
+   "topic": "6.3",
+   "text": "Explain application lifecycle management (ALM) process in detail."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain objectives of activity planning in detail with suitable example."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "List different project scheduling Techniques? Explain the Difference between CPM and PERT."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is network Model? Explain with neat sketch."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Explain with suitable example forward pass and backward pass."
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What are the different tools and methods used for monitoring and regulating project operations?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different methods used in visualizing progress. Explain in detail?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is project control? Explain the different types of control mechanism in details."
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Explain plan monitor control cycle used in the project in detail with example."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "How to select a right person for the job? Explain the recruitment process in detail."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Explain Different approaches of leadership."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Oldham-Hackman job characteristic model."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain five fundamental stages of development."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 a",
+   "marks": 6,
+   "topic": "6.1",
+   "text": "What is visibility in DevOps? What are the different ways to enable the visibility in Azure DevOps?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.2",
+   "text": "Define Application Lifecycle Management (ALM) tools? What feature should be considered while choosing an ALM Tools? List some examples of ALM tools?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 c",
+   "marks": 5,
+   "topic": "6.4",
+   "text": "What is Azure Borad? Explain with suitable example?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 a",
+   "marks": 6,
+   "topic": "6.3",
+   "text": "Explain application life cycle with its phases?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.5",
+   "text": "Explain any four metrics used for developer practices?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 c",
+   "marks": 5,
+   "topic": "6.6",
+   "text": "List any four examples of reports for metrics in agile projects?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Explain with suitable example Forward Pass and Backward Pass"
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain objectives of activity planning in detail with suitable example"
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "How do network diagrams help in project planning? Define predecessor, Successor and parallel activities. Give a real word example of each."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "List different project scheduling Techniques? Explain the Difference between CPM and PERT."
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What are the different tools and methods used for monitoring and regulating project operations?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different methods used in visualizing progress. Explain in detail?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain version control and change control process in SCM with neat diagram"
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Explain plan monitor control cycle used in the project in detail with example"
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "How to select a right person for the job? Explain the recruitment process in detail"
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "What is Leadership? Explain Different approaches of leadership"
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Oldham-Hackman job characteristic model"
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "With relevant examples, differentiate between management and leadership."
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 a",
+   "marks": 6,
+   "topic": "6.5",
+   "text": "Explain any four metrics used for developer practices?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 b",
+   "marks": 6,
+   "topic": "6.2",
+   "text": "Define Application Lifecycle Management (ALM) tools? What feature should be considered while choosing an ALM Tools? List some examples of ALM tools?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 c",
+   "marks": 5,
+   "topic": "6.6",
+   "text": "List any four examples of reports for metrics in agile projects?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 a",
+   "marks": 6,
+   "topic": "6.3",
+   "text": "Explain application life cycle with its phases?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 b",
+   "marks": 6,
+   "topic": "6.1",
+   "text": "What is visibility in DevOps? What are the different ways to enable the visibility in Azure DevOps?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 c",
+   "marks": 5,
+   "topic": "6.4",
+   "text": "What is Azure Borad? Explain with suitable example?"
+  }
+ ],
+ "needs_confirmation": [],
+ "notes": [
+  "Every paper has 8 questions with the printed 'Q1 or Q2, Q3 or Q4, Q5 or Q6, Q7 or Q8' choice pattern, so the Q-number mapping was applied without exceptions. Q7 and Q8 have three sub-parts (a, b, c) in every paper.",
+  "Printed typos kept exactly as in the papers: 'Azure Borad' (May/Jun 2024, May/Jun 2025, Nov/Dec 2025), 'real word example' (Nov/Dec 2025), 'Devops' (Nov/Dec 2022); 'Oldham-Hackman' is as printed (the model is usually spelled Hackman and Oldham).",
+  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided).",
+  "Several questions ask two topics together (for example Nov/Dec 2023 Q1 a: CPM vs PERT + network model + early/late dates). They are filed under the first topic asked and cross-listed with 'also'.",
+  "Confirmed by the user on 2026-10-28: May/Jun 2023 Q4 a (Team Structure and Virtual Team) stays in Unit 4 (Q-number rule) as topic 4.10 and is cross-listed with Unit 5 topic 5.6."
+ ]
+}

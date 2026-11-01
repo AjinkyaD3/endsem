@@ -1,0 +1,28 @@
+# Mobile Computing (414444): review
+
+Papers: 8 (Nov/Dec 2022 - May/Jun 2026), all present. 128 sub-questions; 32 per unit; all in the notes with correct marks. See `Review_Summary_All_Subjects.md` for the cross-subject summary.
+
+## What checks out
+- Coverage and marks: 128 of 128, 0 mismatches, none in two units.
+- Syllabus Units III-VI: every listed topic has a section. Terms with few hits were checked by hand: "goals/assumptions" of Mobile IP are covered as "requirements" (Topic 4.1); "file systems and consistency" is in supplement S5.1; ODMRP, AODV, MANET vs VANET security are in supplements.
+- Numericals: 46 of 46 checked by hand arithmetic; 44 correct, 1 wrong (5G path loss), 1 out of date (UPI fee).
+- Claims checked: AMPS channel numbers, CS-4 rate, LTE resource-block figures, Mathis TCP formula, Mobile IP advertisement sizes, GSM figures; GeeksforGeeks agrees on I-TCP / snooping TCP / M-TCP, Mobile IP registration and tunnelling, DSDV / DSR / AODV / ZRP.
+
+## Errors to fix (all fixed in the notes)
+| Where | Notes said | Correct | Type |
+|---|---|---|---|
+| Unit 3, 5G numerical (b) | Free-space loss at 100 m: 23.3 dB at 3.5 GHz, 41.4 dB at 28 GHz | **83.3 dB and 101.4 dB** (20 log10(4*pi*d/lambda)); the 18.1 dB difference was right | Factual error (exam risk if copied) |
+| Unit 6, mobile payment numerical | "UPI payments have had zero merchant fee at the time of writing" | Zero fee up to Rs 2,000 since 2020; a 0.4% fee on larger merchant payments is reported from 15 Oct 2026 (not confirmed that it started) | Out of date |
+| Unit 3, W-CDMA numerical | "G_p = 314.8 (spreading factor 256 ...) = 25.0 dB" | 25.0 dB belongs to 314.8; SF 256 would be 24.1 dB. Wording is confusing | Minor (not changed) |
+
+## Syllabus topics without a dedicated section
+None in Units III-VI. Supplements already exist for Unit IV (AODV, ODMRP, MANET vs VANET, IPv6), Unit V (mobile file systems, HTTP/HTML, mobile databases, WMLScript, WTA) and Unit VI (BlackBerry, Windows Phone). Unit III has no supplement because all its topics were asked.
+
+## Improvements
+- Model answers are outlines with mark splits, not text to copy; add written answers for the most repeated questions (Mobile IP 8x, TCP congestion control, GSM architecture, AODV/DSR).
+- No mnemonics; suggestions: Mobile IP steps "Discover, Register, Tunnel"; TCP loss reactions "Timeout = back to 1, 3 dup-ACKs = half".
+- Windows Phone and BlackBerry are labelled discontinued; add the dates (Windows 10 Mobile 10 Dec 2019, BlackBerry 10 4 Jan 2022).
+- Hand-drawn versions of the five largest diagrams (GSM architecture, Mobile IP, DSR, TCP cwnd, WAP stack).
+
+## Not verified
+Textbook wording (Yi-Bin Lin, Schiller); the UPI roll-out after 15 Oct 2026; 5G/6G figures beyond overview level.

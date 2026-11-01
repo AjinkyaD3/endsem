@@ -1,0 +1,47 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Syllabus supplement: topics not yet asked in past papers</h2>
+<div class="supp-intro">The topic below is listed in the SPPU 2019 syllabus for Unit III (Visualization in Information Systems: starting points, query specification, <b>document context</b>, user relevance judgment, interface support) but <b>document context</b> and the <b>starting points</b> techniques did not appear in the past papers. They can still come in the exam.</div>
+
+<h3 class="supp">S3.1 Starting points and document context in information visualization <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>In visual search interfaces, <b>starting points</b> help the user <b>begin a search</b> (overviews of the collection, lists of sources, category hierarchies, cluster maps) and <b>document context</b> helps the user <b>judge a retrieved document</b> by showing <b>where and how the query terms occur inside it</b>, how it relates to other documents, and what it is about, without reading it fully.</p></div>
+<h3>Starting points</h3>
+<table>
+<colgroup><col style="width:25%"><col style="width:45%"><col style="width:30%"></colgroup>
+<tr><th>Technique</th><th>How it helps</th><th>Example</th></tr>
+<tr><td><b>Lists of collections / sources</b></td><td>Names and descriptions of databases or sites; user picks a source first</td><td>Library catalogue source list</td></tr>
+<tr><td><b>Category hierarchies and directories</b></td><td>Browse a topic tree, then search inside a category</td><td>Web directory, Cat-a-Cone</td></tr>
+<tr><td><b>Collection overviews by clustering</b></td><td>Documents are clustered and shown as labelled groups or a map</td><td>Scatter / Gather, cluster maps</td></tr>
+<tr><td><b>Self-organising / term maps</b></td><td>2-D map where similar documents are near each other; landscape of topics</td><td>Kohonen maps, ThemeScape</td></tr>
+<tr><td><b>Dynamic queries and filters</b></td><td>Sliders and facets show the whole collection and shrink it as limits are set</td><td>Faceted browsing</td></tr>
+</table>
+<h3>Document context</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <text x="10" y="18" font-size="11" font-weight="700" fill="#334155">TileBars: where each query term occurs in one document (8 segments of 100 words)</text>
+  <g font-size="10.5"><text x="10" y="55">mobile</text><text x="10" y="85">agent</text><text x="10" y="115">security</text></g>
+  <g stroke="#475569" stroke-width="1"><rect x="90" y="40" width="400" height="22" fill="#fff"/><rect x="90" y="70" width="400" height="22" fill="#fff"/><rect x="90" y="100" width="400" height="22" fill="#fff"/></g>
+  <g fill="#1d4ed8">
+    <rect x="140" y="40" width="50" height="22" fill-opacity="0.6"/><rect x="190" y="40" width="50" height="22" fill-opacity="1"/><rect x="240" y="40" width="50" height="22" fill-opacity="0.4"/><rect x="390" y="40" width="50" height="22" fill-opacity="0.2"/>
+    <rect x="190" y="70" width="50" height="22" fill-opacity="0.8"/><rect x="240" y="70" width="50" height="22" fill-opacity="0.6"/><rect x="290" y="70" width="50" height="22" fill-opacity="0.2"/>
+    <rect x="240" y="100" width="50" height="22" fill-opacity="0.4"/><rect x="290" y="100" width="50" height="22" fill-opacity="1"/><rect x="340" y="100" width="50" height="22" fill-opacity="0.6"/>
+  </g>
+  <g stroke="#cbd5e1"><line x1="140" y1="40" x2="140" y2="122"/><line x1="190" y1="40" x2="190" y2="122"/><line x1="240" y1="40" x2="240" y2="122"/><line x1="290" y1="40" x2="290" y2="122"/><line x1="340" y1="40" x2="340" y2="122"/><line x1="390" y1="40" x2="390" y2="122"/><line x1="440" y1="40" x2="440" y2="122"/></g>
+  <g font-size="9" fill="#475569" text-anchor="middle"><text x="115" y="135">1</text><text x="165" y="135">2</text><text x="215" y="135">3</text><text x="265" y="135">4</text><text x="315" y="135">5</text><text x="365" y="135">6</text><text x="415" y="135">7</text><text x="465" y="135">8</text></g>
+  <rect x="240" y="38" width="50" height="86" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <g font-size="10" fill="#334155"><text x="510" y="52" font-weight="700">Reading the bar</text><text x="510" y="68">darker = more occurrences</text><text x="510" y="84">red box: segment 4 has all three</text><text x="510" y="100">terms, so it is the best passage</text><text x="510" y="116">to read first</text></g>
+  <text x="10" y="165" font-size="10" fill="#475569">Other document-context aids: KWIC lines (keyword in context), highlighted terms and snippets, SuperBook (table of contents + fisheye view),</text>
+  <text x="10" y="180" font-size="10" fill="#475569">thumbnails, cluster or similarity maps showing neighbouring documents.</text>
+</svg>
+<figcaption><b>Fig 3.10</b> TileBars: a document-context display showing the term distribution inside a document.</figcaption></figure>
+<ul>
+<li><b>KWIC (Key Word In Context)</b>: lines with the query term in the centre and some words on each side.</li>
+<li><b>Highlighting and snippets</b>: query words shown in colour inside the result summary.</li>
+<li><b>TileBars</b> (Hearst): rectangle per query term divided into text segments (TextTiling); darkness = term frequency, so overlap of terms is visible.</li>
+<li><b>Document in its collection</b>: cluster maps, citation / link graphs and similarity maps show a document next to related documents.</li>
+<li><b>SuperBook</b>: table of contents of a long document with counts of hits per section.</li>
+</ul>
+<div class="box formula"><div class="bh">Shade of a tile</div><div class="eq">shade (%) = tf in segment / maximum tf in the document &times; 100</div></div>
+<div class="box numerical"><div class="bh">Solved numerical: TileBar shades</div>
+<p>Term "mobile" has counts per segment [0, 3, 5, 2, 0, 0, 1, 0]; maximum = 5, so the shades are 0, <b>60%</b>, <b>100%</b>, <b>40%</b>, 0, 0, <b>20%</b>, 0 (segment 1 to 8). The term "agent" has [0, 0, 4, 3, 1, 0, 0, 0] and "security" has [0, 0, 0, 2, 5, 3, 0, 0]. Only <b>segment 4</b> contains all three terms (2, 3, 2 hits), so a reader opens that passage first, instead of reading all 800 words: <b>1 of 8 segments</b> (12.5% of the text).</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + starting-points table (2) + document-context techniques with Fig 3.10 (3) + role in relevance judgment and interface support (1) + numerical (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">starting points</span><span class="chip">document context</span><span class="chip">TileBars</span><span class="chip">KWIC</span><span class="chip">Scatter / Gather</span><span class="chip">cluster map</span><span class="chip">SuperBook</span><span class="chip">faceted browsing</span></div>

@@ -1,0 +1,1046 @@
+{
+ "subject": "Mobile Computing",
+ "file_prefix": "Mobile_Computing",
+ "course": "B.E. (Information Technology) - 2019 Pattern - Semester VII - Elective III - (414444 A)",
+ "papers": {
+  "N22": "Nov/Dec 2022",
+  "M23": "May/Jun 2023",
+  "N23": "Nov/Dec 2023",
+  "M24": "May/Jun 2024",
+  "N24": "Nov/Dec 2024",
+  "M25": "May/Jun 2025",
+  "N25": "Nov/Dec 2025",
+  "M26": "May/Jun 2026"
+ },
+ "units": {
+  "3": {
+   "title": "Evolution of Mobile Communication: 1G to 5G, LTE and MIMO",
+   "topics": {
+    "3.1": "Evolution and Comparison of Mobile Generations (1G to 5G)",
+    "3.2": "Second Generation (2G / 2.5G) and its Standards",
+    "3.3": "Third Generation (3G) Wireless Networks",
+    "3.4": "4G: Working, Specifications and Advantages",
+    "3.5": "5G: Technologies, Advances, Advantages and Disadvantages",
+    "3.6": "LTE Network Architecture",
+    "3.7": "First Generation (1G) and its Standards",
+    "3.8": "MIMO and Massive MIMO"
+   }
+  },
+  "4": {
+   "title": "Mobile IP and Mobile Ad Hoc Networks",
+   "topics": {
+    "4.1": "Mobile IP: Need, Entities, Terminology and Data Transfer",
+    "4.2": "Tunnelling, Encapsulation and Reverse Tunnelling",
+    "4.3": "Agent Advertisement and Discovery",
+    "4.4": "DSDV and DSR Routing for Ad Hoc Networks",
+    "4.5": "DHCP Protocol Mechanism",
+    "4.6": "Triangular Routing Problem and its Solution",
+    "4.7": "VANET Architecture",
+    "4.8": "Hybrid Routing: ZRP Protocol",
+    "4.9": "Ad Hoc Issues: Hidden/Exposed Terminal, Node Mobility, Resource Constraints"
+   }
+  },
+  "5": {
+   "title": "Mobile Transport Layer (TCP) and WAP",
+   "topics": {
+    "5.1": "Slow Start, Fast Retransmit and Fast Recovery",
+    "5.2": "WAP Model and Architecture",
+    "5.3": "WAP Protocol Stack (including WTP)",
+    "5.4": "WML and its Features",
+    "5.5": "Indirect TCP and Snooping TCP",
+    "5.6": "Mobile TCP (M-TCP): Working, Advantages and Disadvantages",
+    "5.7": "Comparison of I-TCP, Snooping TCP and M-TCP",
+    "5.8": "Traditional TCP: Mechanisms, Advantages and Disadvantages",
+    "5.9": "Fast Retransmit and Timeout Freezing Problems in Mobile TCP",
+    "5.10": "WAP-based Web Access vs Traditional Web Access; Mobile WWW Architecture",
+    "5.11": "Mobile Agent and its Features",
+    "5.12": "Requirements for Evolution of a New Mobile Protocol"
+   }
+  },
+  "6": {
+   "title": "Mobile Operating Systems, SDKs and Mobile Payment / M-Commerce",
+   "topics": {
+    "6.1": "Mobile Operating Systems: Components, Constraints and Special Requirements",
+    "6.2": "iOS SDK and Android SDK",
+    "6.3": "Palm OS, Symbian OS, iOS and Android (Short Notes)",
+    "6.4": "Android Application Framework",
+    "6.5": "Comparison of Widely Used Mobile Operating Systems",
+    "6.6": "Mobile Payment System: Types and Security Issues",
+    "6.7": "M-Commerce: Framework, Advantages, Disadvantages and Security",
+    "6.8": "Monolithic vs Microkernel OS Design"
+   }
+  }
+ },
+ "questions": [
+  {
+   "paper": "N22",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "Explain the LTE network architecture."
+  },
+  {
+   "paper": "N22",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "Explain the Second Generation of wireless communication with its standards."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Write short note on: Fifth generation telecommunication standard or 5G."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "Write a note on Third Generation Wireless Networks (3G)."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "i) Diagram. ii) Explanation.",
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "i) Explanation. ii) 2G Standards.",
+   "note": "Sub-marks: [1] + [8]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "i) Diagram. ii) Explanation.",
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "i) Explanation ii) Features. iii) Services provided by 3G.",
+   "note": "Sub-marks: [3] + [3] + [3]."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "Explain the LTE network architecture."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "Explain the Second Generation of wireless communication with its standards."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "Explain in detail the Third Generation Wireless Networks (3G)."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Explain the 5G technology with advantage and disadvantages."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 a",
+   "marks": 8,
+   "topic": "3.4",
+   "text": "What is 4G and how it works? List down specification of 4G."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Discuss the evolutions of Mobile Communication Technologies in detail."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 a",
+   "marks": 8,
+   "topic": "3.5",
+   "text": "Write short note on : Fifth generation telecommunication standard or 5G."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.8",
+   "text": "Explain Massive MIMO technology in details."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 a",
+   "marks": 10,
+   "topic": "3.1",
+   "text": "Discuss the evolution of Wireless networks from 1 G to 3G , List out the advances in 2G, 2.5 G and 3 G Networks.",
+   "also": [
+    "3.2",
+    "3.3"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 b",
+   "marks": 7,
+   "topic": "3.4",
+   "text": "Discuss in detail the advancements in 4G and 5G networks.",
+   "also": [
+    "3.5"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 a",
+   "marks": 10,
+   "topic": "3.1",
+   "text": "Discuss the evolutions of Mobile Communication Technologies in detail"
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 b",
+   "marks": 7,
+   "topic": "3.4",
+   "text": "Outline the advantages of advancements in 4G networks over earlier generations."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain difference between 2G, 3G, 4G.",
+   "also": [
+    "3.2",
+    "3.3",
+    "3.4"
+   ]
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.7",
+   "text": "Explain the First Generation of wireless communication with its standards."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "Write a note on Third Generation Wireless Networks (3G)."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Explain the different technologies under 5G."
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 a",
+   "marks": 8,
+   "topic": "3.5",
+   "text": "Explain the advances in Fifth generation telecommunication standard in detail."
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Compare all Mobile generations."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 a",
+   "marks": 8,
+   "topic": "3.8",
+   "text": "Explain MIMO technology in details."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is 4G and how it works? List down specification of 4G."
+  },
+  {
+   "paper": "M26",
+   "q": "Q1 a",
+   "marks": 10,
+   "topic": "3.1",
+   "text": "Discuss the evolution of Wireless networks from 1 G to 3G, List out the challenges and the advances in 2G, 2.5 G and 3 G Networks.",
+   "also": [
+    "3.2",
+    "3.3"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q1 b",
+   "marks": 7,
+   "topic": "3.4",
+   "text": "Summarize the advancements in 4G and 5G networks.",
+   "also": [
+    "3.5"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q2 a",
+   "marks": 10,
+   "topic": "3.1",
+   "text": "Discuss the evolutions of Mobile Communication Technologies in detail."
+  },
+  {
+   "paper": "M26",
+   "q": "Q2 b",
+   "marks": 7,
+   "topic": "3.4",
+   "text": "Outline the advantages of advancements in 4G networks over earlier generations."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.4",
+   "text": "Describe DSDV and DSR routing algorithms for adhoc networks."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.3",
+   "text": "How the agent can be discovered using Mobile IP? Give the overlay of agent advertisement packet which includes mobility extension."
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.9",
+   "text": "Write a short note on i) Hidden and exposed terminal problem ii) Mobility of nodes iii) Resource Constraint"
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.2",
+   "text": "What is Tunnelling and Encapsulation and Reverse Tunnelling in Mobile IP?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.4",
+   "text": "i) DSDV. ii) DSR routing algorithms for ad hoc networks.",
+   "note": "Sub-marks: [4] + [4]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.3",
+   "text": "i) Diagram ii) Explanation",
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Likely agent discovery (the 9M, diagram-based slot in Nov/Dec 2022); the DHCP question is the other candidate. Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.9",
+   "text": "i) Hidden and exposed terminal problem. ii) Mobility of nodes. iii) Resource Constraint.",
+   "note": "Sub-marks: [3] + [3] + [3]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.2",
+   "text": "i) Tunnelling. ii) Encapsulation. iii) Reverse Tunnelling.",
+   "note": "Sub-marks: [3] + [3] + [2]."
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.2",
+   "text": "What is Tunneling and Encapsulation in Mobile IP."
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.5",
+   "text": "Explain in detail the DHCP protocol mechanism."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "How the agent can be discovered using Mobile IP? Give the overlay of agent advertisement packet which includes mobility extension."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Describe DSDV and DSR routing algorithms for adhoc networks?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "Illustrate the need of Mobile IP and its working with a diagram?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.7",
+   "text": "Explain VANET Architecture in details."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.8",
+   "text": "Write a short note on Hybrid Routing ZRP Protocol, Explain with architecture."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "Why is Mobile IP packet required to be forwarded through a tunnel? Explain minimal techniques of encapsulation of Mobile packet."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 a",
+   "marks": 10,
+   "topic": "4.2",
+   "text": "Illustrate the process of IP packet delivery with Encapsulation and tunnelling.",
+   "also": [
+    "4.1"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 b",
+   "marks": 7,
+   "topic": "4.3",
+   "text": "Discuss the process of agent advertisement and discovery."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 a",
+   "marks": 10,
+   "topic": "4.1",
+   "text": "Illustrate with the diagram the process of data transfer to the mobile system using IPV4."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 b",
+   "marks": 7,
+   "topic": "4.6",
+   "text": "Discuss in detail the problem of Triangular Routing and propose the solution for the same."
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What is Mobile IP and Explain its entities and terminology."
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.5",
+   "text": "Write a short note on: DHCP protocol mechanism."
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.2",
+   "text": "Explain Encapsulation Process and its types protocol are specified for Mobile IP."
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Describe DSDV and DSR routing algorithms for adhoc networks?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.7",
+   "text": "Explain VANET Architecture in details."
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "What is Mobile IP and need of Mobile IP?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "Why is Mobile IP packet required to be forwarded through a tunnel? Explain minimal techniques of encapsulation of Mobile packet."
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.8",
+   "text": "Write a short note on Hybrid Routing ZRP Protocol, Explain with architecture."
+  },
+  {
+   "paper": "M26",
+   "q": "Q3 a",
+   "marks": 10,
+   "topic": "4.2",
+   "text": "Illustrate the process of IP packet delivery with Encapsulation and tunnelling.",
+   "also": [
+    "4.1"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q3 b",
+   "marks": 7,
+   "topic": "4.3",
+   "text": "Show and illustrate the process of agent advertisement and discovery."
+  },
+  {
+   "paper": "M26",
+   "q": "Q4 a",
+   "marks": 10,
+   "topic": "4.1",
+   "text": "Illustrate with the diagram the process of data transfer to the mobile system using IPv4."
+  },
+  {
+   "paper": "M26",
+   "q": "Q4 b",
+   "marks": 7,
+   "topic": "4.6",
+   "text": "Summarise the problem of Triangular Routing and propose the solution for the same."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "Explain in detail WML and explain its features."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain Indirect-TCP and Snooping TCP with diagram."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain briefly WAP model architecture."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Slow start, Fast retransmit/fast recovery in regard with TCP."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "i) Explaination. ii) Features.",
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "i) Indirect-TCP (Diagram -02/ Explaination-03) ii) Snooping TCP with diagram. (Diagram -02/ Explaination-02)",
+   "note": "Sub-marks: [5] + [4]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "i) Architecture Diagram. ii) Explanation.",
+   "note": "Printed without a topic name; topic inferred from the same question slot and marks in the other years. Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "i) Slow start. ii) Fast retransmit. iii) Fast recovery.",
+   "note": "Sub-marks: [3] + [3] + [3]."
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Explain WTP Protocol. Can we use Snooping TCP as a transparent TCP?",
+   "also": [
+    "5.5"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.12",
+   "text": "Explain the requirements for the evolution of new mobile IP protocol.",
+   "also": [
+    "4.1"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain in detail the WAP model architecture."
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Slow start, Fast retransmit/fast recovery in regard with TCP."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 a",
+   "marks": 8,
+   "topic": "5.6",
+   "text": "Explain the working of Mobile TCP and its advantages and disadvantages."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Describe briefly WAP protocol stack in details."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 a",
+   "marks": 8,
+   "topic": "5.11",
+   "text": "What is Mobile Agent? Describe different features of Mobile Agent."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.7",
+   "text": "Compare I-TCP, Snooping TCP and Mobile TCP.",
+   "also": [
+    "5.5",
+    "5.6"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 a",
+   "marks": 10,
+   "topic": "5.8",
+   "text": "Explain TCP mechanisms with its operations, advantages and disadvantages."
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 b",
+   "marks": 8,
+   "topic": "5.7",
+   "text": "Compare I-TCP, Snooping TCP and M-TCP.",
+   "also": [
+    "5.5",
+    "5.6"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 a",
+   "marks": 10,
+   "topic": "5.9",
+   "text": "Discuss the problem of fast retransmit and timeout freezing in mobile transport layer and determine the proposed solution for the same."
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 b",
+   "marks": 8,
+   "topic": "5.10",
+   "text": "Illustrate how is WAP based web access is different from Traditional Web access."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.8",
+   "text": "Explain Traditional TCP in detail?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.10",
+   "text": "Explain the Mobile WWW System Architecture in brief."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Slow start, Fast retransmit/fast recovery in regard with TCP."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain briefly WAP model architecture."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 a",
+   "marks": 8,
+   "topic": "5.6",
+   "text": "Explain the working of Mobile TCP and its advantages and disadvantages."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Describe briefly WAP protocol stack in details."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 a",
+   "marks": 8,
+   "topic": "5.11",
+   "text": "What is Mobile Agent? Describe different features of Mobile Agent."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.7",
+   "text": "Compare I-TCP, Snooping TCP and Mobile TCP.",
+   "also": [
+    "5.5",
+    "5.6"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q5 a",
+   "marks": 10,
+   "topic": "5.8",
+   "text": "Discuss TCP mechanisms with its operations, advantages and disadvantages."
+  },
+  {
+   "paper": "M26",
+   "q": "Q5 b",
+   "marks": 8,
+   "topic": "5.7",
+   "text": "Compare I-TCP, Snooping TCP and M-TCP.",
+   "also": [
+    "5.5",
+    "5.6"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q6 a",
+   "marks": 10,
+   "topic": "5.9",
+   "text": "Discuss the problem of fast retransmit and timeout freezing in mobile transport layer and determine the proposed solution for the same."
+  },
+  {
+   "paper": "M26",
+   "q": "Q6 b",
+   "marks": 8,
+   "topic": "5.10",
+   "text": "Illustrate how is WAP based web access is different from Traditional Web access."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain Mobile Device Operating Systems with Special Constraints & Requirements."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.2",
+   "text": "Write a note on Software Development Kit-iOS SDK and Android SDK."
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.6",
+   "text": "Explain Mobile Payment System with security issues involved in it."
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Write a short note on : i) Palm OS ii) Symbian OS iii) iOS iv) Android."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "i) Explanation of Mobile Device Operating Systems ii) Special Constrains & Requirements.",
+   "note": "Sub-marks: [3] + [6]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.2",
+   "text": "i) iOS SDK. ii) Android SDK.",
+   "note": "Sub-marks: [4] + [4]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.6",
+   "text": "i) Explanation of Mobile Payment System. ii) Security issues.",
+   "note": "Sub-marks: [4] + [5]."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "i) Palm OS. ii) Symbian OS. iii) iOS. iv) Android.",
+   "note": "Sub-marks: [2] + [2] + [2] + [2]."
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.3",
+   "text": "Write short notes on: i) Symbian OS ii) Android."
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.7",
+   "text": "Discuss the security issues in M Commerce.",
+   "also": [
+    "6.6"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain the components of Mobile Operating System."
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.2",
+   "text": "Write a note on Software Development Kit-iOS SDK and Android SDK?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "Describe Application Framework of Android Operating system."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 b",
+   "marks": 9,
+   "topic": "6.5",
+   "text": "Discuss any three Mobile Operating systems that are widely used in mobile phones."
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "Describe iOS Software Development Kit (SDK) in details."
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.6",
+   "text": "What is Mobile Payment? Explain types of Mobile payment in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 a",
+   "marks": 10,
+   "topic": "6.1",
+   "text": "Justify the constraints under which the operating system of a mobile device needs to operate. Conclude the special features that are required to be supported by a mobile OS, but are not present in traditional operating systems."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.8",
+   "text": "Show with the diagram and explain Monolithic design versus microkernel design of an operating system."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 a",
+   "marks": 10,
+   "topic": "6.5",
+   "text": "Summarise the comparison of any three mobile operating systems that are widely used in mobile phones."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.7",
+   "text": "Explain the architecture of mobile commerce framework and discuss advantages and disadvantages of mobile commerce."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.3",
+   "text": "Write short notes on: i) Symbian OS ii) Android"
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.6",
+   "text": "Discuss the Mobile Payment System."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Give the list of Mobile Operating System and Explain its components."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.2",
+   "text": "Write a note on Software Development Kit-iOS SDK and Android SDK?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "Describe Application Framework of Android Operating System."
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 b",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Write a short note on Mobile Operating System."
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.6",
+   "text": "What is Mobile Payment? Explain types of Mobile Payment in detail"
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "Describe iOS Software Development Kit (SDK) in details."
+  },
+  {
+   "paper": "M26",
+   "q": "Q7 a",
+   "marks": 10,
+   "topic": "6.1",
+   "text": "Justify the constraints under which the operating system of a mobile device needs to operate. Conclude the special features that are required to be supported by a mobile OS, but are not present in traditional operating systems."
+  },
+  {
+   "paper": "M26",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.8",
+   "text": "Show with the diagram and explain Monolithic design versus microkernel design of an operating system."
+  },
+  {
+   "paper": "M26",
+   "q": "Q8 a",
+   "marks": 10,
+   "topic": "6.5",
+   "text": "Compare any three mobile operating systems that are widely used in mobile phones."
+  },
+  {
+   "paper": "M26",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.7",
+   "text": "Show the architecture of mobile commerce framework and discuss advantages and disadvantages of mobile commerce."
+  }
+ ],
+ "needs_confirmation": [],
+ "notes": [
+  "Every paper has 8 questions with the printed 'Q1 or Q2, Q3 or Q4, Q5 or Q6, Q7 or Q8' choice pattern with two sub-parts (a, b) each, so the Q-number mapping was applied. 8 papers (not 7) were supplied: May/Jun 2026 (M26) is included.",
+  "May/Jun 2023 is printed as a marking-breakdown paper (sub-parts like 'i) Diagram. ii) Explanation.' with marks beside each). Text is copied as printed; the sub-marks are recorded in each question's note.",
+  "Printed typos kept exactly as in the papers: 'Explaination', 'Constrains', 'adhoc', 'IPV4', 'Tunneling' vs 'Tunnelling', 'Resource Constraint', 'evolutions' etc.",
+  "Confirmed by the user: Nov/Dec 2023 Q5 b (new mobile IP protocol requirements) stays in Unit 5 (topic 5.12) and is cross-listed to Unit 4 (4.1). May/Jun 2023 Q3 b (Diagram/Explanation, 9M) stays under Agent Advertisement and Discovery (4.3).",
+  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided)."
+ ]
+}

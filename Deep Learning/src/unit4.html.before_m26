@@ -1,0 +1,1234 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+
+<!-- ===================================================== 4.1 -->
+<!--TOPIC 4.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>An <b>autoencoder (AE)</b> is a <b>feed-forward neural network</b> trained, <b>without labels</b>, to <b>reproduce its input at its output</b>. It has two parts:</p>
+<ul>
+<li>The <b>encoder</b> h = f(x) compresses the input into a compact <b>latent code</b> at the <b>bottleneck</b>.</li>
+<li>The <b>decoder</b> x̂ = g(h) <b>reconstructs</b> the input from that code.</li>
+</ul>
+<p>It is trained to minimise the <b>reconstruction error</b> L(x, g(f(x))), so the code is forced to keep the <b>most important features</b> of the data.</p>
+</div>
+
+<h3>Explanation</h3>
+<p><b>1. The idea.</b> If a network must squeeze a 784-pixel image through a layer of only 32 neurons and still rebuild the image, those 32 numbers must capture what really matters (shapes, strokes) and ignore noise. The useful product is usually the <b>code h</b>, not the output.</p>
+<p><b>2. Encoder.</b> One or more layers that map the input x ∈ R<sup>n</sup> to the code h ∈ R<sup>k</sup>: h = σ(W<sub>e</sub>x + b<sub>e</sub>). In a CNN autoencoder the encoder uses convolution + pooling.</p>
+<p><b>3. Bottleneck (code / latent layer).</b> The narrowest layer between encoder and decoder. <b>Why it is used:</b></p>
+<ol>
+<li>It forces <b>compression</b>, so the network cannot simply copy the input (identity mapping).</li>
+<li>It makes the network learn the <b>most salient features</b> and the underlying structure (manifold) of the data.</li>
+<li>It gives a low-dimensional <b>representation</b> for dimensionality reduction, visualisation, search and clustering.</li>
+<li>It acts as a <b>regulariser</b> that removes noise and redundancy.</li>
+</ol>
+<p>The code size is a key hyperparameter: <b>too large</b> → the AE may learn to copy without learning anything useful; <b>too small</b> → it cannot reconstruct well (information loss).</p>
+<p><b>4. Decoder.</b> Mirrors the encoder and maps h back to the input space: x̂ = σ′(W<sub>d</sub>h + b<sub>d</sub>). With <b>tied weights</b>, W<sub>d</sub> = W<sub>e</sub><sup>T</sup> (half the parameters).</p>
+<p><b>5. Training.</b> The target is the input itself, so no labels are needed (self-supervised). The reconstruction loss is minimised with back-propagation and gradient descent.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="640">
+  <rect x="40" y="18" width="250" height="196" rx="10" fill="#eef4ff" stroke="#bcd0f5"/>
+  <rect x="390" y="18" width="250" height="196" rx="10" fill="#effbf3" stroke="#b6e3c5"/>
+  <text x="165" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">ENCODER h = f(x)</text>
+  <text x="515" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">DECODER x̂ = g(h)</text>
+  <g stroke="#cbd5e1" stroke-width="0.9">
+    <!-- input(6) -> hidden(4) -->
+    <line x1="70" y1="55" x2="170" y2="80"/><line x1="70" y1="55" x2="170" y2="115"/><line x1="70" y1="55" x2="170" y2="150"/><line x1="70" y1="55" x2="170" y2="185"/>
+    <line x1="70" y1="85" x2="170" y2="80"/><line x1="70" y1="85" x2="170" y2="115"/><line x1="70" y1="85" x2="170" y2="150"/><line x1="70" y1="85" x2="170" y2="185"/>
+    <line x1="70" y1="115" x2="170" y2="80"/><line x1="70" y1="115" x2="170" y2="115"/><line x1="70" y1="115" x2="170" y2="150"/><line x1="70" y1="115" x2="170" y2="185"/>
+    <line x1="70" y1="145" x2="170" y2="80"/><line x1="70" y1="145" x2="170" y2="115"/><line x1="70" y1="145" x2="170" y2="150"/><line x1="70" y1="145" x2="170" y2="185"/>
+    <line x1="70" y1="175" x2="170" y2="80"/><line x1="70" y1="175" x2="170" y2="115"/><line x1="70" y1="175" x2="170" y2="150"/><line x1="70" y1="175" x2="170" y2="185"/>
+    <line x1="70" y1="205" x2="170" y2="80"/><line x1="70" y1="205" x2="170" y2="115"/><line x1="70" y1="205" x2="170" y2="150"/><line x1="70" y1="205" x2="170" y2="185"/>
+    <!-- hidden(4) -> code(2) -->
+    <line x1="170" y1="80" x2="340" y2="110"/><line x1="170" y1="80" x2="340" y2="155"/>
+    <line x1="170" y1="115" x2="340" y2="110"/><line x1="170" y1="115" x2="340" y2="155"/>
+    <line x1="170" y1="150" x2="340" y2="110"/><line x1="170" y1="150" x2="340" y2="155"/>
+    <line x1="170" y1="185" x2="340" y2="110"/><line x1="170" y1="185" x2="340" y2="155"/>
+    <!-- code(2) -> hidden(4) -->
+    <line x1="340" y1="110" x2="510" y2="80"/><line x1="340" y1="110" x2="510" y2="115"/><line x1="340" y1="110" x2="510" y2="150"/><line x1="340" y1="110" x2="510" y2="185"/>
+    <line x1="340" y1="155" x2="510" y2="80"/><line x1="340" y1="155" x2="510" y2="115"/><line x1="340" y1="155" x2="510" y2="150"/><line x1="340" y1="155" x2="510" y2="185"/>
+    <!-- hidden(4) -> output(6) -->
+    <line x1="510" y1="80" x2="610" y2="55"/><line x1="510" y1="80" x2="610" y2="85"/><line x1="510" y1="80" x2="610" y2="115"/><line x1="510" y1="80" x2="610" y2="145"/><line x1="510" y1="80" x2="610" y2="175"/><line x1="510" y1="80" x2="610" y2="205"/>
+    <line x1="510" y1="115" x2="610" y2="55"/><line x1="510" y1="115" x2="610" y2="85"/><line x1="510" y1="115" x2="610" y2="115"/><line x1="510" y1="115" x2="610" y2="145"/><line x1="510" y1="115" x2="610" y2="175"/><line x1="510" y1="115" x2="610" y2="205"/>
+    <line x1="510" y1="150" x2="610" y2="55"/><line x1="510" y1="150" x2="610" y2="85"/><line x1="510" y1="150" x2="610" y2="115"/><line x1="510" y1="150" x2="610" y2="145"/><line x1="510" y1="150" x2="610" y2="175"/><line x1="510" y1="150" x2="610" y2="205"/>
+    <line x1="510" y1="185" x2="610" y2="55"/><line x1="510" y1="185" x2="610" y2="85"/><line x1="510" y1="185" x2="610" y2="115"/><line x1="510" y1="185" x2="610" y2="145"/><line x1="510" y1="185" x2="610" y2="175"/><line x1="510" y1="185" x2="610" y2="205"/>
+  </g>
+  <g>
+    <circle cx="70" cy="55" r="11" fill="#dcfce7" stroke="#16a34a"/><circle cx="70" cy="85" r="11" fill="#dcfce7" stroke="#16a34a"/><circle cx="70" cy="115" r="11" fill="#dcfce7" stroke="#16a34a"/>
+    <circle cx="70" cy="145" r="11" fill="#dcfce7" stroke="#16a34a"/><circle cx="70" cy="175" r="11" fill="#dcfce7" stroke="#16a34a"/><circle cx="70" cy="205" r="11" fill="#dcfce7" stroke="#16a34a"/>
+    <circle cx="170" cy="80" r="11" fill="#dbeafe" stroke="#2563eb"/><circle cx="170" cy="115" r="11" fill="#dbeafe" stroke="#2563eb"/><circle cx="170" cy="150" r="11" fill="#dbeafe" stroke="#2563eb"/><circle cx="170" cy="185" r="11" fill="#dbeafe" stroke="#2563eb"/>
+    <circle cx="340" cy="110" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/><circle cx="340" cy="155" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <circle cx="510" cy="80" r="11" fill="#d1fae5" stroke="#059669"/><circle cx="510" cy="115" r="11" fill="#d1fae5" stroke="#059669"/><circle cx="510" cy="150" r="11" fill="#d1fae5" stroke="#059669"/><circle cx="510" cy="185" r="11" fill="#d1fae5" stroke="#059669"/>
+    <circle cx="610" cy="55" r="11" fill="#fef3c7" stroke="#d97706"/><circle cx="610" cy="85" r="11" fill="#fef3c7" stroke="#d97706"/><circle cx="610" cy="115" r="11" fill="#fef3c7" stroke="#d97706"/>
+    <circle cx="610" cy="145" r="11" fill="#fef3c7" stroke="#d97706"/><circle cx="610" cy="175" r="11" fill="#fef3c7" stroke="#d97706"/><circle cx="610" cy="205" r="11" fill="#fef3c7" stroke="#d97706"/>
+  </g>
+  <rect x="318" y="84" width="44" height="98" rx="8" fill="none" stroke="#7c3aed" stroke-dasharray="4 3"/>
+  <g font-size="11" text-anchor="middle">
+    <text x="70" y="236">input x</text><text x="170" y="236">hidden</text><text x="340" y="200" fill="#6d28d9" font-weight="600">code h</text>
+    <text x="340" y="214" fill="#6d28d9">(bottleneck)</text><text x="510" y="236">hidden</text><text x="610" y="236">output x̂ ≈ x</text>
+  </g>
+  <text x="340" y="246" text-anchor="middle" font-size="10.5" fill="#b91c1c">loss L(x, x̂) = ‖x − x̂‖<tspan dy="-5" font-size="8">2</tspan><tspan dy="5"> compares output with the same input</tspan></text>
+</svg>
+<figcaption><b>Fig 4.1</b> Architecture of an autoencoder: the encoder compresses the input to the bottleneck code, and the decoder reconstructs it.</figcaption>
+</figure>
+
+<h3>Working of an autoencoder, step by step</h3>
+<ol class="steps">
+<li><b>Input</b> a sample x (e.g., a 28×28 image flattened to 784 values, scaled to [0, 1]).</li>
+<li><b>Encode</b>: h = f(x) = σ(W<sub>e</sub>x + b<sub>e</sub>) to get the low-dimensional code.</li>
+<li><b>Decode</b>: x̂ = g(h) = σ′(W<sub>d</sub>h + b<sub>d</sub>) to get the reconstruction.</li>
+<li><b>Compute the loss</b> between x and x̂ (MSE or binary cross-entropy).</li>
+<li><b>Back-propagate</b> the error and update W<sub>e</sub>, b<sub>e</sub>, W<sub>d</sub>, b<sub>d</sub> (SGD/Adam); repeat over many epochs.</li>
+<li><b>Use</b>: keep the <b>encoder</b> for features/compression, or the <b>decoder</b> for generation; use the reconstruction error for anomaly detection.</li>
+</ol>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">h = f(x) = σ(W<sub>e</sub>x + b<sub>e</sub>) &nbsp;&nbsp;&nbsp; x̂ = g(h) = σ′(W<sub>d</sub>h + b<sub>d</sub>) &nbsp;&nbsp;&nbsp; (tied: W<sub>d</sub> = W<sub>e</sub><sup>T</sup>)</div>
+<div class="eq">MSE: L = (1/n) Σ<sub>i</sub> (x<sub>i</sub> − x̂<sub>i</sub>)<sup>2</sup> &nbsp;&nbsp;&nbsp; BCE: L = −(1/n) Σ<sub>i</sub> [x<sub>i</sub> log x̂<sub>i</sub> + (1 − x<sub>i</sub>) log(1 − x̂<sub>i</sub>)]</div>
+<p style="font-size:9pt">Compression ratio = input size ÷ code size (e.g., 784 → 32 gives 24.5×).</p>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: reconstruction error</div>
+<p>Input x = [1, 0, 1, 0]; reconstruction x̂ = [0.9, 0.2, 0.8, 0.1]. Find the MSE and BCE loss.</p>
+<p><b>MSE</b> = [(0.1)<sup>2</sup> + (0.2)<sup>2</sup> + (0.2)<sup>2</sup> + (0.1)<sup>2</sup>] / 4 = (0.01 + 0.04 + 0.04 + 0.01)/4 = <b>0.025</b></p>
+<p><b>BCE</b> = −¼[ln 0.9 + ln 0.8 + ln 0.8 + ln 0.9] = ¼[0.1054 + 0.2231 + 0.2231 + 0.1054] = <b>0.1643</b></p>
+</div>
+
+<h3>Encoder–decoder architecture pattern (Nov/Dec 2025 Q3 a)</h3>
+<p>The <b>encoder–decoder pattern</b> is a general design in which an <b>encoder</b> network transforms the input into an intermediate (latent) representation and a <b>decoder</b> network transforms that representation into the desired output. An autoencoder is the special case where the output is the input itself. The same pattern is used in many places:</p>
+<table>
+<colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<tr><th>Where used</th><th>Encoder</th><th>Decoder output</th></tr>
+<tr><td>Autoencoder (compression, denoising)</td><td>Dense / CNN layers → code</td><td>Reconstruction of the input</td></tr>
+<tr><td>Machine translation (seq2seq, Unit 3)</td><td>RNN/LSTM over source sentence</td><td>Target sentence, word by word</td></tr>
+<tr><td>Image captioning</td><td>CNN over image</td><td>Caption (LSTM/Transformer)</td></tr>
+<tr><td>Image segmentation (U-Net, SegNet)</td><td>Conv + pooling (down-sampling)</td><td>Pixel-wise mask (up-sampling)</td></tr>
+<tr><td>Transformers (summarisation, T5/BART)</td><td>Self-attention stack</td><td>Generated text</td></tr>
+<tr><td>Speech recognition</td><td>Audio features → states</td><td>Text transcript</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p><b>Packing a suitcase.</b> You cannot take your whole wardrobe, so you pick the few items that let you "rebuild" your usual outfits (encoder → bottleneck). At the destination you combine them into full outfits (decoder). A smaller suitcase forces smarter choices, just as a smaller bottleneck forces the most informative features.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Needs <b>no labels</b> (unsupervised)</li><li>Learns <b>non-linear</b> features (better than PCA)</li><li>Data-specific compression</li><li>Encoder reusable for other tasks</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>May learn <b>identity</b> if code too large</li><li>Lossy, blurry reconstructions</li><li>Data-specific: poor on unseen domains</li><li>Needs tuning of code size, depth</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Dimensionality reduction</li><li>Denoising, compression</li><li>Anomaly detection</li><li>Feature learning, pretraining</li><li>Information retrieval (Topic 4.2)</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Draw the <b>hourglass diagram</b> (Fig 4.1) labelling <b>input x, encoder, code/bottleneck h, decoder, output x̂</b> and write the loss L(x, x̂).</li>
+<li>For "bottleneck" questions, give <b>at least 4 reasons</b> it is used and the trade-off of code size.</li>
+<li>Common mistake: calling an autoencoder "supervised". The target is the input, so it is <b>unsupervised/self-supervised</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: How do autoencoders work? What are the applications? <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q4 a; the architecture part of May/Jun 2023 Q4 b; May/Jun 2026 Q3 a (5M).</p>
+<p><b>Definition (1).</b> An autoencoder is an unsupervised neural network trained to reconstruct its input through a low-dimensional bottleneck.</p>
+<p><b>Architecture diagram (2).</b> Fig 4.1: input layer → encoder layers → code → decoder layers → output layer (same size as input).</p>
+<p><b>Working (3):</b></p>
+<ol>
+<li>Encoder: h = σ(W<sub>e</sub>x + b<sub>e</sub>).</li>
+<li>Decoder: x̂ = σ(W<sub>d</sub>h + b<sub>d</sub>).</li>
+<li>Loss: MSE or BCE between x and x̂.</li>
+<li>Back-propagation updates the weights.</li>
+<li>After training, the code is a compressed representation.</li>
+</ol>
+<p>The bottleneck prevents copying, so the network learns salient features.</p>
+<p><b>Applications (3):</b></p>
+<ul>
+<li>Dimensionality reduction and visualisation.</li>
+<li>Image denoising.</li>
+<li>Anomaly/fraud detection (high reconstruction error).</li>
+<li>Image compression.</li>
+<li>Feature extraction and pretraining.</li>
+<li>Information retrieval (semantic hashing).</li>
+<li>Recommendation systems.</li>
+<li>Generative modelling (VAE).</li>
+</ul>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is a bottleneck in an autoencoder and why is it used? <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q4 b.</p>
+<p><b>Meaning (2).</b> The bottleneck is the central, lowest-dimensional layer of an autoencoder that holds the latent code h between encoder and decoder. Draw Fig 4.1 and mark the bottleneck.</p>
+<p><b>Why it is used (4):</b></p>
+<ol>
+<li>It forces compression, so the network cannot learn the trivial identity function.</li>
+<li>It captures the most important features and the structure of the data.</li>
+<li>It gives dimensionality reduction for visualisation, search and clustering.</li>
+<li>It filters out noise and redundancy (acts as a regulariser).</li>
+<li>Its small code makes storage and transmission efficient (compression).</li>
+<li>Its code is a feature vector for downstream classifiers.</li>
+</ol>
+<p><b>Design trade-off (2).</b> Too wide → copies the input (overfitting, no useful features). Too narrow → information loss and poor reconstruction. Choose it by validation reconstruction error; e.g., 784 → 32.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is an autoencoder? Elaborate its two networks, encoder and decoder <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q3 a. For "What are encoders?" (May/Jun 2025 Q3 a) use the encoder part.</p>
+<p><b>Autoencoder</b>: an unsupervised network that learns to reconstruct its input through a compressed code (1 mark); draw Fig 4.1 (1 mark).</p>
+<p><b>Encoder</b> (1½): the first half; it maps the input x to the code h = f(x) = σ(W<sub>e</sub>x + b<sub>e</sub>) and reduces dimension layer by layer. It acts as a feature extractor.</p>
+<p><b>Decoder</b> (1½): the second half, a mirror of the encoder; it maps the code back to x̂ = g(h) = σ(W<sub>d</sub>h + b<sub>d</sub>). It is trained so that x̂ ≈ x by minimising L(x, x̂).</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is the encoder–decoder architecture pattern? Where is it used? <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2025 Q3 a.</p>
+<p><b>Definition (2).</b> A two-part neural design in which the encoder converts the input into a fixed or intermediate latent representation and the decoder converts this representation into the output. Both parts are trained together end-to-end.</p>
+<p><b>Diagram (2).</b> Fig 4.1 (autoencoder form) and/or a seq2seq sketch: input → encoder → context/code → decoder → output.</p>
+<p><b>Working (2).</b> The encoder extracts features and compresses them; the code carries the information; the decoder expands or generates. The loss compares the decoder output with the target (the input itself for an AE, the target sequence for translation).</p>
+<p><b>Where used (2).</b> Autoencoders (compression, denoising, anomaly detection), machine translation (seq2seq), image captioning (CNN → LSTM), segmentation (U-Net), Transformers for summarisation, speech recognition.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">encoder f(x)</span><span class="chip">decoder g(h)</span><span class="chip">bottleneck / latent code</span><span class="chip">reconstruction loss</span><span class="chip">MSE / BCE</span><span class="chip">unsupervised</span><span class="chip">identity mapping</span><span class="chip">tied weights</span><span class="chip">compression</span><span class="chip">encoder–decoder pattern</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.2 -->
+<!--TOPIC 4.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Applications of autoencoders</b> use either the <b>learned code</b> (as a compact feature vector), the <b>reconstruction</b> (as a cleaned or completed output) or the <b>reconstruction error</b> (as a measure of how "normal" an input is). Main areas: <b>dimensionality reduction, feature extraction, denoising, anomaly detection, compression, information retrieval, pretraining and generative modelling</b>.</p>
+</div>
+
+<h3>Applications explained</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:48%"><col style="width:30%"></colgroup>
+<tr><th>Application</th><th>How the autoencoder is used</th><th>Example</th></tr>
+<tr><td><b>Dimensionality reduction</b></td><td>Encoder maps high-dimensional data to a small code; a non-linear alternative to PCA.</td><td>Visualising MNIST in 2-D</td></tr>
+<tr><td><b>Feature extraction</b></td><td>Train the AE on unlabelled data, then feed the encoder's code to a classifier.</td><td>Features for medical image classification</td></tr>
+<tr><td><b>Image denoising</b></td><td>A denoising AE maps noisy input → clean output (Topic 4.6).</td><td>Cleaning scanned documents, low-light photos</td></tr>
+<tr><td><b>Anomaly detection</b></td><td>Train on normal data only; abnormal inputs reconstruct badly → high error → flag.</td><td>Credit-card fraud, machine-fault detection</td></tr>
+<tr><td><b>Data compression</b></td><td>Store/send the code; decoder rebuilds the data.</td><td>Learned image compression</td></tr>
+<tr><td><b>Information retrieval</b></td><td>Documents/images → short (binary) codes; search by code similarity (semantic hashing).</td><td>Document search, image search</td></tr>
+<tr><td><b>Pretraining deep nets</b></td><td>Stacked AEs trained layer by layer initialise a deep network (Unit 5).</td><td>Early deep belief / stacked AE models</td></tr>
+<tr><td><b>Image inpainting / colourisation</b></td><td>Predict missing or colour pixels from context.</td><td>Photo restoration</td></tr>
+<tr><td><b>Generation</b></td><td>A variational AE samples new codes and decodes them into new data.</td><td>Generating faces, molecules</td></tr>
+<tr><td><b>Recommendation / imputation</b></td><td>Reconstruct a full user–item rating vector from a partial one.</td><td>AutoRec movie recommender</td></tr>
+</table>
+
+<h3>Dimensionality reduction in information retrieval (Nov/Dec 2022 Q4 a)</h3>
+<p>In IR, documents are usually represented as <b>bag-of-words / TF-IDF vectors</b> with one dimension per vocabulary word (10,000–100,000 dimensions, mostly zeros). Comparing a query with millions of such vectors is <b>slow</b>, uses a lot of memory, and misses meaning: "car" and "automobile" are different dimensions. An autoencoder solves this:</p>
+<ol class="steps">
+<li><b>Train</b> a deep AE on the document vectors (no labels needed).</li>
+<li><b>Encode</b> every document into a short code, e.g. 128 real numbers or a 32-bit <b>binary code</b> (<b>semantic hashing</b>, Salakhutdinov &amp; Hinton).</li>
+<li><b>Index</b> the codes: similar documents get <b>nearby codes</b>, because the AE groups documents that share topics.</li>
+<li><b>Query</b>: encode the query with the same encoder and retrieve the documents whose codes are nearest (cosine / Hamming distance). With binary codes, neighbours can be found by flipping a few bits, which is extremely fast.</li>
+</ol>
+<p><b>Benefits:</b> faster search and less storage; captures <b>semantic similarity</b> (synonyms, topics) rather than exact word match; removes noise; and gives better precision–recall than raw TF-IDF or LSA in such experiments.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 196" width="640">
+  <g font-size="11">
+    <rect x="10" y="30" width="110" height="56" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="65" y="53" text-anchor="middle">Documents</text><text x="65" y="69" text-anchor="middle" font-size="10" fill="#5b6474">TF-IDF, 20 000-dim</text>
+    <polygon points="160,24 250,44 250,72 160,92" fill="#dbeafe" stroke="#2563eb"/><text x="205" y="62" text-anchor="middle">Encoder</text>
+    <rect x="290" y="38" width="96" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="338" y="56" text-anchor="middle">Codes</text><text x="338" y="70" text-anchor="middle" font-size="10" fill="#6d28d9">e.g. 32-bit</text>
+    <rect x="430" y="30" width="110" height="56" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="485" y="53" text-anchor="middle">Code index</text><text x="485" y="69" text-anchor="middle" font-size="10" fill="#92400e">(hash table)</text>
+    <rect x="10" y="120" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="65" y="146" text-anchor="middle">Query</text>
+    <polygon points="160,114 250,128 250,156 160,170" fill="#dbeafe" stroke="#2563eb"/><text x="205" y="146" text-anchor="middle">same encoder</text>
+    <rect x="290" y="122" width="96" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="338" y="146" text-anchor="middle">Query code</text>
+    <rect x="430" y="118" width="110" height="48" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="485" y="138" text-anchor="middle">Nearest codes</text><text x="485" y="154" text-anchor="middle" font-size="10" fill="#991b1b">Hamming / cosine</text>
+    <rect x="575" y="118" width="96" height="48" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="623" y="138" text-anchor="middle">Similar</text><text x="623" y="154" text-anchor="middle">documents</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="120" y1="58" x2="158" y2="58" marker-end="url(#ar)"/><line x1="250" y1="58" x2="288" y2="58" marker-end="url(#ar)"/><line x1="386" y1="58" x2="428" y2="58" marker-end="url(#ar)"/>
+    <line x1="120" y1="142" x2="158" y2="142" marker-end="url(#ar)"/><line x1="250" y1="142" x2="288" y2="142" marker-end="url(#ar)"/><line x1="386" y1="142" x2="428" y2="142" marker-end="url(#ar)"/>
+    <line x1="485" y1="86" x2="485" y2="116" marker-end="url(#ar)"/><line x1="540" y1="142" x2="573" y2="142" marker-end="url(#ar)"/>
+  </g>
+  <text x="340" y="190" text-anchor="middle" font-size="10.5" fill="#5b6474">Offline: encode and index all documents · Online: encode query → look up neighbours</text>
+</svg>
+<figcaption><b>Fig 4.2</b> Using autoencoder dimensionality reduction (semantic hashing) for information retrieval.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical: anomaly detection by reconstruction error</div>
+<p>An AE trained on normal transactions gives reconstruction MSE of 0.02 and 0.03 on two normal transactions, and 0.25 on a new one. With threshold τ = mean + 3·std of normal errors = 0.025 + 3(0.005) = <b>0.04</b>, the new transaction (0.25 &gt; 0.04) is flagged as <b>anomalous (possible fraud)</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Banks train autoencoders on millions of normal card transactions. A fraudulent pattern (an unusual amount, place or time) does not fit what the network learned, so it reconstructs poorly and is sent for review. No labelled fraud examples are needed.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>"State applications": list 8–10 one-liners. "Explain any two in detail": choose <b>denoising</b> and <b>anomaly detection</b> (or <b>IR</b>) and give working steps + a diagram for each.</li>
+<li>For the IR question, the keywords are <b>TF-IDF high-dimension → low-dimensional code</b>, <b>semantic hashing</b>, <b>Hamming distance</b>, <b>faster and semantic search</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Applications of autoencoders; dimensionality reduction for information retrieval <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q4 a.</p>
+<p><b>Applications (4).</b></p>
+<ul>
+<li>Dimensionality reduction</li>
+<li>Feature extraction</li>
+<li>Image denoising</li>
+<li>Anomaly/fraud detection</li>
+<li>Image compression</li>
+<li>Information retrieval</li>
+<li>Pretraining of deep networks</li>
+<li>Inpainting/colourisation</li>
+<li>Generative modelling (VAE)</li>
+<li>Recommender systems</li>
+</ul>
+<p>Give one line each.</p>
+<p><b>Use in IR (5).</b> Documents as high-dimensional sparse TF-IDF vectors make search slow and literal. Steps:</p>
+<ol>
+<li>Train a deep AE on the document vectors.</li>
+<li>Encode each document into a low-dimensional (or binary) code.</li>
+<li>Store the codes in an index.</li>
+<li>Encode the query with the same encoder.</li>
+<li>Return the documents with the nearest codes (cosine/Hamming).</li>
+</ol>
+<p>Draw Fig 4.2. Benefits: fast retrieval, low memory, semantic matching (similar topics → close codes, synonyms handled), noise removal. This approach is called semantic hashing.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: State applications of autoencoder; explain any two in detail / types of applications / short note <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q3 b (8M), Nov/Dec 2023 Q3 a (9M), Nov/Dec 2025 Q4 a (8M).</p>
+<p><b>List (2–3).</b> As above, grouped by type:</p>
+<ul>
+<li><b>Representation</b>: dimensionality reduction, feature learning, IR.</li>
+<li><b>Restoration</b>: denoising, inpainting, super-resolution.</li>
+<li><b>Detection</b>: anomaly/fraud, fault detection.</li>
+<li><b>Generation</b>: VAE, data augmentation.</li>
+<li><b>Others</b>: compression, recommendation, pretraining.</li>
+</ul>
+<p><b>Application 1, image denoising (3).</b> Corrupt clean images with noise; train the AE to output the clean image (loss vs clean x). At test time, a noisy photo goes in and a clean photo comes out. Draw Fig 4.3.</p>
+<p><b>Application 2, anomaly detection (3).</b> Train only on normal data. Compute the reconstruction error of a new sample; if the error exceeds a threshold τ, flag it as an anomaly. Used in fraud, network intrusion and machine-health monitoring. Give the numerical example above.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">dimensionality reduction</span><span class="chip">feature extraction</span><span class="chip">denoising</span><span class="chip">anomaly detection</span><span class="chip">reconstruction error</span><span class="chip">semantic hashing</span><span class="chip">TF-IDF</span><span class="chip">Hamming distance</span><span class="chip">compression</span><span class="chip">pretraining</span><span class="chip">VAE generation</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.6 -->
+<!--TOPIC 4.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Denoising Autoencoder (DAE)</b> (Vincent et al., 2008) is an autoencoder that receives a <b>corrupted (noisy) version x̃</b> of the input and is trained to reconstruct the <b>original clean input x</b>. It minimises L(x, g(f(x̃))). To remove the noise it must learn the <b>true structure of the data</b>, which gives <b>robust features</b>; it cannot simply copy its input.</p>
+</div>
+
+<h3>Explanation and working</h3>
+<ol class="steps">
+<li><b>Take a clean input</b> x from the training set.</li>
+<li><b>Corrupt it</b> stochastically, x̃ ~ q(x̃ | x):
+<ul>
+<li><b>Gaussian noise</b>: x̃ = x + ε, with ε ~ N(0, σ<sup>2</sup>).</li>
+<li><b>Masking noise</b>: set a random fraction (e.g., 25%) of the inputs to 0.</li>
+<li><b>Salt-and-pepper noise</b>: set random inputs to their minimum or maximum value.</li>
+</ul></li>
+<li><b>Encode</b> the corrupted input: h = f(x̃).</li>
+<li><b>Decode</b>: x̂ = g(h).</li>
+<li><b>Compute the loss against the clean x</b> (not against x̃): L = ‖x − x̂‖<sup>2</sup>.</li>
+<li><b>Back-propagate</b> and repeat with fresh random corruption each epoch. At test time, feed a noisy input to get a cleaned output, or use h as robust features.</li>
+</ol>
+<p><b>Why it works.</b> Real data lie near a low-dimensional <b>manifold</b> (e.g., all possible images of the digit "3"). Noise pushes a point off the manifold; the DAE learns a mapping that <b>projects it back onto the manifold</b>. Learning this projection captures the structure of the data.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 196" width="640">
+  <g font-size="11">
+    <rect x="10" y="60" width="74" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="47" y="86" text-anchor="middle">clean</text><text x="47" y="102" text-anchor="middle" class="m" font-size="13">x</text>
+    <rect x="112" y="60" width="86" height="60" rx="6" fill="#fff7ed" stroke="#ea580c"/><text x="155" y="84" text-anchor="middle">corrupt</text><text x="155" y="100" text-anchor="middle" class="m" font-size="12">q(x̃|x)</text>
+    <rect x="226" y="60" width="74" height="60" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="263" y="86" text-anchor="middle">noisy</text><text x="263" y="102" text-anchor="middle" class="m" font-size="13">x̃</text>
+    <polygon points="326,50 400,72 400,108 326,130" fill="#dbeafe" stroke="#2563eb"/><text x="361" y="94" text-anchor="middle">Encoder</text>
+    <rect x="410" y="72" width="44" height="36" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="432" y="95" text-anchor="middle" class="m" font-size="13">h</text>
+    <polygon points="464,72 538,50 538,130 464,108" fill="#d1fae5" stroke="#059669"/><text x="502" y="94" text-anchor="middle">Decoder</text>
+    <rect x="566" y="60" width="74" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="603" y="86" text-anchor="middle">output</text><text x="603" y="102" text-anchor="middle" class="m" font-size="13">x̂</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="84" y1="90" x2="110" y2="90" marker-end="url(#ar)"/><line x1="198" y1="90" x2="224" y2="90" marker-end="url(#ar)"/><line x1="300" y1="90" x2="324" y2="90" marker-end="url(#ar)"/>
+    <line x1="400" y1="90" x2="408" y2="90"/><line x1="454" y1="90" x2="462" y2="90"/><line x1="538" y1="90" x2="564" y2="90" marker-end="url(#ar)"/>
+  </g>
+  <path d="M47,120 C47,170 603,170 603,122" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="325" y="188" text-anchor="middle" font-size="11" fill="#b91c1c">loss L(x, x̂): compare the output with the CLEAN input</text>
+  <g font-size="10" fill="#5b6474" text-anchor="middle"><text x="155" y="44">Gaussian / masking /</text><text x="155" y="55">salt-and-pepper</text></g>
+  <!-- tiny pixel icons -->
+  <g transform="translate(26,22)"><rect width="10" height="10" fill="#16a34a"/><rect x="12" width="10" height="10" fill="#bbf7d0"/><rect x="24" width="10" height="10" fill="#16a34a"/></g>
+  <g transform="translate(242,22)"><rect width="10" height="10" fill="#16a34a"/><rect x="12" width="10" height="10" fill="#475569"/><rect x="24" width="10" height="10" fill="#fca5a5"/></g>
+  <g transform="translate(582,22)"><rect width="10" height="10" fill="#16a34a"/><rect x="12" width="10" height="10" fill="#bbf7d0"/><rect x="24" width="10" height="10" fill="#16a34a"/></g>
+</svg>
+<figcaption><b>Fig 4.3</b> Denoising autoencoder: the input is corrupted, but the reconstruction is compared with the clean original.</figcaption>
+</figure>
+
+<table>
+<caption>Denoising AE vs regular (basic) AE</caption>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>Regular autoencoder</th><th>Denoising autoencoder</th></tr>
+<tr><td>Input to encoder</td><td>Clean input x</td><td>Corrupted input x̃</td></tr>
+<tr><td>Target / loss</td><td>L(x, g(f(x)))</td><td>L(x, g(f(x̃))): target is the clean x</td></tr>
+<tr><td>How copying is avoided</td><td>Only by a narrow bottleneck (undercomplete)</td><td>By noise; can even be overcomplete</td></tr>
+<tr><td>Features learned</td><td>May be sensitive to small noise</td><td>Robust, captures data manifold</td></tr>
+<tr><td>Category</td><td>Basic / undercomplete</td><td>Regularised (noise as regulariser)</td></tr>
+<tr><td>Main use</td><td>Compression, dimensionality reduction</td><td>Noise removal, robust feature learning, pretraining (stacked DAE)</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: masking noise and loss</div>
+<p>Clean x = [0.8, 0.2, 0.6, 0.4]. Masking noise zeros the 2nd and 4th values: x̃ = [0.8, 0, 0.6, 0]. The DAE outputs x̂ = [0.75, 0.25, 0.55, 0.35].</p>
+<p>Loss vs <b>clean x</b>: differences = 0.05 each → MSE = 4 × (0.05)<sup>2</sup> / 4 = <b>0.0025</b>. The network has "filled in" the masked values (0.25 ≈ 0.2, 0.35 ≈ 0.4) using what it learned about the data.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Old scanned documents have stains and speckles. A DAE trained on pairs (artificially stained page → clean page) learns what text should look like and removes the stains from real scans. The same idea is used to clean noisy audio and low-light photos.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Learns <b>robust</b> features</li><li>Prevents identity mapping even when overcomplete</li><li>Directly useful for noise removal</li><li>Good for pretraining (stacked DAE)</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Noise type/level must be chosen</li><li>Unseen noise types may not be removed</li><li>Longer training (new noise every epoch)</li><li>Over-smoothing can lose fine details</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Image/audio denoising</li><li>Document cleaning, OCR pre-processing</li><li>Medical image enhancement</li><li>Robust features for classification</li><li>Missing-value imputation</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>The key sentence: "<b>input is corrupted, but the loss is computed with the clean input</b>." Draw the red dashed loss arrow from the clean x (Fig 4.3).</li>
+<li>Name the <b>three noise types</b> and the inventors (<b>Vincent et al., 2008</b>).</li>
+<li>For "why used": noise removal + robust features + prevents identity mapping + manifold learning.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Explain denoising autoencoders with suitable figure / What are DAEs and why are they used? <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q4 b, May/Jun 2024 Q3 b; May/Jun 2026 Q4 a (5M).</p>
+<p><b>Definition (1½).</b> A DAE is trained to reconstruct the clean input x from a deliberately corrupted copy x̃; loss L(x, g(f(x̃))).</p>
+<p><b>Figure (2).</b> Fig 4.3.</p>
+<p><b>Working (2½):</b></p>
+<ol>
+<li>Corrupt x with Gaussian, masking or salt-and-pepper noise.</li>
+<li>Encode: h = f(x̃).</li>
+<li>Decode: x̂ = g(h).</li>
+<li>Compute the MSE between x̂ and the clean x; back-propagate.</li>
+<li>Use new random noise every epoch.</li>
+</ol>
+<p><b>Why it is used (2):</b></p>
+<ul>
+<li>Removes noise from images, audio and documents.</li>
+<li>Learns robust features that capture the data manifold.</li>
+<li>Stops the AE from learning the identity (works even when overcomplete).</li>
+<li>Better initialisation for deep networks (stacked DAEs).</li>
+</ul>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Working of a denoising autoencoder; how it differs from regular autoencoders <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q4 a.</p>
+<p><b>Working (2½).</b> The clean x is corrupted to x̃ (noise/masking), then encoded to h = f(x̃) and decoded to x̂ = g(h). The loss ‖x − x̂‖<sup>2</sup> uses the clean x, so the network learns to remove noise. Small sketch of Fig 4.3.</p>
+<p><b>Differences (2½).</b> Four points from the table: corrupted vs clean input; target is the clean x; noise (not just the bottleneck) prevents copying; robust features; a regularised AE used for denoising.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">corrupted input x̃</span><span class="chip">clean target x</span><span class="chip">q(x̃|x)</span><span class="chip">Gaussian / masking / salt-and-pepper</span><span class="chip">robust features</span><span class="chip">data manifold</span><span class="chip">stacked DAE</span><span class="chip">Vincent et al. 2008</span><span class="chip">regularised AE</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.7 -->
+<!--TOPIC 4.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Contractive Autoencoder (CAE)</b> (Rifai et al., 2011) is a <b>regularised autoencoder</b> whose loss adds a penalty equal to the <b>squared Frobenius norm of the Jacobian</b> of the encoder output with respect to the input:</p>
+<div class="eq">J<sub>CAE</sub> = L(x, g(f(x))) + λ ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup>, &nbsp;&nbsp; ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup> = Σ<sub>i,j</sub> (∂h<sub>j</sub>/∂x<sub>i</sub>)<sup>2</sup></div>
+<p>This makes the learned code <b>insensitive ("contracted") to small changes in the input</b>, while the reconstruction term keeps it sensitive to the variations that actually matter.</p>
+</div>
+
+<h3>Explanation: concept and need</h3>
+<p><b>Concept.</b> The Jacobian ∂h/∂x measures how much each code unit changes when each input value changes slightly. Penalising its size pushes the encoder to map a whole <b>neighbourhood</b> of x to almost the <b>same code</b>, so a small, irrelevant change in x (a slight shift, lighting, noise) barely changes h. Two forces act together:</p>
+<ul>
+<li>The <b>contractive penalty</b> wants h to ignore <b>all</b> input changes.</li>
+<li>The <b>reconstruction loss</b> needs h to change for the variations that distinguish training examples (directions <b>along the data manifold</b>).</li>
+</ul>
+<p>The result is a representation that is sensitive only along the manifold and robust in all other directions.</p>
+<p><b>Need for a CAE:</b></p>
+<ol>
+<li>A plain overcomplete AE can learn the identity map, and the penalty prevents this.</li>
+<li><b>Robust, stable features</b> for classification (small perturbations do not change the features).</li>
+<li>It learns the <b>local structure (tangent directions) of the data manifold</b>.</li>
+<li>It gives better pretraining and features than plain AEs in its experiments (Rifai et al.).</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 214" width="620">
+  <text x="140" y="18" text-anchor="middle" font-size="12" font-weight="600">Input space</text>
+  <text x="530" y="18" text-anchor="middle" font-size="12" font-weight="600">Code (feature) space</text>
+  <circle cx="140" cy="100" r="62" fill="#eef4ff" stroke="#93b4ef" stroke-dasharray="5 4"/>
+  <g fill="#2563eb"><circle cx="140" cy="100" r="5"/><circle cx="110" cy="80" r="3.5"/><circle cx="170" cy="78" r="3.5"/><circle cx="105" cy="122" r="3.5"/><circle cx="168" cy="126" r="3.5"/><circle cx="140" cy="58" r="3.5"/><circle cx="142" cy="142" r="3.5"/></g>
+  <text x="148" y="104" font-size="11" class="m">x</text>
+  <text x="140" y="182" text-anchor="middle" font-size="10.5" fill="#5b6474">x and small perturbations x + δ</text>
+  <polygon points="250,70 380,86 380,114 250,130" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="315" y="96" text-anchor="middle" font-size="11">Encoder f</text><text x="315" y="110" text-anchor="middle" font-size="10" fill="#5b6474">penalised ‖J<tspan dy="3" font-size="8">f</tspan><tspan dy="-3">‖</tspan><tspan dy="-5" font-size="8">2</tspan></text>
+  <line x1="205" y1="100" x2="248" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="380" y1="100" x2="488" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <circle cx="530" cy="100" r="18" fill="#f5f3ff" stroke="#a78bfa" stroke-dasharray="4 3"/>
+  <g fill="#7c3aed"><circle cx="530" cy="100" r="5"/><circle cx="522" cy="94" r="3"/><circle cx="538" cy="93" r="3"/><circle cx="521" cy="107" r="3"/><circle cx="539" cy="108" r="3"/><circle cx="530" cy="88" r="3"/><circle cx="531" cy="112" r="3"/></g>
+  <text x="530" y="140" text-anchor="middle" font-size="11" fill="#6d28d9">neighbourhood contracted</text>
+  <text x="530" y="155" text-anchor="middle" font-size="11" fill="#6d28d9">to a small region</text>
+  <text x="340" y="206" text-anchor="middle" font-size="10.5" fill="#b91c1c">small change in x → almost no change in h (robust, stable features)</text>
+</svg>
+<figcaption><b>Fig 4.4</b> Contractive autoencoder: the Jacobian penalty maps a neighbourhood of x to a much smaller region of code space.</figcaption>
+</figure>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">J<sub>CAE</sub>(θ) = Σ<sub>x ∈ D</sub> [ L(x, g(f(x))) + λ ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup> ]</div>
+<div class="eq">For a sigmoid encoder h = σ(Wx + b): &nbsp; ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup> = Σ<sub>j</sub> [h<sub>j</sub>(1 − h<sub>j</sub>)]<sup>2</sup> Σ<sub>i</sub> W<sub>ji</sub><sup>2</sup></div>
+<p style="font-size:9pt">λ controls the trade-off: large λ → very robust but poor reconstruction; small λ → behaves like a plain AE.</p>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: contractive penalty</div>
+<p>One sigmoid hidden unit with output h = 0.5, incoming weights W = [0.4, 0.3], λ = 0.1. Find the penalty.</p>
+<p>h(1 − h) = 0.5 × 0.5 = 0.25 → squared = 0.0625. &nbsp; Σ W<sup>2</sup> = 0.16 + 0.09 = 0.25.</p>
+<p>‖J‖<sub>F</sub><sup>2</sup> = 0.0625 × 0.25 = 0.015625; penalty = λ × 0.015625 = <b>0.0015625</b>. It is smaller when the unit is <b>saturated</b> (h near 0 or 1) or the weights are small, which is exactly how a CAE becomes insensitive to input changes.</p>
+</div>
+
+<table>
+<caption>Denoising AE vs Contractive AE (May/Jun 2025 Q4 b, Nov/Dec 2023 Q3 b)</caption>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>Denoising AE (DAE)</th><th>Contractive AE (CAE)</th></tr>
+<tr><td>Idea</td><td>Reconstruct the clean x from a corrupted x̃</td><td>Penalise the sensitivity of the code to the input</td></tr>
+<tr><td>Regularisation</td><td><b>Implicit</b>, through added noise (stochastic)</td><td><b>Explicit</b> analytic penalty λ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup> (deterministic)</td></tr>
+<tr><td>Loss</td><td>L(x, g(f(x̃)))</td><td>L(x, g(f(x))) + λ‖∂h/∂x‖<sup>2</sup></td></tr>
+<tr><td>Robustness of</td><td>The <b>reconstruction</b> (decoder output) to finite-size noise</td><td>The <b>features / encoder</b> to infinitesimal changes</td></tr>
+<tr><td>Input during training</td><td>Noisy copy</td><td>Clean input</td></tr>
+<tr><td>Hyperparameter</td><td>Noise type and level</td><td>Penalty weight λ</td></tr>
+<tr><td>Cost</td><td>Cheap (just add noise)</td><td>Jacobian computation: expensive for deep encoders</td></tr>
+<tr><td>Best for</td><td>Noise removal, restoration</td><td>Stable features for classification, manifold learning</td></tr>
+</table>
+<p style="font-size:9pt">Both learn the data manifold; with small Gaussian noise, a DAE behaves similarly to a contractive penalty on the reconstruction function (Alain &amp; Bengio).</p>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In handwritten digit recognition, the same "7" may be written slightly thicker, shifted or tilted. A CAE's features change very little under such small variations, so a classifier on top of them sees nearly the same feature vector and recognises "7" reliably.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Robust, <b>locally invariant</b> features</li><li>Learns manifold structure</li><li>No noise process to design</li><li>Prevents identity mapping</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Jacobian computation is <b>costly</b> for deep or wide encoders</li><li>Needs tuning of λ</li><li>Only robust to <b>small</b> perturbations</li></ul></div>
+<div class="pc use"><h4>Most appropriate applications</h4><ul>
+<li>Feature extraction for classification</li><li>Unsupervised pretraining</li><li>Manifold learning / data generation by moving along the manifold</li><li>Robust anomaly detection</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>You must write the <b>Jacobian (Frobenius norm) penalty</b> formula; it is the single most important point.</li>
+<li>Use the words <b>"insensitive / contracts the neighbourhood"</b>, <b>"robust to small perturbations"</b> and <b>"along the manifold"</b>.</li>
+<li>Combined questions (DAE + CAE) want a 7–8 row comparison table plus both definitions.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Concept of contractive autoencoder and its need / how it differs from regular AEs; applications <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q3 b, Nov/Dec 2024 Q4 b; May/Jun 2026 Q4 b (8M).</p>
+<p><b>Definition (1½).</b> A CAE is a regularised AE that adds λ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup> = λΣ(∂h<sub>j</sub>/∂x<sub>i</sub>)<sup>2</sup> to the reconstruction loss.</p>
+<p><b>Concept (2½).</b> The penalty makes the encoder insensitive to small input changes, mapping a neighbourhood of x to a small region (Fig 4.4). The reconstruction term keeps sensitivity along the data manifold, so the features are robust yet informative. For a sigmoid encoder the penalty is Σ<sub>j</sub>[h<sub>j</sub>(1−h<sub>j</sub>)]<sup>2</sup>Σ<sub>i</sub>W<sub>ji</sub><sup>2</sup>.</p>
+<p><b>Need / difference from a regular AE (2):</b></p>
+<ul>
+<li>A regular AE uses only the reconstruction loss and can copy the input or produce unstable features.</li>
+<li>A CAE adds an explicit Jacobian penalty, so it gives robust, locally invariant features and works even when overcomplete.</li>
+<li>It costs more computation.</li>
+</ul>
+<p><b>Applications (2).</b> Robust feature extraction for classification, pretraining deep nets, manifold learning, anomaly detection.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Describe denoising and contractive autoencoders / differentiate DAE and CAE <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q3 b, May/Jun 2025 Q4 b.</p>
+<p><b>DAE (3).</b> Definition; corrupt → encode → decode → loss with the clean x; draw Fig 4.3.</p>
+<p><b>CAE (3).</b> Definition and Jacobian penalty formula; draw Fig 4.4.</p>
+<p><b>Comparison (3).</b> Table: idea, implicit vs explicit regularisation, loss, what is made robust (reconstruction vs features), input (noisy vs clean), hyperparameter (noise vs λ), cost, best use. Conclude that both are regularised AEs that learn the data manifold.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">contractive penalty</span><span class="chip">Jacobian ∂h/∂x</span><span class="chip">Frobenius norm</span><span class="chip">λ trade-off</span><span class="chip">locally invariant</span><span class="chip">robust to small perturbations</span><span class="chip">data manifold</span><span class="chip">Rifai et al. 2011</span><span class="chip">explicit vs implicit regularisation</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.5 -->
+<!--TOPIC 4.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Sparse Autoencoder</b> is a regularised autoencoder that adds a <b>sparsity penalty</b> on the hidden activations, so that for any input <b>only a few hidden neurons are active</b> (close to 1) and most are near 0. Because sparsity, not size, limits capacity, the hidden layer can be <b>as large as or larger than the input</b> (overcomplete) and still learn useful, specialised features.</p>
+</div>
+
+<h3>Architecture and explanation</h3>
+<p>The architecture is the usual input → hidden (code) → output network, but the hidden layer is often <b>wide</b>. During training the loss is:</p>
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">J<sub>sparse</sub> = L(x, x̂) + β Σ<sub>j=1</sub><sup>k</sup> KL(ρ ‖ ρ̂<sub>j</sub>) &nbsp;&nbsp; or &nbsp;&nbsp; J = L(x, x̂) + λ Σ<sub>j</sub> |h<sub>j</sub>| &nbsp; (L1 penalty)</div>
+<div class="eq">ρ̂<sub>j</sub> = (1/m) Σ<sub>i=1</sub><sup>m</sup> h<sub>j</sub>(x<sup>(i)</sup>) &nbsp;&nbsp;&nbsp; KL(ρ ‖ ρ̂<sub>j</sub>) = ρ log(ρ/ρ̂<sub>j</sub>) + (1 − ρ) log[(1 − ρ)/(1 − ρ̂<sub>j</sub>)]</div>
+<p style="font-size:9pt">ρ = target sparsity (e.g., 0.05); ρ̂<sub>j</sub> = average activation of hidden unit j over m training samples; β = weight of the sparsity penalty. KL = 0 when ρ̂<sub>j</sub> = ρ and grows as ρ̂<sub>j</sub> moves away from ρ.</p>
+</div>
+<p><b>Purpose of the sparsity constraint</b> (May/Jun 2023 Q4 a):</p>
+<ol>
+<li>It <b>prevents copying</b> (identity mapping) even when the hidden layer is overcomplete.</li>
+<li>It forces each neuron to <b>specialise</b>, responding to one specific pattern (edge, stroke, word topic), so the features are <b>interpretable</b> and disentangled.</li>
+<li>Its sparse codes are <b>more linearly separable</b> and give better features for classifiers.</li>
+<li>It acts as a <b>regulariser</b>, reducing overfitting.</li>
+<li>It mimics the <b>brain</b>, where only a small fraction of neurons fire at a time.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 240" width="600">
+  <g stroke="#cbd5e1" stroke-width="0.8">
+    <line x1="120" y1="50" x2="340" y2="30"/><line x1="120" y1="50" x2="340" y2="102"/><line x1="120" y1="50" x2="340" y2="174"/>
+    <line x1="120" y1="90" x2="340" y2="30"/><line x1="120" y1="90" x2="340" y2="102"/><line x1="120" y1="90" x2="340" y2="174"/>
+    <line x1="120" y1="130" x2="340" y2="30"/><line x1="120" y1="130" x2="340" y2="102"/><line x1="120" y1="130" x2="340" y2="174"/>
+    <line x1="120" y1="170" x2="340" y2="30"/><line x1="120" y1="170" x2="340" y2="102"/><line x1="120" y1="170" x2="340" y2="174"/>
+    <line x1="340" y1="30" x2="560" y2="50"/><line x1="340" y1="30" x2="560" y2="90"/><line x1="340" y1="30" x2="560" y2="130"/><line x1="340" y1="30" x2="560" y2="170"/>
+    <line x1="340" y1="102" x2="560" y2="50"/><line x1="340" y1="102" x2="560" y2="90"/><line x1="340" y1="102" x2="560" y2="130"/><line x1="340" y1="102" x2="560" y2="170"/>
+    <line x1="340" y1="174" x2="560" y2="50"/><line x1="340" y1="174" x2="560" y2="90"/><line x1="340" y1="174" x2="560" y2="130"/><line x1="340" y1="174" x2="560" y2="170"/>
+  </g>
+  <g>
+    <circle cx="120" cy="50" r="12" fill="#dcfce7" stroke="#16a34a"/><circle cx="120" cy="90" r="12" fill="#dcfce7" stroke="#16a34a"/><circle cx="120" cy="130" r="12" fill="#dcfce7" stroke="#16a34a"/><circle cx="120" cy="170" r="12" fill="#dcfce7" stroke="#16a34a"/>
+    <circle cx="560" cy="50" r="12" fill="#fef3c7" stroke="#d97706"/><circle cx="560" cy="90" r="12" fill="#fef3c7" stroke="#d97706"/><circle cx="560" cy="130" r="12" fill="#fef3c7" stroke="#d97706"/><circle cx="560" cy="170" r="12" fill="#fef3c7" stroke="#d97706"/>
+  </g>
+  <g>
+    <circle cx="340" cy="30" r="11" fill="#2563eb" stroke="#1d4ed8"/>
+    <circle cx="340" cy="54" r="11" fill="#f1f5f9" stroke="#94a3b8"/>
+    <circle cx="340" cy="78" r="11" fill="#f1f5f9" stroke="#94a3b8"/>
+    <circle cx="340" cy="102" r="11" fill="#2563eb" stroke="#1d4ed8"/>
+    <circle cx="340" cy="126" r="11" fill="#f1f5f9" stroke="#94a3b8"/>
+    <circle cx="340" cy="150" r="11" fill="#f1f5f9" stroke="#94a3b8"/>
+    <circle cx="340" cy="174" r="11" fill="#2563eb" stroke="#1d4ed8"/>
+    <circle cx="340" cy="198" r="11" fill="#f1f5f9" stroke="#94a3b8"/>
+  </g>
+  <g font-size="11" text-anchor="middle"><text x="120" y="212">input x (4)</text><text x="560" y="212">output x̂ (4)</text></g>
+  <g font-size="11"><text x="362" y="34" fill="#1d4ed8">active (≈1)</text><text x="362" y="58" fill="#64748b">inactive (≈0)</text></g>
+  <text x="340" y="232" text-anchor="middle" font-size="11" fill="#5b6474">hidden layer: 8 units (overcomplete), only ~3 active for this input</text>
+</svg>
+<figcaption><b>Fig 4.5</b> Sparse autoencoder: a wide hidden layer in which only a few neurons fire (dark) for a given input.</figcaption>
+</figure>
+
+<table>
+<caption>Undercomplete AE vs Sparse AE (May/Jun 2024 Q3 a, Nov/Dec 2024 Q4 c)</caption>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Basis</th><th>Undercomplete AE</th><th>Sparse AE</th></tr>
+<tr><td>Hidden size</td><td>Smaller than input (k &lt; n)</td><td>Can be equal to or larger than input</td></tr>
+<tr><td>How capacity is limited</td><td>Architecture (narrow bottleneck)</td><td>Sparsity penalty in the loss</td></tr>
+<tr><td>Loss</td><td>Reconstruction only</td><td>Reconstruction + β ΣKL(ρ‖ρ̂<sub>j</sub>) or λΣ|h<sub>j</sub>|</td></tr>
+<tr><td>Code</td><td>Dense, compressed vector</td><td>Mostly zeros, few active units</td></tr>
+<tr><td>Features</td><td>Compact; similar to (non-linear) PCA</td><td>Specialised, interpretable, separable</td></tr>
+<tr><td>Category</td><td>Basic AE</td><td>Regularised AE</td></tr>
+<tr><td>Typical use</td><td>Dimensionality reduction, compression</td><td>Feature learning for classification</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: KL sparsity penalty</div>
+<p>Target sparsity ρ = 0.05; a hidden unit's average activation ρ̂ = 0.2. Find KL(ρ‖ρ̂).</p>
+<p>KL = 0.05 ln(0.05/0.2) + 0.95 ln(0.95/0.8) = 0.05(−1.3863) + 0.95(0.1719) = −0.0693 + 0.1633 = <b>0.0939</b>.</p>
+<p>If ρ̂ = 0.05 (equal to the target), KL = <b>0</b>. The penalty pushes this unit to fire less often.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A sparse AE trained on natural image patches learns <b>edge detectors</b>: each hidden unit fires only for an edge at one orientation and position, much like neurons in the visual cortex. For any patch, only the few matching edge units switch on.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages over usual AE</h4><ul>
+<li>Can be <b>overcomplete</b> without copying</li><li>Specialised, <b>interpretable</b> features</li><li>Better features for classification</li><li>Less overfitting</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Extra hyperparameters ρ, β</li><li>Average activation needs a pass over the data (or a batch estimate)</li><li>Slower convergence</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Feature learning for image/text classification</li><li>Pretraining</li><li>Edge/pattern detectors</li><li>Anomaly detection</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write the <b>KL sparsity term with ρ and ρ̂<sub>j</sub></b> and define both symbols.</li>
+<li>Draw a <b>wide hidden layer with shaded active neurons</b> (Fig 4.5).</li>
+<li>The examiner's phrase is "<b>only a few neurons active at a time</b>". Mention the <b>L1 alternative</b> too.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Architecture of sparse autoencoder with diagram; advantages over usual autoencoder <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q3 a; the sparsity half of May/Jun 2023 Q4 a and Nov/Dec 2023 Q4 a; May/Jun 2026 Q4 c (5M).</p>
+<p><b>Definition (1).</b> A sparse AE adds a sparsity penalty so that only a few hidden neurons are active for each input.</p>
+<p><b>Architecture (3).</b> Fig 4.5: input layer, wide hidden layer (possibly overcomplete) with few active units, output layer equal in size to the input. Loss J = L(x, x̂) + βΣKL(ρ‖ρ̂<sub>j</sub>) with ρ̂<sub>j</sub> = mean activation of unit j; or an L1 penalty λΣ|h<sub>j</sub>|.</p>
+<p><b>Working (2).</b> Forward pass → compute the reconstruction loss + sparsity penalty → back-propagate. Units whose average activation exceeds ρ are pushed down, so each unit learns a specific feature.</p>
+<p><b>Advantages over a usual AE (3):</b></p>
+<ul>
+<li>Overcomplete layers are possible without the identity mapping.</li>
+<li>Features are interpretable and specialised (e.g., edge detectors).</li>
+<li>Sparse codes are more separable, so classification is better.</li>
+<li>Regularisation means less overfitting.</li>
+<li>It is biologically plausible.</li>
+</ul>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Differentiate between undercomplete and sparse autoencoder <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q4 c. The second part of May/Jun 2024 Q3 a.</p>
+<p>One-line definitions of both (1 mark), then the table above with at least 6 rows (hidden size, how capacity is controlled, loss, nature of the code, features, category/use) (4 marks).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">sparsity penalty</span><span class="chip">few active neurons</span><span class="chip">KL divergence</span><span class="chip">ρ target sparsity</span><span class="chip">ρ̂ average activation</span><span class="chip">L1 penalty</span><span class="chip">overcomplete</span><span class="chip">specialised features</span><span class="chip">regularised AE</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.3 -->
+<!--TOPIC 4.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>An <b>Undercomplete Autoencoder</b> is an autoencoder whose <b>code (hidden) dimension is smaller than the input dimension</b> (k &lt; n). The narrow bottleneck forces it to learn a <b>compressed representation</b> that captures the <b>most salient features</b> of the data. With a <b>linear</b> decoder and MSE loss it learns the same subspace as <b>PCA</b>; with <b>non-linear</b> layers it learns a more powerful non-linear generalisation of PCA.</p>
+</div>
+
+<h3>Explanation</h3>
+<p><b>Encoders</b> (May/Jun 2025 Q3 a): the encoder is the half of the AE that maps the input x to the code h = f(x). In an undercomplete AE it reduces the dimension step by step, e.g. 784 → 256 → 64 → 32.</p>
+<ul>
+<li><b>Why it learns useful features</b>: it cannot store all n input values in k &lt; n units, so it must discover <b>correlations and structure</b>, keeping the information that matters most for reconstruction.</li>
+<li><b>Training</b>: minimise L(x, g(f(x))) only; no extra regulariser is needed because the <b>architecture</b> limits capacity.</li>
+<li><b>Risk</b>: if the encoder and decoder are <b>too powerful</b> (very deep), the AE can still memorise the training data (e.g., map each sample to an index) without learning meaningful features. Keep capacity moderate.</li>
+<li><b>Undercomplete vs overcomplete</b>: an overcomplete AE (k ≥ n) can copy the input, so it needs <b>regularisation</b> (sparse, denoising, contractive; Topic 4.4).</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="620">
+  <text x="170" y="18" text-anchor="middle" font-size="12" font-weight="600">(a) Undercomplete: k &lt; n</text>
+  <rect x="30" y="34" width="34" height="132" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="47" y="104" text-anchor="middle" font-size="10" transform="rotate(-90 47 104)">input 784</text>
+  <polygon points="74,34 134,62 134,138 74,166" fill="#dbeafe" stroke="#2563eb"/>
+  <rect x="144" y="76" width="34" height="48" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="161" y="104" text-anchor="middle" font-size="10">32</text>
+  <polygon points="188,62 248,34 248,166 188,138" fill="#d1fae5" stroke="#059669"/>
+  <rect x="258" y="34" width="34" height="132" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="275" y="104" text-anchor="middle" font-size="10" transform="rotate(-90 275 104)">output 784</text>
+  <text x="161" y="186" text-anchor="middle" font-size="10.5" fill="#15803d">compression forces useful features</text>
+  <line x1="340" y1="20" x2="340" y2="190" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="510" y="18" text-anchor="middle" font-size="12" font-weight="600">(b) Overcomplete: k ≥ n</text>
+  <rect x="380" y="62" width="34" height="76" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="397" y="104" text-anchor="middle" font-size="10" transform="rotate(-90 397 100)">input</text>
+  <polygon points="424,62 484,34 484,166 424,138" fill="#dbeafe" stroke="#2563eb"/>
+  <rect x="494" y="34" width="34" height="132" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="511" y="104" text-anchor="middle" font-size="10" transform="rotate(-90 511 100)">code (large)</text>
+  <polygon points="538,34 598,62 598,138 538,166" fill="#d1fae5" stroke="#059669"/>
+  <rect x="608" y="62" width="34" height="76" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="625" y="104" text-anchor="middle" font-size="10" transform="rotate(-90 625 100)">output</text>
+  <text x="511" y="186" text-anchor="middle" font-size="10.5" fill="#b91c1c">can copy input → needs regularisation</text>
+</svg>
+<figcaption><b>Fig 4.6</b> (a) Undercomplete autoencoder with a narrow code; (b) an overcomplete autoencoder for comparison.</figcaption>
+</figure>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">h = f(x) ∈ R<sup>k</sup>, &nbsp; k &lt; n; &nbsp;&nbsp; minimise L(x, g(f(x))) = ‖x − g(f(x))‖<sup>2</sup></div>
+<p style="font-size:9pt">Linear f, g with MSE → the code spans the same subspace as the top-k principal components (PCA).</p>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: size and parameters of an undercomplete AE</div>
+<p>Architecture 784 → 32 → 784 (one hidden layer, with biases). Parameters = (784×32 + 32) + (32×784 + 784) = 25 088 + 32 + 25 088 + 784 = <b>50 992</b>. Compression ratio = 784/32 = <b>24.5×</b>. With tied weights, the decoder reuses W<sup>T</sup>, so parameters = 25 088 + 32 + 784 = 25 904.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Writing a <b>one-paragraph summary</b> of a 10-page report: you cannot copy everything, so you keep only the key points from which the main content can be recalled. That is what the narrow code does.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Simple: no extra regulariser</li><li>True dimensionality reduction</li><li>Non-linear PCA</li><li>Compact codes for storage/search</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Too-powerful encoder/decoder can still memorise</li><li>Code size must be tuned</li><li>Lossy; blurry outputs</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Dimensionality reduction, visualisation</li><li>Compression</li><li>Feature extraction</li><li>Anomaly detection</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Begin with "<b>code dimension &lt; input dimension</b>". Draw the hourglass with sizes (784 → 32 → 784).</li>
+<li>Mention the <b>PCA link</b> and the <b>risk of too much capacity</b>; these separate a 6/9 answer from a 9/9 answer.</li>
+<li>For "difference with sparse AE", use the table in Topic 4.5.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: State and explain undercomplete autoencoders / architecture and difference from sparse AE <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q4 b, May/Jun 2024 Q3 a; part of May/Jun 2026 Q4 c.</p>
+<p><b>Definition (1).</b> An AE with code dimension k smaller than the input dimension n.</p>
+<p><b>Architecture (3).</b> Fig 4.6(a) / Fig 4.1: input → encoder (decreasing layers) → bottleneck (k units) → decoder (mirror) → output. h = σ(W<sub>e</sub>x+b<sub>e</sub>), x̂ = σ(W<sub>d</sub>h+b<sub>d</sub>), loss ‖x−x̂‖<sup>2</sup>.</p>
+<p><b>Explanation (2).</b> The bottleneck forces compression, so the AE learns salient features. Linear + MSE equals PCA; non-linear gives a more powerful reduction. Too much capacity can still memorise.</p>
+<p><b>Difference from a sparse AE (3).</b> Table: hidden size (k&lt;n vs any/overcomplete), capacity control (architecture vs penalty), loss, dense vs sparse code, feature type, typical use.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What are encoders? Explain undercomplete autoencoder <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q3 a.</p>
+<p><b>Encoders (3).</b> The encoder is the part of an AE (or of any encoder–decoder model) that converts the input into a compact latent representation, h = f(x) = σ(W<sub>e</sub>x + b<sub>e</sub>). It acts as a learned feature extractor and dimensionality reducer. A CNN encoder uses conv + pool layers; a sequence encoder uses an RNN/LSTM (Unit 3).</p>
+<p><b>Undercomplete AE (5).</b> Definition (k &lt; n), diagram Fig 4.6(a), working (encode → bottleneck → decode → reconstruction loss → backprop), PCA connection, uses (dimensionality reduction, compression, features) and limitation (memorisation if over-powerful).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">code dim &lt; input dim</span><span class="chip">bottleneck</span><span class="chip">compression</span><span class="chip">salient features</span><span class="chip">non-linear PCA</span><span class="chip">overcomplete</span><span class="chip">capacity</span><span class="chip">encoder f(x)</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.4 -->
+<!--TOPIC 4.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Regularised autoencoders</b> are autoencoders whose training objective includes, besides reconstruction, a <b>regularisation term or noise</b> that encourages <b>other useful properties</b> of the representation: <b>sparsity</b>, <b>robustness to noise</b>, or <b>small derivatives</b>. This allows even <b>overcomplete</b> codes (code size ≥ input size) to learn meaningful features instead of copying the input.</p>
+<div class="eq">J = L(x, g(f(x))) + Ω(h, x)</div>
+</div>
+
+<h3>Structure of regularised autoencoders</h3>
+<p>The <b>structure</b> (layers) is the same as a basic AE (Fig 4.1): encoder → code → decoder. What changes is <b>how capacity is controlled</b>. Instead of making the code small, we keep it any size and constrain it through the loss or the input:</p>
+<table>
+<colgroup><col style="width:20%"><col style="width:34%"><col style="width:46%"></colgroup>
+<tr><th>Type</th><th>Regulariser Ω / mechanism</th><th>Property encouraged</th></tr>
+<tr><td><b>Sparse AE</b></td><td>λΣ|h<sub>j</sub>| or βΣKL(ρ‖ρ̂<sub>j</sub>)</td><td>Few active units; specialised features (Topic 4.5)</td></tr>
+<tr><td><b>Denoising AE</b></td><td>Corrupt input x̃, reconstruct the clean x</td><td>Robustness to noise; learns the manifold (Topic 4.6)</td></tr>
+<tr><td><b>Contractive AE</b></td><td>λ‖∂h/∂x‖<sub>F</sub><sup>2</sup></td><td>Insensitivity to small input changes (Topic 4.7)</td></tr>
+<tr><td>Weight decay (L2)</td><td>λΣW<sup>2</sup></td><td>Small weights, smoother mapping</td></tr>
+<tr><td>Variational AE</td><td>KL(q(z|x) ‖ N(0, I))</td><td>Smooth, sampleable latent space (Topic 4.8)</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 186" width="640">
+  <rect x="270" y="10" width="140" height="34" rx="7" fill="#e0e7ff" stroke="#4f46e5"/><text x="340" y="32" text-anchor="middle" font-size="12" font-weight="600">Autoencoders</text>
+  <rect x="30" y="74" width="150" height="34" rx="7" fill="#dbeafe" stroke="#2563eb"/><text x="105" y="96" text-anchor="middle" font-size="11.5">Undercomplete (k &lt; n)</text>
+  <rect x="265" y="74" width="150" height="34" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="340" y="96" text-anchor="middle" font-size="11.5" font-weight="600">Regularised</text>
+  <rect x="500" y="74" width="150" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed"/><text x="575" y="91" text-anchor="middle" font-size="11.5">Stochastic / generative</text><text x="575" y="103" text-anchor="middle" font-size="9.5" fill="#6d28d9">(e.g. VAE)</text>
+  <g stroke="#475569" stroke-width="1.4" fill="none">
+    <path d="M340,44 L340,58 L105,58 L105,72" marker-end="url(#ar)"/><path d="M340,44 L340,72" marker-end="url(#ar)"/><path d="M340,44 L340,58 L575,58 L575,72" marker-end="url(#ar)"/>
+    <path d="M340,108 L340,124 L215,124 L215,140" marker-end="url(#ar)"/><path d="M340,108 L340,140" marker-end="url(#ar)"/><path d="M340,108 L340,124 L465,124 L465,140" marker-end="url(#ar)"/>
+  </g>
+  <rect x="155" y="142" width="120" height="34" rx="7" fill="#fff7ed" stroke="#ea580c"/><text x="215" y="158" text-anchor="middle" font-size="11">Sparse</text><text x="215" y="171" text-anchor="middle" font-size="9.5" fill="#9a3412">sparsity penalty</text>
+  <rect x="280" y="142" width="120" height="34" rx="7" fill="#fff7ed" stroke="#ea580c"/><text x="340" y="158" text-anchor="middle" font-size="11">Denoising</text><text x="340" y="171" text-anchor="middle" font-size="9.5" fill="#9a3412">noisy input</text>
+  <rect x="405" y="142" width="120" height="34" rx="7" fill="#fff7ed" stroke="#ea580c"/><text x="465" y="158" text-anchor="middle" font-size="11">Contractive</text><text x="465" y="171" text-anchor="middle" font-size="9.5" fill="#9a3412">Jacobian penalty</text>
+</svg>
+<figcaption><b>Fig 4.7</b> Family of autoencoders: regularised AEs control capacity through the loss or the input instead of through code size.</figcaption>
+</figure>
+
+<h4>Where are regularised autoencoders used?</h4>
+<ul>
+<li><b>Feature learning</b> for downstream classification with limited labels (semi-supervised learning).</li>
+<li><b>Unsupervised pretraining</b> of deep networks (stacked denoising/sparse AEs).</li>
+<li><b>Denoising</b> images, audio and signals; <b>missing-data imputation</b>.</li>
+<li><b>Anomaly detection</b> with robust normal-data models.</li>
+<li><b>Manifold learning</b> and learning <b>overcomplete</b>, interpretable representations (e.g., edge detectors).</li>
+<li><b>Generative modelling</b> (VAE as a regularised, probabilistic AE).</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A medical-imaging team has 100 000 unlabelled X-rays but only 2 000 labelled ones. They train a <b>denoising/sparse AE</b> on all 100 000 images and then train a small classifier on the encoder features of the 2 000 labelled images. The regularisation makes the features robust and useful, giving better accuracy than training on 2 000 images alone.</p>
+</div>
+
+<div class="cols2">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Allows <b>overcomplete</b> codes without copying</li><li>Learns robust, meaningful, specialised features</li><li>Less overfitting; better generalisation</li><li>Choice of regulariser fits the goal (sparsity, robustness)</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Extra hyperparameters (λ, β, ρ, noise level)</li><li>Some penalties are costly (Jacobian)</li><li>Wrong regularisation strength → poor reconstruction or useless features</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Always write <b>J = L(x, g(f(x))) + Ω(h, x)</b> and then the <b>three types</b> with their Ω.</li>
+<li>Draw the <b>family tree</b> (Fig 4.7) for "structure"; it shows you understand where they fit.</li>
+<li>For "Regularized Autoencoders-Sparse Autoencoders" (Nov/Dec 2023), spend half the answer on sparse AE (KL formula + Fig 4.5).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Structure of regularised autoencoders; purpose of the sparsity constraint <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q4 a, Nov/Dec 2023 Q4 a.</p>
+<p><b>Definition and structure (3).</b> Same encoder–code–decoder layers as a basic AE, but the loss is J = L(x, x̂) + Ω(h, x). Capacity is controlled by regularisation rather than code size, so overcomplete codes are allowed. Draw Fig 4.7.</p>
+<p><b>Types (3).</b> Sparse (λΣ|h| or βΣKL), denoising (corrupted input, clean target), contractive (λ‖J<sub>f</sub>‖<sub>F</sub><sup>2</sup>), with one line each.</p>
+<p><b>Sparse AE and the purpose of sparsity (3).</b> KL(ρ‖ρ̂<sub>j</sub>) keeps average activations near ρ (e.g., 0.05), so only a few units are active. Purpose: prevents copying when overcomplete, gives specialised and interpretable features, better classification features, less overfitting, brain-like coding. Draw Fig 4.5.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is a regularised autoencoder? Where is it used? <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q3 b, Nov/Dec 2025 Q3 b.</p>
+<p><b>Definition + loss (2).</b> An AE trained with reconstruction loss plus a regulariser Ω that encourages sparsity, robustness or small derivatives, allowing overcomplete codes.</p>
+<p><b>Why needed (1).</b> Without a constraint, an AE with a large code learns the identity function and nothing useful.</p>
+<p><b>Types with formulas (3).</b> Sparse, denoising, contractive (+ weight decay, VAE); table and Fig 4.7.</p>
+<p><b>Where used (3).</b> Feature learning and semi-supervised classification, unsupervised pretraining, denoising and imputation, anomaly detection, manifold learning, generative models. Give a real example (X-ray features).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">regularisation term Ω</span><span class="chip">overcomplete code</span><span class="chip">sparse</span><span class="chip">denoising</span><span class="chip">contractive</span><span class="chip">weight decay</span><span class="chip">robust features</span><span class="chip">semi-supervised</span><span class="chip">pretraining</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.8 -->
+<!--TOPIC 4.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>In a <b>stochastic autoencoder</b>, the encoder and decoder are <b>not deterministic functions</b> but <b>probability distributions</b>:</p>
+<ul>
+<li><b>Stochastic encoder</b>: p<sub>encoder</sub>(h | x).</li>
+<li><b>Stochastic decoder</b>: p<sub>decoder</sub>(x | h).</li>
+</ul>
+<p>The code is <b>sampled</b> rather than computed exactly, and training maximises the likelihood of the data, i.e. minimises <b>−log p<sub>decoder</sub>(x | h)</b>. The best-known example is the <b>Variational Autoencoder (VAE)</b>.</p>
+</div>
+
+<h3>Explanation: stochastic encoders and decoders</h3>
+<ul>
+<li><b>Generalisation of the deterministic AE</b>: the decoder output defines the <b>parameters of a distribution</b> over x:
+<ul>
+<li>Gaussian output (mean) → minimising −log p is the same as <b>MSE</b>.</li>
+<li>Bernoulli (sigmoid) output → <b>binary cross-entropy</b>.</li>
+<li>Softmax output → categorical cross-entropy.</li>
+</ul>
+So the usual AE losses are special cases.</li>
+<li><b>Stochastic encoder</b>: noise is injected into the code, e.g. h = μ(x) + σ(x)⊙ε. Different runs give slightly different codes for the same x, which makes the latent space <b>smooth</b>.</li>
+<li><b>Denoising AE</b> is also stochastic: its corruption process q(x̃|x) is random.</li>
+<li><b>VAE</b> (Kingma &amp; Welling, 2014): the encoder outputs μ and σ of q(z|x); z = μ + σ⊙ε with ε ~ N(0, I) (<b>reparameterisation trick</b>, so gradients can flow through sampling). The loss = reconstruction + <b>KL(q(z|x) ‖ N(0, I))</b>. After training, sample z ~ N(0, I) and decode to <b>generate new data</b>.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="640">
+  <g font-size="11">
+    <rect x="10" y="66" width="60" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="40" y="96" text-anchor="middle" class="m" font-size="14">x</text>
+    <polygon points="90,50 180,70 180,112 90,132" fill="#dbeafe" stroke="#2563eb"/><text x="135" y="88" text-anchor="middle">Encoder</text><text x="135" y="102" text-anchor="middle" font-size="10" class="m">q(z|x)</text>
+    <rect x="210" y="46" width="56" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="238" y="66" text-anchor="middle" class="m" font-size="13">μ</text>
+    <rect x="210" y="106" width="56" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="238" y="126" text-anchor="middle" class="m" font-size="13">σ</text>
+    <rect x="300" y="72" width="120" height="38" rx="8" fill="#fff7ed" stroke="#ea580c"/><text x="360" y="95" text-anchor="middle" class="m" font-size="13">z = μ + σ ⊙ ε</text>
+    <circle cx="360" cy="160" r="18" fill="#fee2e2" stroke="#dc2626"/><text x="360" y="164" text-anchor="middle" class="m" font-size="13">ε</text>
+    <text x="388" y="164" font-size="10.5" fill="#991b1b">ε ~ N(0, I) random</text>
+    <polygon points="450,70 540,50 540,132 450,112" fill="#d1fae5" stroke="#059669"/><text x="495" y="88" text-anchor="middle">Decoder</text><text x="495" y="102" text-anchor="middle" font-size="10" class="m">p(x|z)</text>
+    <rect x="565" y="66" width="70" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="600" y="96" text-anchor="middle" class="m" font-size="14">x̂</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="70" y1="91" x2="88" y2="91" marker-end="url(#ar)"/>
+    <line x1="180" y1="80" x2="208" y2="64" marker-end="url(#ar)"/><line x1="180" y1="102" x2="208" y2="118" marker-end="url(#ar)"/>
+    <line x1="266" y1="62" x2="300" y2="82" marker-end="url(#ar)"/><line x1="266" y1="120" x2="300" y2="100" marker-end="url(#ar)"/>
+    <line x1="360" y1="142" x2="360" y2="112" marker-end="url(#ar)"/>
+    <line x1="420" y1="91" x2="448" y2="91" marker-end="url(#ar)"/><line x1="540" y1="91" x2="563" y2="91" marker-end="url(#ar)"/>
+  </g>
+  <text x="340" y="22" text-anchor="middle" font-size="11" fill="#b91c1c">Loss = reconstruction (−log p(x|z)) + KL( q(z|x) ‖ N(0, I) )</text>
+</svg>
+<figcaption><b>Fig 4.8</b> Stochastic autoencoder (VAE form): the encoder outputs a distribution, a code is sampled with the reparameterisation trick, and the decoder outputs a distribution over x.</figcaption>
+</figure>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">Loss = −E<sub>h ~ p<sub>enc</sub>(h|x)</sub>[ log p<sub>dec</sub>(x | h) ] &nbsp;&nbsp;(+ KL term for VAE)</div>
+<div class="eq">VAE: L = ‖x − x̂‖<sup>2</sup> + KL(N(μ, σ<sup>2</sup>) ‖ N(0, 1)), &nbsp; KL = ½ Σ (σ<sup>2</sup> + μ<sup>2</sup> − 1 − ln σ<sup>2</sup>)</div>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: sampling and KL term (1-D latent)</div>
+<p>Encoder outputs μ = 0.5, σ = 0.2; the random draw is ε = 1.5. Then z = 0.5 + 0.2 × 1.5 = <b>0.8</b>.</p>
+<p>KL = ½(σ<sup>2</sup> + μ<sup>2</sup> − 1 − ln σ<sup>2</sup>) = ½(0.04 + 0.25 − 1 − ln 0.04) = ½(−0.71 + 3.2189) = <b>1.2544</b>. The KL term pulls μ toward 0 and σ toward 1, keeping the latent space smooth.</p>
+</div>
+
+<table>
+<caption>Contractive AE vs Stochastic AE (Nov/Dec 2025 Q4 b)</caption>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>Contractive AE</th><th>Stochastic AE</th></tr>
+<tr><td>Nature</td><td>Deterministic encoder and decoder</td><td>Probabilistic: p(h|x), p(x|h)</td></tr>
+<tr><td>Code</td><td>Single fixed vector h = f(x)</td><td>Sampled from a distribution</td></tr>
+<tr><td>Robustness via</td><td>Explicit Jacobian penalty λ‖∂h/∂x‖<sup>2</sup></td><td>Injected noise / sampling (+ KL prior)</td></tr>
+<tr><td>Loss</td><td>Reconstruction + contractive penalty</td><td>Negative log-likelihood (+ KL in a VAE)</td></tr>
+<tr><td>Generative?</td><td>No (not designed for sampling)</td><td>Yes (VAE can generate new samples)</td></tr>
+<tr><td>Main use</td><td>Robust features, manifold learning</td><td>Generation, uncertainty modelling, data augmentation</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A VAE trained on face images learns a smooth latent space: moving z slowly from a "smiling" point to a "neutral" point and decoding gives a smooth morph between expressions. Sampling random z gives new, never-seen faces.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Can <b>generate</b> new data</li><li>Smooth, continuous latent space</li><li>Models <b>uncertainty</b></li><li>Principled probabilistic loss</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Blurry samples (vs GANs)</li><li>More complex training (KL balance)</li><li>Sampling adds variance to gradients</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Image/molecule generation</li><li>Data augmentation</li><li>Anomaly detection (likelihood)</li><li>Representation learning</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write <b>p<sub>encoder</sub>(h|x)</b> and <b>p<sub>decoder</sub>(x|h)</b>; that is the definition examiners expect.</li>
+<li>Give the <b>VAE</b> as the main example with the <b>reparameterisation trick</b> and <b>KL loss</b>.</li>
+<li>Link: Gaussian output → MSE, Bernoulli → cross-entropy.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Short note on stochastic autoencoders (encoders and decoders) <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q4 a.</p>
+<p><b>Definition (2).</b> Encoder and decoder are conditional distributions p<sub>enc</sub>(h|x) and p<sub>dec</sub>(x|h); the code is sampled; training minimises −log p<sub>dec</sub>(x|h).</p>
+<p><b>Explanation (2).</b> The output units give distribution parameters (Gaussian → MSE, Bernoulli → BCE). Noise in the encoder makes the latent space smooth. A DAE is a stochastic AE.</p>
+<p><b>VAE example with diagram (3).</b> Fig 4.8: encoder → μ, σ; z = μ + σε; decoder → x̂; loss = reconstruction + KL(q‖N(0,I)). Generation by sampling z.</p>
+<p><b>Uses (1).</b> Generation, augmentation, anomaly detection, representation learning.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Differentiate contractive and stochastic autoencoders <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2025 Q4 b.</p>
+<p><b>Contractive AE (2½).</b> Definition, Jacobian penalty formula, Fig 4.4.</p>
+<p><b>Stochastic AE (2½).</b> Definition with p(h|x), p(x|h); VAE sketch Fig 4.8.</p>
+<p><b>Differences (4).</b> Table above (nature, code, robustness mechanism, loss, generative ability, use), at least 6 rows.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">p<sub>encoder</sub>(h|x)</span><span class="chip">p<sub>decoder</sub>(x|h)</span><span class="chip">sampling</span><span class="chip">negative log-likelihood</span><span class="chip">VAE</span><span class="chip">reparameterisation trick</span><span class="chip">KL divergence</span><span class="chip">latent space</span><span class="chip">generative</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.9 -->
+<!--TOPIC 4.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Hyperparameters</b> of an autoencoder are settings <b>chosen before training</b> (not learned from data) that control its architecture and learning process. The four main architectural ones are <b>code size, number of layers, number of nodes per layer and loss function</b>. Training is further controlled by <b>activation functions, learning rate, batch size, epochs/early stopping, weight initialisation, optimiser and regularisation strength</b>.</p>
+</div>
+
+<h3>Hyperparameters that must be set before training (May/Jun 2023 Q4 b)</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<tr><th>Hyperparameter</th><th>Meaning and typical choice</th></tr>
+<tr><td><b>Code size</b></td><td>Number of units in the bottleneck. Smaller = more compression; too small loses information, too large copies the input.</td></tr>
+<tr><td><b>Number of layers</b></td><td>Depth of encoder/decoder. Deeper = more non-linear features but harder to train; decoder usually mirrors encoder.</td></tr>
+<tr><td><b>Nodes per layer</b></td><td>Usually decreases through the encoder (e.g., 784 → 256 → 64 → 32) and increases symmetrically in the decoder ("stacked/hourglass").</td></tr>
+<tr><td><b>Loss function</b></td><td><b>MSE</b> for real-valued inputs; <b>binary cross-entropy</b> when inputs are in [0, 1] (e.g., normalised pixels).</td></tr>
+</table>
+
+<h3>Hyperparameters and methods used to optimise training (Nov/Dec 2024 Q3 c)</h3>
+<table>
+<colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+<tr><th>Item</th><th>Explanation</th></tr>
+<tr><td><b>i) Activation functions</b></td><td>Hidden layers: <b>ReLU</b> (fast, no saturation) or Leaky ReLU/ELU; <b>tanh</b>/sigmoid in small or older AEs. Output layer must match the data range: <b>sigmoid</b> for [0, 1] data, <b>linear</b> for unbounded real values, tanh for [−1, 1].</td></tr>
+<tr><td><b>ii) Loss functions</b></td><td>Reconstruction: <b>MSE</b> ((1/n)Σ(x − x̂)<sup>2</sup>) or <b>BCE</b>. Add regularisation terms for sparse (KL/L1), contractive (Jacobian) or VAE (KL) models.</td></tr>
+<tr><td><b>iii) Learning rate</b></td><td>Step size of gradient descent. Too high → loss oscillates/diverges; too low → very slow. Typical 10<sup>−3</sup> with <b>Adam</b>; use <b>learning-rate schedules</b> (step decay, reduce-on-plateau).</td></tr>
+<tr><td><b>iv) Batch size</b></td><td>Samples per gradient update (e.g., 32–256). Small → noisy but better generalisation and less memory; large → stable, faster per epoch on GPU but more memory.</td></tr>
+<tr><td><b>v) Early stopping</b></td><td>Monitor <b>validation reconstruction loss</b>; stop when it has not improved for a set number of epochs (<b>patience</b>) and restore the best weights. Prevents <b>overfitting</b> (Fig 4.9).</td></tr>
+<tr><td><b>vi) Initialisation</b></td><td>Starting weights. <b>Xavier/Glorot</b> (Var = 2/(n<sub>in</sub> + n<sub>out</sub>)) for sigmoid/tanh; <b>He</b> (Var = 2/n<sub>in</sub>) for ReLU. Good initialisation avoids vanishing/exploding signals. Historically, AEs were initialised by <b>layer-wise pretraining</b>.</td></tr>
+</table>
+<p><b>Other settings:</b> optimiser (SGD+momentum, Adam, RMSprop), number of epochs, dropout / weight decay, noise level (DAE), sparsity ρ, β (sparse AE), λ (CAE).</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="560">
+  <line x1="70" y1="170" x2="640" y2="170" stroke="#475569" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="70" y1="170" x2="70" y2="18" stroke="#475569" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="640" y="190" text-anchor="end" font-size="11">epochs</text>
+  <text x="62" y="24" text-anchor="end" font-size="11">loss</text>
+  <path d="M75,40 C150,110 230,140 330,150 S520,160 630,163" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M75,48 C150,115 230,136 330,138 S520,118 630,96" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="330" y1="30" x2="330" y2="170" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <circle cx="330" cy="138" r="5" fill="#16a34a"/>
+  <text x="338" y="44" font-size="11" fill="#15803d">early stopping point</text>
+  <text x="338" y="58" font-size="10.5" fill="#15803d">(lowest validation loss)</text>
+  <text x="560" y="152" font-size="11" fill="#1d4ed8">training loss</text>
+  <text x="520" y="100" font-size="11" fill="#b91c1c">validation loss</text>
+  <text x="180" y="196" text-anchor="middle" font-size="10.5" fill="#5b6474">underfitting → learning</text>
+  <text x="480" y="196" text-anchor="middle" font-size="10.5" fill="#5b6474">overfitting (validation rises)</text>
+</svg>
+<figcaption><b>Fig 4.9</b> Early stopping: training stops where the validation reconstruction loss is lowest, before overfitting starts.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical: initialisation scale</div>
+<p>Encoder layer 784 → 128. <b>Xavier</b>: Var = 2/(784 + 128) = 2/912 = 0.00219 → std = <b>0.0468</b>. <b>He</b> (for ReLU): Var = 2/784 = 0.00255 → std = <b>0.0505</b>. Weights are drawn from N(0, std<sup>2</sup>).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Training an AE to compress product photos: start with code size 64, 3-layer encoder (512–256–64), ReLU hidden + sigmoid output, BCE loss, Adam lr = 0.001, batch 128, He initialisation, early stopping with patience 10. If reconstructions are blurry, increase the code size; if validation loss rises early, add dropout or reduce the depth.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>"Hyperparameters that must be set before training" means the <b>four classic ones</b>: <b>code size, number of layers, nodes per layer, loss function</b>. Add the training ones as bonus points.</li>
+<li>For the six-item list (Nov/Dec 2024), give for each: <b>what it is → typical value → effect of too high/too low</b>.</li>
+<li>Draw the <b>early-stopping curve</b> (Fig 4.9).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Architecture of autoencoder with diagram; hyperparameters set before training <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q4 b; May/Jun 2026 Q3 c (8M).</p>
+<p><b>Architecture (4).</b> Draw Fig 4.1. Encoder h = f(x), bottleneck code, decoder x̂ = g(h); loss L(x, x̂); trained by backprop without labels.</p>
+<p><b>Hyperparameters (4):</b></p>
+<ol>
+<li><b>Code size</b>: compression vs information loss.</li>
+<li><b>Number of layers</b>: depth/capacity.</li>
+<li><b>Nodes per layer</b>: decreasing in the encoder, mirrored in the decoder.</li>
+<li><b>Loss function</b>: MSE for real values, BCE for [0,1].</li>
+</ol>
+<p>Also: activation, learning rate, batch size, epochs, optimiser, regularisation.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Activation, loss, learning rate, batch size, early stopping, initialisation <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q3 c.</p>
+<p>Write the six-row table above, about 1⅓ marks per item:</p>
+<ol>
+<li><b>Activation</b>: ReLU hidden; sigmoid/linear output to match the data range.</li>
+<li><b>Loss</b>: MSE/BCE + regularisers.</li>
+<li><b>Learning rate</b>: about 10<sup>−3</sup> with Adam; too high diverges, too low is slow; schedules.</li>
+<li><b>Batch size</b>: 32–256; the noise/memory/speed trade-off.</li>
+<li><b>Early stopping</b>: monitor validation loss with patience and restore the best weights (Fig 4.9).</li>
+<li><b>Initialisation</b>: Xavier for sigmoid/tanh, He for ReLU; avoids vanishing/exploding signals.</li>
+</ol>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">code size</span><span class="chip">number of layers</span><span class="chip">nodes per layer</span><span class="chip">loss function</span><span class="chip">ReLU / sigmoid output</span><span class="chip">MSE / BCE</span><span class="chip">learning rate</span><span class="chip">batch size</span><span class="chip">early stopping / patience</span><span class="chip">Xavier / He init</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.10 -->
+<!--TOPIC 4.10-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Autoencoders use an <b>unsupervised (self-supervised) learning approach</b> because they are trained <b>without any external labels</b>: the <b>target output is the input itself</b>, and the network learns structure in the data by minimising reconstruction error. Like <b>PCA</b> and <b>clustering</b> they discover hidden structure in unlabelled data, but they learn <b>non-linear, continuous</b> representations using neural networks.</p>
+</div>
+
+<h3>Justification: autoencoders use unsupervised learning (Nov/Dec 2022 Q3 a)</h3>
+<ol class="steps">
+<li><b>No labels are required</b>: training data are just {x<sub>1</sub>, x<sub>2</sub>, …}; there is no y supplied by a human.</li>
+<li><b>Target = input</b>: the loss L(x, g(f(x))) is computed from the data itself, so the data "supervise themselves" (hence <b>self-supervised</b>).</li>
+<li><b>Goal is to discover structure</b>: like PCA/clustering, the aim is to learn hidden features, compressed codes and the data distribution, not to predict a given label.</li>
+<li><b>Typical unsupervised uses</b>: dimensionality reduction, feature learning, clustering on the codes, anomaly detection and density modelling, all done without labels.</li>
+<li><b>Contrast with supervised learning</b>: a classifier maps x → human label y and needs labelled data. An AE maps x → x. Labels are used only <i>later</i>, if its features are fine-tuned for a supervised task.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="620">
+  <text x="165" y="18" text-anchor="middle" font-size="12" font-weight="600">(a) PCA: linear projection</text>
+  <line x1="40" y1="170" x2="300" y2="170" stroke="#94a3b8"/><line x1="40" y1="170" x2="40" y2="30" stroke="#94a3b8"/>
+  <g fill="#2563eb">
+    <circle cx="60" cy="150" r="3.5"/><circle cx="80" cy="128" r="3.5"/><circle cx="100" cy="112" r="3.5"/><circle cx="120" cy="100" r="3.5"/><circle cx="140" cy="94" r="3.5"/>
+    <circle cx="160" cy="92" r="3.5"/><circle cx="180" cy="94" r="3.5"/><circle cx="200" cy="100" r="3.5"/><circle cx="220" cy="112" r="3.5"/><circle cx="240" cy="128" r="3.5"/><circle cx="260" cy="150" r="3.5"/>
+  </g>
+  <line x1="45" y1="118" x2="290" y2="118" stroke="#dc2626" stroke-width="2"/>
+    <text x="165" y="194" text-anchor="middle" font-size="10.5" fill="#b91c1c">red line = principal axis: misses the curve</text>
+  <line x1="340" y1="20" x2="340" y2="190" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="510" y="18" text-anchor="middle" font-size="12" font-weight="600">(b) Autoencoder: non-linear manifold</text>
+  <line x1="380" y1="170" x2="640" y2="170" stroke="#94a3b8"/><line x1="380" y1="170" x2="380" y2="30" stroke="#94a3b8"/>
+  <g fill="#2563eb">
+    <circle cx="400" cy="150" r="3.5"/><circle cx="420" cy="128" r="3.5"/><circle cx="440" cy="112" r="3.5"/><circle cx="460" cy="100" r="3.5"/><circle cx="480" cy="94" r="3.5"/>
+    <circle cx="500" cy="92" r="3.5"/><circle cx="520" cy="94" r="3.5"/><circle cx="540" cy="100" r="3.5"/><circle cx="560" cy="112" r="3.5"/><circle cx="580" cy="128" r="3.5"/><circle cx="600" cy="150" r="3.5"/>
+  </g>
+  <path d="M396,156 C440,96 470,90 500,90 S560,96 604,156" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="510" y="194" text-anchor="middle" font-size="10.5" fill="#15803d">1-D code follows the curve</text>
+</svg>
+<figcaption><b>Fig 4.10</b> PCA can only fit a straight subspace; a non-linear autoencoder can follow the curved structure of the data.</figcaption>
+</figure>
+
+<table>
+<caption>Autoencoder vs PCA vs clustering (Nov/Dec 2024 Q3 b)</caption>
+<colgroup><col style="width:19%"><col style="width:27%"><col style="width:27%"><col style="width:27%"></colgroup>
+<tr><th>Basis</th><th>Autoencoder</th><th>PCA</th><th>Clustering (e.g., k-means)</th></tr>
+<tr><td>Type of mapping</td><td>Non-linear (neural network)</td><td>Linear projection</td><td>Assigns each point to a group</td></tr>
+<tr><td>Output</td><td>Continuous code + reconstruction</td><td>Principal components (orthogonal axes)</td><td>Discrete cluster labels / centroids</td></tr>
+<tr><td>How learned</td><td>Gradient descent on reconstruction loss</td><td>Closed form: eigen-decomposition / SVD of covariance</td><td>Iterative assignment and centroid update</td></tr>
+<tr><td>Captures</td><td>Complex non-linear structure</td><td>Directions of maximum variance</td><td>Group similarity only</td></tr>
+<tr><td>Reconstruction</td><td>Yes (decoder)</td><td>Yes (linear)</td><td>No (only centroid)</td></tr>
+<tr><td>Data and compute</td><td>Needs more data, GPU, tuning</td><td>Fast, few data, no tuning</td><td>Fast; k must be chosen</td></tr>
+<tr><td>Interpretability</td><td>Low</td><td>High (variance explained)</td><td>High (clusters)</td></tr>
+<tr><td>Relation</td><td>Linear AE + MSE = PCA subspace</td><td>Special case of AE</td><td>Can be applied on AE codes</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>An online store has millions of product images but no category labels. An AE learns codes for all images (unsupervised); <b>k-means on the codes</b> groups similar products (shoes, bags, watches), something raw-pixel clustering or PCA would do poorly because the visual differences are non-linear.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>For "justify": state the <b>target = input</b> point clearly, then give 4–5 supporting points and a comparison with supervised learning.</li>
+<li>For "differ from PCA/clustering" (5M): a <b>table of 5–6 rows</b> plus the line "<b>a linear AE with MSE learns the PCA subspace</b>".</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Autoencoders use an unsupervised learning approach: justify <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q3 a; May/Jun 2026 Q3 b (5M).</p>
+<p><b>Statement (1).</b> Yes: an AE learns from unlabelled data; its target is its own input.</p>
+<p><b>Diagram (2).</b> Fig 4.1 with the loss arrow from input to output.</p>
+<p><b>Justification (4):</b></p>
+<ol>
+<li>The training set has no labels.</li>
+<li>The loss L(x, g(f(x))) needs only x (self-supervision).</li>
+<li>Its aim is to find hidden structure and compressed features, like PCA/clustering.</li>
+<li>Its outputs (codes) are used for unsupervised tasks: dimensionality reduction, clustering, anomaly detection, density estimation.</li>
+<li>Labels enter only if the encoder is later fine-tuned for a supervised task.</li>
+</ol>
+<p><b>Supervised vs AE (2).</b> Mini-table: data (x, y) vs x; target y vs x; goal prediction vs representation; examples (CNN classifier vs AE). Conclude that AEs are unsupervised, more precisely self-supervised, learners.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: How do autoencoders differ from PCA or clustering algorithms? <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q3 b.</p>
+<p>One line each defining AE, PCA and clustering (1). Table of 5–6 differences: linear vs non-linear, continuous code vs discrete labels, closed-form vs gradient training, reconstruction ability, compute/data needs, interpretability (3). One line: linear AE = PCA; clustering can be run on AE codes; Fig 4.10 if time permits (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">no labels</span><span class="chip">target = input</span><span class="chip">self-supervised</span><span class="chip">hidden structure</span><span class="chip">non-linear vs linear</span><span class="chip">PCA = linear AE</span><span class="chip">eigen-decomposition / SVD</span><span class="chip">k-means on codes</span><span class="chip">manifold</span></div>
+
+<!-- ===================================================== FAQ / summary / revision -->
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Basics</h4><ul>
+<li>AE = encoder h = f(x) + decoder x̂ = g(h); minimise L(x, x̂) (MSE/BCE); no labels.</li>
+<li>Bottleneck forces compression; code size trades compression vs information loss.</li>
+<li>Encoder–decoder pattern also used in seq2seq, captioning, U-Net, Transformers.</li>
+<li>Unsupervised: target = input. Linear AE + MSE = PCA subspace.</li></ul></div>
+<div class="pc"><h4>Types</h4><ul>
+<li><b>Undercomplete</b>: k &lt; n, capacity by architecture.</li>
+<li><b>Regularised</b>: J = L + Ω; allows overcomplete codes.</li>
+<li><b>Sparse</b>: βΣKL(ρ‖ρ̂<sub>j</sub>) or λΣ|h|.</li>
+<li><b>Denoising</b>: corrupt x → reconstruct clean x.</li>
+<li><b>Contractive</b>: λ‖∂h/∂x‖<sub>F</sub><sup>2</sup>.</li>
+<li><b>Stochastic/VAE</b>: p(h|x), p(x|h); z = μ+σε; KL.</li></ul></div>
+<div class="pc"><h4>Applications</h4><ul>
+<li>Dimensionality reduction, feature extraction, pretraining.</li>
+<li>Denoising, inpainting, compression.</li>
+<li>Anomaly detection by reconstruction error.</li>
+<li>IR by semantic hashing: TF-IDF → short codes → nearest neighbours.</li>
+<li>Generation (VAE), recommendation.</li></ul></div>
+<div class="pc"><h4>Training</h4><ul>
+<li>Code size, layers, nodes/layer, loss = the four hyperparameters.</li>
+<li>ReLU hidden, sigmoid/linear output; Adam lr ≈ 10<sup>−3</sup>; batch 32–256.</li>
+<li>Early stopping on validation loss (patience).</li>
+<li>Xavier (sigmoid/tanh), He (ReLU) initialisation.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>AE basics + bottleneck (7×)</h4><ul><li>h = σ(W<sub>e</sub>x+b<sub>e</sub>), x̂ = σ(W<sub>d</sub>h+b<sub>d</sub>)</li><li>Loss MSE / BCE; unsupervised</li><li>Bottleneck: no identity, salient features</li><li>Too big → copy; too small → info loss</li></ul></div>
+<div class="rv"><h4>Applications (5×)</h4><ul><li>Dim. reduction, features, denoising</li><li>Anomaly detection (error &gt; τ)</li><li>Compression, pretraining, VAE</li><li>IR: semantic hashing, Hamming search</li></ul></div>
+<div class="rv"><h4>Denoising AE (6×)</h4><ul><li>x → x̃ (Gaussian / mask / salt-pepper)</li><li>Loss L(x, g(f(x̃))) with CLEAN x</li><li>Robust features; manifold; Vincent 2008</li><li>Implicit regularisation via noise</li></ul></div>
+<div class="rv"><h4>Contractive AE (6×)</h4><ul><li>L + λ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup>, J = ∂h/∂x</li><li>Sigmoid: Σ[h(1−h)]<sup>2</sup>ΣW<sup>2</sup></li><li>Insensitive to small changes; Rifai 2011</li><li>Explicit, deterministic; costly Jacobian</li></ul></div>
+<div class="rv"><h4>Sparse AE (6×)</h4><ul><li>Few neurons active; can be overcomplete</li><li>βΣKL(ρ‖ρ̂<sub>j</sub>), ρ ≈ 0.05; or L1</li><li>Specialised, interpretable features</li><li>KL(0.05‖0.2) = 0.094</li></ul></div>
+<div class="rv"><h4>Undercomplete (5×)</h4><ul><li>k &lt; n; capacity by architecture</li><li>Linear + MSE = PCA</li><li>Too powerful → memorises</li><li>784→32→784: 50 992 params</li></ul></div>
+<div class="rv"><h4>Regularised AE (4×)</h4><ul><li>J = L(x, g(f(x))) + Ω(h, x)</li><li>Sparse · Denoising · Contractive (+ L2, VAE)</li><li>Overcomplete allowed</li><li>Used: features, pretraining, denoising</li></ul></div>
+<div class="rv"><h4>Stochastic AE (2×)</h4><ul><li>p<sub>enc</sub>(h|x), p<sub>dec</sub>(x|h); −log p loss</li><li>VAE: z = μ + σε; KL to N(0, I)</li><li>Gaussian → MSE, Bernoulli → BCE</li><li>Generative, smooth latent space</li></ul></div>
+<div class="rv"><h4>Hyperparameters (3×)</h4><ul><li>Code size, layers, nodes/layer, loss</li><li>Activation, lr, batch, early stopping, init</li><li>Xavier 2/(n<sub>in</sub>+n<sub>out</sub>), He 2/n<sub>in</sub></li></ul></div>
+<div class="rv"><h4>Unsupervised; vs PCA, clustering (3×)</h4><ul><li>Target = input, no labels</li><li>AE non-linear, PCA linear (eigen/SVD)</li><li>Clustering → discrete labels</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 4.1 hourglass AE · Fig 4.3 DAE with clean-target loss · Fig 4.4 CAE contraction · Fig 4.5 sparse hidden layer · Fig 4.7 AE family tree · Fig 4.8 VAE · Fig 4.2 IR pipeline · Fig 4.9 early stopping</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>Autoencoder</b>: reconstruct input</div>
+<div><b>Encoder</b>: h = f(x)</div>
+<div><b>Decoder</b>: x̂ = g(h)</div>
+<div><b>Bottleneck</b>: narrowest code layer</div>
+<div><b>Latent code</b>: compressed features</div>
+<div><b>Tied weights</b>: W<sub>d</sub> = W<sub>e</sub><sup>T</sup></div>
+<div><b>MSE / BCE</b>: reconstruction losses</div>
+<div><b>Undercomplete</b>: k &lt; n</div>
+<div><b>Overcomplete</b>: k ≥ n</div>
+<div><b>Regularised</b>: L + Ω</div>
+<div><b>Sparse</b>: few active units</div>
+<div><b>ρ, ρ̂</b>: target / average activation</div>
+<div><b>KL divergence</b>: sparsity / VAE term</div>
+<div><b>Denoising</b>: corrupt → clean</div>
+<div><b>Masking noise</b>: zero random inputs</div>
+<div><b>Contractive</b>: Jacobian penalty</div>
+<div><b>Frobenius norm</b>: Σ(∂h/∂x)<sup>2</sup></div>
+<div><b>Manifold</b>: low-dim data surface</div>
+<div><b>Stochastic AE</b>: p(h|x), p(x|h)</div>
+<div><b>VAE</b>: μ, σ, sample z</div>
+<div><b>Reparameterisation</b>: z = μ + σε</div>
+<div><b>Semantic hashing</b>: binary codes for IR</div>
+<div><b>Anomaly</b>: high reconstruction error</div>
+<div><b>Early stopping</b>: validation loss, patience</div>
+<div><b>Xavier / He</b>: weight initialisation</div>
+<div><b>PCA</b>: linear AE equivalent</div>
+<div><b>Self-supervised</b>: target = input</div>
+<div><b>Stacked AE</b>: layer-wise pretraining</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Autoencoder architecture, encoder/decoder, bottleneck, working</td><td class="c">7×</td><td>4.1</td></tr>
+<tr><td>Applications of autoencoders (any two in detail; IR)</td><td class="c">5×</td><td>4.2</td></tr>
+<tr><td>Denoising AE with figure; DAE vs CAE</td><td class="c">6×</td><td>4.6, 4.7</td></tr>
+<tr><td>Contractive AE: concept, need, applications</td><td class="c">6×</td><td>4.7</td></tr>
+<tr><td>Sparse AE; purpose of sparsity; vs undercomplete</td><td class="c">6×</td><td>4.5, 4.3</td></tr>
+<tr><td>Regularised AE: structure, where used</td><td class="c">4×</td><td>4.4</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 4</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure every answer</h4><ol>
+<li>Definition with the <b>loss formula</b> of that AE type</li>
+<li><b>Diagram</b>: hourglass, plus what is special (noise, shaded units, Jacobian)</li>
+<li>Working in numbered steps</li>
+<li>Table for every "differentiate" question</li>
+<li>Advantages / applications, one-line conclusion</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul>
+<li>DAE: loss is with the <b>clean</b> input, not the noisy one.</li>
+<li>CAE penalty is on the <b>encoder Jacobian</b>, not on the weights alone.</li>
+<li>Sparse AE limits <b>activations</b>, not the number of neurons.</li>
+<li>AE is <b>unsupervised</b>, not supervised.</li>
+<li>5-mark parts: about 7 minutes; do not over-write.</li></ul></div>
+</div>
+</section>

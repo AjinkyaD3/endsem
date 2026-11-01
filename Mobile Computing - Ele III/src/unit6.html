@@ -1,0 +1,830 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+<style>svg text{stroke:none}</style>
+
+<!--COVER-->
+<!--TOC-->
+<!--IDX-START-->
+<h3>Syllabus-order index (SPPU 2019 syllabus)</h3>
+<table style="font-size:8.6pt">
+<colgroup><col style="width:66%"><col style="width:34%"></colgroup>
+<tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
+<tr><td>Mobile device operating systems: constraints and requirements</td><td><b>6.1</b></td></tr><tr><td>Commercial mobile operating systems</td><td><b>6.3, 6.5</b></td></tr><tr><td>Software development kits: iOS, Android</td><td><b>6.2, 6.4</b></td></tr><tr><td>BlackBerry and Windows Phone SDKs</td><td><b>Supplement S6.1</b></td></tr><tr><td>M-commerce: structure, pros and cons</td><td><b>6.7</b></td></tr><tr><td>Mobile payment system; security issues</td><td><b>6.6</b></td></tr><tr><td>Also asked: monolithic vs microkernel</td><td><b>6.8</b></td></tr>
+</table>
+<!--IDX-END-->
+
+<!-- ===================================================== 6.1 -->
+<!--TOPIC 6.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>mobile operating system</b> is system software that manages the <b>hardware and software resources of a mobile device</b> (smartphone, tablet, wearable): CPU, memory, battery, touch screen, sensors, camera and radios (cellular, Wi-Fi, Bluetooth, GPS, NFC). It provides <b>process and memory management, power management, networking, security, a touch-based user interface and an application framework</b>, all designed for <b>limited resources and constant connectivity</b>. Examples: Android, iOS, HarmonyOS, Symbian, Palm OS, Windows Phone, BlackBerry OS.</p>
+</div>
+
+<h3>Components of a mobile OS, with constraints and special features</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 262" width="650">
+  <g font-size="10.5" font-weight="700" text-anchor="middle"><text x="80" y="14" fill="#b91c1c">Constraints</text><text x="340" y="14" fill="#1d4ed8">Components (layers)</text><text x="600" y="14" fill="#15803d">Special features required</text></g>
+  <g font-size="10" text-anchor="middle">
+    <rect x="215" y="24" width="250" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="40" font-weight="700">Applications</text><text x="340" y="54" font-size="9">dialer, browser, camera, user apps</text>
+    <rect x="215" y="66" width="250" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="82" font-weight="700">Application framework / SDK APIs</text><text x="340" y="96" font-size="9">activity, window, notification, telephony</text>
+    <rect x="215" y="108" width="250" height="38" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="340" y="124" font-weight="700">Libraries and runtime</text><text x="340" y="138" font-size="9">graphics, media, database, VM / runtime</text>
+    <rect x="215" y="150" width="250" height="38" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="166" font-weight="700">Kernel</text><text x="340" y="180" font-size="9">process, memory, power, security, drivers</text>
+    <rect x="215" y="192" width="250" height="38" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="340" y="208" font-weight="700">Hardware</text><text x="340" y="222" font-size="9">CPU, RAM, battery, display, sensors, radios</text>
+  </g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="10" y="24" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="42">limited CPU power</text>
+    <rect x="10" y="60" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="78">small memory, no swap</text>
+    <rect x="10" y="96" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="114">limited battery</text>
+    <rect x="10" y="132" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="150">small screen, touch input</text>
+    <rect x="10" y="168" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="186">weak, changing network</text>
+    <rect x="10" y="204" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="222">security, privacy risks</text>
+    <rect x="530" y="24" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="42">power management</text>
+    <rect x="530" y="60" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="78">low-memory killer</text>
+    <rect x="530" y="96" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="114">sleep, wake locks</text>
+    <rect x="530" y="132" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="150">touch / gesture UI</text>
+    <rect x="530" y="168" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="186">connectivity, handover</text>
+    <rect x="530" y="204" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="222">sandbox, permissions</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"><line x1="150" y1="38" x2="213" y2="45"/><line x1="150" y1="110" x2="213" y2="165"/><line x1="465" y1="45" x2="528" y2="38"/><line x1="465" y1="165" x2="528" y2="110"/></g>
+  <text x="340" y="252" text-anchor="middle" font-size="10" fill="#475569">Each constraint on the left is answered by a special OS feature on the right.</text>
+</svg>
+<figcaption><b>Fig 6.1</b> Layers of a mobile OS and the constraints and special features that shape it.</figcaption>
+</figure>
+
+<h3>Components of a mobile OS</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Component</th><th>Role</th></tr>
+<tr><td><b>Kernel</b></td><td>Process / thread scheduling, memory management, file system, device drivers, <b>power management</b>, inter-process communication, security (sandbox).</td></tr>
+<tr><td><b>Libraries and runtime</b></td><td>Graphics (OpenGL ES), media codecs, database (SQLite), web engine, SSL, and a <b>runtime / virtual machine</b> (ART on Android, native runtime on iOS).</td></tr>
+<tr><td><b>Application framework</b></td><td>Services used by apps: activity / app lifecycle manager, window and UI manager, resource manager, notification manager, <b>telephony</b>, location, content providers.</td></tr>
+<tr><td><b>User interface</b></td><td>Touch, gestures, keyboard, voice, notifications, widgets, multi-window.</td></tr>
+<tr><td><b>Connectivity stack</b></td><td>Cellular, Wi-Fi, Bluetooth, NFC, GPS, handover between networks.</td></tr>
+<tr><td><b>Security manager</b></td><td>App sandboxing, permissions, encryption, secure boot, authentication (PIN, fingerprint, face).</td></tr>
+<tr><td><b>Application / SDK layer</b></td><td>Pre-installed apps and the SDK APIs for third-party apps; app store and over-the-air updates.</td></tr>
+</table>
+
+<h3>Special constraints and requirements</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Constraints of a mobile device</h4><ul><li><b>Limited processing power</b> (small, low-power CPU)</li><li><b>Limited memory and storage</b>; usually no swap space</li><li><b>Limited battery</b> and heat dissipation</li><li><b>Small display</b> and limited input (touch, no keyboard)</li><li><b>Unreliable, low-bandwidth, high-latency</b> wireless networks; frequent handover</li><li><b>Security and privacy</b> risk: easily lost, personal data, malware</li><li><b>Hardware variety</b> and fragmentation</li></ul></div>
+<div class="pc good"><h4>Special features a mobile OS must support</h4><ul><li><b>Aggressive power management</b>: sleep states, wake locks, background limits</li><li><b>Memory management without swap</b>: low-memory killer, app suspend and restore</li><li><b>Efficient multitasking</b> (foreground / background model)</li><li><b>Touch, gestures, sensors</b> (accelerometer, GPS, camera)</li><li><b>Telephony with real-time priority</b> and connectivity management</li><li><b>Sandboxed security</b> with permissions, over-the-air updates, app stores</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>Traditional (desktop) OS</th><th>Mobile OS</th></tr>
+<tr><td><b>Resources</b></td><td>Large CPU, RAM, disk, mains power</td><td>Small CPU / RAM, flash, battery</td></tr>
+<tr><td><b>Memory</b></td><td>Virtual memory with swap</td><td>No swap; apps killed under pressure</td></tr>
+<tr><td><b>Power</b></td><td>Secondary concern</td><td>Primary design goal</td></tr>
+<tr><td><b>Input / display</b></td><td>Keyboard, mouse, large screen</td><td>Touch, gestures, voice, small screen</td></tr>
+<tr><td><b>Network</b></td><td>Stable wired / Wi-Fi</td><td>Cellular, Wi-Fi with handover, intermittent</td></tr>
+<tr><td><b>Multitasking</b></td><td>Many windows, free background tasks</td><td>One foreground app; limited background work</td></tr>
+<tr><td><b>Security</b></td><td>User-level accounts</td><td>Per-app sandbox, permissions, biometrics</td></tr>
+<tr><td><b>Updates / apps</b></td><td>Installers, manual updates</td><td>App store, over-the-air updates</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formulas: battery life</div>
+<div class="eq">Energy (Wh) = capacity (Ah) &times; voltage (V) &nbsp;&nbsp; Average power = &Sigma; (duty cycle &times; power) &nbsp;&nbsp; Battery life = energy / average power</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: why power management matters</div>
+<p>A phone has a 3000 mAh, 3.85 V battery: energy = 3.0 &times; 3.85 = <b>11.55 Wh</b>. If the screen, CPU and radios stay active (2 W) all the time, life = 11.55 / 2 = <b>5.8 h</b>. With power management (active 20% of the time at 2 W, deep sleep 80% of the time at 0.05 W): average power = 0.2 &times; 2 + 0.8 &times; 0.05 = <b>0.44 W</b>, so life = 11.55 / 0.44 = <b>26.3 h</b>, 4.5 times longer.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When you press the power button, Android or iOS suspends most apps and turns off the screen; when RAM runs short because you opened a heavy game, the OS silently closes the least-used background app (low-memory killer), and when you get a call, the telephony service pre-empts the music player. A desktop OS would simply swap memory to disk and keep everything running.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>7 times</b> in four forms: "Explain Mobile Device Operating Systems with Special Constraints and Requirements" (N22 9M; M23 as Explanation 3M + Constraints and Requirements 6M); "components of Mobile Operating System" (N23 9M); "list of mobile OS and explain its components" (M25 9M); "short note on Mobile OS" (N25 9M); "Justify the constraints under which the OS of a mobile device needs to operate; conclude the special features required, but not present in traditional OS" (N24, M26 10M).</li>
+<li>Always draw <b>Fig 6.1</b>, give the components table, the constraint list with one justification each, the special features and the <b>desktop vs mobile table</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile OS: components, constraints and special requirements <span class="mk">9 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q7 a, M23 Q7 a, N23 Q8 a, N24 Q7 a, M25 Q8 a, N25 Q7 b, M26 Q7 a.</p>
+<p><b>Components / list / short note (9M):</b> definition (1) + list of OS (Android, iOS, HarmonyOS, Symbian, Palm OS, Windows Phone, BlackBerry) (1) + Fig 6.1 (2) + components table (4) + features (1). <b>Constraints and special requirements (9M, M23 3 + 6):</b> definition (3 for M23) + constraints, each with its consequence (3) + special features (3). <b>Justify / conclude (10M):</b> constraints with justification (4) + special features required but absent in a traditional OS (3) + desktop vs mobile table (2) + numerical (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile OS</span><span class="chip">kernel</span><span class="chip">runtime</span><span class="chip">application framework</span><span class="chip">power management</span><span class="chip">low-memory killer</span><span class="chip">sandbox</span><span class="chip">no swap</span><span class="chip">telephony</span><span class="chip">touch UI</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.2 -->
+<!--TOPIC 6.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Software Development Kit (SDK)</b> is a collection of tools, libraries, APIs, documentation and samples used to <b>build, test and publish applications for a platform</b>. The <b>iOS SDK</b> (Apple, used inside <b>Xcode</b>) builds apps for iPhone and iPad in <b>Swift or Objective-C</b>. The <b>Android SDK</b> (Google, used with <b>Android Studio</b>) builds apps for Android in <b>Kotlin or Java</b> (and C / C++ via the NDK).</p>
+</div>
+
+<h3>Development workflow of the two SDKs</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g font-size="11" font-weight="700"><text x="8" y="16" fill="#1d4ed8">iOS SDK (macOS only)</text><text x="8" y="116" fill="#15803d">Android SDK (Windows, macOS, Linux)</text></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="7" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="55" y="48" font-weight="700">Xcode IDE</text><text x="55" y="63">editor, Interface</text><text x="55" y="76">Builder, debugger</text>
+    <rect x="121" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="169" y="48" font-weight="700">Code</text><text x="169" y="63">Swift / Obj-C</text><text x="169" y="76">UIKit, SwiftUI</text>
+    <rect x="235" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="283" y="48" font-weight="700">Build</text><text x="283" y="63">compiler, signing,</text><text x="283" y="76">.app / .ipa</text>
+    <rect x="349" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="397" y="48" font-weight="700">Test</text><text x="397" y="63">iOS Simulator,</text><text x="397" y="76">Instruments, device</text>
+    <rect x="463" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="511" y="48" font-weight="700">Beta</text><text x="511" y="63">TestFlight,</text><text x="511" y="76">provisioning</text>
+    <rect x="577" y="26" width="96" height="62" rx="6" fill="#bfdbfe" stroke="#2563eb"/><text x="625" y="48" font-weight="700">Publish</text><text x="625" y="63">App Store</text><text x="625" y="76">review</text>
+    <rect x="7" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="55" y="148" font-weight="700">Android Studio</text><text x="55" y="163">editor, layout</text><text x="55" y="176">editor, debugger</text>
+    <rect x="121" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="169" y="148" font-weight="700">Code</text><text x="169" y="163">Kotlin / Java,</text><text x="169" y="176">XML, Compose</text>
+    <rect x="235" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="283" y="148" font-weight="700">Build</text><text x="283" y="163">Gradle, R8,</text><text x="283" y="176">APK / AAB</text>
+    <rect x="349" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="397" y="148" font-weight="700">Test</text><text x="397" y="163">emulator (AVD),</text><text x="397" y="176">ADB, Logcat</text>
+    <rect x="463" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="511" y="148" font-weight="700">Sign</text><text x="511" y="163">keystore,</text><text x="511" y="176">Play Console</text>
+    <rect x="577" y="126" width="96" height="62" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="625" y="148" font-weight="700">Publish</text><text x="625" y="163">Google Play</text><text x="625" y="176">review</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="103" y1="57" x2="119" y2="57" marker-end="url(#ar)"/><line x1="217" y1="57" x2="233" y2="57" marker-end="url(#ar)"/><line x1="331" y1="57" x2="347" y2="57" marker-end="url(#ar)"/><line x1="445" y1="57" x2="461" y2="57" marker-end="url(#ar)"/><line x1="559" y1="57" x2="575" y2="57" marker-end="url(#ar)"/>
+  <line x1="103" y1="157" x2="119" y2="157" marker-end="url(#ar)"/><line x1="217" y1="157" x2="233" y2="157" marker-end="url(#ar)"/><line x1="331" y1="157" x2="347" y2="157" marker-end="url(#ar)"/><line x1="445" y1="157" x2="461" y2="157" marker-end="url(#ar)"/><line x1="559" y1="157" x2="575" y2="157" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.2</b> Application development workflow with the iOS SDK and the Android SDK.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>iOS SDK contents</h4><ul><li><b>Xcode</b> IDE with <b>Interface Builder</b> / storyboards, debugger, <b>Instruments</b> profiler</li><li><b>iOS Simulator</b> and device testing</li><li>Languages: <b>Swift, Objective-C</b></li><li><b>Cocoa Touch layer</b>: UIKit, SwiftUI, notifications, multitasking, touch</li><li>Media, Core Services (Core Data, Core Location, MapKit, CloudKit), Core OS</li><li>Distribution: <b>App Store</b>, TestFlight; paid developer membership</li><li>Runs on <b>macOS only</b></li></ul></div>
+<div class="pc use"><h4>Android SDK contents</h4><ul><li><b>Android Studio</b> IDE (IntelliJ based), layout editor, Profiler, Lint</li><li><b>SDK Manager</b>, platform APIs, build tools, <b>platform tools (adb)</b></li><li><b>Emulator / AVD Manager</b> with system images</li><li>Languages: <b>Kotlin, Java</b>; C / C++ via <b>NDK</b></li><li><b>Gradle</b> build, R8 / ProGuard; output APK / AAB</li><li>Distribution: <b>Google Play</b>, any store or direct APK</li><li>Runs on <b>Windows, macOS, Linux</b></li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>iOS SDK</th><th>Android SDK</th></tr>
+<tr><td><b>Owner</b></td><td>Apple</td><td>Google (Open Handset Alliance)</td></tr>
+<tr><td><b>IDE</b></td><td>Xcode</td><td>Android Studio</td></tr>
+<tr><td><b>Languages</b></td><td>Swift, Objective-C</td><td>Kotlin, Java, C / C++</td></tr>
+<tr><td><b>UI toolkit</b></td><td>UIKit, SwiftUI</td><td>Views (XML), Jetpack Compose</td></tr>
+<tr><td><b>Test device</b></td><td>iOS Simulator (runs native code)</td><td>Emulator (AVD) with system images</td></tr>
+<tr><td><b>Package</b></td><td>.ipa</td><td>.apk / .aab</td></tr>
+<tr><td><b>Dev platform</b></td><td>macOS only</td><td>Windows, macOS, Linux</td></tr>
+<tr><td><b>Store</b></td><td>App Store (strict review)</td><td>Google Play (and others)</td></tr>
+<tr><td><b>Screen units</b></td><td>points (@2x, @3x)</td><td>dp / sp with density buckets</td></tr>
+</table>
+
+<pre class="code">// Android (Kotlin)                          // iOS (Swift, SwiftUI)
+class MainActivity : AppCompatActivity() {   struct ContentView: View {
+  override fun onCreate(b: Bundle?) {          var body: some View {
+    super.onCreate(b)                            Text("Hello, iOS")
+    setContentView(R.layout.activity_main)     }
+  }                                          }
+}</pre>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Ready tools, emulators, samples</li><li>Large API sets, built-in security</li><li>Direct access to store</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>iOS: macOS only, review, fee</li><li>Android: device fragmentation, large APIs</li><li>Two codebases unless cross-platform</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Banking, social, games</li><li>IoT and wearable apps</li><li>Enterprise and e-commerce apps</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formulas: screen units</div>
+<div class="eq">Android: px = dp &times; (dpi / 160) &nbsp;&nbsp; iOS: pixels = points &times; scale (@2x or @3x)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: one button on several screens</div>
+<p>A 48 dp Android touch target becomes: mdpi (160 dpi) <b>48 px</b>; hdpi (240) <b>72 px</b>; xhdpi (320) <b>96 px</b>; <b>xxhdpi (480) 144 px</b>; xxxhdpi (640) <b>192 px</b>. On iOS a 44 pt button is <b>88 px</b> at @2x and <b>132 px</b> at @3x. The SDKs hide pixel differences, so one layout works on all densities.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A student builds a "Notes" app: on a Windows laptop with Android Studio she writes Kotlin and tests on the emulator, then publishes the APK on Google Play; for iPhone users a teammate with a Mac writes the same app in Swift in Xcode, tests on the iOS Simulator, sends a TestFlight beta and publishes on the App Store.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "Write a note on Software Development Kit - iOS SDK and Android SDK" (N22, N23, M25: 8M; M23 as iOS SDK 4M + Android SDK 4M) and "Describe iOS Software Development Kit (SDK) in details" (M24, N25 9M). For "iOS SDK in detail" expand the iOS column: Xcode, Swift, the four layers (Cocoa Touch, Media, Core Services, Core OS), simulator, app states and App Store.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: iOS SDK and Android SDK <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q7 b, M23 Q7 b, N23 Q8 b, M24 Q8 a, M25 Q8 b, N25 Q8 b.</p>
+<p><b>Both SDKs (8M, 4 + 4):</b> definition (1) + Fig 6.2 (1) + contents list of each SDK (2 each) + comparison table (2). <b>iOS SDK only (9M):</b> definition (1) + iOS half of Fig 6.2 (1) + tools: Xcode, Interface Builder, Simulator, Instruments (2) + languages and frameworks by layer (3) + testing and App Store publishing (1) + advantages and disadvantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SDK</span><span class="chip">Xcode</span><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">Cocoa Touch</span><span class="chip">iOS Simulator</span><span class="chip">Android Studio</span><span class="chip">Kotlin</span><span class="chip">ADB</span><span class="chip">Gradle</span><span class="chip">APK / AAB</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.6 -->
+<!--TOPIC 6.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Mobile payment (m-payment)</b> is the <b>payment for goods, services or bills in which a mobile device (phone, tablet, wearable) is used to initiate, authorise and confirm the transaction</b>, instead of cash, cheque or a physical card. A <b>mobile payment system</b> consists of the customer's mobile device and app, the merchant, a payment service provider / gateway, the payment network and the banks (issuer and acquirer), secured by authentication and encryption.</p>
+</div>
+
+<h3>Types of mobile payment</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="270" y="8" width="140" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="28" font-weight="700">Mobile payments</text>
+    <rect x="95" y="68" width="160" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="175" y="88" font-weight="700">Remote payments</text>
+    <rect x="425" y="68" width="160" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="505" y="88" font-weight="700">Proximity payments</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4" fill="none"><path d="M340 38 L340 53 L175 53 L175 66"/><path d="M340 53 L505 53 L505 66"/><path d="M175 98 L175 112 L90 112 L90 126"/><path d="M175 112 L260 112 L260 126"/><path d="M175 112 L90 112 L90 164"/><path d="M175 112 L260 112 L260 164"/><path d="M505 98 L505 112 L420 112 L420 126"/><path d="M505 112 L590 112 L590 126"/><path d="M505 112 L420 112 L420 164"/><path d="M505 112 L590 112 L590 164"/></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="15" y="126" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="90" y="139" font-weight="700">SMS / USSD</text><text x="90" y="151">premium SMS, *99#</text>
+    <rect x="185" y="126" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="260" y="139" font-weight="700">Mobile web / app</text><text x="260" y="151">banking, UPI, IMPS</text>
+    <rect x="15" y="164" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="90" y="177" font-weight="700">Mobile wallet</text><text x="90" y="189">stored value, app</text>
+    <rect x="185" y="164" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="260" y="177" font-weight="700">Carrier billing</text><text x="260" y="189">charged to phone bill</text>
+    <rect x="345" y="126" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="420" y="139" font-weight="700">NFC / contactless</text><text x="420" y="151">tap to pay, tokenised</text>
+    <rect x="515" y="126" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="590" y="139" font-weight="700">QR code</text><text x="590" y="151">scan merchant QR</text>
+    <rect x="345" y="164" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="420" y="177" font-weight="700">Bluetooth (BLE)</text><text x="420" y="189">beacons, local pay</text>
+    <rect x="515" y="164" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="590" y="177" font-weight="700">mPOS</text><text x="590" y="189">card reader on phone</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.3</b> Types of mobile payment: remote and proximity.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+<tr><th>Type</th><th>How it works</th><th>Example</th></tr>
+<tr><td><b>SMS / USSD</b></td><td>Customer sends a coded SMS or dials a USSD string; the bank debits the account; confirmation by SMS. Works on basic phones.</td><td>*99# banking, premium SMS</td></tr>
+<tr><td><b>Mobile web / banking app</b></td><td>The user logs in to the bank or UPI app, enters amount and payee, authorises with PIN / OTP.</td><td>UPI, IMPS, net banking apps</td></tr>
+<tr><td><b>Mobile wallet</b></td><td>Money is loaded into a prepaid wallet; payments are debited from the balance.</td><td>Paytm, PhonePe, Google Pay</td></tr>
+<tr><td><b>Direct carrier billing</b></td><td>Purchase is added to the phone bill or prepaid balance.</td><td>App / ring-tone purchases</td></tr>
+<tr><td><b>NFC / contactless</b></td><td>The phone is tapped on the terminal; a tokenised card is sent over near-field radio (secure element or host card emulation).</td><td>Apple Pay, Google Pay</td></tr>
+<tr><td><b>QR code</b></td><td>Customer scans the merchant's QR (or merchant scans customer's) and confirms.</td><td>UPI QR</td></tr>
+<tr><td><b>mPOS</b></td><td>A small card reader on a phone lets merchants accept cards.</td><td>Street vendors, delivery</td></tr>
+</table>
+
+<h3>Payment flow</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="8" y="55" width="100" height="56" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="58" y="78" font-weight="700">Customer</text><text x="58" y="94" font-size="9.5">mobile + app</text>
+    <rect x="145" y="55" width="105" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="197" y="78" font-weight="700">Payment app /</text><text x="197" y="94" font-size="9.5">gateway (PSP)</text>
+    <rect x="285" y="55" width="105" height="56" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="337" y="78" font-weight="700">Payment network</text><text x="337" y="94" font-size="9.5">UPI / card switch</text>
+    <rect x="425" y="55" width="110" height="56" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="480" y="75" font-weight="700">Banks</text><text x="480" y="91" font-size="9.5">issuer: debit</text><text x="480" y="104" font-size="9.5">acquirer: credit</text>
+    <rect x="572" y="55" width="100" height="56" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="622" y="78" font-weight="700">Merchant</text><text x="622" y="94" font-size="9.5">shop / service</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="108" y1="83" x2="143" y2="83" marker-end="url(#ar)"/><line x1="250" y1="83" x2="283" y2="83" marker-end="url(#ar)"/><line x1="390" y1="83" x2="423" y2="83" marker-end="url(#ar)"/><line x1="535" y1="83" x2="570" y2="83" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="126" y="46" font-weight="700">1</text><text x="266" y="46" font-weight="700">2</text><text x="406" y="46" font-weight="700">3</text><text x="552" y="46" font-weight="700">4</text>
+  <text x="126" y="132">pay + PIN /</text><text x="126" y="144">biometric</text><text x="266" y="132">encrypted</text><text x="266" y="144">request (TLS)</text><text x="406" y="132">routed to</text><text x="406" y="144">issuer bank</text><text x="552" y="132">credit and</text><text x="552" y="144">confirm</text></g>
+  <path d="M622 113 L622 170 L58 170 L58 114" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arg)"/><text x="340" y="190" text-anchor="middle" font-size="10" fill="#15803d" font-weight="700">5 confirmation (SMS / notification) to customer and merchant</text>
+</svg>
+<figcaption><b>Fig 6.4</b> Flow of a mobile payment from customer to merchant.</figcaption>
+</figure>
+<ol class="steps">
+<li>The customer selects the merchant or <b>scans / taps</b>, enters the amount and <b>authorises</b> with a PIN, OTP or biometric.</li>
+<li>The app sends an <b>encrypted request</b> to the payment service provider / gateway.</li>
+<li>The request is routed through the <b>payment network</b> (UPI switch or card network) to the customer's <b>issuer bank</b>.</li>
+<li>The issuer <b>debits</b> the customer; the <b>acquirer bank credits</b> the merchant.</li>
+<li><b>Confirmation</b> is sent to both parties; the record is stored for dispute handling.</li>
+</ol>
+
+<h3>Security issues in mobile payment</h3>
+<table>
+<colgroup><col style="width:25%"><col style="width:38%"><col style="width:37%"></colgroup>
+<tr><th>Security issue</th><th>Problem</th><th>Counter-measure</th></tr>
+<tr><td><b>Lost or stolen device</b></td><td>Thief uses open wallet or stored cards</td><td>PIN / biometric lock, remote wipe, device binding</td></tr>
+<tr><td><b>Malware, fake apps</b></td><td>Trojans steal credentials, screen overlay attacks</td><td>Download from official stores, app vetting, OS updates</td></tr>
+<tr><td><b>SIM swap, SMS interception</b></td><td>OTP SMS read or diverted; weak GSM ciphering</td><td>App-based or hardware tokens, SIM-lock checks</td></tr>
+<tr><td><b>Phishing, smishing, fake QR</b></td><td>User tricked into approving a fraudulent request</td><td>User education, payee name check, collect-request limits</td></tr>
+<tr><td><b>Eavesdropping, man-in-the-middle</b></td><td>Interception on public Wi-Fi or rogue access points</td><td>TLS / encryption, certificate pinning, VPN</td></tr>
+<tr><td><b>NFC relay / skimming</b></td><td>Radio data captured or relayed from close range</td><td>Tokenisation, short range, transaction limits</td></tr>
+<tr><td><b>Weak authentication, replay</b></td><td>Single factor, repeated messages re-used</td><td>Two-factor authentication, nonces and timestamps</td></tr>
+<tr><td><b>Data breach, privacy</b></td><td>Customer data stolen from servers</td><td>Encryption at rest, tokenisation, PCI-DSS, secure element / TEE</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Fast, contactless, 24 x 7</li><li>No cash or card needed</li><li>Reaches unbanked users</li><li>Offers, records, low cost</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Security and fraud risk</li><li>Needs network and battery</li><li>Privacy concerns, tech failures</li><li>Interoperability issues</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Retail, transport tickets</li><li>Bill and recharge payments</li><li>Peer-to-peer transfers</li><li>In-app and online shopping</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: guessing a PIN / OTP</div>
+<div class="eq">Probability of success in k attempts = k / 10<sup>d</sup> for a d-digit code</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: strength of PIN and OTP</div>
+<p>A 6-digit OTP has 10<sup>6</sup> = 1,000,000 possibilities: one random guess succeeds with probability <b>10<sup>-6</sup></b>; with 3 attempts allowed, 3 / 10<sup>6</sup> = <b>0.0003%</b>. A 4-digit PIN has 10<sup>4</sup> = 10,000 possibilities: with 3 attempts, 3 / 10,000 = <b>0.03%</b> (100 times weaker), which is why PIN entry is limited to 3 tries and combined with device binding. For a card-based mobile payment with a 1.5% merchant fee, a Rs 2,000 sale costs the merchant 0.015 &times; 2000 = <b>Rs 30</b> (UPI merchant payments up to Rs 2,000 have carried no merchant fee since 2020; from 15 October 2026 a 0.4% fee has been reported for larger merchant payments, so state your assumption in the exam).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>At a tea stall you scan the vendor's UPI QR code with your phone, type the amount, and approve with your UPI PIN; your bank debits your account, the vendor's bank credits his, and both of you get a confirmation message within seconds. If the phone is stolen, the lock screen and the PIN protect your account.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "Explain Mobile Payment System with security issues involved in it" (N22 9M; M23 as Explanation 4M + Security issues 5M), "What is Mobile Payment? Explain types of Mobile payment in detail" (M24, N25 9M), "Discuss the Mobile Payment System" (M25 8M), and "Discuss the security issues in M Commerce" (N23 8M, combined with 6.7).</li>
+<li>Define, draw <b>Fig 6.3</b> and <b>Fig 6.4</b>, give the types table and the <b>security table</b> with counter-measures.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile payment system, types and security issues <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q8 a, M23 Q8 a, M24 Q8 b, M25 Q7 b, N25 Q8 a (and N23 Q7 b with 6.7).</p>
+<p><b>With security issues (9M):</b> definition and need (1) + Fig 6.4 and flow (2) + types (2) + security issues with counter-measures (4). For M23: explanation 4M (definition, flow, types) and security issues 5M. <b>Types in detail (9M):</b> Fig 6.3 (2) + 7 types with working and example (5) + advantages / disadvantages (2). <b>"Discuss" (8M):</b> definition, flow, 5 types, 5 security issues, advantages and disadvantages.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">m-payment</span><span class="chip">mobile wallet</span><span class="chip">UPI</span><span class="chip">NFC</span><span class="chip">QR code</span><span class="chip">SMS / USSD</span><span class="chip">tokenisation</span><span class="chip">two-factor authentication</span><span class="chip">OTP</span><span class="chip">SIM swap</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.3 -->
+<!--TOPIC 6.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>This topic gives short notes on four mobile operating systems: <b>Palm OS</b> (early PDA OS, 1996), <b>Symbian OS</b> (feature-phone and early smartphone OS, 1998 onwards), <b>iOS</b> (Apple, 2007) and <b>Android</b> (Google, 2008). Palm OS and Symbian are now <b>obsolete</b>; iOS and Android are today's dominant mobile platforms.</p>
+</div>
+
+<h3>Timeline and key facts</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 255" width="650">
+  <g stroke="#475569" stroke-width="1.6"><line x1="15" y1="38" x2="665" y2="38" marker-end="url(#ar)"/></g>
+  <g font-size="10.5" font-weight="700" text-anchor="middle"><circle cx="90" cy="38" r="7" fill="#94a3b8"/><text x="90" y="26">1996</text><circle cx="260" cy="38" r="7" fill="#d97706"/><text x="260" y="26">1998 - 2000</text><circle cx="430" cy="38" r="7" fill="#2563eb"/><text x="430" y="26">2007</text><circle cx="600" cy="38" r="7" fill="#16a34a"/><text x="600" y="26">2008</text></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="10" y="58" width="160" height="186" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="90" y="78" font-size="11" font-weight="700">Palm OS</text><text x="90" y="96">Palm Inc. (Pilot PDA)</text><text x="90" y="112">stylus, Graffiti writing</text><text x="90" y="128">HotSync with PC</text><text x="90" y="144">event-driven, C / C++</text><text x="90" y="160">RAM databases, low power</text><text x="90" y="182" fill="#b91c1c">PDA era, obsolete</text><text x="90" y="198" fill="#b91c1c">(webOS later, HP)</text>
+    <rect x="180" y="58" width="160" height="186" rx="8" fill="#fffbeb" stroke="#d97706"/><text x="260" y="78" font-size="11" font-weight="700">Symbian OS</text><text x="260" y="96">Symbian Ltd, Nokia</text><text x="260" y="112">real-time microkernel</text><text x="260" y="128">pre-emptive multitasking</text><text x="260" y="144">C++, Java ME, Qt</text><text x="260" y="160">UIs: S60, UIQ</text><text x="260" y="182" fill="#b91c1c">Nokia phased out</text><text x="260" y="198" fill="#b91c1c">around 2012 - 2013</text>
+    <rect x="350" y="58" width="160" height="186" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="430" y="78" font-size="11" font-weight="700">iOS</text><text x="430" y="96">Apple (iPhone OS)</text><text x="430" y="112">XNU kernel (Mach + BSD)</text><text x="430" y="128">Objective-C, Swift</text><text x="430" y="144">Cocoa Touch, multi-touch</text><text x="430" y="160">closed source, App Store</text><text x="430" y="182" fill="#15803d">current, Apple only</text><text x="430" y="198" fill="#15803d">Siri, iCloud, Apple Pay</text>
+    <rect x="520" y="58" width="150" height="186" rx="8" fill="#f0fdf4" stroke="#16a34a"/><text x="595" y="78" font-size="11" font-weight="700">Android</text><text x="595" y="96">Google, OHA</text><text x="595" y="112">modified Linux kernel</text><text x="595" y="128">Java / Kotlin, ART</text><text x="595" y="144">open source (AOSP)</text><text x="595" y="160">Google Play, many makers</text><text x="595" y="182" fill="#15803d">current, most used</text><text x="595" y="198" fill="#15803d">customisable</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.5</b> Timeline and key features of Palm OS, Symbian OS, iOS and Android.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>Palm OS</h4><ul><li>Developed by <b>Palm Inc.</b> (1996) for <b>PDAs</b> (personal digital assistants); later licensed to other makers.</li><li><b>Stylus input</b> with Graffiti handwriting recognition; simple monochrome / colour touch UI.</li><li><b>HotSync</b>: one-button synchronisation of calendar, contacts, memo with a PC.</li><li>Very small footprint; <b>databases in RAM</b>, event-driven, low power; apps in C / C++ (CodeWarrior).</li><li>Versions: Garnet (5.x) and Cobalt (6.x); replaced by webOS; no longer used.</li></ul></div>
+<div class="pc use"><h4>Symbian OS</h4><ul><li>Descends from Psion's EPOC; <b>Symbian Ltd</b> (1998) owned by Nokia, Ericsson, Motorola, Psion; used mostly by <b>Nokia</b> (first Symbian phone: Ericsson R380, 2000).</li><li><b>Real-time microkernel</b> (EKA2), pre-emptive multitasking, multithreading, <b>client-server</b> design, ROM-based, memory efficient.</li><li>Languages: <b>Symbian C++</b>, Java ME, Python, Qt; UI platforms S60 and UIQ.</li><li>Strong telephony and messaging; platform security with capabilities.</li><li>Lost the market to iOS / Android; Nokia stopped around 2013.</li></ul></div>
+</div>
+<div class="cols2">
+<div class="pc use"><h4>iOS</h4><ul><li>Apple's OS for iPhone (2007), iPad and iPod touch; <b>closed source</b>, only on Apple hardware.</li><li>Kernel <b>XNU</b> (Darwin: Mach + BSD hybrid); layers: Core OS, Core Services, Media, <b>Cocoa Touch</b>.</li><li>Languages <b>Objective-C and Swift</b>; Xcode and App Store distribution.</li><li><b>Multi-touch</b> gestures; strict sandboxing, app review, regular updates; Siri, iCloud, Apple Pay, FaceTime.</li></ul></div>
+<div class="pc use"><h4>Android</h4><ul><li>Developed by Android Inc., bought by <b>Google</b> (2005); <b>Open Handset Alliance</b> (2007); first phone HTC Dream (2008).</li><li><b>Linux kernel</b> with Android Runtime (ART; earlier Dalvik); apps in <b>Kotlin / Java</b>; <b>open source</b> (AOSP, Apache licence).</li><li>Highly customisable (launchers, widgets), multitasking, notifications, Google services, <b>Google Play</b>.</li><li>Runs on many makers' devices: huge market share but <b>fragmentation</b> of versions.</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:16%"><col style="width:21%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup>
+<tr><th>Point</th><th>Palm OS</th><th>Symbian OS</th><th>iOS</th><th>Android</th></tr>
+<tr><td><b>Maker</b></td><td>Palm Inc.</td><td>Symbian Ltd / Nokia</td><td>Apple</td><td>Google / OHA</td></tr>
+<tr><td><b>Year</b></td><td>1996</td><td>1998 / 2000</td><td>2007</td><td>2008</td></tr>
+<tr><td><b>Kernel</b></td><td>Proprietary, event-driven</td><td>Real-time microkernel</td><td>XNU hybrid (Mach + BSD)</td><td>Modified Linux (monolithic)</td></tr>
+<tr><td><b>Languages</b></td><td>C / C++</td><td>Symbian C++, Java ME</td><td>Objective-C, Swift</td><td>Kotlin, Java</td></tr>
+<tr><td><b>Input</b></td><td>Stylus, Graffiti</td><td>Keypad, touch</td><td>Multi-touch</td><td>Multi-touch</td></tr>
+<tr><td><b>Source</b></td><td>Closed</td><td>Closed, later open</td><td>Closed</td><td>Open (AOSP)</td></tr>
+<tr><td><b>Status</b></td><td>Obsolete</td><td>Obsolete</td><td>Current</td><td>Current</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formula: pixel density</div>
+<div class="eq">PPI = &radic;(width<sub>px</sub><sup>2</sup> + height<sub>px</sub><sup>2</sup>) / screen diagonal (inches)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: display evolution (illustrative screens)</div>
+<p>A Palm-era PDA screen of 160 &times; 160 pixels on a 3.0-inch diagonal: &radic;(160<sup>2</sup> + 160<sup>2</sup>) = 226.3, so PPI = 226.3 / 3.0 = <b>75 ppi</b>. A modern Android / iOS phone with 1080 &times; 2400 pixels on a 6.5-inch diagonal: &radic;(1080<sup>2</sup> + 2400<sup>2</sup>) = 2632, so PPI = 2632 / 6.5 = <b>405 ppi</b>, about <b>5.4 times</b> denser, which is why touch, rich graphics and web browsing became practical.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A Palm PDA stored your contacts and synced them to a PC with the HotSync cradle; a Nokia Symbian phone made calls and sent SMS reliably; today an iPhone running iOS or a Samsung phone running Android lets you install millions of apps from the App Store or Google Play.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b>: "Write a short note on: i) Palm OS ii) Symbian OS iii) iOS iv) Android" (N22 8M; M23 as 2 + 2 + 2 + 2) and "Write short notes on: i) Symbian OS ii) Android" (N23, M25 9M). Write one paragraph of 4 to 5 points per OS (developer, year, kernel, language, features, status) plus <b>Fig 6.5</b> and the table.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Short notes on Palm OS, Symbian OS, iOS, Android <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q8 b, M23 Q8 b, N23 Q7 a, M25 Q7 a.</p>
+<p><b>Four OS (8M, 2 each):</b> for each OS: maker and year, kernel and language, three features, status; add the table. <b>Symbian and Android (9M):</b> about 4 marks each with architecture points, features and examples (Nokia phones, Android phones) + Fig 6.5 (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Palm OS</span><span class="chip">HotSync</span><span class="chip">Graffiti</span><span class="chip">Symbian</span><span class="chip">EKA2 microkernel</span><span class="chip">Nokia</span><span class="chip">iOS</span><span class="chip">XNU</span><span class="chip">Swift</span><span class="chip">Android</span><span class="chip">AOSP</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.5 -->
+<!--TOPIC 6.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>comparison of widely used mobile operating systems</b> contrasts the major platforms in current use: <b>Android</b> (Google), <b>iOS</b> (Apple) and <b>HarmonyOS</b> (Huawei) (older ones: Windows Phone, BlackBerry OS, Symbian) on their <b>architecture, openness, languages, app ecosystem, security, customisation and update model</b>. Any three may be chosen in the exam; Android and iOS are always among them.</p>
+</div>
+
+<h3>Architecture of three widely used mobile OS</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 245" width="650">
+  <g font-size="11.5" font-weight="700" text-anchor="middle"><text x="120" y="16" fill="#15803d">Android</text><text x="340" y="16" fill="#1d4ed8">iOS</text><text x="560" y="16" fill="#b91c1c">HarmonyOS</text></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="20" y="26" width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="120" y="47">Apps (Kotlin / Java)</text>
+    <rect x="20" y="64" width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="120" y="85">Java API framework</text>
+    <rect x="20" y="102" width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="120" y="123">Native libraries + ART runtime</text>
+    <rect x="20" y="140" width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="120" y="161">Hardware abstraction layer (HAL)</text>
+    <rect x="20" y="178" width="200" height="34" fill="#bbf7d0" stroke="#16a34a"/><text x="120" y="199">Linux kernel (monolithic)</text>
+    <rect x="240" y="26" width="200" height="34" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="47">Apps (Swift / Objective-C)</text>
+    <rect x="240" y="64" width="200" height="34" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="85">Cocoa Touch (UIKit, SwiftUI)</text>
+    <rect x="240" y="102" width="200" height="34" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="123">Media layer</text>
+    <rect x="240" y="140" width="200" height="34" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="161">Core Services</text>
+    <rect x="240" y="178" width="200" height="34" fill="#bfdbfe" stroke="#2563eb"/><text x="340" y="199">Core OS: XNU (hybrid kernel)</text>
+    <rect x="460" y="26" width="200" height="34" fill="#fee2e2" stroke="#dc2626"/><text x="560" y="47">Apps and atomic services</text>
+    <rect x="460" y="64" width="200" height="34" fill="#fee2e2" stroke="#dc2626"/><text x="560" y="85">Framework (ArkUI, ArkTS)</text>
+    <rect x="460" y="102" width="200" height="34" fill="#fee2e2" stroke="#dc2626"/><text x="560" y="123">System services (distributed)</text>
+    <rect x="460" y="140" width="200" height="34" fill="#fee2e2" stroke="#dc2626"/><text x="560" y="161">Kernel layer (microkernel based)</text>
+    <rect x="460" y="178" width="200" height="34" fill="#fecaca" stroke="#dc2626"/><text x="560" y="199">Drivers and hardware</text>
+  </g>
+  <text x="340" y="236" text-anchor="middle" font-size="10" fill="#475569">Same idea in all three: apps on a framework, on system services, on a kernel; the kernel design and openness differ.</text>
+</svg>
+<figcaption><b>Fig 6.6</b> Layered architecture of Android, iOS and HarmonyOS.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:17%"><col style="width:27.7%"><col style="width:27.7%"><col style="width:27.6%"></colgroup>
+<tr><th>Point</th><th>Android</th><th>iOS</th><th>HarmonyOS</th></tr>
+<tr><td><b>Developer</b></td><td>Google, Open Handset Alliance</td><td>Apple</td><td>Huawei</td></tr>
+<tr><td><b>First release</b></td><td>2008</td><td>2007</td><td>2019 (phones 2021)</td></tr>
+<tr><td><b>Kernel</b></td><td>Linux (monolithic)</td><td>XNU (hybrid: Mach + BSD)</td><td>Microkernel based (multi-kernel in early versions)</td></tr>
+<tr><td><b>Source</b></td><td>Open source (AOSP); vendors add skins</td><td>Closed source</td><td>OpenHarmony open; HarmonyOS proprietary</td></tr>
+<tr><td><b>Languages</b></td><td>Kotlin, Java, C / C++</td><td>Swift, Objective-C</td><td>ArkTS (TypeScript based), C / C++</td></tr>
+<tr><td><b>Devices</b></td><td>Many makers, wide price range</td><td>Apple devices only</td><td>Huawei and partner devices; multi-device</td></tr>
+<tr><td><b>App store</b></td><td>Google Play, others</td><td>App Store (strict review)</td><td>AppGallery</td></tr>
+<tr><td><b>Customisation</b></td><td>Very high (launchers, widgets)</td><td>Limited</td><td>Moderate</td></tr>
+<tr><td><b>Security / updates</b></td><td>Sandbox, permissions; updates depend on maker (fragmentation)</td><td>Sandbox, review, fast uniform updates</td><td>Sandbox, microkernel isolation</td></tr>
+<tr><td><b>Strength</b></td><td>Choice, openness, price range</td><td>Integration, security, performance</td><td>Distributed multi-device experience</td></tr>
+<tr><td><b>Weakness</b></td><td>Fragmentation, update delay</td><td>Closed, costly, fixed hardware</td><td>Smaller ecosystem</td></tr>
+</table>
+<p><b>Other OS (for the "any three" choice)</b>: <b>Windows Phone</b> (Microsoft, NT-based, Live Tiles, small app ecosystem, discontinued), <b>BlackBerry OS</b> (secure e-mail, physical keyboard, discontinued), <b>Symbian</b> (see 6.3).</p>
+
+<div class="cols3">
+<div class="pc good"><h4>Android: pros</h4><ul><li>Open, customisable</li><li>Wide choice of devices and prices</li></ul></div>
+<div class="pc good"><h4>iOS: pros</h4><ul><li>Smooth, secure, uniform updates</li><li>Strong app quality</li></ul></div>
+<div class="pc good"><h4>HarmonyOS: pros</h4><ul><li>Seamless device collaboration</li><li>Microkernel security</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: memory left for apps</div>
+<div class="eq">Free RAM = total RAM - OS footprint &nbsp;&nbsp; Apps in memory = free RAM / average app size</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: apps that stay in memory (assumed footprints)</div>
+<p>An 8 GB phone. Assume the OS and system services use 2.5 GB (Android-style) or 1.5 GB (iOS-style), and an average app uses 400 MB. Free RAM = 8 - 2.5 = 5.5 GB: <b>5500 / 400 = 13 apps</b>; 8 - 1.5 = 6.5 GB: <b>6500 / 400 = 16 apps</b>. The lighter system leaves room for 3 more cached apps; beyond that the OS closes the least-recently-used app. (Footprints are illustrative, not measured values.)</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A student who wants a cheap phone with a custom launcher chooses Android; a designer who wants consistent updates and tight integration with a laptop, watch and earbuds chooses iOS; a user who wants a phone, tablet and TV to share apps and files seamlessly may choose HarmonyOS.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Discuss any three Mobile Operating systems that are widely used in mobile phones" (M24 9M), "Summarise the comparison of any three mobile operating systems" (N24 10M), "Compare any three mobile operating systems" (M26 10M). Use <b>Android, iOS and one more</b> (HarmonyOS, Windows Phone or BlackBerry), a table with 10 rows and <b>Fig 6.6</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Comparison of three widely used mobile operating systems <span class="mk">9 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q7 b, N24 Q8 a, M26 Q8 a.</p>
+<p><b>10M (compare / summarise):</b> intro (1) + Fig 6.6 (2) + comparison table of 10 rows (5) + pros and cons (1) + conclusion on which to choose (1). <b>9M (discuss):</b> a paragraph on each of the three OS (3 each) instead of the numerical, with the table in short form.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">HarmonyOS</span><span class="chip">AOSP</span><span class="chip">XNU</span><span class="chip">fragmentation</span><span class="chip">App Store</span><span class="chip">Google Play</span><span class="chip">AppGallery</span><span class="chip">open vs closed</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.7 -->
+<!--TOPIC 6.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Mobile commerce (m-commerce)</b> is <b>buying, selling and delivering goods, services and information using wireless handheld devices over mobile networks</b>, e.g. mobile banking, shopping, ticketing, location-based services and mobile advertising. It extends e-commerce with <b>mobility, personalisation, ubiquity and location awareness</b>. The <b>m-commerce framework</b> is the layered system of applications, devices, middleware and networks that supports it.</p>
+</div>
+
+<h3>Architecture of the mobile commerce framework</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 262" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="6" width="260" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="27" font-weight="700">6 Mobile commerce applications</text>
+    <rect x="10" y="48" width="260" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="140" y="69" font-weight="700">5 Mobile stations (devices)</text>
+    <rect x="10" y="90" width="260" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="140" y="111" font-weight="700">4 Mobile middleware</text>
+    <rect x="10" y="132" width="260" height="34" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="140" y="153" font-weight="700">3 Wireless networks</text>
+    <rect x="10" y="174" width="260" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="140" y="195" font-weight="700">2 Wired networks (Internet)</text>
+    <rect x="10" y="216" width="260" height="34" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="140" y="237" font-weight="700">1 Host computers (servers, databases)</text>
+  </g>
+  <g font-size="10" fill="#334155">
+    <text x="290" y="21">banking, shopping, ticketing, LBS, advertising, m-health</text>
+    <text x="290" y="63">phones, PDAs, tablets, wearables with browser or apps</text>
+    <text x="290" y="105">WAP, i-mode, Java ME, Android / iOS app frameworks</text>
+    <text x="290" y="147">GSM, 3G / 4G / 5G, Wi-Fi, WiMAX, satellite</text>
+    <text x="290" y="189">TCP / IP, gateways, firewalls, payment gateway</text>
+    <text x="290" y="231">web, application and database servers of merchants, banks</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="140" y1="248" x2="140" y2="252"/></g>
+  <text x="290" y="253" font-size="9.5" fill="#475569">Order: 6 (user side) to 1 (back end); requests go down, replies return up</text>
+</svg>
+<figcaption><b>Fig 6.7</b> Architecture of the mobile commerce framework (six components).</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Applications</b>: the user chooses a service (e.g. buy a train ticket) on a mobile app or mobile site.</li>
+<li><b>Mobile station</b>: the handset captures input and displays results; its browser or app uses a mobile middleware.</li>
+<li><b>Mobile middleware</b> (WAP gateway, app framework): adapts content and protocols for the small device and slow network.</li>
+<li><b>Wireless network</b> carries the request from the device to the base station and the operator's core network.</li>
+<li><b>Wired network</b>: the Internet carries it to the merchant, with payment gateways and firewalls.</li>
+<li><b>Host computers</b>: web / application servers and databases process the order, check payment and send the response back along the same path.</li>
+</ol>
+
+<div class="cols2">
+<div class="pc good"><h4>Advantages of m-commerce</h4><ul><li><b>Ubiquity and convenience</b>: anywhere, anytime</li><li><b>Personalisation</b>: one device per user, profile based offers</li><li><b>Location-based services</b>: nearby shops, navigation</li><li>Instant connectivity, push alerts, reach to the unbanked</li><li>Lower transaction cost than branches; new revenue models</li></ul></div>
+<div class="pc bad"><h4>Disadvantages of m-commerce</h4><ul><li>Small screen and limited input</li><li>Limited bandwidth, battery, coverage</li><li><b>Security and privacy risks</b></li><li>Device and platform heterogeneity</li><li>Transaction failures and disputes; regulatory issues</li></ul></div>
+</div>
+
+<h3>Security issues in m-commerce</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup>
+<tr><th>Security requirement</th><th>Threat in m-commerce</th><th>Counter-measure</th></tr>
+<tr><td><b>Confidentiality</b></td><td>Wireless eavesdropping; weak GSM ciphering; <b>WAP gap</b> (WTLS decrypted at the gateway before TLS)</td><td>Strong encryption (TLS, AES); end-to-end security (WAP 2.0), VPN</td></tr>
+<tr><td><b>Integrity</b></td><td>Message modification, replay</td><td>MAC, digital signatures, nonces and timestamps</td></tr>
+<tr><td><b>Authentication</b></td><td>Stolen device, SIM swap, phishing, fake merchant or rogue access point</td><td>PIN / OTP / biometrics, certificates (PKI), mutual authentication</td></tr>
+<tr><td><b>Non-repudiation</b></td><td>Customer or merchant denies the transaction</td><td>Digital signatures, signed receipts, logs</td></tr>
+<tr><td><b>Privacy</b></td><td>Location tracking, profile and data misuse</td><td>Consent, anonymisation, data minimisation</td></tr>
+<tr><td><b>Availability / device security</b></td><td>DoS, malware and trojans on the handset</td><td>Anti-malware, trusted app stores, OS updates, secure element</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc use"><h4>Applications</h4><ul><li>Mobile banking and payments</li><li>Shopping, auctions, ticketing</li></ul></div>
+<div class="pc use"><h4>More applications</h4><ul><li>Location-based services, advertising</li><li>m-health, m-learning, entertainment</li></ul></div>
+<div class="pc use"><h4>Business models</h4><ul><li>Commission, subscription, advertising</li><li>Pay-per-use content</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: saving per transaction</div>
+<div class="eq">Saving (%) = (cost<sub>branch</sub> - cost<sub>mobile</sub>) / cost<sub>branch</sub> &times; 100</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: mobile banking saving (assumed costs)</div>
+<p>Assume a branch transaction costs Rs 40 and a mobile transaction Rs 3. Saving = (40 - 3) / 40 = <b>92.5%</b> per transaction. For 1,000,000 transactions the bank saves 1,000,000 &times; 37 = Rs 37,000,000 = <b>Rs 3.7 crore</b>. (Costs are assumptions for illustration.)</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Booking a train ticket on your phone: the IRCTC app (application) on your phone (mobile station) uses the Android app framework (middleware), the 4G network (wireless) and the Internet (wired) to reach IRCTC's servers (host computers), which check seat availability, call the payment gateway and return the e-ticket.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Explain / Show the architecture of mobile commerce framework and discuss advantages and disadvantages of mobile commerce" (N24, M26 8M) and "Discuss the security issues in M Commerce" (N23 8M, also cross-listed to 6.6). Draw <b>Fig 6.7</b> with the six components, then advantages and disadvantages; for security use the <b>table above</b> and the payment threats from 6.6.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: M-commerce framework, advantages, disadvantages, security <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: N23 Q7 b, N24 Q8 b, M26 Q8 b.</p>
+<p><b>Architecture (N24, M26):</b> definition (1) + Fig 6.7 (2) + six components (2) + advantages (1.5) + disadvantages (1.5). <b>Security issues (N23):</b> definition and security requirements (2) + threats with counter-measures table (4) + WAP gap and payment threats (1) + conclusion (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">m-commerce</span><span class="chip">mobile station</span><span class="chip">middleware</span><span class="chip">host computers</span><span class="chip">LBS</span><span class="chip">WAP gap</span><span class="chip">confidentiality</span><span class="chip">authentication</span><span class="chip">non-repudiation</span><span class="chip">PKI</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.4 -->
+<!--TOPIC 6.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>Android application framework</b> (the <b>Java API framework</b> layer) is the set of <b>APIs and system services</b> through which apps use the Android system: managers for activities, windows, resources, location, telephony and notifications, plus the <b>four app components</b> (Activities, Services, Broadcast Receivers, Content Providers). It sits above the native libraries and Android Runtime and the Linux kernel.</p>
+</div>
+
+<h3>Android software stack</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 255" width="650">
+  <g font-size="10" text-anchor="middle">
+    <rect x="60" y="8" width="560" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="25" font-weight="700">System and user applications</text><text x="340" y="39" font-size="9.5">dialer, contacts, SMS, browser, camera, email, third-party apps</text>
+    <rect x="60" y="52" width="560" height="62" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="340" y="68" font-weight="700">Java API framework (application framework)</text>
+    <text x="340" y="84" font-size="9.5">Activity Manager, Window Manager, Content Providers, View System, Package Manager,</text><text x="340" y="98" font-size="9.5">Telephony Manager, Resource Manager, Location Manager, Notification Manager</text>
+    <rect x="60" y="120" width="360" height="52" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="240" y="137" font-weight="700">Native C / C++ libraries</text><text x="240" y="153" font-size="9.5">libc, SQLite, OpenGL ES, WebView, media, SSL</text>
+    <rect x="428" y="120" width="192" height="52" rx="5" fill="#fed7aa" stroke="#ea580c"/><text x="524" y="137" font-weight="700">Android Runtime (ART)</text><text x="524" y="153" font-size="9.5">core libraries, bytecode execution</text>
+    <rect x="60" y="178" width="560" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="198" font-weight="700">Hardware Abstraction Layer (HAL): camera, audio, Bluetooth, sensors</text>
+    <rect x="60" y="214" width="560" height="34" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="340" y="229" font-weight="700">Linux kernel</text><text x="340" y="242" font-size="9.5">drivers (display, Wi-Fi, camera), Binder IPC, memory and power management, security</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.8</b> Android software stack with the application framework layer highlighted.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Framework component</th><th>Function</th></tr>
+<tr><td><b>Activity Manager</b></td><td>Manages the life cycle of activities (screens) and the back stack.</td></tr>
+<tr><td><b>Window Manager</b></td><td>Manages windows, surfaces, display and multi-window.</td></tr>
+<tr><td><b>View System</b></td><td>Rich set of UI widgets (buttons, lists, text) and layouts.</td></tr>
+<tr><td><b>Content Providers</b></td><td>Let apps share data (contacts, media) through a URI interface.</td></tr>
+<tr><td><b>Resource Manager</b></td><td>Access to strings, images, layouts, per language and density.</td></tr>
+<tr><td><b>Notification Manager</b></td><td>Status-bar alerts and notifications.</td></tr>
+<tr><td><b>Package Manager</b></td><td>Installs apps and keeps information about installed packages.</td></tr>
+<tr><td><b>Telephony / Location Manager</b></td><td>Calls, SMS, SIM, network state; GPS and network location.</td></tr>
+</table>
+
+<h3>Application components and life cycle</h3>
+<div class="cols2">
+<div class="pc use"><h4>The four app components</h4><ul><li><b>Activity</b>: one screen with a UI</li><li><b>Service</b>: background work without UI (music, sync)</li><li><b>Broadcast Receiver</b>: reacts to system or app events (battery low, SMS)</li><li><b>Content Provider</b>: shared structured data</li><li><b>Intent</b>: message that starts components; <b>AndroidManifest.xml</b> declares them and the permissions</li></ul></div>
+<div class="pc use"><h4>Features of the framework</h4><ul><li>Component-based, reusable, replaceable apps</li><li>Each app runs in its own <b>process and sandbox</b></li><li>Resources separated from code (XML layouts)</li><li>Permission model; background limits for battery</li></ul></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 680 195" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="105" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="62" y="41">onCreate()</text>
+    <rect x="150" y="20" width="105" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="202" y="41">onStart()</text>
+    <rect x="290" y="20" width="105" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="342" y="41">onResume()</text>
+    <rect x="450" y="14" width="210" height="46" rx="23" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="555" y="41" font-weight="700">Activity running (resumed)</text>
+    <rect x="290" y="120" width="105" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="342" y="141">onPause()</text>
+    <rect x="150" y="120" width="105" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="202" y="141">onStop()</text>
+    <rect x="10" y="120" width="105" height="34" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="62" y="141">onDestroy()</text>
+    <rect x="150" y="76" width="105" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="202" y="95" font-size="9.5">onRestart()</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none"><line x1="115" y1="37" x2="148" y2="37" marker-end="url(#ar)"/><line x1="255" y1="37" x2="288" y2="37" marker-end="url(#ar)"/><line x1="395" y1="37" x2="448" y2="37" marker-end="url(#ar)"/><line x1="480" y1="61" x2="390" y2="122" marker-end="url(#ar)"/><line x1="290" y1="137" x2="257" y2="137" marker-end="url(#ar)"/><line x1="150" y1="137" x2="117" y2="137" marker-end="url(#ar)"/>
+  <line x1="202" y1="118" x2="202" y2="108" marker-end="url(#ar)"/><line x1="202" y1="74" x2="202" y2="56" marker-end="url(#ar)"/><path d="M360 120 L360 100 L330 100 L330 58" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="408" y="100" fill="#b45309">another activity in front</text><text x="372" y="92" fill="#15803d">user returns</text><text x="212" y="112">hidden, comes back</text><text x="10" y="182" fill="#475569">Created, Started, Resumed: visible and interactive;  Paused, Stopped: partly or fully hidden;  Destroyed: removed from memory.</text></g>
+</svg>
+<figcaption><b>Fig 6.9</b> Life cycle of an Android activity.</figcaption>
+</figure>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Reusable components, fast development</li><li>Rich APIs, sandboxing</li><li>Open, large ecosystem</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Large API surface, version fragmentation</li><li>Battery restrictions for background work</li><li>Resource usage of runtime</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Phones, tablets, watches, TV</li><li>Cars, IoT, kiosks</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: frame time</div>
+<div class="eq">Frame time (ms) = 1000 / refresh rate (Hz) &nbsp;&nbsp; Dropped frames &asymp; work time / frame time - 1</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: UI thread budget</div>
+<p>At 60 Hz each frame must be ready in 1000 / 60 = <b>16.7 ms</b> (at 90 Hz: 11.1 ms; at 120 Hz: <b>8.3 ms</b>). If an activity does 50 ms of work on the UI thread, 50 / 16.7 = <b>3 frame times</b> pass, so about 2 frames are dropped (visible jank). If the main thread is blocked for 5 s or more, the system reports <b>"Application Not Responding" (ANR)</b>; heavy work should be moved to a service or background thread.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When you open WhatsApp, the Activity Manager starts its main activity; a Service downloads media in the background; a Broadcast Receiver wakes the app when an SMS or network change arrives; and the Content Provider lets WhatsApp read your contacts after you grant permission.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b> with the same text: "Describe Application Framework of Android Operating system" (M24, N25 9M). Draw <b>Fig 6.8</b>, explain every framework manager, the four components with intents, and the life cycle (<b>Fig 6.9</b>).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Application framework of Android OS <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q7 a, N25 Q7 a.</p>
+<p>Android overview and the 5 layers (1) + Fig 6.8 (2) + framework managers table (3) + four components and intents (2) + life cycle and features (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Android stack</span><span class="chip">Activity</span><span class="chip">Service</span><span class="chip">Broadcast Receiver</span><span class="chip">Content Provider</span><span class="chip">Intent</span><span class="chip">AndroidManifest</span><span class="chip">ART</span><span class="chip">Binder</span><span class="chip">life cycle</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.8 -->
+<!--TOPIC 6.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>In a <b>monolithic kernel</b> design the <b>entire operating system (process and memory management, file systems, device drivers, networking) runs in kernel space as one large program</b>, with services calling each other directly. In a <b>microkernel</b> design the kernel keeps <b>only the minimum</b> (address-space and thread management, inter-process communication and basic scheduling); the <b>file system, device drivers and network stack run as separate servers in user space</b> and communicate by <b>message passing</b>.</p>
+</div>
+
+<h3>Monolithic versus microkernel design</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 255" width="650">
+  <text x="165" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">(a) Monolithic kernel</text>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">(b) Microkernel</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="10" y="22" width="310" height="48" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="165" y="40" font-weight="700">User space</text><text x="165" y="58" font-size="9.5">application 1, application 2, shell</text>
+    <rect x="10" y="76" width="310" height="124" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="165" y="92" font-weight="700">Kernel space (one large program)</text>
+    <rect x="22" y="100" width="136" height="28" fill="#fecaca" stroke="#dc2626"/><text x="90" y="118" font-size="9.5">file system</text>
+    <rect x="172" y="100" width="136" height="28" fill="#fecaca" stroke="#dc2626"/><text x="240" y="118" font-size="9.5">device drivers</text>
+    <rect x="22" y="134" width="136" height="28" fill="#fecaca" stroke="#dc2626"/><text x="90" y="152" font-size="9.5">memory management</text>
+    <rect x="172" y="134" width="136" height="28" fill="#fecaca" stroke="#dc2626"/><text x="240" y="152" font-size="9.5">network stack</text>
+    <rect x="22" y="168" width="286" height="26" fill="#fecaca" stroke="#dc2626"/><text x="165" y="185" font-size="9.5">process scheduler, IPC (all inside the kernel)</text>
+    <rect x="10" y="206" width="310" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="165" y="224" font-weight="700">Hardware</text>
+    <rect x="360" y="22" width="310" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="515" y="43" font-weight="700">Applications (user space)</text>
+    <rect x="360" y="62" width="310" height="62" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="515" y="76" font-weight="700" font-size="9.5">OS servers in user space (messages)</text>
+    <rect x="368" y="84" width="92" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="414" y="103" font-size="9">file server</text>
+    <rect x="468" y="84" width="92" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="514" y="103" font-size="9">driver server</text>
+    <rect x="568" y="84" width="94" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="615" y="103" font-size="9">network server</text>
+    <rect x="360" y="152" width="310" height="48" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="515" y="170" font-weight="700">Microkernel (kernel space)</text><text x="515" y="188" font-size="9.5">IPC, scheduling, address spaces</text>
+    <rect x="360" y="206" width="310" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="515" y="224" font-weight="700">Hardware</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="1.6"><line x1="380" y1="58" x2="380" y2="82" marker-start="url(#arb)" marker-end="url(#arb)"/><line x1="514" y1="126" x2="514" y2="150" marker-start="url(#arb)" marker-end="url(#arb)"/></g>
+  <g font-size="9" fill="#1d4ed8"><text x="522" y="142">IPC</text></g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="165" y1="72" x2="165" y2="76"/></g>
+</svg>
+<figcaption><b>Fig 6.10</b> Monolithic kernel (a) and microkernel (b) designs.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Monolithic kernel</th><th>Microkernel</th></tr>
+<tr><td><b>Structure</b></td><td>All OS services in one kernel-space program</td><td>Minimal kernel; services as user-space servers</td></tr>
+<tr><td><b>Communication</b></td><td>Direct function calls</td><td>Message passing (IPC)</td></tr>
+<tr><td><b>Performance</b></td><td>Fast: few mode / context switches</td><td>Slower: extra IPC and context switches</td></tr>
+<tr><td><b>Reliability</b></td><td>A faulty driver can crash the whole OS</td><td>A failing server can be restarted; kernel survives</td></tr>
+<tr><td><b>Security</b></td><td>Large trusted code base</td><td>Small trusted kernel, easy to verify</td></tr>
+<tr><td><b>Size / modularity</b></td><td>Large, harder to maintain</td><td>Small kernel, modular, easy to extend and port</td></tr>
+<tr><td><b>Examples</b></td><td>Linux (Android), classic Unix</td><td>QNX, MINIX 3, L4, Symbian (EKA2), HarmonyOS (microkernel based)</td></tr>
+<tr><td><b>Hybrid</b></td><td colspan="2">Windows NT and Apple XNU (iOS, macOS) combine both: microkernel ideas with many services in kernel space for speed</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: cost of one file read (monolithic = 2 t<sub>mode</sub>; microkernel = messages x (2 t<sub>mode</sub> + t<sub>ctx</sub>); illustrative times)</div>
+<p>Assume a mode switch costs 0.5 &micro;s and a context switch between processes 2 &micro;s. <b>Monolithic</b>: a read system call enters and leaves the kernel: 2 &times; 0.5 = <b>1 &micro;s</b>. <b>Microkernel</b>: application to file server, file server to driver server, then the two replies = 4 messages, each with two mode switches and one context switch: 4 &times; (2 &times; 0.5 + 2) = <b>12 &micro;s</b>. The microkernel is <b>12 times slower</b> for this path but a crash in the driver server only needs that server restarted, not a reboot. (Times are illustrative.)</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A monolithic OS is like a single large factory where every department is under one roof: very efficient, but a fire in one department stops everything. A microkernel OS is a small control office with each department in a separate building and messages carried between them: slower, but a problem stays in one building. Android (Linux) is monolithic; a car infotainment system on QNX is microkernel.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b> with the same text: "Show with the diagram and explain Monolithic design versus microkernel design of an operating system" (N24, M26 8M). Draw <b>Fig 6.10</b> with both panels, then the comparison table, advantages and disadvantages and the examples (Linux / Android monolithic; QNX, Symbian, HarmonyOS microkernel; XNU hybrid).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Monolithic versus microkernel design <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q7 b, M26 Q7 b.</p>
+<p>Definitions (1) + Fig 6.10 a and b (3) + explanation of each design (1) + comparison table of 6 rows (2) + examples and hybrid kernels (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">monolithic kernel</span><span class="chip">microkernel</span><span class="chip">kernel space</span><span class="chip">user space</span><span class="chip">IPC</span><span class="chip">message passing</span><span class="chip">hybrid kernel</span><span class="chip">QNX</span><span class="chip">Linux</span><span class="chip">XNU</span></div>
+<hr class="topic-end">
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">&#10003;</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Mobile OS</h4><ul>
+<li>Layers: kernel, runtime, framework, apps.</li>
+<li>Constraints: CPU, RAM (no swap), battery, screen, network, security.</li>
+<li>Features: power management, low-memory killer, sandbox.</li></ul></div>
+<div class="pc"><h4>SDKs and OS</h4><ul>
+<li>iOS SDK: Xcode, Swift, Simulator. Android SDK: Android Studio, Kotlin, Gradle, ADB.</li>
+<li>Palm OS 1996, Symbian 1998, iOS 2007, Android 2008.</li>
+<li>Android components: Activity, Service, Receiver, Provider.</li></ul></div>
+<div class="pc"><h4>Mobile payment and m-commerce</h4><ul>
+<li>Types: SMS / USSD, app / UPI, wallet, carrier billing, NFC, QR, mPOS.</li>
+<li>Threats: lost device, malware, SIM swap, phishing, MITM; fixes: 2FA, tokenisation, TLS.</li>
+<li>M-commerce: 6 components, applications to hosts.</li></ul></div>
+<div class="pc"><h4>Kernel design</h4><ul>
+<li>Monolithic: all services in kernel; fast, less safe (Linux).</li>
+<li>Microkernel: minimal kernel + servers with IPC; safer, slower (QNX, Symbian).</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>Mobile OS</b></td><td>System software managing a mobile device's hardware, apps and connectivity.</td></tr>
+<tr><td><b>Mobile payment</b></td><td>Paying for goods or services using a mobile device.</td></tr>
+<tr><td><b>Microkernel</b></td><td>Minimal kernel; other services run as user-space servers using IPC.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 6 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Saying a mobile OS uses swap.</li><li>Mixing Xcode (iOS) and Android Studio.</li><li>Calling Android a microkernel OS.</li><li>Threats without counter-measures.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the figure first.</li><li>Tabulate comparisons (8 to 10 rows).</li><li>Give year, kernel, language per OS.</li><li>Pair each threat with a fix.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Mobile OS (7x)</h4><ul><li>Kernel, runtime, framework, apps</li><li>Constraints: CPU, RAM, battery, screen, network, security</li><li>Features: power mgmt, low-memory killer, sandbox</li></ul></div>
+<div class="rv"><h4>iOS / Android SDK (6x)</h4><ul><li>Xcode, Swift, Cocoa Touch, Simulator</li><li>Android Studio, Kotlin, Gradle, ADB</li><li>px = dp x dpi / 160</li></ul></div>
+<div class="rv"><h4>Mobile payment (6x)</h4><ul><li>SMS, app / UPI, wallet, NFC, QR, mPOS</li><li>Flow: customer, PSP, network, banks</li><li>Threats and 2FA, OTP, tokenisation</li></ul></div>
+<div class="rv"><h4>Palm, Symbian, iOS, Android (4x)</h4><ul><li>1996, 1998 / 2000, 2007, 2008</li><li>Palm HotSync; Symbian microkernel</li><li>iOS XNU; Android Linux, AOSP</li></ul></div>
+<div class="rv"><h4>Compare 3 OS (3x)</h4><ul><li>Android open, iOS closed, HarmonyOS distributed</li><li>Languages, kernel, store, updates</li></ul></div>
+<div class="rv"><h4>M-commerce (3x)</h4><ul><li>6 components: apps to host computers</li><li>Pros: ubiquity, personalisation, LBS</li><li>Security: WAP gap, PKI, authentication</li></ul></div>
+<div class="rv"><h4>Android framework (2x)</h4><ul><li>Managers: activity, window, content, resource</li><li>4 components, intent, manifest</li><li>Life cycle: onCreate to onDestroy</li></ul></div>
+<div class="rv"><h4>Monolithic vs microkernel (2x)</h4><ul><li>Kernel space vs user-space servers</li><li>Speed vs stability</li><li>1 us vs 12 us per call</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Quick comparisons</h4><ul><li><b>Desktop vs mobile OS</b>: swap vs no swap; mains vs battery; mouse vs touch; stable vs changing network; installers vs app store</li><li><b>iOS vs Android</b>: closed vs open source; Swift vs Kotlin; Xcode (macOS only) vs Android Studio (any PC); XNU hybrid vs Linux monolithic; App Store vs Google Play</li><li><b>Remote vs proximity payments</b>: SMS, app / UPI, wallet, carrier billing vs NFC, QR, Bluetooth, mPOS · <b>Monolithic vs microkernel</b>: fast, large, less safe vs small, safe, slower</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>Battery 11.55 Wh: 5.8 h always on vs 26.3 h with sleep · 48 dp = 144 px at 480 dpi · OTP 6 digits: 3 tries = 0.0003% · PPI 75 vs 405 · frame 16.7 ms at 60 Hz · ANR 5 s</li><li>Figures: 6.1 mobile OS layers · 6.2 SDK workflow · 6.3 payment types · 6.4 payment flow · 6.5 OS timeline · 6.6 three OS stacks · 6.7 m-commerce framework · 6.8 Android stack · 6.9 activity life cycle · 6.10 monolithic vs microkernel</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>Mobile OS</b>: manages device</div><div><b>Kernel</b>: core services</div><div><b>Runtime</b>: ART / VM</div>
+<div><b>Wake lock</b>: keep CPU on</div><div><b>Low-memory killer</b>: closes apps</div><div><b>Sandbox</b>: app isolation</div>
+<div><b>SDK</b>: dev kit</div><div><b>Xcode</b>: iOS IDE</div><div><b>Swift</b>: iOS language</div>
+<div><b>Cocoa Touch</b>: iOS UI layer</div><div><b>Android Studio</b>: Android IDE</div><div><b>ADB</b>: debug bridge</div>
+<div><b>APK / AAB</b>: Android package</div><div><b>Gradle</b>: build system</div><div><b>AOSP</b>: open Android</div>
+<div><b>Palm OS</b>: PDA, HotSync</div><div><b>Symbian</b>: Nokia, microkernel</div><div><b>XNU</b>: iOS kernel</div>
+<div><b>HarmonyOS</b>: Huawei</div><div><b>m-payment</b>: pay by phone</div><div><b>UPI</b>: instant payments</div>
+<div><b>NFC</b>: tap to pay</div><div><b>Tokenisation</b>: replace card number</div><div><b>SIM swap</b>: OTP hijack</div>
+<div><b>m-commerce</b>: mobile business</div><div><b>WAP gap</b>: gateway decrypts</div><div><b>PKI</b>: certificates</div>
+<div><b>Activity</b>: one screen</div><div><b>Intent</b>: start message</div><div><b>Microkernel</b>: minimal kernel</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Mobile OS: components, constraints and special requirements</td><td class="c">7x</td><td>6.1</td></tr>
+<tr><td>iOS SDK and Android SDK</td><td class="c">6x</td><td>6.2</td></tr>
+<tr><td>Mobile payment system: types, security issues</td><td class="c">6x</td><td>6.6 (+6.7)</td></tr>
+<tr><td>Short notes: Palm OS, Symbian OS, iOS, Android</td><td class="c">4x</td><td>6.3</td></tr>
+<tr><td>Compare any three mobile operating systems</td><td class="c">3x</td><td>6.5</td></tr>
+<tr><td>M-commerce architecture, advantages, disadvantages; security</td><td class="c">3x</td><td>6.7 (+6.6)</td></tr>
+<tr><td>Application framework of Android OS</td><td class="c">2x</td><td>6.4</td></tr>
+<tr><td>Monolithic versus microkernel design</td><td class="c">2x</td><td>6.8</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 6</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition and context</li><li>Neat labelled figure (stack, flow, framework)</li><li>Components with one line each</li><li>Comparison table</li><li>Advantages, disadvantages, example</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Match the answer to the marks split (3 + 6, 4 + 5, 2 + 2 + 2 + 2).</li><li>Name versions and years where asked.</li><li>For "any three OS" state which three.</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<!--WR-START-->
+<section class="section-break" id="writeready">
+<h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<div class="cols2">
+<div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>Android stack bottom to top: Kernel, Libraries + Runtime, Framework, Apps</b> (Linux kernel &rarr; native libraries and ART &rarr; application framework &rarr; applications).</li><li><b>Android components A-S-B-C</b> = <b>A</b>ctivity (a screen), <b>S</b>ervice (background work), <b>B</b>roadcast receiver (system messages), <b>C</b>ontent provider (shared data).</li><li><b>iOS layers bottom to top: Core OS, Core Services, Media, Cocoa Touch.</b></li><li><b>Mobile OS constraints</b>: limited battery, CPU, memory, small screen, touch input, intermittent network, security and privacy.</li><li><b>App store split</b> usually 70 : 30 (developer : store); developers use Xcode + Swift for iOS and Android Studio + Kotlin / Java for Android.</li><li><b>Windows Phone and BlackBerry are discontinued</b> (Windows 10 Mobile support ended 10 Dec 2019; BlackBerry 10 end of life 4 Jan 2022): write 'legacy' next to them.</li></ul></div>
+<div class="pc good"><h4>30-second sketches</h4><ul><li><b>Android architecture (30 s)</b>: four stacked bars; bottom 'Linux kernel (drivers, power)', then 'Libraries (SQLite, OpenGL) + Android Runtime', then 'Application framework (Activity, Content, Notification managers)', top 'Applications'.</li><li><b>Mobile OS (20 s)</b>: a stack of Hardware &rarr; Kernel &rarr; Middleware &rarr; Application framework &rarr; Apps.</li></ul></div>
+</div>
+<h3>Write-ready answers</h3>
+<div class="answer"><div class="ah">Q: What is a mobile operating system? Explain its components, constraints and special requirements <span class="mk">9-10 marks</span></div><div class="ab"><p><b>Definition.</b> A mobile operating system manages the hardware and software of a smartphone or tablet and provides the platform on which apps run. Examples: Android, iOS, HarmonyOS; legacy: Symbian, BlackBerry OS, Windows Phone.</p>
+<p><b>Components (draw the stack).</b> (1) <b>Kernel</b>: process, memory and power management, drivers. (2) <b>Middleware / libraries</b>: graphics, database, media, telephony, connectivity (Bluetooth, Wi-Fi, GPS). (3) <b>Application framework</b>: APIs for apps (activity, notifications, location). (4) <b>User interface</b>: touch UI, gestures, home screen. (5) <b>Applications</b> and the <b>app store</b>.</p>
+<p><b>Constraints.</b> Limited <b>battery</b>, <b>CPU and memory</b>, small <b>screen</b>, no keyboard or mouse (touch), unreliable and slow <b>network</b>, limited <b>storage</b>, and the need for strong <b>security and privacy</b>.</p>
+<p><b>Special requirements.</b> <b>Power management</b> (sleep modes, background limits), <b>efficient memory use</b> (closing the least-recently-used app), <b>responsive touch UI</b> (a frame in about 16 ms at 60 Hz), <b>multitasking with limits</b>, <b>sandboxing and permissions</b>, connectivity with handover between networks, easy updates, and support for many screen sizes and sensors.</p>
+<p><b>Examples and comparison.</b> Android is open-source (Linux kernel, Java / Kotlin); iOS is closed (Apple hardware, Swift) with a strict app store. Add a short comparison table (vendor, kernel, language, store, openness).</p></div></div>
+<div class="answer"><div class="ah">Q: Explain the iOS SDK and the Android SDK <span class="mk">8-9 marks</span></div><div class="ab"><p><b>SDK.</b> A Software Development Kit is a set of tools, libraries, APIs, documentation, samples and an emulator that developers use to build apps for a platform.</p>
+<p><b>Android SDK.</b> <b>Tools:</b> Android Studio (IDE), Gradle build, emulator, ADB, debugger. <b>Languages:</b> Kotlin and Java. <b>Architecture:</b> Linux kernel &rarr; libraries and Android Runtime (ART) &rarr; application framework &rarr; apps. <b>Components:</b> Activity (a screen), Service (background task), Broadcast receiver (system events), Content provider (shared data); described in the manifest file. <b>UI:</b> XML layouts, density-independent pixels (dp). <b>Distribution:</b> Google Play, installed as APK / AAB.</p>
+<p><b>iOS SDK.</b> <b>Tools:</b> Xcode (only on macOS), Interface Builder, iOS Simulator, Instruments. <b>Languages:</b> Swift and Objective-C. <b>Layers:</b> Core OS, Core Services, Media, Cocoa Touch (UIKit for the user interface). <b>Design pattern:</b> MVC. <b>Distribution:</b> Apple App Store after review; apps are signed with Apple certificates.</p>
+<table><tr><th>Point</th><th>Android</th><th>iOS</th></tr>
+<tr><td>IDE</td><td>Android Studio (any OS)</td><td>Xcode (macOS only)</td></tr>
+<tr><td>Language</td><td>Kotlin, Java</td><td>Swift, Objective-C</td></tr>
+<tr><td>Store</td><td>Google Play (and others)</td><td>App Store only</td></tr>
+<tr><td>Devices</td><td>Many makers, many screen sizes</td><td>Apple devices only</td></tr>
+<tr><td>Kernel</td><td>Linux</td><td>XNU (Darwin)</td></tr></table>
+<p>Legacy SDKs (BlackBerry, Windows Phone) are discontinued but are named in the syllabus.</p></div></div>
+</section>
+<!--WR-END-->

@@ -1,0 +1,282 @@
+<!-- ===================================================== 4.4 -->
+<!--TOPIC 4.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>mobile ad hoc network (MANET)</b> is a self-organising wireless network of mobile nodes with no fixed infrastructure; every node also acts as a router. <b>DSDV (Destination-Sequenced Distance-Vector)</b> is a <b>table-driven (proactive)</b> routing protocol based on the Bellman-Ford distance-vector algorithm, using <b>destination sequence numbers</b> to avoid loops. <b>DSR (Dynamic Source Routing)</b> is an <b>on-demand (reactive) source-routing</b> protocol: routes are discovered only when needed and the full route is carried in each packet header.</p>
+</div>
+
+<h3>DSDV: working</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <text x="10" y="18" font-size="11" font-weight="700" fill="#334155">(a) All links up: node A's table has routes to B, C, D</text>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="90" cy="58" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="62">A</text>
+    <circle cx="250" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="62">B</text>
+    <circle cx="410" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="410" y="62">C</text>
+    <circle cx="570" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="570" y="62">D</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="110" y1="58" x2="230" y2="58"/><line x1="270" y1="58" x2="390" y2="58"/><line x1="430" y1="58" x2="550" y2="58"/></g>
+  <g font-size="9.5" fill="#475569" text-anchor="middle"><text x="170" y="50">1 hop</text><text x="330" y="50">1 hop</text><text x="490" y="50">1 hop</text></g>
+  <text x="10" y="120" font-size="11" font-weight="700" fill="#334155">(b) Link C-D breaks: C advertises D with metric infinity and an ODD sequence number</text>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="90" cy="165" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="169">A</text>
+    <circle cx="250" cy="165" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="169">B</text>
+    <circle cx="410" cy="165" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="410" y="169">C</text>
+    <circle cx="570" cy="165" r="20" fill="#f1f5f9" stroke="#94a3b8"/><text x="570" y="169">D</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="110" y1="165" x2="230" y2="165"/><line x1="270" y1="165" x2="390" y2="165"/></g>
+  <line x1="430" y1="165" x2="550" y2="165" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/><text x="490" y="170" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700">X</text>
+  <g stroke="#dc2626" stroke-width="1.4"><line x1="395" y1="190" x2="268" y2="190" marker-end="url(#arr)"/><line x1="235" y1="190" x2="108" y2="190" marker-end="url(#arr)"/></g>
+  <text x="250" y="206" font-size="9.5" fill="#b91c1c" text-anchor="middle">update: D, metric = infinity, seq = D-237 (odd)</text>
+</svg>
+<figcaption><b>Fig 4.6</b> DSDV: a linear network A-B-C-D, and the update sent when the C-D link breaks.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
+<tr><th>Destination</th><th>Next hop</th><th>Metric (hops)</th><th>Sequence number</th></tr>
+<tr><td>A</td><td>A</td><td>0</td><td>A-550</td></tr>
+<tr><td>B</td><td>B</td><td>1</td><td>B-102</td></tr>
+<tr><td>C</td><td>B</td><td>2</td><td>C-588</td></tr>
+<tr><td>D</td><td>B</td><td>3</td><td>D-236 (becomes <b>infinity, D-237</b> after the break)</td></tr>
+</table>
+<ol class="steps">
+<li>Each node keeps a <b>routing table</b>: destination, next hop, metric (hop count), destination sequence number, install time.</li>
+<li>Nodes <b>advertise their tables periodically</b> and when the topology changes: a <b>full dump</b> (many packets) occasionally and <b>incremental updates</b> (only changes, one packet) in between.</li>
+<li>Each destination tags its own advertisement with a <b>new even sequence number</b>. A node prefers the route with the <b>higher sequence number</b>; if equal, the <b>smaller metric</b>.</li>
+<li>When a node detects a <b>broken link</b>, it sets the metric to infinity and gives the route an <b>odd</b> sequence number (old number + 1); the destination later overrides it with a higher even number.</li>
+<li>A <b>settling time</b> delays advertising routes whose metric keeps changing, avoiding route fluctuation. Loops are avoided by the sequence numbers.</li>
+</ol>
+
+<h3>DSR: working</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 275" width="650">
+  <g stroke="#94a3b8" stroke-width="1.6"><line x1="68" y1="105" x2="162" y2="62"/><line x1="68" y1="115" x2="162" y2="158"/><line x1="198" y1="58" x2="312" y2="98"/><line x1="198" y1="162" x2="312" y2="122"/><line x1="348" y1="110" x2="462" y2="110"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="50" cy="110" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="50" y="114">S</text>
+    <circle cx="180" cy="50" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="54">A</text>
+    <circle cx="180" cy="170" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="174">B</text>
+    <circle cx="330" cy="110" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="330" y="114">C</text>
+    <circle cx="480" cy="110" r="20" fill="#fef3c7" stroke="#d97706"/><text x="480" y="114">D</text>
+  </g>
+  <g font-size="9.5" fill="#1d4ed8" font-weight="700" text-anchor="middle"><text x="95" y="72">RREQ [S]</text><text x="95" y="162">RREQ [S]</text><text x="270" y="72">RREQ [S,A]</text><text x="270" y="158">RREQ [S,B]</text><text x="405" y="98">RREQ [S,A,C]</text></g>
+  <g font-size="9.5" fill="#475569"><text x="520" y="100">Source S, target D, request id</text><text x="520" y="114">kept at every node; the copy [S,B]</text><text x="520" y="128">arriving later at C is discarded.</text><text x="520" y="152">D copies the route record into RREP</text><text x="520" y="166">and returns it to S.</text></g>
+  <text x="10" y="208" font-size="11" font-weight="700" fill="#15803d">RREP travels the reverse path with the route:</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="30" y="220" width="60" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="240">S</text>
+    <rect x="150" y="220" width="60" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="240">A</text>
+    <rect x="270" y="220" width="60" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="240">C</text>
+    <rect x="390" y="220" width="60" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="420" y="240">D</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.8"><line x1="388" y1="235" x2="332" y2="235" marker-end="url(#arg)"/><line x1="268" y1="235" x2="212" y2="235" marker-end="url(#arg)"/><line x1="148" y1="235" x2="92" y2="235" marker-end="url(#arg)"/></g>
+  <text x="480" y="239" font-size="10" fill="#15803d">RREP [S, A, C, D]</text>
+</svg>
+<figcaption><b>Fig 4.7</b> DSR route discovery: RREQ flooding with route record, and RREP returning the route.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Route discovery</b>: if the source has no route in its <b>route cache</b>, it floods a <b>Route Request (RREQ)</b> carrying source, target, a unique <b>request id</b> and a <b>route record</b>. Each intermediate node appends its own address and rebroadcasts; it <b>drops duplicates</b> (same source and id, or its own address already in the record).</li>
+<li>The <b>target</b> (or a node with a cached route) returns a <b>Route Reply (RREP)</b> with the complete route along the reverse path (or through its own discovery if links are not symmetric).</li>
+<li><b>Data forwarding</b>: the source puts the <b>whole route in the packet header</b> (source routing); intermediate nodes simply forward to the next address in the header, so they need no routing tables.</li>
+<li><b>Route maintenance</b>: if a link fails (no link-layer acknowledgement), the detecting node sends a <b>Route Error (RERR)</b> to the source, which removes all routes using that link, tries another cached route (or <b>salvages</b> the packet), or starts a new discovery.</li>
+<li><b>Optimisations</b>: route caching, overhearing (promiscuous mode) to learn routes, expanding-ring search to limit flooding, gratuitous route replies.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>DSDV</th><th>DSR</th></tr>
+<tr><td><b>Type</b></td><td>Proactive (table-driven), distance vector</td><td>Reactive (on-demand), source routing</td></tr>
+<tr><td><b>Routing information</b></td><td>Complete table at every node</td><td>Route cache; route carried in the packet</td></tr>
+<tr><td><b>Updates</b></td><td>Periodic and triggered (full / incremental)</td><td>Only when needed (RREQ, RREP, RERR)</td></tr>
+<tr><td><b>Route availability</b></td><td>Always (low start-up delay)</td><td>Discovery delay before first packet</td></tr>
+<tr><td><b>Loop avoidance</b></td><td>Destination sequence numbers</td><td>Source route in header, duplicate check</td></tr>
+<tr><td><b>Overhead</b></td><td>High control traffic, even if idle</td><td>Header grows with route length; flooding on discovery</td></tr>
+<tr><td><b>Scalability</b></td><td>Poor for large or highly mobile networks</td><td>Good for small to medium diameter</td></tr>
+</table>
+
+<div class="cols2">
+<div class="pc good"><h4>DSDV advantages / disadvantages</h4><ul><li>+ Loop-free, routes always ready</li><li>+ Simple, reuses distance vector</li><li>- Constant update overhead, wastes battery and bandwidth</li><li>- Slow convergence; poor with high mobility</li></ul></div>
+<div class="pc good"><h4>DSR advantages / disadvantages</h4><ul><li>+ No periodic updates, loop-free, multiple cached routes</li><li>+ Efficient when traffic is light</li><li>- Source-route header grows; RREQ flooding</li><li>- Stale cache, discovery delay, poor for large networks</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Cost of one DSR route discovery</div>
+<div class="eq">RREQ transmissions = number of nodes that rebroadcast once &nbsp;&nbsp; RREP transmissions = hops in the route &nbsp;&nbsp; DSR header &asymp; 4 B + 4 B per intermediate address</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: DSR route discovery in Fig 4.7</div>
+<p>S broadcasts RREQ [S] (1 transmission); A and B each rebroadcast once (RREQ [S,A], RREQ [S,B]: 2 transmissions); C accepts the first copy and rebroadcasts RREQ [S,A,C] once (1 transmission), the later copy [S,B] is discarded; D is the target. <b>RREQ transmissions = 1 + 2 + 1 = 4.</b> D returns the RREP along D-C-A-S: <b>3 unicast transmissions</b>. Total <b>7 packets</b> for a 3-hop route. Data packets then carry the route S, A, C, D with two intermediate addresses: header = 4 + 2 &times; 4 = <b>12 bytes</b>. DSDV in the same 5-node network would instead send a table update from every node every period, whether data is sent or not.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In a rescue operation, soldiers' radios form a MANET. With DSDV every radio keeps a map of all others and refreshes it continuously (always ready, but busy). With DSR a radio looks for a path to the commander only when it needs to talk, floods a request, gets the path back and then sends all data with that path written in the header.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b>, always together: "Describe DSDV and DSR routing algorithms for adhoc networks" (N22 8M, N23 9M, M25 9M); M23 splits it as DSDV 4M + DSR 4M. Give <b>both</b> protocols in equal depth, <b>Fig 4.6</b>, <b>Fig 4.7</b>, a table of the DSDV routing entries and the comparison table.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: DSDV and DSR routing algorithms for ad hoc networks <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q3 a, M23 Q3 a, N23 Q4 b, M25 Q4 b.</p>
+<p><b>9M:</b> MANET and classification (1) + DSDV working with table and Fig 4.6 (3) + DSR discovery / maintenance with Fig 4.7 (3) + comparison table (1) + advantages and disadvantages (1). <b>8M / M23 (4 + 4):</b> DSDV 4M: table fields, sequence numbers, updates, broken link, advantages. DSR 4M: RREQ, RREP, route record, RERR, advantages.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">MANET</span><span class="chip">DSDV</span><span class="chip">DSR</span><span class="chip">proactive</span><span class="chip">reactive</span><span class="chip">sequence number</span><span class="chip">RREQ / RREP / RERR</span><span class="chip">route cache</span><span class="chip">source routing</span><span class="chip">settling time</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.5 -->
+<!--TOPIC 4.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>DHCP (Dynamic Host Configuration Protocol, RFC 2131)</b> is an application-layer client-server protocol that <b>automatically assigns an IP address and other network settings (subnet mask, default gateway, DNS server, lease time)</b> to hosts from a pool, for a limited <b>lease</b> time. It runs over UDP (server port 67, client port 68). In Mobile IP it gives a mobile node a <b>co-located care-of address</b> in a foreign network.</p>
+</div>
+
+<h3>DHCP protocol mechanism (DORA)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 285" width="650">
+  <g font-size="11.5" text-anchor="middle" font-weight="700"><text x="130" y="18">DHCP Client</text><text x="550" y="18">DHCP Server</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="130" y1="26" x2="130" y2="195"/><line x1="550" y1="26" x2="550" y2="195"/></g>
+  <g stroke-width="1.8"><line x1="132" y1="50" x2="548" y2="50" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="90" x2="132" y2="90" stroke="#16a34a" marker-end="url(#arg)"/><line x1="132" y1="130" x2="548" y2="130" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="170" x2="132" y2="170" stroke="#16a34a" marker-end="url(#arg)"/></g>
+  <g font-size="10.5" fill="#334155" text-anchor="middle"><text x="340" y="42" font-weight="700" fill="#1d4ed8">1 DHCPDISCOVER (broadcast)</text><text x="340" y="63" font-size="9.5">src 0.0.0.0:68, dst 255.255.255.255:67, "I need an IP address"</text>
+  <text x="340" y="82" font-weight="700" fill="#15803d">2 DHCPOFFER</text><text x="340" y="103" font-size="9.5">offered IP, mask, gateway, DNS, lease time</text>
+  <text x="340" y="122" font-weight="700" fill="#1d4ed8">3 DHCPREQUEST (broadcast)</text><text x="340" y="143" font-size="9.5">"I accept the offer from this server"</text>
+  <text x="340" y="162" font-weight="700" fill="#15803d">4 DHCPACK</text><text x="340" y="183" font-size="9.5">confirms the lease; client configures its interface</text></g>
+  <text x="10" y="222" font-size="11" font-weight="700" fill="#334155">Lease timeline</text>
+  <rect x="40" y="235" width="600" height="14" fill="#dcfce7" stroke="#16a34a"/>
+  <g stroke="#dc2626" stroke-width="1.6"><line x1="340" y1="228" x2="340" y2="256"/><line x1="565" y1="228" x2="565" y2="256"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="40" y="270">lease start</text><text x="340" y="270">T1 = 50%: renew (unicast request)</text><text x="565" y="270">T2 = 87.5%: rebind (broadcast)</text><text x="640" y="228">expiry</text></g>
+</svg>
+<figcaption><b>Fig 4.8</b> DHCP four-message exchange (DORA) and lease timers.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Discover</b>: a new client (no IP address) broadcasts DHCPDISCOVER; a <b>relay agent</b> forwards it if the server is on another subnet.</li>
+<li><b>Offer</b>: one or more servers reply with DHCPOFFER containing an unused address and configuration.</li>
+<li><b>Request</b>: the client chooses one offer and broadcasts DHCPREQUEST naming that server (other servers withdraw their offers).</li>
+<li><b>Acknowledge</b>: the server sends DHCPACK; the lease starts. A DHCPNAK refuses the request.</li>
+<li><b>Renewal</b>: at <b>T1 = 50%</b> of the lease the client asks the same server to renew; at <b>T2 = 87.5%</b> it broadcasts to any server (rebinding); the client may <b>release</b> the address earlier (DHCPRELEASE), or <b>decline</b> it if it detects a conflict (DHCPDECLINE).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Static IP</th><th>DHCP</th></tr>
+<tr><td><b>Configuration</b></td><td>Manual at each host</td><td>Automatic from a server</td></tr>
+<tr><td><b>Address reuse</b></td><td>Fixed, wasted when host is off</td><td>Leased and recycled</td></tr>
+<tr><td><b>Mobility</b></td><td>Must reconfigure in each network</td><td>New address on each network automatically</td></tr>
+<tr><td><b>Errors</b></td><td>Conflicts and typing errors</td><td>Central control, fewer conflicts</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Zero-configuration for users</li><li>Efficient reuse of the address pool</li><li>Central management, supports mobility</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Server is a single point of failure</li><li>Address changes between leases</li><li>Rogue DHCP servers and spoofing risk</li><li>New address breaks TCP sessions (hence Mobile IP)</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Campus and office LANs, Wi-Fi hotspots</li><li>Home routers</li><li>Co-located COA in Mobile IP</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Lease timers</div>
+<div class="eq">T1 = 0.5 &times; lease time &nbsp;&nbsp; T2 = 0.875 &times; lease time</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: lease and pool</div>
+<p>A server hands out addresses 192.168.1.10 to 192.168.1.200 with an 8-hour lease. Pool size = 200 - 10 + 1 = <b>191 addresses</b>. The client renews at T1 = 0.5 &times; 8 = <b>4 hours</b> and starts rebinding at T2 = 0.875 &times; 8 = <b>7 hours</b>; if no server answers by 8 hours it must stop using the address and send DHCPDISCOVER again. (A full /24 network has 2<sup>8</sup> - 2 = 254 usable host addresses.)</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When your phone joins the college Wi-Fi it broadcasts a DHCP discover, the router offers 192.168.1.57 with gateway and DNS, the phone requests it, and the router acknowledges for 8 hours. The same happens in a hotel, with a completely different address, without you typing anything.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain in detail the DHCP protocol mechanism" (N23 9M) and "Write a short note on: DHCP protocol mechanism" (M25 9M). Draw <b>Fig 4.8</b> with the four messages DORA, list what the offer carries, the lease timers and the role in Mobile IP.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: DHCP protocol mechanism <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: N23 Q3 b, M25 Q3 b.</p>
+<p>Definition and ports (1) + Fig 4.8 (3) + four steps with message contents (3) + lease renewal, relay agent, other messages (1) + advantages / disadvantages and use in Mobile IP (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">DHCP</span><span class="chip">DORA</span><span class="chip">DISCOVER</span><span class="chip">OFFER</span><span class="chip">REQUEST</span><span class="chip">ACK</span><span class="chip">lease</span><span class="chip">T1 / T2</span><span class="chip">UDP 67 / 68</span><span class="chip">relay agent</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.6 -->
+<!--TOPIC 4.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Triangular routing</b> is the <b>inefficient path</b> in basic Mobile IP: packets <b>from a correspondent node (CN) to the mobile node (MN)</b> go first to the home network and the <b>home agent (HA)</b>, which tunnels them to the care-of address, while packets <b>from the MN to the CN</b> go directly. The forward and return paths form a <b>triangle</b> (CN - HA - MN - CN), even when CN and MN are close to each other.</p>
+</div>
+
+<h3>The problem and its solution</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="650">
+  <text x="165" y="16" text-anchor="middle" font-size="11" font-weight="700">(a) Triangular routing (problem)</text>
+  <text x="515" y="16" text-anchor="middle" font-size="11" font-weight="700">(b) Route optimisation (solution)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="20" y="40" width="72" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="56" y="63">CN</text>
+    <rect x="125" y="170" width="80" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="165" y="193">HA</text>
+    <rect x="245" y="40" width="72" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="281" y="58">MN</text><text x="281" y="71" font-size="9">(FA, COA)</text>
+    <rect x="370" y="40" width="72" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="406" y="63">CN</text>
+    <rect x="475" y="170" width="80" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="515" y="193">HA</text>
+    <rect x="595" y="40" width="72" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="631" y="58">MN</text><text x="631" y="71" font-size="9">(FA, COA)</text>
+  </g>
+  <g stroke-width="1.8" fill="none"><line x1="56" y1="80" x2="145" y2="168" stroke="#2563eb" marker-end="url(#arb)"/><line x1="185" y1="168" x2="272" y2="80" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)"/><line x1="245" y1="66" x2="94" y2="66" stroke="#16a34a" marker-end="url(#arg)"/>
+  <line x1="442" y1="52" x2="593" y2="52" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)"/><line x1="593" y1="68" x2="444" y2="68" stroke="#16a34a" marker-end="url(#arg)"/><line x1="490" y1="168" x2="416" y2="82" stroke="#d97706" stroke-dasharray="5 3" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="55" y="140" text-anchor="middle">1 to home</text><text x="55" y="152" text-anchor="middle">address</text><text x="248" y="140" text-anchor="middle" fill="#1d4ed8" font-weight="700">2 tunnel to COA</text><text x="170" y="60" text-anchor="middle" fill="#15803d" font-weight="700">3 direct reply</text>
+  <text x="515" y="43" text-anchor="middle" fill="#1d4ed8" font-weight="700">CN tunnels directly to COA</text><text x="515" y="86" text-anchor="middle" fill="#15803d" font-weight="700">direct reply</text><text x="440" y="140" text-anchor="middle" fill="#b45309" font-weight="700">Binding update</text><text x="440" y="152" text-anchor="middle" fill="#b45309">(MN's COA)</text></g>
+  <text x="165" y="232" text-anchor="middle" font-size="10" fill="#b91c1c">path CN-HA-MN: long, via the home network</text><text x="515" y="232" text-anchor="middle" font-size="10" fill="#15803d">path CN-MN: short, via binding cache at the CN</text>
+</svg>
+<figcaption><b>Fig 4.9</b> Triangular routing in Mobile IP and its removal by route optimisation.</figcaption>
+</figure>
+
+<h3>Problems caused by triangular routing</h3>
+<ul>
+<li><b>Longer path and delay</b>: if the CN and MN are in the same far-away city and the HA is in the home country, every packet to the MN crosses the world and back.</li>
+<li><b>Wasted bandwidth and HA load</b>: the HA must process and encapsulate every packet; it is a bottleneck and single point of failure.</li>
+<li><b>Ingress filtering</b>: the MN's direct packets carry the home address as source, which a foreign-network firewall may drop (needs reverse tunnelling).</li>
+<li>Asymmetric paths, jitter for real-time traffic.</li>
+</ul>
+
+<h3>Solutions</h3>
+<ol class="steps">
+<li><b>Route optimisation</b>: when the HA tunnels a packet for the MN, it also sends the CN a <b>Binding Update</b> with the MN's current COA. The CN stores it in a <b>binding cache</b> and from then on <b>tunnels packets directly</b> to the COA (CN must be mobility-aware); the HA is bypassed.</li>
+<li><b>Smooth handoff</b>: when the MN moves, it asks the new FA to send a <b>Binding Update to the previous FA</b>, which forwards in-flight packets to the new COA and sends a <b>Binding Warning</b> to the CN to update its cache.</li>
+<li><b>Reverse tunnelling</b>: packets from the MN also go through the HA, making the path symmetric and avoiding ingress-filter drops (but it is longer, not shorter).</li>
+<li><b>Security</b>: binding updates must be <b>authenticated</b>, otherwise an attacker can redirect traffic (in Mobile IPv6 route optimisation is built in, protected by the return-routability procedure).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Triangular routing (basic)</th><th>Route optimisation</th></tr>
+<tr><td><b>CN to MN path</b></td><td>CN - HA - COA - MN</td><td>CN - COA - MN</td></tr>
+<tr><td><b>HA load</b></td><td>Every packet</td><td>Only the first packet</td></tr>
+<tr><td><b>CN support</b></td><td>None needed</td><td>Binding cache, tunnelling at CN</td></tr>
+<tr><td><b>Delay</b></td><td>High</td><td>Low</td></tr>
+<tr><td><b>Security</b></td><td>Simple (HA authenticated)</td><td>Needs authenticated binding updates</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Path delay</div>
+<div class="eq">Delay (triangular) = d(CN,HA) + d(HA,COA) + d(COA,MN) &nbsp;&nbsp; Delay (optimised) = d(CN,COA) + d(COA,MN)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: delay with and without route optimisation</div>
+<p>Let the one-way delays be CN-HA = 40 ms, HA-FA = 50 ms, FA-MN = 5 ms, and the direct CN-FA = 10 ms (CN and MN are in nearby networks). <b>Triangular routing</b>: CN to MN = 40 + 50 + 5 = <b>95 ms</b>; MN to CN (direct) = 5 + 10 = <b>15 ms</b>; round trip = 110 ms. <b>With route optimisation</b>: CN to MN = 10 + 5 = <b>15 ms</b>, round trip = 30 ms. The forward delay is reduced by 95 / 15 = <b>6.3 times</b>, and the HA is free of data traffic.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Gains of optimisation</h4><ul><li>Shorter, faster path</li><li>Lower load on HA and home network</li><li>Better for VoIP / video</li></ul></div>
+<div class="pc bad"><h4>Costs</h4><ul><li>CN must support Mobile IP</li><li>Binding update overhead at every move</li><li>Needs strong authentication</li></ul></div>
+<div class="pc use"><h4>Where it matters</h4><ul><li>Roaming VoIP, video calls</li><li>Vehicle networks</li><li>Mobile IPv6 (built in)</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>You are in Bangalore and your friend in Bangalore calls your phone whose home network is in Delhi. Without optimisation, the friend's packets travel to Delhi's home agent and back to Bangalore, although you are in the same city. With route optimisation your friend's phone learns your care-of address and sends packets directly, so the call has low delay.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>, both as a pair "problem of Triangular Routing and the solution" (N24 7M "Discuss in detail", M26 7M "Summarise"). Give the definition, Fig 4.9 (a) and (b), 3 to 4 problems, route optimisation with binding update and binding cache, and the delay example.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Problem of triangular routing and the solution <span class="mk">7 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q4 b, M26 Q4 b.</p>
+<p>Definition and Fig 4.9 a (2) + problems (2) + solution: route optimisation with binding update, binding cache, smooth handoff (2) + comparison or numerical (1). For "summarise" give the short version: definition, 3 problems, 3-line solution.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">triangular routing</span><span class="chip">route optimisation</span><span class="chip">binding update</span><span class="chip">binding cache</span><span class="chip">binding warning</span><span class="chip">reverse tunnel</span><span class="chip">ingress filtering</span><span class="chip">smooth handoff</span></div>
+<hr class="topic-end">
+

@@ -1,0 +1,353 @@
+<!-- ===================================================== 4.7 -->
+<!--TOPIC 4.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>VANET (Vehicular Ad hoc Network)</b> is a special type of mobile ad hoc network in which <b>vehicles act as mobile nodes</b>, communicating with each other (<b>V2V</b>) and with <b>roadside units (RSUs)</b> and infrastructure (<b>V2I</b>) over short-range wireless links (IEEE 802.11p / DSRC, C-V2X) to provide <b>road safety, traffic efficiency and infotainment</b>. It is the basis of Intelligent Transportation Systems (ITS).</p>
+</div>
+
+<h3>VANET architecture</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 255" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="215" y="8" width="250" height="38" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="340" y="25" font-weight="700">Internet / Trusted Authority</text><text x="340" y="39" font-size="9">traffic management, certificates, cloud</text>
+    <rect x="95" y="78" width="100" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="145" y="99">RSU 1</text>
+    <rect x="290" y="78" width="100" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="99">Cellular tower</text>
+    <rect x="485" y="78" width="100" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="535" y="99">RSU 2</text>
+  </g>
+  <rect x="10" y="170" width="660" height="38" fill="#e2e8f0" stroke="#94a3b8"/><line x1="10" y1="189" x2="670" y2="189" stroke="#fff" stroke-dasharray="14 10" stroke-width="2"/>
+  <g font-size="10" text-anchor="middle">
+    <rect x="40" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="76" y="157">Car 1 OBU</text>
+    <rect x="175" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="211" y="157">Car 2 OBU</text>
+    <rect x="320" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="356" y="157">Car 3 OBU</text>
+    <rect x="470" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="506" y="157">Car 4 OBU</text>
+    <rect x="590" y="140" width="72" height="26" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="626" y="157">Truck OBU</text>
+  </g>
+  <g stroke-width="1.5" fill="none"><line x1="112" y1="153" x2="173" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="249" y1="153" x2="318" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="472" y1="153" x2="394" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="588" y1="153" x2="544" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/>
+  <line x1="90" y1="138" x2="125" y2="114" stroke="#2563eb" marker-end="url(#arb)"/><line x1="356" y1="138" x2="345" y2="114" stroke="#2563eb" marker-end="url(#arb)"/><line x1="506" y1="138" x2="525" y2="114" stroke="#2563eb" marker-end="url(#arb)"/>
+  <line x1="145" y1="78" x2="260" y2="46" stroke="#475569" marker-end="url(#ar)"/><line x1="340" y1="78" x2="340" y2="48" stroke="#475569" marker-end="url(#ar)"/><line x1="535" y1="78" x2="420" y2="46" stroke="#475569" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="125" y="236" text-anchor="middle" fill="#15803d" font-weight="700">green dashed: V2V (ad hoc domain, 802.11p)</text><text x="395" y="236" text-anchor="middle" fill="#1d4ed8" font-weight="700">blue: V2I (infrastructure domain)</text><text x="590" y="236" text-anchor="middle" font-weight="700">OBU: on-board unit</text>
+  <text x="125" y="222" text-anchor="middle">In-vehicle domain: OBU + application unit (AU) + sensors</text></g>
+</svg>
+<figcaption><b>Fig 4.10</b> VANET architecture: in-vehicle, ad hoc (V2V) and infrastructure (V2I) domains.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>Components</h4><ul><li><b>OBU (On-Board Unit)</b>: radio, GPS, processor in each vehicle</li><li><b>AU (Application Unit)</b>: runs safety / infotainment apps</li><li><b>RSU (Road-Side Unit)</b>: fixed access point at the roadside, gateway to the Internet</li><li><b>Trusted authority</b>: issues certificates, handles privacy and revocation</li></ul></div>
+<div class="pc use"><h4>Communication modes</h4><ul><li><b>V2V</b>: vehicle to vehicle (pure ad hoc)</li><li><b>V2I</b>: vehicle to RSU / cellular</li><li><b>V2P / V2X</b>: pedestrian, everything</li><li>Standards: IEEE 802.11p (DSRC, 5.9 GHz), IEEE 1609 WAVE, C-V2X</li></ul></div>
+</div>
+<div class="cols3">
+<div class="pc use"><h4>Characteristics</h4><ul><li>Very high mobility, fast topology change</li><li>Predictable (road-bound) movement</li><li>No power limit, GPS available</li><li>Dense in traffic, sparse at night</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li><b>Safety</b>: collision, emergency brake warning</li><li><b>Efficiency</b>: traffic, tolling, route advice</li><li><b>Infotainment</b>: Internet, media</li></ul></div>
+<div class="pc bad"><h4>Challenges</h4><ul><li>Security and privacy of identity</li><li>Short contact time, intermittent links</li><li>Scalability, routing, latency under 100 ms</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>MANET</th><th>VANET</th></tr>
+<tr><td><b>Nodes</b></td><td>Laptops, phones, sensors</td><td>Vehicles with OBU, RSUs</td></tr>
+<tr><td><b>Mobility</b></td><td>Random, slow</td><td>High speed, along roads</td></tr>
+<tr><td><b>Power</b></td><td>Battery limited</td><td>Vehicle battery, effectively unlimited</td></tr>
+<tr><td><b>Topology change</b></td><td>Moderate</td><td>Very fast</td></tr>
+<tr><td><b>Position info</b></td><td>Usually none</td><td>GPS and digital maps</td></tr>
+<tr><td><b>Main use</b></td><td>General communication</td><td>Safety and traffic applications</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Link lifetime between two vehicles</div>
+<div class="eq">Contact time = 2R / v<sub>rel</sub> (head-on, passing) &nbsp;&nbsp; v<sub>rel</sub> = v<sub>1</sub> + v<sub>2</sub> (opposite) or |v<sub>1</sub> - v<sub>2</sub>| (same direction)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: contact time and beacon spacing</div>
+<p>Two cars approach each other, each at 100 km/h = 27.8 m/s, so v<sub>rel</sub> = 55.6 m/s (200 km/h). With a radio range R = 300 m the contact time is 2 &times; 300 / 55.6 = <b>10.8 s</b> (with R = 1000 m: 36 s). A safety beacon sent at 10 Hz is sent every 0.1 s, i.e. every 27.8 &times; 0.1 = <b>2.78 m</b> of travel. A 100 ms message delay means the vehicle has already moved <b>2.78 m</b>, so safety messages need latency far below 100 ms and frequent beacons.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A car ahead brakes hard on a highway in fog. Its OBU broadcasts an emergency-brake warning to vehicles behind; they receive it in milliseconds and warn their drivers (or brake automatically) long before the brake lights are visible. An RSU passes the warning to a traffic-control centre which can reroute vehicles.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain VANET Architecture in details" (M24 Q3 b, N25 Q3 a; both 9M). Draw <b>Fig 4.10</b> with OBU, RSU, V2V, V2I and the three domains; give components, communication modes, standards (802.11p, 5.9 GHz), characteristics, applications and challenges.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: VANET architecture in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q3 b, N25 Q3 a.</p>
+<p>Definition and difference from MANET (1) + Fig 4.10 (3) + components and domains (2) + communication modes and standards (1) + applications (1) + challenges (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">VANET</span><span class="chip">OBU</span><span class="chip">RSU</span><span class="chip">V2V</span><span class="chip">V2I</span><span class="chip">802.11p</span><span class="chip">DSRC 5.9 GHz</span><span class="chip">WAVE</span><span class="chip">ITS</span><span class="chip">C-V2X</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.8 -->
+<!--TOPIC 4.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>ZRP (Zone Routing Protocol)</b> is a <b>hybrid routing protocol</b> for ad hoc networks that combines <b>proactive routing inside a limited zone</b> around each node and <b>reactive routing between zones</b>. A node's <b>routing zone</b> consists of all nodes within <b>zone radius &rho; hops</b>. Routes inside the zone are always known (IARP); routes to nodes outside are found on demand by sending the query only to the <b>peripheral (border) nodes</b> of the zone (IERP with bordercasting, BRP).</p>
+</div>
+
+<h3>ZRP architecture and routing zone</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <ellipse cx="205" cy="121" rx="170" ry="96" fill="#fff7ed" stroke="#d97706" stroke-dasharray="6 4"/><text x="205" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">routing zone of S, radius rho = 2 hops</text>
+  <g stroke="#94a3b8" stroke-width="1.6"><line x1="96" y1="115" x2="184" y2="68"/><line x1="96" y1="115" x2="184" y2="162"/><line x1="216" y1="65" x2="314" y2="65"/><line x1="216" y1="165" x2="314" y2="165"/><line x1="344" y1="77" x2="446" y2="112"/><line x1="344" y1="153" x2="446" y2="120"/></g>
+  <g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3" fill="none"><line x1="98" y1="110" x2="182" y2="64" marker-end="url(#arr)"/><line x1="218" y1="60" x2="312" y2="60" marker-end="url(#arr)"/><line x1="98" y1="120" x2="182" y2="166" marker-end="url(#arr)"/><line x1="218" y1="170" x2="312" y2="170" marker-end="url(#arr)"/></g>
+  <g stroke="#16a34a" stroke-width="2" fill="none"><line x1="352" y1="82" x2="446" y2="108" marker-end="url(#arg)"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="80" cy="115" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="80" y="119" font-weight="700">S</text>
+    <circle cx="200" cy="65" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="69">A</text>
+    <circle cx="200" cy="165" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="169">B</text>
+    <circle cx="330" cy="65" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="330" y="69">C</text>
+    <circle cx="330" cy="165" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="330" y="169">D</text>
+    <circle cx="460" cy="115" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="460" y="119" font-weight="700">E</text>
+  </g>
+  <g font-size="9.5" fill="#334155"><text x="200" y="45" text-anchor="middle">interior</text><text x="200" y="200" text-anchor="middle">interior</text><text x="330" y="45" text-anchor="middle" fill="#c2410c" font-weight="700">peripheral</text><text x="330" y="200" text-anchor="middle" fill="#c2410c" font-weight="700">peripheral</text><text x="460" y="145" text-anchor="middle">destination (3 hops)</text>
+  <text x="495" y="48" fill="#b91c1c" font-weight="700">red: RREQ bordercast</text><text x="495" y="62" fill="#b91c1c">from S to C and D</text><text x="495" y="82" fill="#15803d" font-weight="700">green: C finds E in its own</text><text x="495" y="96" fill="#15803d">zone and sends the reply</text><text x="495" y="198" fill="#334155">Route found: S - A - C - E</text></g>
+</svg>
+<figcaption><b>Fig 4.11</b> ZRP routing zone (radius 2) and bordercast of a route request.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="130" y="6" width="400" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="330" y="25">Application / transport layer (TCP / UDP)</text>
+    <rect x="130" y="42" width="400" height="104" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-dasharray="5 3"/><text x="170" y="56" font-size="9.5" font-weight="700" fill="#6d28d9">ZRP</text>
+    <rect x="145" y="62" width="170" height="32" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="230" y="76" font-weight="700">IERP</text><text x="230" y="88" font-size="9">reactive, between zones</text>
+    <rect x="357" y="62" width="160" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="437" y="76" font-weight="700">BRP</text><text x="437" y="88" font-size="9">bordercast resolution</text>
+    <rect x="145" y="102" width="372" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="331" y="117" font-weight="700">IARP</text><text x="331" y="130" font-size="9">proactive link-state routing inside the zone (radius rho)</text>
+    <rect x="130" y="152" width="400" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="330" y="165">MAC / IP layer with NDP (neighbour discovery: link up / down)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="319" y1="78" x2="353" y2="78" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="230" y1="95" x2="230" y2="101" marker-end="url(#ar)"/><line x1="437" y1="95" x2="437" y2="101" marker-end="url(#ar)"/><line x1="331" y1="136" x2="331" y2="150" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 4.12</b> Components of the ZRP architecture: NDP, IARP, IERP and BRP.</figcaption>
+</figure>
+
+<ol class="steps">
+<li><b>Neighbour discovery (NDP)</b>: each node learns its 1-hop neighbours by beacons; link-up and link-down events are passed to IARP.</li>
+<li><b>IARP (Intra-zone Routing Protocol)</b>: proactive link-state updates are exchanged only within radius &rho;, so every node knows routes to all nodes in its zone (<b>interior nodes</b> at distance &lt; &rho;, <b>peripheral nodes</b> at distance exactly &rho;).</li>
+<li><b>Destination in the zone?</b> If yes, route immediately from the table (no delay, no discovery).</li>
+<li><b>IERP (Inter-zone Routing Protocol)</b>: if not, the source <b>bordercasts</b> a route request to its <b>peripheral nodes</b> using <b>BRP</b> (a multicast tree built from IARP topology). Each peripheral node checks <b>its own zone</b>; if the destination is there it replies with the route, otherwise it bordercasts further.</li>
+<li><b>Query control</b>: query detection (QD1/QD2) and early termination stop the same query from re-entering covered zones; this makes bordercasting cheaper than flooding.</li>
+<li><b>Adaptation</b>: &rho; = 1 behaves like pure reactive routing (flooding), &rho; = infinity like pure proactive routing; a suitable &rho; balances both.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:26%"><col style="width:28%"></colgroup>
+<tr><th>Point</th><th>Proactive (DSDV)</th><th>Reactive (DSR)</th><th>Hybrid (ZRP)</th></tr>
+<tr><td><b>Route knowledge</b></td><td>All nodes</td><td>On demand only</td><td>Zone proactive, rest on demand</td></tr>
+<tr><td><b>Control overhead</b></td><td>High (periodic)</td><td>High flooding when traffic is heavy</td><td>Moderate: local updates, bordercast queries</td></tr>
+<tr><td><b>Start-up delay</b></td><td>None</td><td>High</td><td>None inside zone, moderate outside</td></tr>
+<tr><td><b>Scalability</b></td><td>Poor</td><td>Medium</td><td>Good (tunable radius)</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Lower overhead than pure proactive</li><li>Lower delay than pure reactive</li><li>Zone radius adapts to network</li><li>Scalable, bordercast reduces flooding</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Choosing a good zone radius is difficult</li><li>Proactive zone traffic with high mobility</li><li>Complex (four sub-protocols)</li><li>Zone-overlap redundancy in dense areas</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Large MANETs, military nets</li><li>Disaster-recovery networks</li><li>Sensor and vehicular networks</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Zone definition</div>
+<div class="eq">Routing zone(S) = { nodes X : hop distance d(S, X) &le; &rho; } &nbsp;&nbsp; Peripheral nodes = { X : d(S, X) = &rho; }</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: zone of S in Fig 4.11</div>
+<p>Hop distances from S (found by breadth-first search): A = 1, B = 1, C = 2, D = 2, E = 3. For &rho; = 2 the zone is {A, B, C, D}, so S keeps <b>4 proactive routes</b>; <b>interior nodes</b> = A, B; <b>peripheral nodes</b> = C, D. E is outside the zone (3 hops), so S bordercasts the query to C and D. Both have E at distance 1 in their own zones, so each can reply: routes <b>S-A-C-E</b> and <b>S-B-D-E</b>, both of <b>3 hops</b>. With &rho; = 1 the same discovery would need the query to travel through A, B, C, D (flooding); with &rho; = 3 S would know E already (5 table entries, more update traffic).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Think of a city delivery company: each driver knows all streets within a few kilometres (the zone), so nearby addresses need no lookup. For a far address, the driver asks the drivers at the edge of the zone, each of whom knows their own neighbourhood, until someone knows the destination.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Write a short note on Hybrid Routing ZRP Protocol, Explain with architecture" (M24 Q4 a, N25 Q4 b; both 9M). Define the zone and radius, draw <b>Fig 4.11</b> and <b>Fig 4.12</b>, explain IARP, IERP, BRP, NDP, bordercasting and compare with proactive and reactive protocols.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Hybrid routing: ZRP with architecture <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q4 a, N25 Q4 b.</p>
+<p>Definition and hybrid idea (1) + Fig 4.11 zone with interior and peripheral nodes (2) + Fig 4.12 and components NDP, IARP, IERP, BRP (3) + working steps with bordercast (2) + comparison, advantages and disadvantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ZRP</span><span class="chip">hybrid routing</span><span class="chip">zone radius</span><span class="chip">IARP</span><span class="chip">IERP</span><span class="chip">BRP</span><span class="chip">NDP</span><span class="chip">bordercasting</span><span class="chip">peripheral node</span><span class="chip">query control</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.9 -->
+<!--TOPIC 4.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Ad hoc wireless networks have special problems that wired networks do not have. The <b>hidden terminal problem</b> occurs when two nodes that cannot hear each other transmit to the same receiver, causing a collision at the receiver. The <b>exposed terminal problem</b> occurs when a node refrains from transmitting to another node because it hears a nearby transmission that would not actually interfere with its receiver. <b>Mobility of nodes</b> and <b>resource constraints</b> (battery, bandwidth, processing, memory) are the other major issues.</p>
+</div>
+
+<h3>Hidden and exposed terminal problems</h3>
+<figure class="fig">
+<svg viewBox="0 0 700 250" width="650">
+  <text x="165" y="16" text-anchor="middle" font-size="11" font-weight="700">(a) Hidden terminal</text>
+  <text x="497" y="16" text-anchor="middle" font-size="11" font-weight="700">(b) Exposed terminal</text>
+  <g fill="none" stroke-dasharray="5 3"><circle cx="100" cy="110" r="70" stroke="#2563eb"/><circle cx="230" cy="110" r="70" stroke="#dc2626"/><circle cx="465" cy="110" r="70" stroke="#7c3aed"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="100" cy="110" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="100" y="114">A</text>
+    <circle cx="165" cy="110" r="14" fill="#fef3c7" stroke="#d97706"/><text x="165" y="114">B</text>
+    <circle cx="230" cy="110" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="230" y="114">C</text>
+    <circle cx="400" cy="110" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="400" y="114">A</text>
+    <circle cx="465" cy="110" r="14" fill="#ede9fe" stroke="#7c3aed"/><text x="465" y="114">B</text>
+    <circle cx="530" cy="110" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="530" y="114">C</text>
+    <circle cx="595" cy="110" r="14" fill="#dcfce7" stroke="#16a34a"/><text x="595" y="114">D</text>
+  </g>
+  <g stroke-width="2" fill="none"><line x1="116" y1="102" x2="149" y2="102" stroke="#2563eb" marker-end="url(#arb)"/><line x1="214" y1="102" x2="181" y2="102" stroke="#dc2626" marker-end="url(#arr)"/>
+  <line x1="449" y1="118" x2="416" y2="118" stroke="#7c3aed" marker-end="url(#ar)"/><line x1="546" y1="102" x2="579" y2="102" stroke="#dc2626" stroke-dasharray="4 3" marker-end="url(#arr)"/></g>
+  <text x="165" y="92" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="700">X</text>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="165" y="34">collision at B</text>
+  <text x="165" y="200">A and C are out of each other's range,</text><text x="165" y="213">so both transmit to B at the same time.</text><text x="165" y="227" fill="#15803d" font-weight="700">Fix: RTS / CTS handshake</text>
+  <text x="497" y="34">B sends to A; C hears B and waits</text>
+  <text x="497" y="200">C could send to D without disturbing A,</text><text x="497" y="213">but C hears B (inside B's range) and defers.</text><text x="497" y="227" fill="#15803d" font-weight="700">Fix: RTS / CTS, directional antennas, separate channels</text></g>
+</svg>
+<figcaption><b>Fig 4.13</b> Hidden terminal problem (a) and exposed terminal problem (b); dashed circles show transmission ranges.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc bad"><h4>Hidden terminal problem</h4><ul><li>A and C are both in range of B but <b>not in range of each other</b>.</li><li>Carrier sensing at A and C finds the channel idle; both transmit; <b>collision at B</b>.</li><li>Effect: wasted bandwidth, retransmissions, lower throughput.</li><li><b>Solutions</b>: <b>RTS/CTS</b> (MACA, IEEE 802.11 DCF) so the receiver's CTS silences hidden nodes; busy-tone (BTMA); power control.</li></ul></div>
+<div class="pc bad"><h4>Exposed terminal problem</h4><ul><li>B is sending to A; C wants to send to D, but <b>C hears B</b> and defers.</li><li>C's transmission would not reach A, so waiting is <b>unnecessary</b>.</li><li>Effect: lower channel reuse and throughput.</li><li><b>Solutions</b>: RTS/CTS-aware schemes (C hears no CTS from A, so it may send), directional antennas, separate data and control channels (DBTMA), power control.</li></ul></div>
+</div>
+
+<h3>Mobility of nodes and resource constraints</h3>
+<div class="cols2">
+<div class="pc use"><h4>Mobility of nodes</h4><ul><li>Nodes move, so the <b>topology changes continuously</b>; links break and form frequently.</li><li>Routes become stale: packet loss, route re-discovery, extra control traffic.</li><li>TCP mistakes mobility loss for congestion.</li><li><b>Handled by</b>: adaptive routing (DSDV, DSR, AODV, ZRP), link-layer feedback, location-aided and multipath routing, caching and repair.</li></ul></div>
+<div class="pc use"><h4>Resource constraints</h4><ul><li><b>Battery</b>: limited energy; routing and relaying drain it.</li><li><b>Bandwidth</b>: shared, low-capacity wireless channel.</li><li><b>Processing and memory</b>: small devices cannot keep large tables.</li><li><b>Handled by</b>: energy-aware routing, sleep/power-save modes, data compression, lightweight protocols, clustering.</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Hidden terminal</th><th>Exposed terminal</th></tr>
+<tr><td><b>Cause</b></td><td>Sender cannot sense the other sender</td><td>Sender senses a transmission that does not interfere</td></tr>
+<tr><td><b>Result</b></td><td>Collision at receiver</td><td>Unneeded waiting, lost reuse</td></tr>
+<tr><td><b>Affects</b></td><td>Reliability</td><td>Throughput / efficiency</td></tr>
+<tr><td><b>Remedy</b></td><td>RTS/CTS, busy tone</td><td>Directional antennas, separate channels</td></tr>
+</table>
+
+<h3>Other issues of ad hoc networks (quick table)</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup>
+<tr><th>Issue</th><th>Why it arises</th><th>Typical remedy</th></tr>
+<tr><td><b>Dynamic topology</b></td><td>Nodes move; links appear and vanish</td><td>Adaptive / multipath routing</td></tr>
+<tr><td><b>Limited energy</b></td><td>Battery-powered nodes also relay traffic</td><td>Energy-aware routing, sleep modes</td></tr>
+<tr><td><b>Limited bandwidth</b></td><td>Shared wireless channel, interference</td><td>Spatial reuse, compression</td></tr>
+<tr><td><b>Security</b></td><td>No central authority, open medium</td><td>Authenticated routing, key management</td></tr>
+<tr><td><b>Scalability and QoS</b></td><td>Flat structure, multi-hop delay</td><td>Clustering, hybrid routing (ZRP)</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">RTS / CTS saving</div>
+<div class="eq">Time lost in a collision &asymp; data frame time; with RTS/CTS the collision costs only the RTS frame time</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: cost of a hidden-terminal collision</div>
+<p>On a 2 Mb/s link, a 1500-byte data frame takes 1500 &times; 8 / 2 &times; 10<sup>6</sup> = <b>6 ms</b>. If A and C collide at B, up to 6 ms of channel time is wasted per collision. An RTS frame (20 bytes) takes 20 &times; 8 / 2 &times; 10<sup>6</sup> = <b>80 &micro;s</b> and a CTS (14 bytes) = <b>56 &micro;s</b>. A collision of two RTS frames wastes only 80 &micro;s, i.e. <b>75 times less</b> (6 ms / 80 &micro;s), and the CTS from B silences the hidden terminal C for the whole data transfer. The price is a fixed RTS + CTS overhead of about 136 &micro;s per frame (plus inter-frame spaces).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Two people standing at opposite ends of a long hall (A and C) both shout to someone in the middle (B) at the same time; neither hears the other, so B hears noise (hidden terminal). In the exposed case, a speaker in the middle talks to the left; a person on the right who hears that voice stays silent even though talking to a friend further right would disturb no one.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b> as a 3-part short note: "i) Hidden and exposed terminal problem ii) Mobility of nodes iii) Resource Constraint" (N22 Q4 a 9M; M23 Q4 a 3 + 3 + 3). Write 3 equal parts; draw <b>Fig 4.13</b> for part (i).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Hidden / exposed terminal, mobility, resource constraints <span class="mk">9 marks (3 + 3 + 3)</span></div><div class="ab">
+<p class="lead">Fits: N22 Q4 a, M23 Q4 a.</p>
+<p><b>(i) Hidden and exposed terminal (3M):</b> Fig 4.13, one definition and effect for each, RTS/CTS. <b>(ii) Mobility (3M):</b> topology change, route breaks, effect on routing and TCP, remedies. <b>(iii) Resource constraints (3M):</b> battery, bandwidth, CPU/memory, remedies.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">hidden terminal</span><span class="chip">exposed terminal</span><span class="chip">RTS / CTS</span><span class="chip">MACA</span><span class="chip">carrier sensing</span><span class="chip">collision</span><span class="chip">node mobility</span><span class="chip">battery</span><span class="chip">bandwidth</span><span class="chip">energy-aware routing</span></div>
+<hr class="topic-end">
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">&#10003;</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Mobile IP</h4><ul>
+<li>MN, HA, FA, CN, COA (FA-COA or co-located); home address stays fixed.</li>
+<li>Three phases: agent discovery, registration (UDP 434), tunnelling.</li>
+<li>Tunnel HA to COA; IP-in-IP (proto 4, +20 B), minimal (proto 55, +8/12 B), GRE (proto 47, +24 B).</li></ul></div>
+<div class="pc"><h4>Agent discovery, DHCP, triangular routing</h4><ul>
+<li>Advert = ICMP type 9 + extension type 16; flags R B H F M G r T; solicitation type 10.</li>
+<li>DHCP: DORA, UDP 67/68, T1 = 50%, T2 = 87.5%.</li>
+<li>Triangular routing: CN to HA to MN; fixed by route optimisation (binding update, binding cache); reverse tunnel for ingress filtering.</li></ul></div>
+<div class="pc"><h4>Ad hoc routing</h4><ul>
+<li>DSDV: proactive, distance vector, even/odd sequence numbers, full and incremental updates.</li>
+<li>DSR: reactive, source routing, RREQ with route record, RREP, RERR, route cache.</li>
+<li>ZRP: hybrid, zone radius, IARP / IERP / BRP / NDP, bordercast to peripheral nodes.</li></ul></div>
+<div class="pc"><h4>VANET and ad hoc issues</h4><ul>
+<li>VANET: OBU, RSU, V2V, V2I, 802.11p (5.9 GHz); safety, efficiency, infotainment.</li>
+<li>Hidden terminal: collision at receiver; exposed terminal: needless waiting; fix with RTS/CTS.</li>
+<li>Mobility changes topology; battery, bandwidth and CPU are limited.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>Mobile IP</b></td><td>Lets a node keep its home IP address while moving between networks.</td></tr>
+<tr><td><b>Tunnelling</b></td><td>Carrying a packet inside another packet from HA to COA.</td></tr>
+<tr><td><b>Triangular routing</b></td><td>CN to MN goes via HA but MN to CN goes directly.</td></tr>
+<tr><td><b>DSDV</b></td><td>Table-driven distance-vector protocol using destination sequence numbers.</td></tr>
+<tr><td><b>DSR</b></td><td>On-demand source-routing protocol with route discovery and maintenance.</td></tr>
+<tr><td><b>ZRP</b></td><td>Hybrid protocol: proactive in a zone, reactive between zones.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 4 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Telling the CN the COA (basic Mobile IP hides it).</li><li>Mixing advertisement with registration.</li><li>Calling DSR table-driven.</li><li>Mixing hidden and exposed terminal.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Number the steps in the figure.</li><li>Write protocol numbers 4, 55, 47.</li><li>Draw the advert packet with flags.</li><li>End with a comparison table.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Tunnelling (8x)</h4><ul><li>HA intercepts, encapsulates to COA</li><li>IP-in-IP 4 / minimal 55 / GRE 47</li><li>+20 / +8 or 12 / +24 bytes</li><li>Reverse tunnel: ingress filtering, TTL</li></ul></div>
+<div class="rv"><h4>Mobile IP (8x)</h4><ul><li>MN, HA, FA, CN, COA, binding</li><li>Discovery, registration, tunnel</li><li>FA-COA vs co-located COA</li><li>Home address fixed; TCP survives</li></ul></div>
+<div class="rv"><h4>Agent advert (5x)</h4><ul><li>ICMP type 9 + extension type 16</li><li>Flags R B H F M G r T</li><li>Length = 6 + 4N; seq no.</li><li>Solicitation type 10; 224.0.0.1</li></ul></div>
+<div class="rv"><h4>DSDV / DSR (4x)</h4><ul><li>DSDV: table, seq no. even / odd, settling time</li><li>DSR: RREQ route record, RREP, RERR, cache</li><li>Proactive vs reactive; header vs table overhead</li></ul></div>
+<div class="rv"><h4>DHCP (2x)</h4><ul><li>Discover, Offer, Request, Ack</li><li>UDP 67 server, 68 client</li><li>T1 50%, T2 87.5%; relay agent</li></ul></div>
+<div class="rv"><h4>Triangular routing (2x)</h4><ul><li>CN-HA-MN long, MN-CN direct</li><li>Route optimisation: binding update and cache</li><li>95 ms to 15 ms example</li></ul></div>
+<div class="rv"><h4>VANET (2x)</h4><ul><li>OBU, AU, RSU, TA</li><li>V2V, V2I; 802.11p, 5.9 GHz</li><li>Contact time = 2R / vrel = 10.8 s</li></ul></div>
+<div class="rv"><h4>ZRP (2x)</h4><ul><li>IARP, IERP, BRP, NDP</li><li>Zone radius rho; peripheral nodes</li><li>Bordercast; rho = 1 reactive</li></ul></div>
+<div class="rv"><h4>Ad hoc issues (2x)</h4><ul><li>Hidden: collision at receiver</li><li>Exposed: needless deferral</li><li>RTS 20 B, CTS 14 B: 75x cheaper collision</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key formulas and numbers</h4><ul><li>Overhead % = extra header / (packet + extra header): 100-byte packet gives 16.7% (IP-in-IP), 7.4% (minimal 8 B), 19.4% (GRE) · Advert extension length = 6 + 4N bytes</li><li>Delay: triangular = d(CN,HA) + d(HA,COA) + d(COA,MN) = 40 + 50 + 5 = 95 ms; optimised = 10 + 5 = 15 ms (6.3 times faster) · DHCP lease 8 h: T1 = 4 h, T2 = 7 h</li><li>VANET contact time = 2R / vrel = 2 x 300 / 55.6 = 10.8 s · 10 Hz beacon = 2.78 m at 100 km/h · RTS 80 us, CTS 56 us vs 6 ms data frame (75 times cheaper collision)</li><li>DSR discovery in Fig 4.7: 4 RREQ + 3 RREP = 7 packets; header 4 + 2 x 4 = 12 bytes · ZRP rho = 2: zone {A,B,C,D}, peripheral C, D, route S-A-C-E</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>4.1 tunnel and reverse tunnel · 4.2 encapsulation formats · 4.3 Mobile IP data transfer · 4.4 registration · 4.5 advertisement packet · 4.6 DSDV · 4.7 DSR · 4.8 DHCP · 4.9 triangular routing · 4.10 VANET · 4.11 ZRP zone · 4.12 ZRP components · 4.13 hidden / exposed terminal</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>MN</b>: mobile node</div><div><b>HA</b>: home agent</div><div><b>FA</b>: foreign agent</div>
+<div><b>COA</b>: care-of address</div><div><b>Binding</b>: home address + COA</div><div><b>Tunnel</b>: HA to COA</div>
+<div><b>IP-in-IP</b>: proto 4</div><div><b>Minimal enc.</b>: proto 55</div><div><b>GRE</b>: proto 47</div>
+<div><b>Reverse tunnel</b>: MN to HA</div><div><b>UDP 434</b>: registration</div><div><b>ICMP 9 / 16</b>: advert + ext.</div>
+<div><b>Solicitation</b>: ICMP 10</div><div><b>DORA</b>: DHCP steps</div><div><b>T1 / T2</b>: 50% / 87.5%</div>
+<div><b>Triangular routing</b>: indirect path</div><div><b>Route optimisation</b>: binding update</div><div><b>Ingress filtering</b>: source check</div>
+<div><b>DSDV</b>: sequence numbers</div><div><b>DSR</b>: route record</div><div><b>RREQ / RREP / RERR</b>: DSR messages</div>
+<div><b>ZRP</b>: zone routing</div><div><b>IARP / IERP / BRP</b>: ZRP parts</div><div><b>Bordercast</b>: to peripheral nodes</div>
+<div><b>VANET</b>: vehicle network</div><div><b>OBU / RSU</b>: vehicle / roadside unit</div><div><b>802.11p</b>: DSRC radio</div>
+<div><b>Hidden terminal</b>: collision at B</div><div><b>Exposed terminal</b>: needless wait</div><div><b>RTS / CTS</b>: handshake fix</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Tunnelling, encapsulation, reverse tunnelling; minimal encapsulation; IP packet delivery</td><td class="c">8x</td><td>4.2 (+4.1)</td></tr>
+<tr><td>Mobile IP: need, entities, terminology, data transfer with IPv4; requirements</td><td class="c">8x</td><td>4.1 (+5.12)</td></tr>
+<tr><td>Agent advertisement and discovery with packet overlay</td><td class="c">5x</td><td>4.3</td></tr>
+<tr><td>DSDV and DSR routing for ad hoc networks</td><td class="c">4x</td><td>4.4</td></tr>
+<tr><td>DHCP protocol mechanism</td><td class="c">2x</td><td>4.5</td></tr>
+<tr><td>Triangular routing problem and solution</td><td class="c">2x</td><td>4.6</td></tr>
+<tr><td>VANET architecture</td><td class="c">2x</td><td>4.7</td></tr>
+<tr><td>ZRP hybrid routing with architecture</td><td class="c">2x</td><td>4.8</td></tr>
+<tr><td>Hidden / exposed terminal, node mobility, resource constraints</td><td class="c">2x</td><td>4.9</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 4</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition with full forms (HA, FA, COA)</li><li>Neat numbered figure</li><li>Steps matching the numbers in the figure</li><li>Table (techniques, protocols)</li><li>Advantages, disadvantages, example</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Label the tunnel entry (HA) and exit (FA/MN).</li><li>For DSDV + DSR give equal space to both.</li><li>Show the packet fields (src, dst, protocol).</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>

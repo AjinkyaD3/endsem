@@ -1,0 +1,262 @@
+<!-- ===================================================== 3.8 -->
+<!--TOPIC 3.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>MIMO (Multiple-Input Multiple-Output)</b> uses <b>multiple antennas at both the transmitter and the receiver</b> to send several data streams over the same frequency and time (spatial multiplexing) or to improve reliability (diversity). <b>Massive MIMO</b> is MIMO with a <b>very large antenna array at the base station (typically 64, 128 or more elements)</b> that serves <b>many users at the same time and frequency</b> using narrow beams (beamforming). It is a core technology of 5G.</p>
+</div>
+
+<h3>MIMO and Massive MIMO</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <text x="170" y="16" text-anchor="middle" font-size="11" font-weight="700">(a) 2x2 MIMO link</text>
+  <text x="515" y="16" text-anchor="middle" font-size="11" font-weight="700">(b) Massive MIMO base station (64 elements)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="15" y="50" width="62" height="110" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="46" y="100">Tx</text><text x="46" y="116" font-size="9">Nt = 2</text>
+    <rect x="263" y="50" width="62" height="110" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="294" y="100">Rx</text><text x="294" y="116" font-size="9">Nr = 2</text>
+    <circle cx="105" cy="80" r="6" fill="#2563eb"/><circle cx="105" cy="130" r="6" fill="#2563eb"/><circle cx="235" cy="80" r="6" fill="#16a34a"/><circle cx="235" cy="130" r="6" fill="#16a34a"/>
+  </g>
+  <g stroke="#475569" stroke-width="1.2"><line x1="77" y1="80" x2="99" y2="80"/><line x1="77" y1="130" x2="99" y2="130"/><line x1="241" y1="80" x2="263" y2="80"/><line x1="241" y1="130" x2="263" y2="130"/></g>
+  <g stroke="#7c3aed" stroke-width="1.2"><line x1="111" y1="80" x2="229" y2="80" marker-end="url(#arb)"/><line x1="111" y1="130" x2="229" y2="130" marker-end="url(#arb)"/><line x1="111" y1="82" x2="229" y2="128" stroke="#dc2626" marker-end="url(#arr)"/><line x1="111" y1="128" x2="229" y2="82" stroke="#dc2626" marker-end="url(#arr)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="170" y="74">h11</text><text x="170" y="148">h22</text><text x="170" y="178">h12, h21: cross paths (matrix H)</text><text x="170" y="196">y = Hx + n</text></g>
+  <rect x="365" y="45" width="125" height="120" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <g fill="#7c3aed">
+  <circle cx="382" cy="62" r="3.5"/><circle cx="399" cy="62" r="3.5"/><circle cx="416" cy="62" r="3.5"/><circle cx="433" cy="62" r="3.5"/><circle cx="450" cy="62" r="3.5"/><circle cx="467" cy="62" r="3.5"/><circle cx="482" cy="62" r="3.5"/>
+  <circle cx="382" cy="82" r="3.5"/><circle cx="399" cy="82" r="3.5"/><circle cx="416" cy="82" r="3.5"/><circle cx="433" cy="82" r="3.5"/><circle cx="450" cy="82" r="3.5"/><circle cx="467" cy="82" r="3.5"/><circle cx="482" cy="82" r="3.5"/>
+  <circle cx="382" cy="102" r="3.5"/><circle cx="399" cy="102" r="3.5"/><circle cx="416" cy="102" r="3.5"/><circle cx="433" cy="102" r="3.5"/><circle cx="450" cy="102" r="3.5"/><circle cx="467" cy="102" r="3.5"/><circle cx="482" cy="102" r="3.5"/>
+  <circle cx="382" cy="122" r="3.5"/><circle cx="399" cy="122" r="3.5"/><circle cx="416" cy="122" r="3.5"/><circle cx="433" cy="122" r="3.5"/><circle cx="450" cy="122" r="3.5"/><circle cx="467" cy="122" r="3.5"/><circle cx="482" cy="122" r="3.5"/>
+  <circle cx="382" cy="142" r="3.5"/><circle cx="399" cy="142" r="3.5"/><circle cx="416" cy="142" r="3.5"/><circle cx="433" cy="142" r="3.5"/><circle cx="450" cy="142" r="3.5"/><circle cx="467" cy="142" r="3.5"/><circle cx="482" cy="142" r="3.5"/>
+  </g>
+  <polygon points="490,95 600,30 600,62" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb"/>
+  <polygon points="490,105 600,92 600,118" fill="#16a34a" fill-opacity="0.25" stroke="#16a34a"/>
+  <polygon points="490,115 600,152 600,184" fill="#dc2626" fill-opacity="0.25" stroke="#dc2626"/>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="602" y="34" width="68" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="636" y="50">User 1</text>
+    <rect x="602" y="94" width="68" height="24" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="636" y="110">User 2</text>
+    <rect x="602" y="156" width="68" height="24" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="636" y="172">User 3</text>
+    <text x="427" y="182" font-size="9.5" fill="#334155">same time + same frequency</text><text x="427" y="196" font-size="9.5" fill="#334155">one narrow beam per user</text>
+  </g>
+</svg>
+<figcaption><b>Fig 3.8</b> (a) A 2x2 MIMO link with channel matrix H; (b) Massive MIMO base station forming one beam per user.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>Types of antenna systems</h4><ul><li><b>SISO</b>: 1 transmit, 1 receive antenna</li><li><b>SIMO</b>: 1 Tx, many Rx (receive diversity)</li><li><b>MISO</b>: many Tx, 1 Rx (transmit diversity)</li><li><b>MIMO</b>: many Tx, many Rx</li><li><b>SU-MIMO</b>: all streams to one user; <b>MU-MIMO</b>: streams to different users at once</li></ul></div>
+<div class="pc use"><h4>MIMO gains</h4><ul><li><b>Spatial multiplexing</b>: parallel streams, rate multiplied by min(Nt, Nr)</li><li><b>Diversity</b> (e.g. Alamouti STBC): reliability</li><li><b>Beamforming</b>: array gain, less interference</li><li>Same bandwidth and power, no extra spectrum</li></ul></div>
+</div>
+
+<h3>How Massive MIMO works</h3>
+<ol class="steps">
+<li>The base station has <b>M = 64 to 256 antenna elements</b> (many more than the number of users K).</li>
+<li>Users send <b>pilot (reference) signals</b> in uplink; in <b>TDD</b> the base station uses <b>channel reciprocity</b> to learn the downlink channel to every user.</li>
+<li>It computes <b>precoding weights</b> (simple linear schemes: maximum ratio transmission or zero-forcing) and forms <b>narrow beams</b>, one per user.</li>
+<li>All K users are served <b>on the same time-frequency resource</b> (MU-MIMO); with large M, user channels become nearly orthogonal (<b>favourable propagation</b>) and the channel gain becomes stable (<b>channel hardening</b>).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>MIMO (conventional)</th><th>Massive MIMO</th></tr>
+<tr><td><b>Antennas at BS</b></td><td>2 to 8</td><td>64 to 256 or more</td></tr>
+<tr><td><b>Users per resource</b></td><td>1 to 4</td><td>10 to 40 at once (MU-MIMO)</td></tr>
+<tr><td><b>Processing</b></td><td>spatial multiplexing / diversity</td><td>beamforming with linear precoding</td></tr>
+<tr><td><b>Beams</b></td><td>wide / sector</td><td>narrow, per user</td></tr>
+<tr><td><b>Capacity gain</b></td><td>about min(Nt, Nr) times</td><td>10 times or more per cell</td></tr>
+<tr><td><b>Used in</b></td><td>LTE, Wi-Fi 4/5</td><td>5G NR (mid-band, mmWave)</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Much higher capacity and rate</li><li>Better energy efficiency (array gain)</li><li>Lower interference, simple linear processing</li><li>Robust, uses cheap low-power elements</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li><b>Pilot contamination</b> (reused pilots)</li><li>Complex hardware, calibration of many RF chains</li><li>Heavy baseband computation, fronthaul load</li><li>Needs TDD reciprocity for easy CSI</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>5G NR base stations</li><li>Stadiums, dense urban cells</li><li>Fixed wireless access</li><li>mmWave hotspots</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">MIMO capacity: C &asymp; min(N<sub>t</sub>, N<sub>r</sub>) &times; B log<sub>2</sub>(1 + SNR) &nbsp;&nbsp; Array gain (M antennas) = 10 log<sub>10</sub>(M) dB &nbsp;&nbsp; Element spacing &asymp; &lambda;/2</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: MIMO capacity and array gain</div>
+<p>B = 20 MHz, SNR = 20 dB (= 100): one stream C = 20 &times; 10<sup>6</sup> &times; log<sub>2</sub>(101) = <b>133.2 Mb/s</b>. For 4x4 MIMO, C &asymp; 4 &times; 133.2 = <b>532.7 Mb/s</b>. Massive MIMO array gain: M = 64 gives 10 log<sub>10</sub>(64) = <b>18.1 dB</b>; M = 128 gives <b>21.1 dB</b>; M = 256 gives <b>24.1 dB</b> (this extra signal power can be traded for lower transmit power). At 3.5 GHz, &lambda; = 85.7 mm, so half-wavelength spacing is 42.9 mm and an 8-element row is about <b>34 cm</b> wide.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A 5G base station at a cricket stadium with a 64-element array serves many spectators together: it sends a separate narrow beam to each phone, so the thousands of fans do not interfere with one another even though they share the same 100 MHz channel.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain Massive MIMO technology in details" (M24, 9M) and "Explain MIMO technology in details" (N25, 8M). Draw <b>Fig 3.8</b>, give SISO/SIMO/MISO/MIMO, multiplexing vs diversity, the Massive MIMO working steps, comparison table, advantages and the pilot-contamination issue.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: MIMO and Massive MIMO <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q2 b (Massive MIMO, 9M), N25 Q2 a (MIMO, 8M).</p>
+<p><b>Massive MIMO 9M:</b> definition (1) + Fig 3.8 b (2) + working steps (3) + table with MIMO (1) + advantages and disadvantages (1) + numerical (1). <b>MIMO 8M:</b> definition (1) + Fig 3.8 a with channel matrix (2) + types and gains (3) + formula/numerical (1) + advantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">MIMO</span><span class="chip">Massive MIMO</span><span class="chip">spatial multiplexing</span><span class="chip">diversity</span><span class="chip">beamforming</span><span class="chip">MU-MIMO</span><span class="chip">channel matrix H</span><span class="chip">pilot contamination</span><span class="chip">TDD reciprocity</span><span class="chip">array gain</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.7 -->
+<!--TOPIC 3.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>First Generation (1G)</b> is the <b>analog cellular</b> mobile telephone system of the 1980s. Voice is sent as an <b>analog FM signal</b> using <b>FDMA</b> (one frequency channel per call), supporting <b>voice only</b>. The main 1G standards are <b>AMPS</b> (USA), <b>NMT</b> (Nordic countries), <b>TACS</b> (UK) and <b>C-Netz</b> (Germany) / <b>NTT</b> (Japan).</p>
+</div>
+
+<h3>1G architecture (AMPS)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 225" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="100" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="50">Mobile</text><text x="60" y="65" font-size="9">analog FM phone</text>
+    <rect x="185" y="30" width="120" height="46" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="245" y="50">Cell site (BS)</text><text x="245" y="65" font-size="9">antenna, radio, FDMA</text>
+    <rect x="380" y="30" width="130" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="445" y="50">MTSO</text><text x="445" y="65" font-size="9">Mobile Tel. Switching Office</text>
+    <rect x="575" y="30" width="95" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="622" y="50">PSTN</text><text x="622" y="65" font-size="9">landline network</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="110" y1="53" x2="183" y2="53" marker-end="url(#ar)"/><line x1="305" y1="53" x2="378" y2="53" marker-end="url(#ar)"/><line x1="510" y1="53" x2="573" y2="53" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="147" y="46">radio link</text><text x="342" y="46">wire / microwave</text><text x="542" y="46">trunk</text></g>
+  <text x="10" y="112" font-size="11" font-weight="700" fill="#334155">AMPS spectrum (FDMA, 30 kHz channels, FDD)</text>
+  <rect x="40" y="125" width="220" height="30" fill="#bfdbfe" stroke="#2563eb"/><text x="150" y="144" text-anchor="middle" font-size="10.5">Uplink 824 to 849 MHz</text>
+  <rect x="330" y="125" width="220" height="30" fill="#fecaca" stroke="#dc2626"/><text x="440" y="144" text-anchor="middle" font-size="10.5">Downlink 869 to 894 MHz</text>
+  <g stroke="#475569" stroke-width="1.2"><line x1="40" y1="178" x2="330" y2="178" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+  <text x="185" y="196" text-anchor="middle" font-size="10">45 MHz duplex separation</text>
+  <text x="560" y="144" font-size="10" fill="#334155">832 channels,</text><text x="560" y="158" font-size="10" fill="#334155">control + voice</text>
+</svg>
+<figcaption><b>Fig 3.9</b> 1G (AMPS) architecture and frequency plan.</figcaption>
+</figure>
+<ol class="steps">
+<li>The phone sends <b>analog FM voice</b> on a 30 kHz channel; a separate control channel carries call set-up signalling (FSK, 10 kb/s).</li>
+<li>The <b>cell site</b> relays voice to the <b>MTSO</b>, which connects to the <b>PSTN</b>, tracks the mobile and controls <b>handoff</b> between cells.</li>
+<li>Frequencies are reused in distant cells (cluster size 7) to raise capacity.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:17%"><col style="width:21%"><col style="width:21%"><col style="width:21%"><col style="width:20%"></colgroup>
+<tr><th>Item</th><th>AMPS</th><th>NMT</th><th>TACS</th><th>NTT / C-Netz</th></tr>
+<tr><td><b>Region</b></td><td>USA (1983)</td><td>Nordic (1981)</td><td>UK (1985)</td><td>Japan / Germany</td></tr>
+<tr><td><b>Band</b></td><td>800 MHz</td><td>450 / 900 MHz</td><td>900 MHz</td><td>800 / 450 MHz</td></tr>
+<tr><td><b>Channel</b></td><td>30 kHz</td><td>25 / 12.5 kHz</td><td>25 kHz</td><td>25 kHz</td></tr>
+<tr><td><b>Access</b></td><td>FDMA</td><td>FDMA</td><td>FDMA</td><td>FDMA</td></tr>
+<tr><td><b>Voice / signalling</b></td><td>analog FM / FSK</td><td>analog FM / FSK</td><td>analog FM / FSK</td><td>analog FM / FSK</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>First true mobility and cellular reuse</li><li>Simple technology, wide coverage</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>No encryption: eavesdropping, cloning</li><li>Low capacity, poor voice at cell edge</li><li>Bulky, costly phones, short battery</li><li>No roaming between standards; no data</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Car phones, early mobile telephony</li><li>Analog voice only</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: number of channels</div>
+<div class="eq">N<sub>ch</sub> = allotted bandwidth / channel spacing &nbsp;&nbsp; Channels per cell = N<sub>ch</sub> / cluster size N</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: AMPS capacity</div>
+<p>Each direction has 25 MHz: 25 MHz / 30 kHz = 833, standardised as <b>832 duplex channels</b> shared by two operators (A and B), so <b>416 per operator</b>, of which <b>21 are control channels</b> leaving <b>395 voice channels</b>. With cluster size N = 7: 395 / 7 = <b>about 56 voice channels per cell</b>. Each call uses one uplink plus one downlink channel (60 kHz).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>An early car phone in 1985: the user dialled from a large handset, the call went to the nearest cell site and the MTSO, but anyone with a radio scanner could listen in, and the call dropped when driving into a region of another operator.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>once</b>: "Explain the First Generation of wireless communication with its standards" (M25 Q1 b, 9M). Give definition, <b>Fig 3.9</b>, the standards table (AMPS, NMT, TACS, C-Netz, NTT), features and the limitations that led to 2G. Also use it for the 1G part of "evolution" questions.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: First Generation (1G) with its standards <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M25 Q1 b.</p>
+<p>Definition (1) + architecture with Fig 3.9 (3) + standards table (3) + features (1) + advantages and limitations (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">1G</span><span class="chip">analog FM</span><span class="chip">FDMA</span><span class="chip">AMPS</span><span class="chip">NMT</span><span class="chip">TACS</span><span class="chip">MTSO</span><span class="chip">30 kHz</span><span class="chip">no encryption</span></div>
+<hr class="topic-end">
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">&#10003;</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>1G to 3G</h4><ul>
+<li>1G: analog FM, FDMA, AMPS/NMT/TACS, voice only, 2.4 kb/s, no security.</li>
+<li>2G: digital TDMA (GSM) or CDMA (IS-95), SMS, SIM, encryption; 2.5G GPRS 171 kb/s, EDGE 384 kb/s.</li>
+<li>3G: IMT-2000, W-CDMA (UMTS), 144 kb/s to 2 Mb/s, HSPA 14 Mb/s, circuit + packet, video call.</li></ul></div>
+<div class="pc"><h4>4G and LTE</h4><ul>
+<li>IMT-Advanced: 100 Mb/s mobile, 1 Gb/s static; OFDMA, SC-FDMA, MIMO, all-IP, VoLTE.</li>
+<li>LTE: eNodeB + EPC (MME, S-GW, P-GW, HSS, PCRF); X2, S1-MME, S1-U, S11, S5/S8, SGi.</li>
+<li>Resource block 180 kHz = 12 x 15 kHz; 20 MHz = 100 RBs.</li></ul></div>
+<div class="pc"><h4>5G</h4><ul>
+<li>IMT-2020: eMBB, URLLC, mMTC; 20 Gb/s, 1 ms, 1 million devices per sq. km.</li>
+<li>mmWave, massive MIMO, small cells, slicing, MEC, NR, NSA/SA.</li>
+<li>Drawbacks: cost, short mmWave range, spectrum, security.</li></ul></div>
+<div class="pc"><h4>MIMO</h4><ul>
+<li>Multiplexing for rate, diversity for reliability; C = min(Nt, Nr) B log<sub>2</sub>(1 + SNR).</li>
+<li>Massive MIMO: 64+ antennas, MU-MIMO, beamforming, array gain 10 log<sub>10</sub> M.</li>
+<li>Issue: pilot contamination.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>1G</b></td><td>Analog cellular voice system using FDMA (AMPS, NMT, TACS).</td></tr>
+<tr><td><b>2G (GSM)</b></td><td>Digital cellular system with TDMA, SMS, SIM and encryption.</td></tr>
+<tr><td><b>3G</b></td><td>IMT-2000 system with W-CDMA, 144 kb/s to 2 Mb/s and mobile Internet.</td></tr>
+<tr><td><b>4G</b></td><td>IMT-Advanced all-IP broadband system with OFDMA and MIMO, 100 Mb/s to 1 Gb/s.</td></tr>
+<tr><td><b>LTE</b></td><td>3GPP all-IP system made of eNodeBs and the Evolved Packet Core.</td></tr>
+<tr><td><b>5G</b></td><td>ITU IMT-2020 system: eMBB, URLLC and mMTC with NR, mmWave and slicing.</td></tr>
+<tr><td><b>MIMO</b></td><td>Multiple antennas at both ends for higher rate or reliability.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 3 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Writing 4G as CDMA (it is OFDMA / SC-FDMA).</li><li>Putting an RNC in LTE (only eNodeBs).</li><li>Mixing IMT-2000 / Advanced / 2020.</li><li>Forgetting 4G has no circuit domain.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Draw first, label every interface.</li><li>Quote rates: 2.4 kb/s to 20 Gb/s, 1 ms.</li><li>End with a comparison table.</li><li>Name the standards for 1G, 2G, 3G.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
+<div class="rv-grid">
+<div class="rv"><h4>5G (8x)</h4><ul><li>IMT-2020, NR; eMBB, URLLC, mMTC</li><li>20 Gb/s, 1 ms, 1 million/sq. km</li><li>mmWave, mMIMO, small cells, slicing, MEC</li><li>NSA (LTE anchor) / SA (5GC)</li></ul></div>
+<div class="rv"><h4>3G (7x)</h4><ul><li>IMT-2000; UMTS, CDMA2000, TD-SCDMA</li><li>UE, Node B, RNC, MSC, SGSN, GGSN</li><li>144 kb/s, 384 kb/s, 2 Mb/s; HSPA 14 Mb/s</li><li>Gp = 3.84 Mcps / R</li></ul></div>
+<div class="rv"><h4>Evolution (7x)</h4><ul><li>1G analog, 2G digital, 2.5G packet, 3G data, 4G IP, 5G IoT</li><li>2.4 kb/s, 9.6, 171, 384, 14 Mb/s, 100 Mb/s, 20 Gb/s</li><li>100 MB: 92.6 h, 23 h, 78 min, 35 min, 8 s, 0.8 s</li></ul></div>
+<div class="rv"><h4>4G (7x)</h4><ul><li>IMT-Advanced, LTE-A, WiMAX 2</li><li>OFDMA DL, SC-FDMA UL, MIMO, 64-QAM</li><li>100 Mb/s mobile, 1 Gb/s static, 10 ms</li><li>20 MHz, 4x4: 403 Mb/s raw</li></ul></div>
+<div class="rv"><h4>2G (6x)</h4><ul><li>GSM 200 kHz, 8 slots, 270.8 kb/s</li><li>BTS, BSC, MSC, HLR, VLR, AuC, EIR</li><li>IS-136, IS-95, PDC; GPRS 171.2, EDGE 384</li><li>992 channels, 142 per cell (k = 7)</li></ul></div>
+<div class="rv"><h4>LTE (3x)</h4><ul><li>eNodeB, MME, S-GW, P-GW, HSS, PCRF</li><li>X2, S1-MME, S1-U, S11, S5/S8, SGi, S6a</li><li>RB 180 kHz; 100 RBs = 20 MHz; 66.7 us</li></ul></div>
+<div class="rv"><h4>MIMO (2x)</h4><ul><li>SISO, SIMO, MISO, MIMO</li><li>C = min(Nt, Nr) B log<sub>2</sub>(1+SNR)</li><li>Massive: 64+ antennas, MU-MIMO, 18 dB gain</li></ul></div>
+<div class="rv"><h4>1G (1x)</h4><ul><li>AMPS, NMT, TACS; FDMA, 30 kHz</li><li>832 channels, 45 MHz duplex, 395 voice</li><li>No security, voice only</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key formulas and numbers</h4><ul><li>Gp = W / R (UMTS 3.84 Mcps: 12.2 kb/s gives 25 dB, 384 kb/s gives 10 dB) · C = B log<sub>2</sub>(1 + SNR) (100 MHz, 20 dB: 665.8 Mb/s)</li><li>LTE peak, 20 MHz, 64-QAM: 1200 x 14,000 x 6 = 100.8 Mb/s per layer (x2 = 201.6, x4 = 403.2) · FSPL 28 GHz vs 3.5 GHz: +18.1 dB</li><li>GSM: 124 x 8 = 992 channels; 8 x 156.25 / 4.615 ms = 270.8 kb/s · AMPS: 25 MHz / 30 kHz = 832 channels, 395 voice, 56 per cell (N = 7)</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>3.1 5G scenarios · 3.2 5G architecture · 3.3 UMTS · 3.4 generations timeline · 3.5 4G working · 3.6 GSM + GPRS · 3.7 LTE EPS · 3.8 MIMO / Massive MIMO · 3.9 AMPS</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>IMT-2000</b>: 3G</div><div><b>IMT-Advanced</b>: 4G</div><div><b>IMT-2020</b>: 5G</div>
+<div><b>AMPS</b>: 1G USA</div><div><b>GSM</b>: 2G TDMA</div><div><b>IS-95</b>: 2G CDMA</div>
+<div><b>GPRS</b>: 2.5G packet</div><div><b>EDGE</b>: 8-PSK, 384 kb/s</div><div><b>UMTS</b>: 3G W-CDMA</div>
+<div><b>HSPA</b>: 3.5G</div><div><b>Node B / RNC</b>: 3G RAN</div><div><b>SGSN / GGSN</b>: packet core</div>
+<div><b>OFDMA</b>: LTE downlink</div><div><b>SC-FDMA</b>: LTE uplink</div><div><b>VoLTE</b>: voice over LTE</div>
+<div><b>eNodeB</b>: LTE base station</div><div><b>MME</b>: LTE signalling</div><div><b>S-GW / P-GW</b>: user plane</div>
+<div><b>HSS</b>: subscriber DB</div><div><b>X2 / S1</b>: LTE interfaces</div><div><b>Resource block</b>: 180 kHz</div>
+<div><b>eMBB</b>: broadband</div><div><b>URLLC</b>: 1 ms, reliable</div><div><b>mMTC</b>: IoT</div>
+<div><b>mmWave</b>: 24 to 52 GHz</div><div><b>Network slicing</b>: virtual networks</div><div><b>MEC</b>: edge computing</div>
+<div><b>MIMO</b>: multi-antenna</div><div><b>Beamforming</b>: narrow beams</div><div><b>Pilot contamination</b>: mMIMO issue</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>5G: technologies, advances, advantages and disadvantages</td><td class="c">8x</td><td>3.5</td></tr>
+<tr><td>3G wireless networks: architecture, features, services</td><td class="c">7x</td><td>3.3</td></tr>
+<tr><td>Evolution of mobile technologies; compare 1G to 5G; 2G, 2.5G, 3G advances</td><td class="c">7x</td><td>3.1 (+3.2, 3.3)</td></tr>
+<tr><td>4G: working, specifications, advantages over earlier generations</td><td class="c">7x</td><td>3.4</td></tr>
+<tr><td>2G (GSM) with its standards</td><td class="c">6x</td><td>3.2</td></tr>
+<tr><td>LTE network architecture</td><td class="c">3x</td><td>3.6</td></tr>
+<tr><td>MIMO / Massive MIMO in detail</td><td class="c">2x</td><td>3.8</td></tr>
+<tr><td>1G with standards</td><td class="c">1x</td><td>3.7</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 3</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition with the full form</li><li>Neat labelled architecture figure</li><li>Working or features in numbered points</li><li>Table (standards, comparison)</li><li>Advantages, disadvantages, applications</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Write numbers (rates, bandwidth, latency) with units.</li><li>Name every network element in the diagram.</li><li>For 10M questions cover 1G to 3G with challenges and advances.</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>

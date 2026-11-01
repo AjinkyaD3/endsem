@@ -1,0 +1,785 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+<!--IDX-START-->
+<h3>Syllabus-order index (SPPU 2019 syllabus)</h3>
+<table style="font-size:8.6pt">
+<colgroup><col style="width:66%"><col style="width:34%"></colgroup>
+<tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
+<tr><td>WAP, WAP programming model, WAP architecture</td><td><b>4.1</b></td></tr><tr><td>Traditional WAP networking environment</td><td><b>Supplement S4.1 (also 4.2)</b></td></tr><tr><td>Wi-Fi Direct</td><td><b>4.7</b></td></tr><tr><td>Li-Fi</td><td><b>4.6</b></td></tr><tr><td>NFC</td><td><b>4.4</b></td></tr><tr><td>SigFox</td><td><b>4.5</b></td></tr><tr><td>Z-Wave, RT Wi-Fi, SPEED</td><td><b>4.8</b></td></tr><tr><td>LoRaWAN</td><td><b>4.3</b></td></tr><tr><td>Thread (IEEE 802.15.4)</td><td><b>Supplement S4.2</b></td></tr><tr><td>RTCP, RTSP</td><td><b>Supplement S4.3, S4.4</b></td></tr>
+</table>
+<!--IDX-END-->
+
+<!-- ===================================================== 4.4 -->
+<!--TOPIC 4.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>NFC (Near Field Communication)</b> is a <b>short-range (about 4 cm, up to 10 cm), high-frequency (13.56 MHz) wireless technology</b> that lets two devices exchange data when they are <b>touched or brought very close together</b>. It is based on <b>RFID (ISO/IEC 14443 and 18092)</b> and uses <b>inductive coupling</b> between two loop antennas. NFC needs no pairing, so a connection is set up in a fraction of a second.</p>
+</div>
+
+<h3>How NFC works</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="30" y="50" width="130" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="95" y="76" font-weight="600">Initiator</text><text x="95" y="92" font-size="9.5">(reader / phone)</text><text x="95" y="110" font-size="9.5">generates RF field</text>
+    <rect x="500" y="50" width="150" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="575" y="76" font-weight="600">Target</text><text x="575" y="92" font-size="9.5">(tag / card / phone)</text><text x="575" y="110" font-size="9.5">passive: powered by field</text>
+    <ellipse cx="190" cy="95" rx="20" ry="30" fill="none" stroke="#2563eb" stroke-width="2"/><ellipse cx="470" cy="95" rx="20" ry="30" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <text x="330" y="60" fill="#334155">13.56 MHz magnetic field</text>
+    <text x="330" y="150" fill="#334155">range ≤ 4 cm (up to 10 cm)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4" fill="none"><path d="M215,80 C280,60 380,60 445,80" marker-end="url(#ar)"/><path d="M445,110 C380,130 280,130 215,110" marker-end="url(#ar)" stroke="#16a34a"/></g>
+  <text x="330" y="100" text-anchor="middle" font-size="10" fill="#475569">command →   ← response (load modulation)</text>
+  <text x="340" y="185" text-anchor="middle" font-size="10" fill="#5b6474">inductive coupling: like a loosely coupled transformer</text>
+</svg>
+<figcaption><b>Fig 4.1</b> NFC: an initiator creates a 13.56 MHz field; a target replies by load modulation.</figcaption>
+</figure>
+<ol class="steps">
+<li>The <b>initiator</b> generates the 13.56 MHz RF field.</li>
+<li>A <b>target</b> within about 4 cm is powered (if passive) or responds with its own field (active).</li>
+<li>The initiator sends a command (ASK modulation); the passive target answers by <b>load modulation</b> of the field.</li>
+<li>Data (NDEF messages) are exchanged at 106, 212 or 424 kbit/s; the session ends when the devices move apart.</li>
+</ol>
+
+<h3>Characteristics of NFC</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Characteristic</th><th>Description</th></tr>
+<tr><td><b>Frequency</b></td><td>13.56 MHz (unlicensed ISM)</td></tr>
+<tr><td><b>Range</b></td><td>Very short: about 4 cm (up to 10 cm); gives physical security</td></tr>
+<tr><td><b>Data rate</b></td><td>106, 212, 424 kbit/s (up to 848)</td></tr>
+<tr><td><b>Standards</b></td><td>ISO/IEC 14443, 18092, NFC Forum</td></tr>
+<tr><td><b>Setup time</b></td><td>&lt; 0.1 s, no pairing or discovery</td></tr>
+<tr><td><b>Power</b></td><td>Passive targets need no battery; low power in active mode</td></tr>
+<tr><td><b>Modes</b></td><td>Reader/writer, peer-to-peer, card emulation</td></tr>
+<tr><td><b>Communication</b></td><td>Active (both generate field) or passive (target uses initiator's field)</td></tr>
+<tr><td><b>Compatibility</b></td><td>Works with existing RFID/contactless cards</td></tr>
+<tr><td><b>Security</b></td><td>Short range, secure element, encryption (but eavesdropping possible at short distance)</td></tr>
+</table>
+<div class="cols3">
+<div class="pc use"><h4>Reader / writer mode</h4><ul><li>Phone reads/writes a tag</li><li>Smart posters, product info</li></ul></div>
+<div class="pc use"><h4>Peer-to-peer mode</h4><ul><li>Two phones exchange data</li><li>Android Beam, pairing shortcut</li></ul></div>
+<div class="pc use"><h4>Card emulation mode</h4><ul><li>Phone acts as a contactless card</li><li>Google Pay, transit pass</li></ul></div>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Sending a 1 KB (8192-bit) business card at 424 kbit/s takes 8192/424,000 = <b>19.3 ms</b>. The wavelength at 13.56 MHz is c/f = 3×10<sup>8</sup>/13.56×10<sup>6</sup> ≈ <b>22 m</b>, much larger than the 4 cm range, which is why NFC works in the <b>near field</b> (magnetic coupling), not by radiated waves.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Instant, intuitive, no pairing</li><li>Secure by proximity</li><li>Low power, cheap tags</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Very short range, low rate</li><li>Eavesdropping/relay attacks possible</li><li>Needs compatible devices</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Contactless payment (UPI tap, cards)</li><li>Access control, transit tickets</li><li>Pairing Bluetooth, smart posters</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Tapping a phone on a metro gate or a payment terminal: the terminal (initiator) powers the phone's secure element, which answers with an encrypted token. The whole exchange takes under 0.3 seconds.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>The <b>most repeated Unit 4 question: 8×</b> ("What is NFC? What are the different characteristics of NFC?" 7×; plus "Discuss how NFC works"). Include the definition, <b>Fig 4.1 and the working steps</b>, a <b>characteristics table of 8+ rows</b>, three modes and applications. Also appears inside the "terms" question of Nov/Dec 2024 (Topic 4.7).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is NFC? Working and characteristics <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q4 b (8M), May/Jun 2023 Q4 a (9M), Nov/Dec 2023 Q4 b (8M, how NFC works), May/Jun 2024 Q3 a (9M), May/Jun 2025 Q4 a (9M), Nov/Dec 2025 Q4 a (9M); part of Nov/Dec 2024 Q3 b; May/Jun 2026 Q3 a (9M).</p>
+<p>Definition (1) + Fig 4.1 and working steps (2½) + characteristics table (3) + modes (1) + advantages, applications, example (1½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">13.56 MHz</span><span class="chip">inductive coupling</span><span class="chip">RFID ISO 14443</span><span class="chip">initiator / target</span><span class="chip">active / passive</span><span class="chip">card emulation</span><span class="chip">NDEF</span><span class="chip">4 cm</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.3 -->
+<!--TOPIC 4.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>LoRaWAN (Long Range Wide Area Network)</b> is a <b>low-power wide-area network (LPWAN) protocol</b> for connecting battery-powered IoT devices over <b>long distances (2-5 km in cities, up to 15 km in rural areas)</b> at low data rates. It uses the <b>LoRa physical layer (chirp spread spectrum) in unlicensed sub-GHz bands</b> (865-867 MHz in India, 868 MHz Europe, 915 MHz US) and is managed by the LoRa Alliance.</p>
+</div>
+
+<h3>LoRaWAN network elements</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="44">End device 1</text>
+    <rect x="10" y="80" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="104">End device 2</text>
+    <rect x="10" y="140" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="164">End device 3</text>
+    <rect x="190" y="35" width="100" height="45" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="240" y="55">Gateway 1</text><text x="240" y="70" font-size="9.5">(LoRa to IP)</text>
+    <rect x="190" y="120" width="100" height="45" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="240" y="140">Gateway 2</text><text x="240" y="155" font-size="9.5">(LoRa to IP)</text>
+    <rect x="370" y="70" width="110" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="425" y="95" font-weight="600">Network server</text><text x="425" y="111" font-size="9.5">dedupe, ADR, MAC</text>
+    <rect x="550" y="20" width="120" height="45" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="610" y="40">Application server</text><text x="610" y="55" font-size="9.5">data, dashboards</text>
+    <rect x="550" y="80" width="120" height="45" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="610" y="100">Join server</text><text x="610" y="115" font-size="9.5">keys, activation</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="110" y1="40" x2="188" y2="52" stroke-dasharray="4 3"/><line x1="110" y1="100" x2="188" y2="62" stroke-dasharray="4 3"/><line x1="110" y1="100" x2="188" y2="135" stroke-dasharray="4 3"/><line x1="110" y1="160" x2="188" y2="145" stroke-dasharray="4 3"/>
+    <line x1="290" y1="58" x2="368" y2="90" marker-end="url(#ar)"/><line x1="290" y1="142" x2="368" y2="112" marker-end="url(#ar)"/><line x1="480" y1="85" x2="548" y2="45" marker-end="url(#ar)"/><line x1="480" y1="105" x2="548" y2="105" marker-end="url(#ar)"/></g>
+  <g font-size="10" fill="#5b6474" text-anchor="middle"><text x="145" y="198">LoRa radio (star of stars)</text><text x="330" y="190">IP backhaul (cellular, Ethernet)</text></g>
+</svg>
+<figcaption><b>Fig 4.2</b> LoRaWAN architecture: star-of-stars with end devices, gateways, network, application and join servers.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Network element</th><th>Role</th></tr>
+<tr><td><b>End devices (nodes)</b></td><td>Sensors/actuators with LoRa radio; battery powered; transmit to all gateways in range. Classes: <b>A</b> (uplink then two short receive windows; lowest power), <b>B</b> (scheduled extra receive slots via beacon), <b>C</b> (almost always listening; mains powered).</td></tr>
+<tr><td><b>Gateways</b></td><td>Receive LoRa frames and forward them to the network server over IP; transparent (no processing of payload); many gateways hear one device.</td></tr>
+<tr><td><b>Network server</b></td><td>Removes duplicates, checks security and frame counters, adaptive data rate (ADR), routes data, schedules downlinks.</td></tr>
+<tr><td><b>Application server</b></td><td>Decrypts application payload, processes and shows data (cloud IoT platform).</td></tr>
+<tr><td><b>Join server</b></td><td>Handles over-the-air activation (OTAA) and key management.</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">LoRa bit rate</div>
+<div class="eq">R<sub>b</sub> = SF × (BW / 2<sup>SF</sup>) × CR</div>
+<p style="font-size:9pt">SF = spreading factor (7 to 12), BW = bandwidth (125 kHz), CR = code rate (4/5).</p>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>SF = 7, BW = 125 kHz, CR = 4/5: R<sub>b</sub> = 7 × 125,000/128 × 0.8 = <b>5,469 bit/s</b> (shortest range, fastest). SF = 12: R<sub>b</sub> = 12 × 125,000/4096 × 0.8 = <b>293 bit/s</b> (longest range, about 15 km). Higher SF = longer range but lower rate, longer airtime and more energy per message.</p>
+</div>
+
+<h3>Key features</h3>
+<ul>
+<li><b>Topology</b>: star-of-stars; <b>security</b>: AES-128 at network and application levels; <b>ADR</b> adapts SF and power.</li>
+<li><b>Battery life</b> of 5 to 10+ years; very low cost per device; <b>bi-directional</b> but uplink-dominated; <b>geolocation</b> by time-difference of arrival.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A city places 1,000 smart water meters. Each sends a 12-byte reading every 15 minutes to nearby LoRaWAN gateways on a rooftop; the meters run on a small battery for ten years, and the utility sees consumption on a dashboard.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Long range, deep indoor</li><li>Very low power, low cost</li><li>Unlicensed band, private networks</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Low data rate, small payload</li><li>Duty-cycle limits, latency</li><li>Not for real-time or streaming</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Smart metering, agriculture</li><li>Asset tracking, smart city</li><li>Environmental monitoring</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b> ("What is LoRaWAN? Elaborate / Enlist and explain LoRaWAN network elements"). Define, draw <b>Fig 4.2</b>, explain <b>all five elements and device classes</b>. Also part of the "terms" question in Nov/Dec 2024 Q4 b.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is LoRaWAN? Network elements <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q3 b, Nov/Dec 2023 Q3 b, May/Jun 2024 Q4 b, Nov/Dec 2025 Q3 b; part of Nov/Dec 2024 Q4 b; May/Jun 2026 Q3 b (8M).</p>
+<p>Definition (1) + Fig 4.2 (2) + network elements table with classes (3) + features/numerical (1) + applications (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">LPWAN</span><span class="chip">LoRa chirp spread spectrum</span><span class="chip">gateway</span><span class="chip">network server</span><span class="chip">join server</span><span class="chip">Class A/B/C</span><span class="chip">ADR</span><span class="chip">AES-128</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.1 -->
+<!--TOPIC 4.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>WAP (Wireless Application Protocol)</b> is a <b>set of open protocols that allows mobile devices with small screens and low bandwidth to access Internet and web-like content</b> (WAP sites written in WML, later XHTML Mobile Profile). The <b>WAP architecture</b> is a client-gateway-server model with a layered protocol stack designed for wireless networks.</p>
+</div>
+
+<h3>WAP model (client, gateway, origin server)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="40" width="130" height="80" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="75" y="62" font-weight="600">WAP client</text><text x="75" y="80" font-size="9.5">mobile phone</text><text x="75" y="94" font-size="9.5">micro-browser</text>
+    <rect x="260" y="30" width="150" height="100" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="335" y="52" font-weight="600">WAP gateway</text><text x="335" y="70" font-size="9.5">protocol converter</text><text x="335" y="84" font-size="9.5">encoder / decoder</text><text x="335" y="98" font-size="9.5">WML ↔ binary WML</text><text x="335" y="112" font-size="9.5">WSP/WTP ↔ HTTP/TCP</text>
+    <rect x="530" y="40" width="130" height="80" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="595" y="62" font-weight="600">Origin server</text><text x="595" y="80" font-size="9.5">web server with</text><text x="595" y="94" font-size="9.5">WML / XHTML, CGI</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5"><line x1="140" y1="70" x2="258" y2="70" marker-end="url(#ar)"/><line x1="258" y1="95" x2="140" y2="95" marker-end="url(#ar)"/><line x1="410" y1="70" x2="528" y2="70" marker-end="url(#ar)"/><line x1="528" y1="95" x2="410" y2="95" marker-end="url(#ar)"/></g>
+  <g font-size="10" fill="#334155" text-anchor="middle"><text x="200" y="62">encoded request</text><text x="200" y="112">binary response</text><text x="470" y="62">HTTP request</text><text x="470" y="112">WML + HTTP reply</text><text x="200" y="150" fill="#5b6474">WAP protocols (wireless)</text><text x="470" y="150" fill="#5b6474">Internet protocols (wired)</text></g>
+  <text x="340" y="190" text-anchor="middle" font-size="10" fill="#5b6474">the gateway hides wireless limits: compresses content and translates protocols</text>
+</svg>
+<figcaption><b>Fig 4.3</b> The WAP model (programming model): client, gateway and origin server.</figcaption>
+</figure>
+
+<h3>WAP protocol stack (architecture)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 240" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="30" y="14" width="220" height="38" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="38">WAE: Wireless Application Environment</text>
+    <rect x="30" y="56" width="220" height="38" fill="#e0e7ff" stroke="#4f46e5"/><text x="140" y="80">WSP: Wireless Session Protocol</text>
+    <rect x="30" y="98" width="220" height="38" fill="#ede9fe" stroke="#7c3aed"/><text x="140" y="122">WTP: Wireless Transaction Protocol</text>
+    <rect x="30" y="140" width="220" height="38" fill="#fee2e2" stroke="#dc2626"/><text x="140" y="164">WTLS: Wireless Transport Layer Security</text>
+    <rect x="30" y="182" width="220" height="38" fill="#fef3c7" stroke="#d97706"/><text x="140" y="206">WDP: Wireless Datagram Protocol (UDP)</text>
+    <rect x="270" y="14" width="14" height="206" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="300" y="182" width="170" height="38" fill="#dcfce7" stroke="#16a34a"/><text x="385" y="206">Bearers: GSM, CDMA, GPRS, SMS</text>
+  </g>
+  <g font-size="10" fill="#334155"><text x="300" y="36">Application: WML, WMLScript,</text><text x="300" y="50">micro-browser, WTA</text><text x="300" y="78">Session: connection-oriented / connectionless</text><text x="300" y="120">Transaction: reliable request-response</text><text x="300" y="162">Security: privacy, authentication, integrity</text></g>
+  <text x="520" y="206" font-size="9.5" fill="#5b6474">network layer below</text>
+</svg>
+<figcaption><b>Fig 4.4</b> WAP protocol stack: five layers above the bearer networks.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<tr><th>Layer</th><th>Function</th></tr>
+<tr><td><b>WAE</b></td><td>Application environment: <b>WML</b> (markup), <b>WMLScript</b> (scripting), micro-browser, <b>WTA</b> (telephony application), content formats, WBMP images.</td></tr>
+<tr><td><b>WSP</b></td><td>Session management: connection-oriented (over WTP) and connectionless (over WDP), session suspend/resume, content negotiation, compact HTTP/1.1 semantics.</td></tr>
+<tr><td><b>WTP</b></td><td>Lightweight transaction service: reliable and unreliable request-response, retransmission; three classes (0, 1, 2).</td></tr>
+<tr><td><b>WTLS</b></td><td>Security layer based on TLS: encryption, authentication, data integrity for low-bandwidth links.</td></tr>
+<tr><td><b>WDP</b></td><td>Datagram transport, adapts the layers above to the bearer (like UDP; uses IP/UDP or SMS bearers).</td></tr>
+</table>
+<p style="font-size:9pt"><b>WAP programming model (WAP 1.x)</b>: client sends encoded request through the gateway; the gateway converts it to HTTP; the server returns WML which the gateway compiles into binary WML. <b>WAP 2.0</b> adds XHTML Mobile Profile, TCP/HTTP profiles and end-to-end security, reducing the need for conversion.</p>
+
+<div class="box numerical"><div class="bh">Solved numerical: why gateway compression matters</div>
+<p>A 2 KB page over a 9.6 kbit/s GSM data link needs 2048 × 8 / 9600 = <b>1.71 s</b>. WML binary encoding typically reduces the size by about 50% to 1 KB → <b>0.85 s</b>, so users see the page twice as fast.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In the early 2000s a user opened <i>wap.example.com</i> on a Nokia phone: the micro-browser sent a request to the operator's WAP gateway, which fetched the WML page over HTTP from the web server, compressed it, and returned the small binary page to the phone to show weather and news.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b> in forms: "WAP model architecture in details" (M23), "WAP architecture with neat diagram" (M24, N24 Q3 a), "WAP and WAP programming model" (N24 Q4 a, M26 Q4 a). Always draw <b>both Fig 4.3 and Fig 4.4</b> and explain every layer.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: WAP architecture, model and programming model <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q3 a, May/Jun 2024 Q4 a, Nov/Dec 2024 Q3 a, Nov/Dec 2024 Q4 a; part of Nov/Dec 2023 Q3 a; May/Jun 2026 Q4 a (9M).</p>
+<p>Definition (1) + WAP model Fig 4.3 (2½) + protocol stack Fig 4.4 with layer table (4) + programming model, WAP 2.0 (1) + example (½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">WAP gateway</span><span class="chip">WML</span><span class="chip">WMLScript</span><span class="chip">WAE</span><span class="chip">WSP</span><span class="chip">WTP</span><span class="chip">WTLS</span><span class="chip">WDP</span><span class="chip">micro-browser</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.5 -->
+<!--TOPIC 4.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>SigFox</b> is a <b>proprietary low-power wide-area network (LPWAN) technology</b> that connects low-cost IoT devices to the cloud using <b>Ultra Narrow Band (UNB) modulation</b> in the unlicensed sub-GHz ISM band (868 MHz Europe, 902 MHz US, 865-867 MHz in India). It sends <b>very small messages (up to 12 bytes uplink)</b> over <b>very long distances</b> with extremely low power consumption.</p>
+</div>
+
+<h3>Protocol details</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="40" width="100" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="65" font-weight="600">SigFox</text><text x="60" y="80" font-weight="600">device</text><text x="60" y="94" font-size="9.5">sensor + radio</text>
+    <rect x="170" y="40" width="110" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="225" y="65" font-weight="600">Base stations</text><text x="225" y="80" font-size="9.5">(many hear one</text><text x="225" y="92" font-size="9.5">message)</text>
+    <rect x="340" y="40" width="120" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="400" y="65" font-weight="600">SigFox cloud</text><text x="400" y="80" font-size="9.5">dedup, decode,</text><text x="400" y="92" font-size="9.5">device registry</text>
+    <rect x="520" y="40" width="150" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="595" y="65" font-weight="600">Customer IT</text><text x="595" y="80" font-size="9.5">callbacks, API,</text><text x="595" y="92" font-size="9.5">application server</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="110" y1="70" x2="168" y2="70" marker-end="url(#ar)" stroke-dasharray="4 3"/><line x1="280" y1="70" x2="338" y2="70" marker-end="url(#ar)"/><line x1="460" y1="70" x2="518" y2="70" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#5b6474" text-anchor="middle"><text x="140" y="125">UNB radio, 100 bit/s</text><text x="310" y="125">backhaul (IP)</text><text x="490" y="125">HTTPS callback</text>
+    <text x="340" y="160" font-size="10">Frame: preamble · frame sync · device ID (32 bit) · payload (0–12 bytes) · authentication · CRC</text></g>
+</svg>
+<figcaption><b>Fig 4.5</b> SigFox network: device, base stations, cloud and customer application; and the uplink frame.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Parameter</th><th>Value / description</th></tr>
+<tr><td><b>Modulation</b></td><td>UNB: DBPSK (uplink) and GFSK (downlink)</td></tr>
+<tr><td><b>Channel width</b></td><td>About 100 Hz per message; 192 kHz band split into many narrow channels</td></tr>
+<tr><td><b>Data rate</b></td><td>100 bit/s (600 bit/s in US/RCZ2)</td></tr>
+<tr><td><b>Uplink payload</b></td><td>Up to 12 bytes; up to 140 messages per day</td></tr>
+<tr><td><b>Downlink</b></td><td>8-byte payload; up to 4 messages per day (device-initiated)</td></tr>
+<tr><td><b>Range</b></td><td>10 km urban, up to 40 km rural</td></tr>
+<tr><td><b>Topology</b></td><td>Star; message sent 3 times on random frequencies (time and frequency diversity); received by several base stations</td></tr>
+<tr><td><b>Security</b></td><td>Message authentication (AES-based), unique device ID; no encryption by default (payload encryption optional)</td></tr>
+<tr><td><b>Power</b></td><td>Years of battery life; no handshake or pairing</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Maximum daily uplink data = 12 bytes × 140 messages = <b>1,680 bytes</b> per device per day. Airtime of a 12-byte frame at 100 bit/s ≈ 26 bytes × 8 / 100 = <b>2.1 s</b> per transmission (three repetitions ≈ 6 s).</p>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>SigFox</th><th>LoRaWAN</th></tr>
+<tr><td><b>Ownership</b></td><td>Proprietary, operator model</td><td>Open specification, private or public</td></tr>
+<tr><td><b>Modulation</b></td><td>Ultra narrow band</td><td>Chirp spread spectrum</td></tr>
+<tr><td><b>Payload</b></td><td>12 B uplink, 140 msg/day</td><td>About 243 B, no daily limit (duty cycle)</td></tr>
+<tr><td><b>Downlink</b></td><td>Very limited</td><td>Better, class-dependent</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Very low power and cost</li><li>Very long range</li><li>Simple, no network setup</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Tiny payload, low rate</li><li>Limited downlink</li><li>Proprietary, vendor dependent</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Asset tracking, parking</li><li>Smart metering</li><li>Agriculture, alarms</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A farmer places soil-moisture sensors across 20 km<sup>2</sup>. Each sensor sends 4 bytes (moisture, temperature) every hour via SigFox, runs for years on a coin cell, and the farm app turns pumps on from the cloud data.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> ("Explain SigFox protocol in details", 8M) plus in the "terms" question of Nov/Dec 2024. Give <b>architecture (Fig 4.5), parameters table, 12-byte/140-messages limits, UNB</b> and comparison with LoRaWAN.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: SigFox protocol in detail <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q3 b, May/Jun 2024 Q3 b, May/Jun 2025 Q3 b; part of Nov/Dec 2024 Q3 b; May/Jun 2026 Q4 b (8M).</p>
+<p>Definition (1) + architecture Fig 4.5 (2) + parameters table (3) + comparison, advantages, applications (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">LPWAN</span><span class="chip">ultra narrow band</span><span class="chip">12-byte payload</span><span class="chip">140 messages/day</span><span class="chip">DBPSK / GFSK</span><span class="chip">SigFox cloud</span><span class="chip">base station</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.2 -->
+<!--TOPIC 4.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>challenges of WAP</b> are the problems caused by the <b>limitations of wireless networks and mobile devices</b> and by the design of the WAP system; the <b>advantages and disadvantages</b> summarise its strengths and weaknesses. (WAP = Wireless Application Protocol, Topic 4.1.)</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="260" y="70" width="160" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="340" y="92" font-weight="600">WAP</text><text x="340" y="108" font-size="9.5">challenges</text>
+    <rect x="10" y="10" width="170" height="44" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="95" y="30">Low bandwidth, high latency</text><text x="95" y="44" font-size="9.5">9.6 kbit/s GSM data</text>
+    <rect x="255" y="6" width="170" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="26">Small screen, poor input</text><text x="340" y="40" font-size="9.5">limited UI</text>
+    <rect x="500" y="10" width="170" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="585" y="30">Limited CPU, memory,</text><text x="585" y="44">battery</text>
+    <rect x="10" y="146" width="170" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="95" y="166">Security: WAP gap</text><text x="95" y="180" font-size="9.5">gateway decrypts data</text>
+    <rect x="255" y="150" width="170" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="340" y="170">Content: few WAP sites,</text><text x="340" y="184" font-size="9.5">unreliable connectivity</text>
+    <rect x="500" y="146" width="170" height="44" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="585" y="166">Cost and usability</text><text x="585" y="180" font-size="9.5">slow, billing per time</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="140" y1="54" x2="270" y2="80" marker-end="url(#ar)"/><line x1="340" y1="50" x2="340" y2="68" marker-end="url(#ar)"/><line x1="530" y1="54" x2="410" y2="80" marker-end="url(#ar)"/><line x1="140" y1="146" x2="270" y2="112" marker-end="url(#ar)"/><line x1="340" y1="150" x2="340" y2="122" marker-end="url(#ar)"/><line x1="530" y1="146" x2="410" y2="112" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 4.6</b> Main challenges of WAP.</figcaption>
+</figure>
+
+<h3>Challenges in WAP</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Challenge</th><th>Explanation</th></tr>
+<tr><td><b>Low bandwidth and high latency</b></td><td>Early bearers (GSM CSD, GPRS) were slow and unstable; pages loaded slowly.</td></tr>
+<tr><td><b>Small screen and limited input</b></td><td>Few lines of text, no mouse or full keyboard; content had to be redesigned.</td></tr>
+<tr><td><b>Limited device resources</b></td><td>Low CPU, memory and battery; simple micro-browser only.</td></tr>
+<tr><td><b>Security ("WAP gap")</b></td><td>WTLS from client to gateway and TLS from gateway to server: data is decrypted and re-encrypted at the gateway, so it is exposed there.</td></tr>
+<tr><td><b>Content and compatibility</b></td><td>Few WAP sites; WML incompatible with HTML; different phone browsers rendered differently.</td></tr>
+<tr><td><b>Unreliable connections and mobility</b></td><td>Dropped connections and handoffs; session management needed.</td></tr>
+<tr><td><b>Cost and usability</b></td><td>Billing by connection time, complex navigation, poor user experience led to low adoption.</td></tr>
+</table>
+<div class="cols2">
+<div class="pc good"><h4>Advantages of WAP</h4><ul><li>Internet access on simple mobile phones</li><li>Open standard, bearer and device independent</li><li>Efficient: compression, binary encoding, short messages</li><li>Supports telephony integration (WTA), personalised services</li><li>Works over many networks (GSM, CDMA, GPRS)</li></ul></div>
+<div class="pc bad"><h4>Disadvantages of WAP</h4><ul><li>Slow, text-oriented, limited graphics</li><li>Security gap at the gateway</li><li>Small screens: poor usability</li><li>Dependence on gateways/operators</li><li>Replaced by 3G/4G and full mobile browsers (WAP 2.0 / XHTML-MP)</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Checking cricket scores through a WAP page on a 2003 phone cost per minute on a slow GPRS link and showed only a few lines of text. Smartphones with HTML5 browsers on 4G made the WAP model obsolete.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> ("What are the different challenges in WAP? Also write down the advantages and disadvantages of WAP", 3×; and "Examine WAP for effectiveness", Nov/Dec 2023). List <b>7 challenges, 5 advantages and 5 disadvantages</b>; mention the WAP gap.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Challenges, advantages and disadvantages of WAP <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q3 a, May/Jun 2025 Q3 a, Nov/Dec 2025 Q3 a; Nov/Dec 2023 Q3 a (effectiveness).</p>
+<p>Definition (1) + challenges with Fig 4.6 (4) + advantages (2) + disadvantages (2). For "effectiveness" add WAP 2.0 improvements and a conclusion.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">low bandwidth</span><span class="chip">small screen</span><span class="chip">WAP gap</span><span class="chip">WTLS</span><span class="chip">latency</span><span class="chip">WAP 2.0</span><span class="chip">XHTML-MP</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.6 -->
+<!--TOPIC 4.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Li-Fi (Light Fidelity)</b> is a <b>wireless communication technology that transmits data using visible light</b> from LED lamps (400-800 THz) as the carrier, instead of radio waves. It is a form of <b>Visible Light Communication (VLC)</b> (visible light communication standard IEEE 802.15.7; the Li-Fi amendment IEEE 802.11bb was approved in 2023) and was demonstrated by Prof. Harald Haas. Data speeds of several Gbit/s have been shown in the laboratory.</p>
+</div>
+
+<h3>Working principle</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 200" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="60" width="90" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="55" y="82">Data source</text><text x="55" y="97" font-size="9.5">internet / server</text>
+    <rect x="115" y="60" width="95" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="162" y="80">Modulator +</text><text x="162" y="95">LED driver</text>
+    <polygon points="250,50 300,50 285,90 265,90" fill="#fde68a" stroke="#d97706"/><rect x="263" y="90" width="24" height="14" fill="#fcd34d" stroke="#d97706"/><text x="275" y="125" font-weight="600">LED lamp</text>
+    <rect x="385" y="60" width="90" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="430" y="80">Photodiode</text><text x="430" y="95" font-size="9.5">receiver</text>
+    <rect x="490" y="60" width="90" height="50" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="535" y="80">Amplifier +</text><text x="535" y="95">demodulator</text>
+    <rect x="595" y="60" width="75" height="50" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="632" y="80">User</text><text x="632" y="95">device</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="100" y1="85" x2="113" y2="85" marker-end="url(#ar)"/><line x1="210" y1="85" x2="248" y2="80" marker-end="url(#ar)"/><line x1="580" y1="85" x2="593" y2="85" marker-end="url(#ar)"/><line x1="475" y1="85" x2="488" y2="85" marker-end="url(#ar)"/></g>
+  <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"><line x1="300" y1="75" x2="383" y2="85" marker-end="url(#ar)"/><line x1="290" y1="60" x2="383" y2="70"/><line x1="290" y1="95" x2="383" y2="100"/></g>
+  <text x="340" y="40" font-size="10" fill="#b45309" text-anchor="middle">light beam (intensity-modulated)</text>
+  <text x="340" y="165" text-anchor="middle" font-size="10" fill="#334155">LED switches on/off millions of times per second (too fast for the eye): bit 1 = brighter, bit 0 = dimmer/off</text>
+  <text x="340" y="182" text-anchor="middle" font-size="9.5" fill="#5b6474">uplink: infrared LED or Wi-Fi/RF from the device back to the lamp</text>
+</svg>
+<figcaption><b>Fig 4.7</b> Li-Fi: data modulated onto LED light and recovered by a photodiode.</figcaption>
+</figure>
+<ol class="steps">
+<li>Data from the network is <b>encoded and modulated</b> (OOK, PAM, or OFDM/DCO-OFDM) by the LED driver.</li>
+<li>The <b>LED current is varied extremely rapidly</b> (intensity modulation); the flicker is invisible, and the average brightness still lights the room.</li>
+<li>A <b>photodiode</b> in the receiver (dongle or phone) detects the light intensity changes.</li>
+<li>The signal is <b>amplified, filtered and demodulated</b> back to bits for the user device.</li>
+<li>The <b>uplink</b> uses infrared or a conventional radio link.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Li-Fi</th><th>Wi-Fi</th></tr>
+<tr><td><b>Carrier</b></td><td>Visible light (400-800 THz)</td><td>Radio 2.4 / 5 GHz</td></tr>
+<tr><td><b>Speed</b></td><td>Up to 10 Gbit/s (lab)</td><td>Up to ~1-10 Gbit/s (Wi-Fi 6)</td></tr>
+<tr><td><b>Range and walls</b></td><td>Room only, blocked by walls</td><td>Passes walls, larger range</td></tr>
+<tr><td><b>Interference</b></td><td>No RF interference (safe in hospitals, aircraft)</td><td>RF congestion</td></tr>
+<tr><td><b>Security</b></td><td>Physically contained by walls</td><td>Needs encryption</td></tr>
+<tr><td><b>Spectrum</b></td><td>Huge, license free</td><td>Crowded</td></tr>
+<tr><td><b>Mobility</b></td><td>Needs line of sight</td><td>No line of sight needed</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Downloading a 1 GB file (8 × 10<sup>9</sup> bits) at 1 Gbit/s takes <b>8 s</b>; at 10 Gbit/s it takes <b>0.8 s</b>. The optical spectrum (400-800 THz, about 400 THz wide) is roughly 1,300 times wider (400 THz / 0.3 THz) than the whole radio spectrum up to 300 GHz, which explains the high potential capacity.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>High speed, huge spectrum</li><li>Secure, no RF interference</li><li>Uses existing LED lighting</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Line of sight, blocked by obstacles</li><li>Short range, no outdoor sunlight use</li><li>Needs lights on; uplink needed</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Hospitals, aircraft cabins</li><li>Indoor positioning in shops, museums</li><li>Underwater, hazardous areas, vehicle-to-vehicle</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In a museum each exhibit's ceiling LED sends the exhibit's information to a visitor's Li-Fi enabled tablet when it is in the light cone, giving a location-based multimedia guide without radio signals.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b> ("What is Li-Fi? Explain the working principle of Li-Fi technology", 8M) and in the terms question of Nov/Dec 2024 Q3 b. Draw <b>Fig 4.7</b>, give the five working steps, the Li-Fi vs Wi-Fi table, advantages and disadvantages. Visible Light Communication is Unit 5 Topic 5.3.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is Li-Fi? Working principle <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q4 b, May/Jun 2025 Q4 b, Nov/Dec 2025 Q4 b; part of Nov/Dec 2024 Q3 b.</p>
+<p>Definition (1) + Fig 4.7 and five steps (3) + Li-Fi vs Wi-Fi table (2) + advantages, disadvantages, applications (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Li-Fi</span><span class="chip">VLC</span><span class="chip">LED</span><span class="chip">photodiode</span><span class="chip">intensity modulation</span><span class="chip">IEEE 802.15.7</span><span class="chip">line of sight</span><span class="chip">OOK / OFDM</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.7 -->
+<!--TOPIC 4.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Wi-Fi Direct</b> (Wi-Fi Peer-to-Peer, P2P) is a Wi-Fi Alliance standard that lets <b>devices connect directly to each other over Wi-Fi without a wireless access point or router</b>. One device acts as a <b>Group Owner (soft access point)</b> and the others join as <b>clients</b>, using normal Wi-Fi speeds, range (about 100 m) and WPA2 security.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 180" width="650">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">Traditional Wi-Fi (infrastructure)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="120" y="40" width="100" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="170" y="62">Access point</text>
+    <rect x="20" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="60" y="141">Phone</text>
+    <rect x="130" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="170" y="141">Laptop</text>
+    <rect x="240" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="280" y="141">Printer</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="150" y1="76" x2="75" y2="118"/><line x1="170" y1="76" x2="170" y2="118"/><line x1="190" y1="76" x2="270" y2="118"/></g>
+  <line x1="345" y1="22" x2="345" y2="170" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">Wi-Fi Direct (peer-to-peer)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="470" y="40" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="520" y="58" font-weight="600">Group owner</text><text x="520" y="72" font-size="9.5">(phone, soft AP)</text>
+    <rect x="370" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="410" y="141">Tablet</text>
+    <rect x="480" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="520" y="141">TV</text>
+    <rect x="590" y="120" width="80" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="630" y="141">Printer</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.4"><line x1="495" y1="80" x2="420" y2="118"/><line x1="520" y1="80" x2="520" y2="118"/><line x1="545" y1="80" x2="620" y2="118"/></g>
+  <text x="515" y="172" text-anchor="middle" font-size="10" fill="#5b6474">no router needed; one device runs the group</text>
+</svg>
+<figcaption><b>Fig 4.8</b> Wi-Fi infrastructure mode versus Wi-Fi Direct.</figcaption>
+</figure>
+
+<h3>Types of Wi-Fi Direct (group types and connection methods)</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Type</th><th>Description</th></tr>
+<tr><td><b>Standard (negotiated) group</b></td><td>Two devices discover each other and <b>negotiate who becomes the Group Owner</b> (using a GO intent value 0-15), then form a group; set up with WPS (push button, PIN, or NFC).</td></tr>
+<tr><td><b>Autonomous group</b></td><td>A device <b>creates a group by itself</b> and acts as a Group Owner, waiting for others to join (like a hotspot).</td></tr>
+<tr><td><b>Persistent group</b></td><td>The group credentials are <b>stored</b>, so the devices reconnect automatically later without repeating the provisioning.</td></tr>
+<tr><td><b>Legacy client connection</b></td><td>An ordinary Wi-Fi device (no Wi-Fi Direct) joins the group as if the Group Owner were a normal access point.</td></tr>
+<tr><td><b>Concurrent connection</b></td><td>A device is connected to a Wi-Fi Direct group and an infrastructure access point at the same time.</td></tr>
+</table>
+<ol class="steps">
+<li><b>Device discovery</b> (scan and listen on social channels 1, 6, 11 of 2.4 GHz).</li>
+<li><b>Service discovery</b> (optional): find supported services (print, display).</li>
+<li><b>Group formation</b>: GO negotiation; WPS provisioning; WPA2-PSK security.</li>
+<li><b>Data transfer</b> over IP, at full Wi-Fi speed; group owner manages the clients.</li>
+</ol>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>No router needed; fast</li><li>Wi-Fi speed and range, WPA2</li><li>Works with legacy Wi-Fi clients</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Group owner drains battery</li><li>Limited group management</li><li>May need to leave the home network (not on all devices)</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Screen mirroring (Miracast)</li><li>Wireless printing, file sharing</li><li>Multi-player games, cameras</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Sending a 500 MB video from your phone to a friend's phone using "Share" over Wi-Fi Direct is far faster than Bluetooth and needs no Internet or router.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>twice</b>: "What is Wi-Fi Direct? What are the different types of Wi-Fi Direct?" (Nov/Dec 2022, 9M) and in "Explain the terms: Wi-Fi Direct, Li-Fi, NFC, Sigfox" (Nov/Dec 2024, 8M, 2 marks each). For the terms question write 4-5 lines each with a small figure: use this topic and Topics 4.4, 4.5, 4.6.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Wi-Fi Direct and its types; the four terms <span class="mk">9 marks / 2 marks each</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q4 a (9M); Nov/Dec 2024 Q3 b (8M: Wi-Fi Direct, Li-Fi, NFC, Sigfox; Topics 4.6, 4.4 and 4.5 for the others).</p>
+<p><b>9M:</b> definition (1½) + Fig 4.8 (2) + types table (3) + steps (1) + advantages and applications (1½). <b>Terms question:</b> Wi-Fi Direct 2 marks from the definition, figure and one type list.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">peer-to-peer</span><span class="chip">group owner</span><span class="chip">soft AP</span><span class="chip">autonomous group</span><span class="chip">persistent group</span><span class="chip">WPS</span><span class="chip">Miracast</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.8 -->
+<!--TOPIC 4.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Nov/Dec 2024 Q4 b asks short notes on four terms: <b>Z-Wave, LoRaWAN, RT Wi-Fi and SPEED</b>. LoRaWAN is answered in Topic 4.3. <b>Z-Wave</b> is a low-power sub-GHz <b>mesh network protocol for home automation</b>. <b>RT Wi-Fi</b> is a <b>real-time Wi-Fi</b> design that replaces CSMA/CA by a time-slotted MAC to give deterministic delay. <b>SPEED</b> is a <b>real-time routing protocol for wireless sensor networks</b> that provides soft end-to-end delay guarantees.</p>
+</div>
+
+<h3>Z-Wave</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 170" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <circle cx="80" cy="85" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="80" y="82" font-size="9.5" font-weight="600">Primary</text><text x="80" y="95" font-size="9.5">controller</text>
+    <circle cx="220" cy="40" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="220" y="44" font-size="9.5">Light</text>
+    <circle cx="220" cy="130" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="220" y="134" font-size="9.5">Lock</text>
+    <circle cx="350" cy="85" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="350" y="89" font-size="9.5">Sensor</text>
+    <circle cx="480" cy="40" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="480" y="44" font-size="9.5">Plug</text>
+    <circle cx="480" cy="130" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="480" y="134" font-size="8.5">Thermo-</text><text x="480" y="143" font-size="8.5">stat</text>
+    <circle cx="610" cy="85" r="22" fill="#dcfce7" stroke="#16a34a"/><text x="610" y="89" font-size="9.5">Camera</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.3"><line x1="104" y1="76" x2="200" y2="48"/><line x1="104" y1="94" x2="200" y2="122"/><line x1="240" y1="52" x2="332" y2="76"/><line x1="240" y1="118" x2="332" y2="94"/><line x1="370" y1="75" x2="462" y2="48"/><line x1="370" y1="95" x2="462" y2="122"/><line x1="500" y1="52" x2="592" y2="76"/><line x1="500" y1="118" x2="592" y2="94"/></g>
+  <text x="340" y="165" text-anchor="middle" font-size="10" fill="#5b6474">mesh: commands hop through mains-powered nodes (max 4 hops)</text>
+</svg>
+<figcaption><b>Fig 4.9</b> Z-Wave mesh network for home automation.</figcaption>
+</figure>
+<ul>
+<li><b>Band</b>: sub-GHz (868.42 MHz Europe, 865.2 MHz India, 908.42 MHz US); <b>data rate</b> 9.6, 40 and 100 kbit/s; <b>range</b> about 30 m indoors per hop.</li>
+<li><b>Topology</b>: source-routed <b>mesh</b>, up to 232 nodes, maximum 4 hops; controllers and slave nodes; unique Home ID and Node ID.</li>
+<li><b>Security</b>: AES-128 (S2 framework); <b>interoperability</b> certified by the Z-Wave Alliance; low power, low interference compared with 2.4 GHz.</li>
+<li><b>Uses</b>: smart lights, locks, thermostats, sensors, alarms.</li>
+</ul>
+
+<h3>RT Wi-Fi (Real-Time Wi-Fi)</h3>
+<ul>
+<li>Standard Wi-Fi uses <b>CSMA/CA</b>, which has random back-off and unpredictable delay, unsuitable for control loops.</li>
+<li><b>RT Wi-Fi</b> keeps Wi-Fi hardware but changes the MAC to a <b>TDMA-based, time-slotted protocol</b> with a global clock: each real-time node has a reserved slot, giving <b>deterministic, bounded latency</b> and high sampling rates (up to a few kHz) and <b>hardware-friendly</b> operation.</li>
+<li><b>Applications</b>: industrial automation, robotics, drones, real-time control and monitoring.</li>
+</ul>
+
+<h3>SPEED (Stateless Protocol for End-to-End Delay)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 150" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <circle cx="50" cy="75" r="18" fill="#dcfce7" stroke="#16a34a"/><text x="50" y="79">Src</text>
+    <circle cx="170" cy="40" r="14" fill="#dbeafe" stroke="#2563eb"/><circle cx="170" cy="110" r="14" fill="#fee2e2" stroke="#dc2626"/>
+    <circle cx="290" cy="50" r="14" fill="#dbeafe" stroke="#2563eb"/><circle cx="290" cy="105" r="14" fill="#dbeafe" stroke="#2563eb"/>
+    <circle cx="410" cy="70" r="14" fill="#dbeafe" stroke="#2563eb"/>
+    <circle cx="530" cy="75" r="18" fill="#fef3c7" stroke="#d97706"/><text x="530" y="79">Sink</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="66" y1="68" x2="156" y2="44" marker-end="url(#ar)" stroke="#16a34a"/><line x1="66" y1="82" x2="156" y2="106" marker-end="url(#ar)" stroke-dasharray="4 3"/><line x1="184" y1="42" x2="276" y2="50" marker-end="url(#ar)" stroke="#16a34a"/><line x1="304" y1="52" x2="396" y2="68" marker-end="url(#ar)" stroke="#16a34a"/><line x1="424" y1="72" x2="510" y2="75" marker-end="url(#ar)" stroke="#16a34a"/></g>
+  <text x="170" y="135" font-size="9.5" fill="#b91c1c" text-anchor="middle">congested: avoided (low relay speed)</text>
+  <text x="340" y="15" font-size="10" fill="#334155" text-anchor="middle">geographic forwarding to neighbours whose relay speed ≥ required speed</text>
+</svg>
+<figcaption><b>Fig 4.10</b> SPEED: packets are forwarded to neighbours that give the required delivery speed; congested paths are avoided.</figcaption>
+</figure>
+<ul>
+<li><b>Purpose</b>: soft real-time communication in <b>wireless sensor networks</b>; provides a <b>desired delivery speed</b> (distance per unit time) across the network.</li>
+<li><b>Components</b>: <b>stateless geographic routing</b> (uses neighbour positions, no routing tables), <b>delay estimation</b> per link, <b>neighbour feedback loop</b> (congestion detection), <b>non-deterministic geographic forwarding</b> (balances load), <b>back-pressure re-routing</b> and <b>last-mile processing</b>.</li>
+<li><b>Benefits</b>: low overhead, congestion control, load balancing, meets soft deadlines.</li>
+</ul>
+
+<table>
+<colgroup><col style="width:18%"><col style="width:30%"><col style="width:52%"></colgroup>
+<tr><th>Term</th><th>Type</th><th>Key idea</th></tr>
+<tr><td><b>Z-Wave</b></td><td>Home-automation mesh</td><td>Sub-GHz, 100 kbit/s, up to 232 nodes, 4 hops</td></tr>
+<tr><td><b>LoRaWAN</b></td><td>LPWAN</td><td>Long range, star-of-stars (Topic 4.3)</td></tr>
+<tr><td><b>RT Wi-Fi</b></td><td>Real-time Wi-Fi MAC</td><td>TDMA instead of CSMA/CA for deterministic delay</td></tr>
+<tr><td><b>SPEED</b></td><td>WSN real-time routing</td><td>Stateless geographic forwarding with speed guarantee</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A smart home uses Z-Wave for door locks and lights (low power, mesh coverage through walls); a factory uses RT Wi-Fi to control a robot arm with bounded 1 ms-level latency; a forest-fire sensor network uses a SPEED-like protocol so that alarms reach the base station within a deadline.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2024 Q4 b, 8M, "Explain the terms", 2 marks each). Give <b>definition + 3 to 4 key facts</b> per term; LoRaWAN from Topic 4.3. RT Wi-Fi and SPEED details follow research literature rather than a single textbook: if the course notes define them differently, follow the course notes.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Terms: Z-Wave, LoRaWAN, RT Wi-Fi, SPEED <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q4 b.</p>
+<p>Z-Wave (2, Fig 4.9) + LoRaWAN (2, Topic 4.3) + RT Wi-Fi (2) + SPEED (2, Fig 4.10).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Z-Wave</span><span class="chip">mesh network</span><span class="chip">RT Wi-Fi</span><span class="chip">TDMA MAC</span><span class="chip">SPEED</span><span class="chip">geographic routing</span><span class="chip">real-time</span><span class="chip">WSN</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.9 -->
+<!--TOPIC 4.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Nov/Dec 2023 Q4 a asks short notes on four <b>wireless security</b> mechanisms. <b>UMTS security</b> is the security architecture of 3G (mutual authentication and integrity protection). <b>Bluetooth security</b> is the pairing, key and encryption mechanism of Bluetooth. <b>WEP</b> (Wired Equivalent Privacy) is the original, now broken, Wi-Fi security. <b>WPA2</b> is the secure Wi-Fi standard based on <b>AES-CCMP</b> (IEEE 802.11i). The question sits under Q4 but is Unit 5 content; it is cross-listed in Unit 5 (Topics 5.5, 5.7, 5.11).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="150" height="150" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="42" font-weight="600">UMTS</text><text x="85" y="62" font-size="9.5">mutual authentication</text><text x="85" y="76" font-size="9.5">AKA: RAND, AUTN, XRES</text><text x="85" y="90" font-size="9.5">keys CK (cipher), IK (integrity)</text><text x="85" y="104" font-size="9.5">KASUMI f8 / f9</text><text x="85" y="118" font-size="9.5">temporary identity (TMSI)</text>
+    <rect x="175" y="20" width="160" height="150" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="255" y="42" font-weight="600">Bluetooth</text><text x="255" y="62" font-size="9.5">pairing → link key</text><text x="255" y="76" font-size="9.5">Secure Simple Pairing (ECDH)</text><text x="255" y="90" font-size="9.5">E0 stream cipher / AES-CCM</text><text x="255" y="104" font-size="9.5">security modes 1-4</text><text x="255" y="118" font-size="9.5">authorisation by service</text>
+    <rect x="350" y="20" width="150" height="150" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="425" y="42" font-weight="600">WEP (broken)</text><text x="425" y="62" font-size="9.5">RC4, 40/104-bit key</text><text x="425" y="76" font-size="9.5">24-bit IV (reused)</text><text x="425" y="90" font-size="9.5">CRC-32 integrity (linear)</text><text x="425" y="104" font-size="9.5">no key management</text><text x="425" y="118" font-size="9.5">cracked in minutes</text>
+    <rect x="515" y="20" width="155" height="150" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="592" y="42" font-weight="600">WPA2</text><text x="592" y="62" font-size="9.5">AES-CCMP (128-bit)</text><text x="592" y="76" font-size="9.5">4-way handshake</text><text x="592" y="90" font-size="9.5">PSK or 802.1X / EAP</text><text x="592" y="104" font-size="9.5">PBKDF2, 4096 rounds</text><text x="592" y="118" font-size="9.5">weak spot: KRACK, weak PSK</text>
+  </g>
+</svg>
+<figcaption><b>Fig 4.11</b> Four wireless security mechanisms at a glance.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+<tr><th>Topic</th><th>Short note</th></tr>
+<tr><td><b>UMTS security</b></td><td>Improves on GSM: <b>mutual authentication</b> (network authenticates the user and the user authenticates the network) using AKA with a shared secret key K in the USIM and HLR/AuC: the network sends <b>RAND</b> and <b>AUTN</b>; the USIM replies <b>RES</b>; both derive <b>CK</b> (128-bit cipher key) and <b>IK</b> (integrity key). Radio interface data are encrypted (f8, KASUMI) and signalling is <b>integrity protected</b> (f9). Temporary identities hide the IMSI. Core network links are not protected by default.</td></tr>
+<tr><td><b>Bluetooth security</b></td><td>Devices <b>pair</b> to create a <b>link key</b>; authentication by challenge-response; <b>encryption</b> with E0 (legacy) or AES-CCM (Secure Connections). <b>Secure Simple Pairing</b> uses Elliptic Curve Diffie-Hellman with association models (Just Works, numeric comparison, passkey, out-of-band/NFC). Security modes 1 to 4 (mode 4 = service-level, SSP); devices can be non-discoverable. Attacks: bluejacking, bluesnarfing, bluebugging.</td></tr>
+<tr><td><b>WEP</b></td><td>Part of IEEE 802.11 (1997). <b>RC4</b> stream cipher with a shared 40- or 104-bit key plus a <b>24-bit initialization vector (IV)</b> sent in clear; integrity by CRC-32. <b>Weaknesses</b>: small IV space leads to key-stream reuse, the FMS attack recovers the key from captured packets, CRC is linear (message modification), no per-user keys or replay protection, no authentication of the access point. Deprecated.</td></tr>
+<tr><td><b>WPA2</b></td><td>Implements IEEE 802.11i: <b>AES in CCM mode (CCMP)</b> for confidentiality and integrity; <b>4-way handshake</b> derives fresh pairwise keys from the PMK; <b>Personal mode (PSK)</b> from a passphrase using PBKDF2 (SSID, 4096 iterations) or <b>Enterprise</b> mode with 802.1X/EAP and a RADIUS server. Weaknesses: offline dictionary attack on weak passphrases and KRACK (key reinstallation, 2017). Successor: WPA3 (SAE).</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: why WEP's IV is too small</div>
+<p>The IV has 24 bits, so there are 2<sup>24</sup> = <b>16,777,216</b> different IVs. An access point sending 1,000 packets per second reuses an IV after at most 16,777,216/1,000 ≈ <b>16,777 s ≈ 4.7 hours</b> (by the birthday effect, collisions appear within a few thousand packets), and two packets with the same IV reveal the XOR of the plaintexts. WPA2 uses a 48-bit packet number with a fresh key, which never repeats in practice.</p>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>WEP</th><th>WPA2</th></tr>
+<tr><td><b>Cipher</b></td><td>RC4</td><td>AES-CCMP</td></tr>
+<tr><td><b>Key / IV</b></td><td>Static key, 24-bit IV</td><td>Per-session keys, 48-bit packet number</td></tr>
+<tr><td><b>Integrity</b></td><td>CRC-32 (weak)</td><td>CCM MIC (strong)</td></tr>
+<tr><td><b>Authentication</b></td><td>Shared key (weak)</td><td>PSK or 802.1X/EAP</td></tr>
+<tr><td><b>Status</b></td><td>Broken, obsolete</td><td>Widely used; WPA3 recommended</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A home router set to WEP can be cracked by a laptop in minutes using tools such as aircrack-ng; the same router set to WPA2 with a long random passphrase resists attack. A Bluetooth headset uses Secure Simple Pairing: both phones show a 6-digit number to compare (numeric comparison).</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2023 Q4 a, 9M: "Write Short Notes on: UMTS Security, Bluetooth Security, WEP, WPA2", about 2 marks each + a figure). Give <b>3 to 4 key points each</b> from the table and the comparison. Fuller answers of Bluetooth, UMTS and WEP/WPA2 are in Unit 5.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Short notes: UMTS security, Bluetooth security, WEP, WPA2 <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q4 a.</p>
+<p>UMTS (2½) + Bluetooth (2½) + WEP (2) + WPA2 (2); use Fig 4.11 as the summary figure.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">AKA</span><span class="chip">CK / IK</span><span class="chip">KASUMI</span><span class="chip">link key</span><span class="chip">SSP</span><span class="chip">RC4</span><span class="chip">IV</span><span class="chip">AES-CCMP</span><span class="chip">4-way handshake</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>WAP</h4><ul>
+<li>Client, gateway, origin server; stack WAE, WSP, WTP, WTLS, WDP.</li>
+<li>WML/WMLScript, micro-browser; WAP 2.0 uses XHTML-MP.</li>
+<li>Challenges: low bandwidth, small screens, WAP gap; replaced by 3G/4G browsers.</li></ul></div>
+<div class="pc"><h4>Short range</h4><ul>
+<li>NFC: 13.56 MHz, 4 cm, 106-424 kbit/s, three modes.</li>
+<li>Li-Fi: LED + photodiode, line of sight, IEEE 802.15.7 and 802.11bb (2023).</li>
+<li>Wi-Fi Direct: group owner (soft AP); standard, autonomous, persistent groups.</li></ul></div>
+<div class="pc"><h4>LPWAN and IoT</h4><ul>
+<li>LoRaWAN: end devices, gateways, network, application, join servers; classes A/B/C; R<sub>b</sub> = SF·BW/2<sup>SF</sup>·CR.</li>
+<li>SigFox: UNB, 100 bit/s, 12 B, 140 msg/day.</li>
+<li>Z-Wave: mesh home automation; RT Wi-Fi: TDMA; SPEED: real-time WSN routing.</li></ul></div>
+<div class="pc"><h4>Security short notes</h4><ul>
+<li>UMTS: mutual AKA, CK/IK, KASUMI.</li>
+<li>Bluetooth: pairing, link key, SSP.</li>
+<li>WEP broken (RC4, 24-bit IV); WPA2 AES-CCMP, 4-way handshake.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>NFC</b></td><td>Very short-range 13.56 MHz inductive-coupling communication, based on RFID.</td></tr>
+<tr><td><b>WAP</b></td><td>Protocol suite for web access from low-bandwidth, small-screen mobile devices.</td></tr>
+<tr><td><b>LoRaWAN</b></td><td>Long-range, low-power IoT network protocol over LoRa chirp spread spectrum.</td></tr>
+<tr><td><b>SigFox</b></td><td>Ultra narrow band LPWAN sending tiny messages over very long range.</td></tr>
+<tr><td><b>Li-Fi</b></td><td>Wireless data transmission by intensity-modulated visible light.</td></tr>
+<tr><td><b>Wi-Fi Direct</b></td><td>Device-to-device Wi-Fi without an access point; one device is the group owner.</td></tr>
+<tr><td><b>Z-Wave</b></td><td>Sub-GHz mesh protocol for home automation.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 4 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>NFC range given as metres (it is centimetres).</li><li>Missing the gateway in WAP diagrams.</li><li>Forgetting the join server and device classes in LoRaWAN.</li><li>Saying Li-Fi works through walls.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Always draw the architecture or working figure.</li><li>Quote numbers: 13.56 MHz, 12 bytes, 140 msg/day, SF7 5.5 kbit/s.</li><li>Use tables for characteristics and comparisons.</li><li>Add an application line to each answer.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>NFC (8×)</h4><ul><li>13.56 MHz, 4 cm, 106-424 kbit/s</li><li>Initiator/target, active/passive</li><li>Reader, P2P, card emulation</li><li>1 KB at 424 kbit/s = 19.3 ms</li></ul></div>
+<div class="rv"><h4>WAP architecture (6×)</h4><ul><li>Client, gateway, origin server</li><li>WAE, WSP, WTP, WTLS, WDP</li><li>WML, WMLScript, binary encoding</li></ul></div>
+<div class="rv"><h4>LoRaWAN (6×)</h4><ul><li>Device, gateway, network, app, join server</li><li>Class A, B, C; AES-128; ADR</li><li>SF7: 5.5 kbit/s; SF12: 293 bit/s</li></ul></div>
+<div class="rv"><h4>WAP challenges (4×)</h4><ul><li>Bandwidth, screen, resources, WAP gap</li><li>Pros: open, efficient; cons: slow, insecure</li></ul></div>
+<div class="rv"><h4>SigFox (5×)</h4><ul><li>UNB, DBPSK / GFSK, 100 bit/s</li><li>12 B uplink, 140/day; 4 downlink</li><li>10 km urban, 40 km rural</li></ul></div>
+<div class="rv"><h4>Li-Fi (4×)</h4><ul><li>LED + photodiode, 400-800 THz</li><li>Modulate, switch, detect, demodulate</li><li>Line of sight; secure; no RF</li></ul></div>
+<div class="rv"><h4>Wi-Fi Direct (2×)</h4><ul><li>Group owner, soft AP</li><li>Standard, autonomous, persistent, legacy</li></ul></div>
+<div class="rv"><h4>Z-Wave / RT Wi-Fi / SPEED (1×)</h4><ul><li>Mesh sub-GHz, 232 nodes</li><li>TDMA MAC for Wi-Fi</li><li>Stateless real-time WSN routing</li></ul></div>
+<div class="rv"><h4>Security notes (1×)</h4><ul><li>UMTS: AKA, CK, IK, KASUMI</li><li>Bluetooth: SSP, link key</li><li>WEP: RC4, IV 24-bit; WPA2: CCMP</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>4.1 NFC · 4.2 LoRaWAN · 4.3 WAP model · 4.4 WAP stack · 4.5 SigFox · 4.6 WAP challenges · 4.7 Li-Fi · 4.8 Wi-Fi Direct · 4.9 Z-Wave mesh · 4.10 SPEED · 4.11 security summary</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>NFC</b>: 13.56 MHz, 4 cm</div><div><b>Initiator / target</b>: reader / tag</div><div><b>Card emulation</b>: phone as card</div>
+<div><b>WAP</b>: wireless app protocol</div><div><b>WML</b>: wireless markup</div><div><b>WAP gateway</b>: converter</div>
+<div><b>WTLS</b>: WAP security</div><div><b>WAP gap</b>: gateway decrypts</div><div><b>XHTML-MP</b>: WAP 2.0 markup</div>
+<div><b>LoRaWAN</b>: long-range LPWAN</div><div><b>Gateway</b>: LoRa to IP</div><div><b>Join server</b>: key management</div>
+<div><b>Class A/B/C</b>: device classes</div><div><b>SF</b>: spreading factor</div><div><b>ADR</b>: adaptive data rate</div>
+<div><b>SigFox</b>: UNB LPWAN</div><div><b>12 bytes</b>: uplink payload</div><div><b>140/day</b>: uplink messages</div>
+<div><b>Li-Fi</b>: light fidelity</div><div><b>VLC</b>: visible light comm.</div><div><b>Photodiode</b>: light receiver</div>
+<div><b>Wi-Fi Direct</b>: P2P Wi-Fi</div><div><b>Group owner</b>: soft AP</div><div><b>Persistent group</b>: saved link</div>
+<div><b>Z-Wave</b>: home mesh</div><div><b>RT Wi-Fi</b>: TDMA Wi-Fi</div><div><b>SPEED</b>: real-time WSN routing</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>What is NFC? Characteristics and working</td><td class="c">8×</td><td>4.4</td></tr>
+<tr><td>WAP architecture / model / programming model</td><td class="c">6×</td><td>4.1</td></tr>
+<tr><td>LoRaWAN network elements</td><td class="c">6×</td><td>4.3</td></tr>
+<tr><td>WAP challenges, advantages, disadvantages</td><td class="c">4×</td><td>4.2</td></tr>
+<tr><td>SigFox protocol; Li-Fi working principle</td><td class="c">4× each</td><td>4.5, 4.6</td></tr>
+<tr><td>Wi-Fi Direct and its types; terms (Z-Wave, RT Wi-Fi, SPEED)</td><td class="c">1–2×</td><td>4.7, 4.8</td></tr>
+<tr><td>Short notes: UMTS, Bluetooth, WEP, WPA2</td><td class="c">1×</td><td>4.9</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 4</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition with full forms</li><li>Architecture or working figure</li><li>Table of parameters or characteristics</li><li>Numerical or example</li><li>Advantages, disadvantages, applications</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>State frequency, range and data rate for every technology.</li><li>Name every element in the architecture figure.</li><li>"Terms" questions need 2 marks each: be brief but precise.</li><li>8–9 marks ≈ 12 minutes.</li></ul></div>
+</div>
+</section>
+
+<!--WR-START-->
+<section class="section-break" id="writeready">
+<h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<div class="cols2">
+<div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>NFC facts</b>: 13.56 MHz, range up to about 4 cm, data rates 106, 212 and 424 kbit/s, standards ISO/IEC 14443 and 18092.</li><li><b>NFC modes R-P-C</b> = <b>R</b>eader / writer, <b>P</b>eer-to-peer, <b>C</b>ard emulation.</li><li><b>WAP stack top to bottom: WAE, WSP, WTP, WTLS, WDP</b> (Application environment, Session, Transaction, Security, Datagram). Sentence: <i>We Send Tiny Wireless Data</i>.</li><li><b>WAP model: Client &rarr; Gateway &rarr; Origin server</b>. The gateway encodes WML into compact binary and translates between WAP and HTTP.</li><li><b>LoRaWAN: E-G-N-A-J</b> = End device, Gateway, Network server, Application server (and Join server); classes <b>A</b> (uplink then two short receive windows, lowest power), <b>B</b> (scheduled windows), <b>C</b> (always listening).</li></ul></div>
+<div class="pc good"><h4>30-second sketches</h4><ul><li><b>NFC (15 s)</b>: two small rectangles (phone and tag) very close with a wavy line between; write '13.56 MHz, 4 cm'.</li><li><b>WAP programming model (25 s)</b>: three boxes in a row: 'WAP client (micro-browser)', 'WAP gateway (encoder, protocol gateway)', 'Web server (WML / HTML, CGI)'; arrows labelled WSP/WTP on the left and HTTP on the right.</li><li><b>LoRaWAN (20 s)</b>: star: several end devices to gateways (LoRa radio) &rarr; network server &rarr; application server.</li></ul></div>
+</div>
+<h3>Write-ready answers</h3>
+<div class="answer"><div class="ah">Q: What is NFC? What are the different characteristics of NFC? <span class="mk">8-9 marks</span></div><div class="ab"><p><b>Definition.</b> Near Field Communication is a <b>short-range wireless technology</b> that lets two devices exchange data when they are brought within about <b>4 cm</b> of each other. It works at <b>13.56 MHz</b> using magnetic induction (near-field coupling) and is based on RFID standards (ISO/IEC 14443 and 18092).</p>
+<p><b>Working (draw).</b> One device is the <b>initiator</b> and creates a radio field; the other is the <b>target</b>. In <i>passive</i> mode the target is powered by the field of the initiator (a tag needs no battery); in <i>active</i> mode both devices generate a field in turn. Touching or tapping starts the connection in a fraction of a second, with no pairing.</p>
+<p><b>Three modes.</b> <b>Reader / writer</b> (a phone reads a tag or poster), <b>peer-to-peer</b> (two phones exchange a contact or start Bluetooth / Wi-Fi), <b>card emulation</b> (a phone acts as a contactless card for payment or transit).</p>
+<table><tr><th>Characteristic</th><th>Value</th></tr>
+<tr><td>Frequency</td><td>13.56 MHz (ISM band)</td></tr>
+<tr><td>Range</td><td>Up to about 4 cm (typically 1 to 4 cm)</td></tr>
+<tr><td>Data rate</td><td>106, 212, 424 kbit/s</td></tr>
+<tr><td>Set-up time</td><td>Less than 0.1 s</td></tr>
+<tr><td>Power</td><td>Passive tags need no battery</td></tr>
+<tr><td>Security</td><td>Very short range makes eavesdropping hard; secure element, encryption</td></tr>
+<tr><td>Standards</td><td>ISO/IEC 14443, 18092, NFC Forum</td></tr></table>
+<p><b>Applications:</b> contactless payment (Google Pay, Apple Pay, cards), ticketing, access control, smart posters, pairing devices. <b>Limits:</b> low data rate and very short range. <b>Example:</b> a 1 KB business card (8192 bits) at 424 kbit/s takes 19.3 ms.</p></div></div>
+<div class="answer"><div class="ah">Q: What is WAP? Explain the WAP programming model <span class="mk">9 marks</span></div><div class="ab"><p><b>WAP.</b> The Wireless Application Protocol is an open standard (WAP Forum) that lets <b>mobile devices with small screens, low power and low-bandwidth links access web-style content</b> and services.</p>
+<p><b>Programming model (draw three blocks).</b> It follows the <b>client-gateway-server</b> model, similar to the web but with a gateway in the middle.</p>
+<p>(1) <b>WAP client</b>: a mobile phone with a <b>micro-browser</b>; it sends encoded requests using the WAP protocols (WSP over WTP) and shows content written in <b>WML</b> (Wireless Markup Language) with <b>WMLScript</b> for client-side logic. (2) <b>WAP gateway (proxy)</b>: it receives the WAP request, <b>decodes</b> it and converts it into a normal <b>HTTP request</b> to the web server; it also <b>encodes the WML response</b> into a compact binary form, compiles WMLScript and sends it to the phone. It reduces the size of the data sent over the slow wireless link. (3) <b>Origin (web) server</b>: holds the WML / HTML content or generates it dynamically with CGI, servlets or PHP.</p>
+<p><b>Working.</b> Request: client &rarr; gateway (WAP protocols) &rarr; HTTP &rarr; server. Response: server &rarr; WML / HTML &rarr; gateway (encode, compress) &rarr; client. Content is organised as <b>decks of cards</b> (several screens delivered in one request). <b>Push model</b> and <b>WTA</b> (telephony services) are extras.</p>
+<p><b>Protocol stack (top to bottom):</b> WAE, WSP, WTP, WTLS, WDP over bearers (SMS, GSM CSD, GPRS). <b>Numerical:</b> a 2 KB page at 9.6 kbit/s takes 1.7 s; compiled to 1 KB it takes 0.85 s.</p>
+<p><b>Advantages:</b> low bandwidth use, device independence. <b>Disadvantages:</b> small screen, gateway security gap, replaced by mobile web and apps.</p></div></div>
+</section>
+<!--WR-END-->

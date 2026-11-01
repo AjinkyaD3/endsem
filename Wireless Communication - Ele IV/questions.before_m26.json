@@ -1,0 +1,893 @@
+{
+ "subject": "Wireless Communication",
+ "file_prefix": "Wireless_Communication",
+ "course": "B.E. (Information Technology) - 2019 Pattern - Semester VII - Elective IV - (414445 D)",
+ "papers": {
+  "N22": "Nov/Dec 2022",
+  "M23": "May/Jun 2023",
+  "N23": "Nov/Dec 2023",
+  "M24": "May/Jun 2024",
+  "N24": "Nov/Dec 2024",
+  "M25": "May/Jun 2025",
+  "N25": "Nov/Dec 2025"
+ },
+ "units": {
+  "3": {
+   "title": "Multiple Access Techniques, OFDM and MIMO",
+   "topics": {
+    "3.1": "TDMA: Principle and Features",
+    "3.2": "CDMA: Working and Implementation",
+    "3.3": "OFDM Technique; OFDMA Transmitter and Receiver",
+    "3.4": "MIMO and its Two Formats",
+    "3.5": "SDMA: Space Division Multiple Access",
+    "3.6": "IDMA: Interleave Division Multiple Access"
+   }
+  },
+  "4": {
+   "title": "WAP and Short-Range / IoT Wireless Technologies",
+   "topics": {
+    "4.1": "WAP: Architecture, Model and Programming Model",
+    "4.2": "WAP: Challenges, Advantages and Disadvantages",
+    "4.3": "LoRaWAN and its Network Elements",
+    "4.4": "NFC: Working and Characteristics",
+    "4.5": "SigFox Protocol",
+    "4.6": "Li-Fi: Working Principle",
+    "4.7": "Wi-Fi Direct",
+    "4.8": "Z-Wave, RT Wi-Fi and SPEED",
+    "4.9": "Wireless Security Short Notes: UMTS, Bluetooth, WEP, WPA2"
+   }
+  },
+  "5": {
+   "title": "Wireless Security and Visible Light Communication",
+   "topics": {
+    "5.1": "Security Issues in 1G, 2G, 3G and 4G",
+    "5.2": "Security Issues and Challenges in GSM",
+    "5.3": "Visible Light Communication (VLC) and its Applications",
+    "5.4": "Multimedia Security in 5G and 6G",
+    "5.5": "Bluetooth Security Architecture",
+    "5.6": "Wireless Security Tools: URH and Kismet",
+    "5.7": "UMTS Security",
+    "5.8": "Post-Quantum Cryptography",
+    "5.9": "Molecular Communication",
+    "5.10": "Distributed Ledger",
+    "5.11": "WEP and WPA2"
+   }
+  },
+  "6": {
+   "title": "5G / 6G Technologies and Applications",
+   "topics": {
+    "6.1": "5G Network and 5G NR: Working and Benefits",
+    "6.2": "Quantum Technology for 5G/6G Wireless Networks",
+    "6.3": "STAR: Simultaneous Transmission and Reflection for 360 Degree Coverage",
+    "6.4": "Holographic MIMO Surfaces (HMIMOS) for 6G",
+    "6.5": "Applications of Wireless Technology",
+    "6.6": "Multimedia Security (asked under Q7)"
+   }
+  }
+ },
+ "questions": [
+  {
+   "paper": "N22",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain the Principal of TDMA. What are different features of TDMA?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How Code Division Multiple Access Technique is implanted while accessing a channel for multiple users? Support your theory with example."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is MIMO? Explain two formats of MIMO."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is OFDM technique? Also, explain OFDMA transmitter and receiver."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different challenges in WAP? Also, write down the advantages and disadvantages of WAP."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is LoRaWAN? Elaborate LoRaWAN network elements."
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.7",
+   "text": "What is Wi-Fi Direct? What are the different types of Wi-Fi Direct?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.4",
+   "text": "What is NFC? What are the different characteristics of NFC?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "What is security? What are the different security issues in 1G, 2G, 3G, and 4G?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Explain in details Visible Light Communication. Also, explain its applications."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain security issues and challenges in GSM."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "What is multimedia security? Explain multimedia security in 5G and 6G."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain how 5G network works along-with its benefits."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "Enlist and explain application of Holographic MIMO surface."
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "What is quantum Technology? Explain quantum Technology for a 5G/6G wireless network?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Explain Simultaneous Transmission and Reflection (STAR) for 360º coverage in details."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is OFDM technique? Also, explain OFDMA transmitter and receiver."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain the Principal of TDMA. What are different features of TDMA?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "What is SDMA? Explain in detail Space Division Multiple Access Technique."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How Code Division Multiple Access Technique is implanted while accessing a channel for multiple users? Support your theory with example."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "What is WAP? Explain Wireless Application Protocol model architecture in details."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain SigFox protocol in details."
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "What is NFC? What are the different characteristics of NFC?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.6",
+   "text": "What is Li-Fi? Explain the working principle of Li-Fi technology."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain Bluetooth Security Architecture in detail."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "What is security? What are the different security issues in 1G, 2G, 3G and 4G?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Explain in details Visible Light Communication, Also, explain its applications."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.6",
+   "text": "What are Wireless Security tools? Explain URH and Kismet in details."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "What is quantum technology? Explain quantum Technology for a 5G/6G wireless network?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "State and explain various applications of wireless technology."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain how 5G network works along-with its benefits."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Explain Simultaneous Transmission and Reflection (STAR) for 360º coverage in details"
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.5",
+   "text": "Discuss Space Division Multiple Access (SDMA) in detail & state its characteristics."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "Elaborate on usefulness of MIMO (Multiple Input Multiple Qutput) technique in multiple access environment."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How would you differentiate between CDMA (Code Division Multiple Access) & SDMA (Space Division Multiple Access)?",
+   "also": [
+    "3.5"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "What do you understand by IDMA (Interleave Division Multiple Access)? Discuss in detail."
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "Examine Wireless Application Protocol for effectiveness in wireless communication environment.",
+   "also": [
+    "4.1"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is LoRaWAN? Enlist & explain LoRaWAN network elements."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.9",
+   "text": "Write Short Notes on : UMTS Security, Bluetooth Security, WEP, WPA2.",
+   "also": [
+    "5.7",
+    "5.5",
+    "5.11"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.4",
+   "text": "Discuss how NFC works? What are different characteristics of NFC?"
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Enlist and explain different security issues and challenges in 1G, 2G, 3G and 4G communication model."
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.8",
+   "text": "Explain in details post-quantum cryptography and Molecular Communication.",
+   "also": [
+    "5.9"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "How can you sort the security issues and challenges found in GSM."
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "What is Visible Light Communication and Distributed Ledger? Explain in detail.",
+   "also": [
+    "5.10"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Investigate the working and benefits of 5G NR (New Radio)."
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.6",
+   "text": "What is multimedia security? Explain multimedia security in 5G and 6G.",
+   "also": [
+    "5.4"
+   ]
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "What do you understand by Holographic MIMO Surfaces for 6G Wireless Networks? Explain in detail."
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "Summarize different application of Wireless Technology."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What are advantages of OFDM technique? Explain in detail OFDM technique."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "What is TDMA? Explain how Time Division Multiple Access is useful in Wireless communication with suitable example."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is MIMO? Explain two formats of MIMO."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.6",
+   "text": "What do you understand by IDMA (Interleave Division Multiple Access)? Discuss in detail."
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "What is NFC? What are the different characteristics of NFC?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain in details SigFox protocol."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "Explain in details WAP architecture with neat diagram."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is LoRaWAN? Elaborate LoRaWAN network elements."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain security issues and challenges in GSM."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.6",
+   "text": "What are Wireless Security tools? Explain URH and Kismet in details."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.7",
+   "text": "Explain in detail UMTS Security."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "Explain in details Multimedia security in 5G and 6G."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "What is 5G NR (New Radio)? Explain working 5G NR in detail."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Explain Simultaneous Transmission and Reflection (STAR) for 360º coverage in details."
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "What is quantum Technology? Explain quantum Technology for a 5G/6G wireless network?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "Enlist and explain application of Holographic MIMO surface."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How Code Division Multiple Access (CDMA) works? Explain in detail with suitable diagram."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What do you understand by OFDM (Orthogonal frequency Division Multiplexing)? Elaborate in detail with example."
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "How Time Division Multiple Access (TDMA) is useful in wireless communication? Justify"
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is MIMO? Explain two formats of MIMO."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "Draw and explain WAP Architecture in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.7",
+   "text": "Explain the terms: Wi-Fi Direct, Li-Fi, NFC, Sigfox.",
+   "also": [
+    "4.6",
+    "4.4",
+    "4.5"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "Explain the wireless Application Protocol and WAP Programming Model in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.8",
+   "text": "Explain the terms : Z- Wave, LoRaWAN, RT Wi-Fi, SPEED.",
+   "also": [
+    "4.3"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.7",
+   "text": "Discuss UMTS Security and Bluetooth Security in detail.",
+   "also": [
+    "5.5"
+   ]
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "What security issues and challenges are there in 1G, 2G, 3G, and 4G communication model?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "Discuss Multimedia security in 5G and 6G in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.6",
+   "text": "What do you know about kismet, URH (Universal Radio Hacker)? Give detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain 5G NR working and give its benefits."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "How Simultaneous Transmission and Reflection (STAR) for 360º Coverage is used in communication."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.5",
+   "text": "What are the Applications of Wireless Technology? Enlist and explain in brief."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "What do you understand by Holographic MIMO Surfaces for 6G Wireless Networks?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is OFDM technique? Also, explain OFDMA transmitter and receiver."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain the Principal of TDMA. What are different features of TDMA?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is MIMO? Explain two formats of MIMO."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How Code Division Multiple Access Technique is implanted while accessing a channel for multiple users? Support your theory answer with example."
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different challenges in WAP? Also, write down the advantages and disadvantages of WAP."
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain SigFox protocol in details."
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "What is NFC? What are the different characteristics of NFC?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.6",
+   "text": "What is Li-Fi? Explain the working principle of Li-Fi technology."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.8",
+   "text": "What is post-quantum cryptography? Explain in details."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "What is security? What are the different security issues in 1G, 2G, 3G, and 4G?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain Bluetooth Security Architecture in detail."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.6",
+   "text": "What are Wireless Security tools? Explain URH and Kismet in details."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "What is quantum Technology? Explain quantum Technology for a 5G/6G wireless network."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "State and explain various applications of wireless technology."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain how 5G NR (New Redio) working along with its benefits."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Explain Simultaneous Transmission and Reflection (STAR) for 360º coverage in details."
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.1",
+   "text": "Explain the Principle of TDMA. What are different features of TDMA?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "What is MIMO? Explain two formats of MIMO."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What is OFDM technique? Also, explain OFDMA transmitter and receiver."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.2",
+   "text": "How Code Division Multiple Access Technique is implanted while accessing a channel for multiple users? Support your theory answer with example."
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.2",
+   "text": "What are the different challenges in WAP? Also, write down the advantages and disadvantages of WAP."
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is LoRaWAN? Elaborate LoRaWAN network elements."
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "What is NFC? What are the different characteristics of NFC?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.6",
+   "text": "What is Li-Fi? Explain the working principle of Li-Fi technology."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.2",
+   "text": "Explain security issues and challenges in GSM."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.3",
+   "text": "Explain in details Visible Light Communication. Also, explain its applications."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.4",
+   "text": "What is multimedia security? Explain multimedia security in 5G and 6G."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.5",
+   "text": "Explain Bluetooth Security Architecture in detail."
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "What is quantum Technology? Explain quantum Technology for a 5G/6G wireless network?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Explain Simultaneous Transmission and Reflection (STAR) for 360º coverage in details."
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain how 5G network works along-with its benefits."
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "State and explain various applications of wireless technology."
+  }
+ ],
+ "needs_confirmation": [],
+ "notes": [
+  "Every paper has 8 questions with the printed 'Q1 or Q2, Q3 or Q4, Q5 or Q6, Q7 or Q8' choice pattern, with two sub-parts (a, b) each, so the Q-number mapping was applied without other exceptions.",
+  "Printed typos kept exactly as in the papers: 'Principal of TDMA' (Nov/Dec 2022, May/Jun 2023, May/Jun 2024, May/Jun 2025; the Nov/Dec 2025 paper prints 'Principle'), 'implanted' for 'implemented' (CDMA question), 'Multiple Qutput' (Nov/Dec 2023 Q1 b), 'New Redio' (May/Jun 2025 Q8 a), 'along-with'.",
+  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided).",
+  "Combined questions (for example Nov/Dec 2024 Q3 b: Wi-Fi Direct, Li-Fi, NFC, Sigfox) are filed under the first topic asked and cross-listed with 'also'.",
+  "Confirmed by the user on 2026-10-28: Nov/Dec 2023 Q4 a stays in Unit 4 (topic 4.9) and Nov/Dec 2023 Q7 b stays in Unit 6 (topic 6.6); both are cross-listed with the Unit 5 security topics."
+ ]
+}

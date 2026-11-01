@@ -1,0 +1,51 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Unit I / II spill-over: topics from earlier units that reach this paper</h2>
+<div class="supp-intro">Two end-sem questions came from Unit I: <b>vanishing gradient</b> (May/Jun 2024 Q6 a, Topic 5.8) and <b>activation functions, early stopping and initialisation</b> (Nov/Dec 2024 Q3 c, May/Jun 2026 Q3 c, Topic 4.9). The syllabus also lists <b>Leaky ReLU / ELU, momentum, dropout, DropConnect, L1 / L2</b> (Unit I) and <b>AlexNet</b> (Unit II). This two-page sheet covers them so that nothing is missed.</div>
+
+<h3 class="supp">S5.1 Activation functions: sigmoid, tanh, ReLU, Leaky ReLU, ELU <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>An <b>activation function</b> is the non-linear function applied to a neuron's weighted sum z. Without it, many layers collapse into a single linear map. It also decides how well gradients flow in training.</p></div>
+<table>
+<colgroup><col style="width:13%"><col style="width:23%"><col style="width:12%"><col style="width:52%"></colgroup>
+<tr><th>Function</th><th>Formula</th><th>Range</th><th>Points</th></tr>
+<tr><td><b>Sigmoid</b></td><td>1 / (1 + e<sup>&minus;z</sup>)</td><td>(0, 1)</td><td>Output as probability; derivative at most 0.25 so it <b>saturates and causes vanishing gradients</b>; not zero-centred</td></tr>
+<tr><td><b>tanh</b></td><td>(e<sup>z</sup> &minus; e<sup>&minus;z</sup>)/(e<sup>z</sup> + e<sup>&minus;z</sup>)</td><td>(&minus;1, 1)</td><td>Zero-centred; derivative at most 1; still saturates</td></tr>
+<tr><td><b>ReLU</b></td><td>max(0, z)</td><td>[0, &infin;)</td><td>Cheap, no saturation for z &gt; 0, fast training; <b>dying ReLU</b>: neurons with z &lt; 0 always output 0 and stop learning</td></tr>
+<tr><td><b>Leaky ReLU (LReLU)</b></td><td>z if z &gt; 0, else &alpha;z (&alpha; about 0.01)</td><td>(&minus;&infin;, &infin;)</td><td>Small negative slope keeps a gradient, so it <b>fixes dying ReLU</b></td></tr>
+<tr><td><b>ELU</b></td><td>z if z &gt; 0, else &alpha;(e<sup>z</sup> &minus; 1)</td><td>(&minus;&alpha;, &infin;)</td><td>Smooth; negative values push the mean output towards zero; slower because of the exponential</td></tr></table>
+<div class="box numerical"><div class="bh">Solved numerical: z = &minus;2</div>
+<p>Sigmoid = 1/(1 + e<sup>2</sup>) = <b>0.119</b>; tanh(&minus;2) = <b>&minus;0.964</b>; ReLU = <b>0</b>; Leaky ReLU (&alpha; = 0.01) = <b>&minus;0.02</b>; ELU (&alpha; = 1) = e<sup>&minus;2</sup> &minus; 1 = <b>&minus;0.865</b>. Sigmoid derivative at z = 0 is 0.25; ten such layers multiply the gradient by 0.25<sup>10</sup> &asymp; 10<sup>&minus;6</sup> (vanishing gradient, Topic 5.8).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">saturation</span><span class="chip">dying ReLU</span><span class="chip">Leaky ReLU</span><span class="chip">ELU</span><span class="chip">zero-centred</span></div>
+
+<h3 class="supp">S5.2 Optimisation: learning rate and momentum <span class="prio p5">Syllabus only</span></h3>
+<p><b>Gradient descent:</b> w &larr; w &minus; &eta; &nabla;L. A <b>too large learning rate &eta;</b> makes the loss oscillate or diverge; a <b>too small</b> one makes training slow. <b>Momentum</b> keeps a velocity that accumulates past gradients: <b>v<sub>t</sub> = &mu; v<sub>t&minus;1</sub> &minus; &eta; &nabla;L, w<sub>t</sub> = w<sub>t&minus;1</sub> + v<sub>t</sub></b> (&mu; about 0.9). It speeds up movement along a consistent direction and damps oscillations across steep valleys. Adam adds a per-weight adaptive rate.</p>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Constant gradient 2, &eta; = 0.1, &mu; = 0.9, v<sub>0</sub> = 0. Step 1: v<sub>1</sub> = 0.9(0) &minus; 0.1(2) = <b>&minus;0.20</b>. Step 2: v<sub>2</sub> = 0.9(&minus;0.20) &minus; 0.2 = <b>&minus;0.38</b>. Step 3: v<sub>3</sub> = 0.9(&minus;0.38) &minus; 0.2 = <b>&minus;0.542</b>. Plain gradient descent would move 0.20 every step; momentum moves faster and faster along a steady slope (towards 2.0 per step).</p></div>
+
+<h3 class="supp">S5.3 Regularisation: L1, L2, dropout, DropConnect, early stopping, initialisation <span class="prio p5">Syllabus only</span></h3>
+<table>
+<colgroup><col style="width:17%"><col style="width:40%"><col style="width:43%"></colgroup>
+<tr><th>Method</th><th>What it does</th><th>Effect</th></tr>
+<tr><td><b>L2 (weight decay)</b></td><td>Loss + (&lambda;/2) &sum;w<sup>2</sup>; each step multiplies w by (1 &minus; &eta;&lambda;)</td><td>Small, spread-out weights; smoother model</td></tr>
+<tr><td><b>L1</b></td><td>Loss + &lambda; &sum;|w|</td><td>Drives many weights to exactly 0 (sparse model, feature selection)</td></tr>
+<tr><td><b>Dropout</b></td><td>During training, each neuron is switched off with probability p (for example 0.5); at test time all are used (with scaling)</td><td>Prevents co-adaptation; acts like averaging many thinned networks</td></tr>
+<tr><td><b>DropConnect</b></td><td>Randomly sets individual <b>weights (connections)</b> to zero instead of whole neuron outputs (Wan et al., 2013)</td><td>A more general form of dropout; stronger noise</td></tr>
+<tr><td><b>Early stopping</b></td><td>Stop training when the validation loss stops improving and start rising; keep the best weights</td><td>Cheap protection against over-fitting</td></tr>
+<tr><td><b>Initialisation</b></td><td><b>Xavier / Glorot</b>: Var(w) = 2/(n<sub>in</sub> + n<sub>out</sub>) for sigmoid / tanh; <b>He</b>: Var(w) = 2/n<sub>in</sub> for ReLU</td><td>Keeps signal and gradient sizes stable across layers; avoids all-zero or huge starting weights</td></tr></table>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p><b>L1 / L2:</b> for w = (3, 0, &minus;1): L1 sum = |3| + |0| + |&minus;1| = <b>4</b>; L2 sum = 9 + 0 + 1 = <b>10</b>. <b>Weight decay:</b> &eta; = 0.1, &lambda; = 0.01 gives a factor 1 &minus; 0.001 = <b>0.999</b>, so w = 2 becomes 1.998 before the gradient step. <b>Initialisation:</b> n<sub>in</sub> = 256, n<sub>out</sub> = 128: Xavier variance = 2/384 = 0.0052 (std 0.072); He variance = 2/256 = 0.0078 (std 0.088). <b>Inverted dropout</b> with p = 0.5: kept activations are divided by 0.5 (doubled) in training, so no change is needed at test time.</p></div>
+
+<h3 class="supp">S5.4 AlexNet <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>AlexNet</b> (Krizhevsky, Sutskever and Hinton, 2012) is the CNN that <b>won the ImageNet (ILSVRC) 2012 contest</b> with a top-5 error of about 15.3%, far better than the earlier methods, and started the deep-learning boom. It has <b>8 learned layers: 5 convolutional and 3 fully connected</b>, about <b>60 million parameters</b>.</p></div>
+<table>
+<colgroup><col style="width:16%"><col style="width:52%"><col style="width:32%"></colgroup>
+<tr><th>Layer</th><th>Details</th><th>Output size</th></tr>
+<tr><td>Input</td><td>227 &times; 227 &times; 3 image (the paper writes 224)</td><td>227 &times; 227 &times; 3</td></tr>
+<tr><td>Conv1 + pool</td><td>96 filters 11 &times; 11, stride 4, ReLU, then max pooling 3 &times; 3 stride 2</td><td>55 &times; 55 &times; 96, then 27 &times; 27 &times; 96</td></tr>
+<tr><td>Conv2 + pool</td><td>256 filters 5 &times; 5, padding 2, then pooling</td><td>27 &times; 27 &times; 256, then 13 &times; 13 &times; 256</td></tr>
+<tr><td>Conv3, Conv4, Conv5</td><td>384, 384, 256 filters 3 &times; 3, padding 1; pooling after Conv5</td><td>13 &times; 13 &times; 256, then 6 &times; 6 &times; 256 = 9216</td></tr>
+<tr><td>FC6, FC7</td><td>4096 neurons each, ReLU, <b>dropout 0.5</b></td><td>4096</td></tr>
+<tr><td>FC8</td><td>1000 neurons + softmax</td><td>1000 classes</td></tr></table>
+<p><b>Key ideas:</b> <b>ReLU</b> instead of tanh (faster training), <b>dropout</b> in the fully connected layers, <b>data augmentation</b> (crops, flips, colour changes), overlapping max pooling, local response normalisation, training on two GPUs. <b>Check:</b> conv1 output = (227 &minus; 11)/4 + 1 = <b>55</b>.</p>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition and year (1) + diagram of the 5 conv + 3 FC layers (3) + key ideas (ReLU, dropout, augmentation, GPUs) (3) + one size check (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ILSVRC 2012</span><span class="chip">5 conv + 3 FC</span><span class="chip">ReLU</span><span class="chip">dropout</span><span class="chip">data augmentation</span><span class="chip">60 million parameters</span></div>

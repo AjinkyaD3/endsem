@@ -1,0 +1,1215 @@
+{
+ "subject": "Information and Storage Retrieval",
+ "file_prefix": "Information_Storage_Retrieval",
+ "course": "B.E. (Information Technology) - 2019 Pattern - Semester VII - (414441)",
+ "papers": {
+  "N22": "Nov/Dec 2022",
+  "M23": "May/Jun 2023",
+  "N23": "Nov/Dec 2023",
+  "M24": "May/Jun 2024",
+  "N24": "Nov/Dec 2024",
+  "M25": "May/Jun 2025",
+  "N25": "Nov/Dec 2025",
+  "M26": "May/Jun 2026"
+ },
+ "units": {
+  "3": {
+   "title": "Performance Evaluation and Information Visualization",
+   "topics": {
+    "3.1": "Precision and Recall: Definitions, Trade-off and Use in Evaluation",
+    "3.2": "Precision and Recall Numericals",
+    "3.3": "User-Oriented Measures (Coverage, Novelty, Relative Recall, Recall Effort)",
+    "3.4": "Techniques to Specify Query in Information Visualization",
+    "3.5": "Single-Value Measures: MRR, F-Score and E-Measure",
+    "3.6": "DCG and NDCG",
+    "3.7": "Alternative Measures to Evaluate System Performance",
+    "3.8": "Relevance Judgement, Group Relevance Judgements and Pseudo Relevance Feedback",
+    "3.9": "Interface Support for the Search Process (Visualization)"
+   }
+  },
+  "4": {
+   "title": "Distributed and Multimedia IR",
+   "topics": {
+    "4.1": "Distributed IR: Definition and Architecture",
+    "4.2": "Distributed IR: Source Selection",
+    "4.3": "Collection Partitioning in Distributed IR",
+    "4.4": "Query Processing in Distributed IR",
+    "4.5": "MULTOS (Multimedia Office Server) and its Data Model",
+    "4.6": "Multimedia IR: Definition, Architecture and Model",
+    "4.7": "GEMINI Approach for Multimedia IR",
+    "4.8": "Data Modelling in Multimedia IR",
+    "4.9": "Multimedia Data Support in Commercial DBMS",
+    "4.10": "Query Languages for Multimedia IR",
+    "4.11": "Automatic Feature Extraction"
+   }
+  },
+  "5": {
+   "title": "Web Searching",
+   "topics": {
+    "5.1": "Web Scraping",
+    "5.2": "Crawler-Indexer Architecture",
+    "5.3": "Page Ranking and Importance of Ranking",
+    "5.4": "Requests Module and Beautiful Soup Library",
+    "5.5": "Search Engine Mechanism",
+    "5.6": "Web Crawler: Role, Strategies and Components",
+    "5.7": "Searching the Web",
+    "5.8": "Centralized vs Distributed Architecture of Search Engines",
+    "5.9": "Crawling and Web Directories",
+    "5.10": "Characterizing the Web",
+    "5.11": "Challenges in Web Searching",
+    "5.12": "Hyperlinks: Structure and Searching using Hyperlinks"
+   }
+  },
+  "6": {
+   "title": "Recommender Systems and XML Retrieval",
+   "topics": {
+    "6.1": "Content-Based Recommendation (of Documents)",
+    "6.2": "Recommender System and Collaborative Filtering",
+    "6.3": "Collaborative Filtering vs Content-Based Filtering",
+    "6.4": "Text-Centric vs Data-Centric XML Retrieval",
+    "6.5": "Vector Space Model for XML Retrieval",
+    "6.6": "Challenges in XML Retrieval",
+    "6.7": "Semantic Web"
+   }
+  }
+ },
+ "questions": [
+  {
+   "paper": "N22",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.2",
+   "text": "In information retrieval, if q is the information request and a set of relevant documents for query q is Rq = (d3, d5, d9, d25, d39, d44, d50, d70, d80, d120). Consider new retrieval algorithm has been designed and has been evaluated for information request q returns, ranking of the documents in the answer set is as follows. 1) d120 2) d84 3) d50 4) d6 5) d8 6) d9 7) d58 8) d129 9) d143 10) d25 11) d38 12) d48 13) d230 14) d113 15) d3 The documents that are relevant to the query q are underlined. Calculate precision and recall for the documents that are relevant to the query q.",
+   "note": "underlined in the paper: d120, d50, d9, d25, d3"
+  },
+  {
+   "paper": "N22",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.7",
+   "text": "What are measures used to evaluate system performance?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.4",
+   "text": "What are various techniques used to specify query in information visualization?"
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Define Precision and Recall. Give example of each and justify its use in evaluating IR system."
+  },
+  {
+   "paper": "N22",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.8",
+   "text": "What is relevance Judgement? Explain the term group relevance judgements, pseudo relevance feedback."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.1",
+   "text": "What is distributed IR? Explain the architecture of distributed IR in detail."
+  },
+  {
+   "paper": "N22",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "What is Collection Partitioning with respect to distributed IR Explain in detail."
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.5",
+   "also": [
+    "4.8"
+   ],
+   "text": "Explain in details the working of MULTOS data model."
+  },
+  {
+   "paper": "N22",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.10",
+   "text": "What is Query Languages with respect to multimedia IR Explain it in detail."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.7",
+   "text": "Write a short note on Searching the Web."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.2",
+   "text": "Explain Crawler-Indexer Architecture with neat diagram."
+  },
+  {
+   "paper": "N22",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.6",
+   "text": "What is role of crawler in web searching? Explain the strategies used by the web crawler."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.12",
+   "text": "What is hyperlink? Explain structure of hyperlink and also explain searching using hyperlinks."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.10",
+   "text": "Write a note on characterizing the web."
+  },
+  {
+   "paper": "N22",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Explain Web Scrapping with suitable example."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "Define Recommender system? Explain in brief Collaborative Filtering."
+  },
+  {
+   "paper": "N22",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.7",
+   "text": "Explain semantic web in details."
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "Explain difference between Text-centric and Data-centric XML retrieval."
+  },
+  {
+   "paper": "N22",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of Documents."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Why are the performance evaluation measures needed in IR system? Explain trade-off between Recall and Precision."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.7",
+   "text": "What are alternative measures used to evaluate system performance in IR."
+  },
+  {
+   "paper": "M23",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.6",
+   "text": "Explain in detail the term NDCG. Explain with a suitable example."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR system."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.5",
+   "text": "Explain MRR and F-Score measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "M23",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.9",
+   "text": "Define and explain Interface support for search process related to visualization in information system."
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.2",
+   "also": [
+    "4.1"
+   ],
+   "text": "What is distributed IR? Explain it with the help of Source Selection?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "What is Query processing? How is it processed in distributed IR?"
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.6",
+   "text": "What is multimedia IR? Explain the architecture of multimedia IR in detail."
+  },
+  {
+   "paper": "M23",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "Explain Collection partitioning with respect to Distributed IR."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.5",
+   "text": "Explain search engine mechanism with a neat diagram."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.3",
+   "text": "What is page ranking? Explain role of page ranking in web searching."
+  },
+  {
+   "paper": "M23",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.4",
+   "text": "Write a note on request module and beautiful soup library."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.8",
+   "text": "Explain difference between centralized and distributed architecture of search engine."
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.9",
+   "text": "Define and explain the following terms with respect to web searching. i) Crawling ii) Web directories"
+  },
+  {
+   "paper": "M23",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Explain Web Scrapping with a suitable example."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 a",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate Collaborative filtering and Content Filtering."
+  },
+  {
+   "paper": "M23",
+   "q": "Q7 b",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "Define Recommender system? Explain Collaborative Filtering in brief."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 a",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "Explain Text-Centric and Data-Centric XML retrieval."
+  },
+  {
+   "paper": "M23",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of Documents."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.2",
+   "text": "Calculate the precision and recall scores for the search, using the given data. A database contains 160 relevant records on a particular topic and a search was conducted on that topic and 120 records were retrieved. Out of 120 records retrieved, 90 were relevant."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.7",
+   "text": "What are alternative measures used to evaluate system performance."
+  },
+  {
+   "paper": "N23",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Explain in detail the term Precision and Recall. Explain with suitable examples."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.5",
+   "text": "Explain MRR and F-Score measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "N23",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.9",
+   "text": "Define and explain Interface support for search process related to visualization in information system."
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.2",
+   "also": [
+    "4.1"
+   ],
+   "text": "What is distributed IR? Explain it with the help of Source Selection."
+  },
+  {
+   "paper": "N23",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.6",
+   "text": "Explain model of Multimedia information retrieval."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.6",
+   "text": "What is multimedia IR? Explain the architecture of multimedia IR in detail."
+  },
+  {
+   "paper": "N23",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.3",
+   "text": "Explain Collection Partitioning with respect to Distributed IR."
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 a",
+   "marks": 8,
+   "topic": "5.3",
+   "text": "What is page ranking? Explain role of ranking in web searching with algorithm."
+  },
+  {
+   "paper": "N23",
+   "q": "Q5 b",
+   "marks": 10,
+   "topic": "5.4",
+   "also": [
+    "5.1"
+   ],
+   "text": "Write a note on i) Request module and beautiful soup library. ii) Web scraping"
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.8",
+   "text": "Explain difference between centralized and distributed architecture of search engine."
+  },
+  {
+   "paper": "N23",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.9",
+   "text": "What is web searching? Define and explain the following terms with respect to web searching i) Crawling ii) Web directories"
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 a",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate Collaborative filtering and Content based Filtering."
+  },
+  {
+   "paper": "N23",
+   "q": "Q7 b",
+   "marks": 9,
+   "topic": "6.5",
+   "text": "Explain Vector Space Model for XML Retrieval."
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 a",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "Explain Text-Centric and Data-Centric XML retrieval."
+  },
+  {
+   "paper": "N23",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of documents."
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 a",
+   "marks": 9,
+   "topic": "3.4",
+   "text": "Define Query. What are various techniques used to specify query in information visualization?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q1 b",
+   "marks": 9,
+   "topic": "3.1",
+   "also": [
+    "3.5"
+   ],
+   "text": "Define and explain following terms i) Precision ii) Recall iii) F-Score"
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "M24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.5",
+   "also": [
+    "3.6"
+   ],
+   "text": "Define and explain following terms- i) MRR ii) NDCG iii) E-measure"
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.11",
+   "also": [
+    "4.1"
+   ],
+   "text": "What is Distributed IR? Explain in detail automatic feature extraction in Distributed IR."
+  },
+  {
+   "paper": "M24",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.9",
+   "text": "Describe Multimedia data support in Commercial DBMS."
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.7",
+   "also": [
+    "4.6"
+   ],
+   "text": "What is multimedia IR? Explain GEMINI Approach for Multimedia IR?"
+  },
+  {
+   "paper": "M24",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain in detail Multimedia Office Server (MULTOS)."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.5",
+   "text": "Explanation of search engine mechanism- [4 M] Diagram- [2 M]."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.2",
+   "text": "Explain Crawler-Index Architecture with a diagram."
+  },
+  {
+   "paper": "M24",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.4",
+   "text": "Write a note on request module and beautiful soup library."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Write a short note on Web Scraping."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.3",
+   "text": "What is page ranking? Explain importance of page ranking in detail."
+  },
+  {
+   "paper": "M24",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.6",
+   "text": "What are the different components of Web crawler."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "Compare Text- Centric and Data-Centric XML retrieval."
+  },
+  {
+   "paper": "M24",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "Explain Vector space Model for XML Retrieval."
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Define Recommender system. Explain in brief Content based recommendation."
+  },
+  {
+   "paper": "M24",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate between collaborative system and content based filtering system."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.2",
+   "text": "Calculate precision and recall for the following example: The set of relevant documents for query q is Rq={d3, d7, d8, d11, d14, d19, d23, d25} where q is an information request. Using a new information retrieval algorithm, the documents are retrieved as follows, The retrieved answer set is S={d1, d2, d3, d7, d9, d10, d14, d20, d23, d24, d25}"
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.6",
+   "text": "Explain in detail the term NDCG. Explain with suitable example."
+  },
+  {
+   "paper": "N24",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.4",
+   "text": "What are various techniques used to specify query in information visualization?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 a",
+   "marks": 9,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems? Explain them in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q2 b",
+   "marks": 9,
+   "topic": "3.8",
+   "text": "What is relevance Judgement? Explain the term group relevance judgements, pseudo relevance feedback."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 a",
+   "marks": 8,
+   "topic": "4.1",
+   "text": "What is distributed IR? Explain the architecture of distributed IR in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q3 b",
+   "marks": 9,
+   "topic": "4.3",
+   "text": "What is Collection Partitioning with respect to distributed IR? Explain in detail."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 a",
+   "marks": 8,
+   "topic": "4.5",
+   "also": [
+    "4.8"
+   ],
+   "text": "Explain in detail the working of MULTOS data model."
+  },
+  {
+   "paper": "N24",
+   "q": "Q4 b",
+   "marks": 9,
+   "topic": "4.4",
+   "text": "Explain distributed IR Query Processing."
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 a",
+   "marks": 9,
+   "topic": "5.2",
+   "also": [
+    "5.6"
+   ],
+   "text": "What is Web Crawler? Explain Crawler-Indexer Architecture with neat diagram."
+  },
+  {
+   "paper": "N24",
+   "q": "Q5 b",
+   "marks": 9,
+   "topic": "5.6",
+   "also": [
+    "5.7"
+   ],
+   "text": "What is role of Crawler in web searching? Write short note on Searching the Web?"
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 a",
+   "marks": 9,
+   "topic": "5.10",
+   "text": "Write a note on characterizing the web."
+  },
+  {
+   "paper": "N24",
+   "q": "Q6 b",
+   "marks": 9,
+   "topic": "5.1",
+   "text": "Explain Web Scrapping with a suitable example."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.2",
+   "text": "Define Recommender system. Explain in brief Collaborative Filtering."
+  },
+  {
+   "paper": "N24",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.6",
+   "text": "Write short notes on Challenges in XML Retrieval."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 a",
+   "marks": 8,
+   "topic": "6.4",
+   "text": "Compare Text -centric and Data -centric XML retrieval."
+  },
+  {
+   "paper": "N24",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of Documents."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.5",
+   "also": [
+    "3.6"
+   ],
+   "text": "Define and explain the following terms. i) MRR ii) NDCG"
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.2",
+   "text": "Calculate the precision and recall scores for the search, using the given data. A database contains 80 records on a particular topic and a search was conducted on that topic and 60 records were retrieved. Out of 60 records retrieved, 45 were relevant."
+  },
+  {
+   "paper": "M25",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Define and explain the following terms. i) Precision ii) Recall"
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.6",
+   "also": [
+    "3.5"
+   ],
+   "text": "Explain DCG and F-Score measures used in performance evaluation of IR system."
+  },
+  {
+   "paper": "M25",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.4",
+   "text": "What are the various techniques used to specify query in information visualization?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.8",
+   "text": "What is data modelling in multimedia IR? Explain it in detail?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.9",
+   "text": "Describe Multimedia data support in Commercial DBMS?"
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.7",
+   "also": [
+    "4.6"
+   ],
+   "text": "What is multimedia IR? Explain GEMINI approach of Multimedia IR."
+  },
+  {
+   "paper": "M25",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain in detail Multimedia Office Server (MULTOS)."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.5",
+   "text": "Explain search engine mechanism with a neat diagram."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.3",
+   "text": "What is ranking? Explain importance of ranking in detail."
+  },
+  {
+   "paper": "M25",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.4",
+   "text": "Write a note on request module and beautiful soup library."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Write a short note on Web Scraping."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.2",
+   "text": "Explain Crawler-Indexer Architecture with neat diagram."
+  },
+  {
+   "paper": "M25",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.11",
+   "text": "Discuss the challenges faced in wed searching."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Define Recommender system? Explain in brief Content based recommendation."
+  },
+  {
+   "paper": "M25",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "Explain Vector Space Model for XML Retrieval."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of Documents."
+  },
+  {
+   "paper": "M25",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate between Collaborative filtering system and content based filtering system."
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.5",
+   "also": [
+    "3.6"
+   ],
+   "text": "Define and explain the following terms. i) MRR ii) NDCG"
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.2",
+   "text": "Calculate precision and recall scores for the search, using the given data. A database contains 80 records on a particular topic and a search was conducted on that topic and 60 records were retrieved. Out of 60 records retrieved, 45 were relevant."
+  },
+  {
+   "paper": "N25",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.4",
+   "text": "What are the various techniques used to specify query in information visualization?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR systems?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.6",
+   "also": [
+    "3.5"
+   ],
+   "text": "Explain DCG and F-Score measures used in performance evaluation of IR system."
+  },
+  {
+   "paper": "N25",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Define and explain the following terms. i) Precision ii) Recall"
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.8",
+   "text": "What is data modelling in multimedia IR? Explain it in detail?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.5",
+   "text": "Explain in detail Multimedia office Server (MULTOS)."
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.7",
+   "also": [
+    "4.6"
+   ],
+   "text": "What is multimedia IR? Explain GEMINI approach for Multimedia IR."
+  },
+  {
+   "paper": "N25",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.9",
+   "text": "Describe Multimedia data support in Commercial DBMS?"
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.5",
+   "text": "Explain search engine mechanism with a neat diagram."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.2",
+   "text": "Explain Crawler-indexer Architecture with neat diagram."
+  },
+  {
+   "paper": "N25",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.11",
+   "text": "Discuss the challenges faced in web searching."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Write a short note on Web Scraping."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.3",
+   "text": "What is ranking? Explain importance of ranking in detail."
+  },
+  {
+   "paper": "N25",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.4",
+   "text": "Write a note on request module and beautiful soup library."
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Define Recommender system? Explain in brief Content based recommendation"
+  },
+  {
+   "paper": "N25",
+   "q": "Q7 b",
+   "marks": 8,
+   "topic": "6.5",
+   "text": "Explain Vector Space Model for XML Retrieval."
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 a",
+   "marks": 9,
+   "topic": "6.1",
+   "text": "Explain in detail Content Based Recommendation of Documents."
+  },
+  {
+   "paper": "N25",
+   "q": "Q8 b",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate between Collaborative filtering system and content based filtering system."
+  },
+  {
+   "paper": "M26",
+   "q": "Q1 a",
+   "marks": 6,
+   "topic": "3.4",
+   "text": "What are various techniques used to specify query in information Visualization?"
+  },
+  {
+   "paper": "M26",
+   "q": "Q1 b",
+   "marks": 6,
+   "topic": "3.1",
+   "text": "Explain in detail the term Precision and Recall. Explain with suitable Examples."
+  },
+  {
+   "paper": "M26",
+   "q": "Q1 c",
+   "marks": 6,
+   "topic": "3.3",
+   "text": "What are User oriented measures used in performance evaluation of IR Systems?"
+  },
+  {
+   "paper": "M26",
+   "q": "Q2 a",
+   "marks": 6,
+   "topic": "3.9",
+   "text": "Define and explain Interface support for search process related to Visualization in information system."
+  },
+  {
+   "paper": "M26",
+   "q": "Q2 b",
+   "marks": 6,
+   "topic": "3.5",
+   "text": "Explain MRR and F-Score measures used in performance evaluation of IR systems."
+  },
+  {
+   "paper": "M26",
+   "q": "Q2 c",
+   "marks": 6,
+   "topic": "3.8",
+   "text": "What is relevance Judgements? Explain the term group relevance judgements, pseudo relevance feedback."
+  },
+  {
+   "paper": "M26",
+   "q": "Q3 a",
+   "marks": 9,
+   "topic": "4.11",
+   "text": "What is Distributed IR? Explain in detail automatic feature extraction in Distributed IR.",
+   "also": [
+    "4.1"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q3 b",
+   "marks": 8,
+   "topic": "4.3",
+   "text": "Explain Collection Partitioning with respect to Distributed IR."
+  },
+  {
+   "paper": "M26",
+   "q": "Q4 a",
+   "marks": 9,
+   "topic": "4.9",
+   "text": "Describe Multimedia data support in Commercial DBMS."
+  },
+  {
+   "paper": "M26",
+   "q": "Q4 b",
+   "marks": 8,
+   "topic": "4.7",
+   "text": "What is multimedia IR? Explain GEMINI approach of Multimedia IR.",
+   "also": [
+    "4.6"
+   ]
+  },
+  {
+   "paper": "M26",
+   "q": "Q5 a",
+   "marks": 6,
+   "topic": "5.2",
+   "text": "Explain Crawler-Index Architecture with a diagram."
+  },
+  {
+   "paper": "M26",
+   "q": "Q5 b",
+   "marks": 6,
+   "topic": "5.1",
+   "text": "Write a short note on Web Scraping."
+  },
+  {
+   "paper": "M26",
+   "q": "Q5 c",
+   "marks": 6,
+   "topic": "5.4",
+   "text": "Write a note on request module and beautiful soup library."
+  },
+  {
+   "paper": "M26",
+   "q": "Q6 a",
+   "marks": 6,
+   "topic": "5.3",
+   "text": "What is ranking? Explain importance of ranking in detail."
+  },
+  {
+   "paper": "M26",
+   "q": "Q6 b",
+   "marks": 6,
+   "topic": "5.11",
+   "text": "Discuss the challenges faced in wed searching."
+  },
+  {
+   "paper": "M26",
+   "q": "Q6 c",
+   "marks": 6,
+   "topic": "5.12",
+   "text": "What is hyperlink? Explain structure of hyperlink and also explain searching using hyperlink."
+  },
+  {
+   "paper": "M26",
+   "q": "Q7 a",
+   "marks": 8,
+   "topic": "6.3",
+   "text": "Differentiate Collaborative filtering and Content based Filtering."
+  },
+  {
+   "paper": "M26",
+   "q": "Q7 b",
+   "marks": 9,
+   "topic": "6.4",
+   "text": "Compare Text- Centric and Data-Centric XML retrieval."
+  },
+  {
+   "paper": "M26",
+   "q": "Q8 a",
+   "marks": 8,
+   "topic": "6.2",
+   "text": "Define Recommender system? Explain in brief Collaborative Filtering."
+  },
+  {
+   "paper": "M26",
+   "q": "Q8 b",
+   "marks": 9,
+   "topic": "6.5",
+   "text": "Explain Vector Space Model for XML Retrieval. "
+  }
+ ],
+ "notes": [
+  "Nov/Dec 2022 Q1 a: the paper marks the relevant documents by underlining (d120, d50, d9, d25, d3). Plain text cannot show underlining, so this is recorded as a note next to the question; the question text itself is unchanged.",
+  "May/Jun 2024 Q3 a asks for 'automatic feature extraction in Distributed IR'. Automatic feature extraction is normally a multimedia-IR concept. Distributed IR and multimedia IR are both Unit 4, so there is no cross-unit conflict; it is filed under topic 4.11 and cross-listed under 4.1.",
+  "May/Jun 2024 Q5 a prints its own marks split inside the question ('Explanation of search engine mechanism- [4 M] Diagram- [2 M].'); it is kept exactly as printed.",
+  "Printed typos kept exactly as in the papers: 'Web Scrapping' (Nov/Dec 2022, May/Jun 2023, Nov/Dec 2024), 'wed searching' (May/Jun 2025), 'Crawler-Index Architecture' (May/Jun 2024), 'Text- Centric' (May/Jun 2024), 'Text -centric and Data -centric' (Nov/Dec 2024).",
+  "Unit titles are inferred from the questions under each Q-number pair (no syllabus file was provided).",
+  "May/Jun 2026 (M26) was added on 2026-11-01 from the user's Endsem_pyq.zip and Drive folder (end-sem 70-mark paper). Each question was filed under the same topic as the earlier question with the same wording. In-sem (30-mark) papers were not used."
+ ]
+}

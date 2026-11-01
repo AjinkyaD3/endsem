@@ -1,0 +1,853 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+
+<div class="box note"><div class="bh">Notation used in this unit</div>
+<p>For a query q: <b>R</b> = set of relevant documents in the collection, <b>A</b> = answer set (documents retrieved), <b>R<sub>a</sub></b> = R ∩ A (relevant documents retrieved). |X| = number of documents in X. Rank i = position in the ranked answer list.</p>
+</div>
+
+<!-- ===================================================== 3.5 -->
+<!--TOPIC 3.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Single-value measures</b> summarise retrieval quality in one number:</p>
+<ul>
+<li><b>MRR (Mean Reciprocal Rank)</b>: the average, over a set of queries, of <b>1 / rank of the first relevant document</b>.</li>
+<li><b>F-Score (F-measure)</b>: the <b>weighted harmonic mean of precision and recall</b>.</li>
+<li><b>E-measure</b> (van Rijsbergen): the <b>complement of F</b> with a user parameter that sets the relative importance of precision and recall.</li>
+</ul>
+</div>
+
+<h3>MRR: Mean Reciprocal Rank</h3>
+<p>For many tasks (question answering, navigational search: "find the IRCTC login page") the user needs <b>only one</b> good answer, and what matters is <b>how high the first correct answer appears</b>.</p>
+<div class="box formula"><div class="bh">Formula</div>
+<div class="eq">RR(q) = 1 / rank<sub>q</sub> &nbsp;&nbsp;&nbsp; MRR = (1/|Q|) Σ<sub>q=1</sub><sup>|Q|</sup> 1 / rank<sub>q</sub></div>
+<p style="font-size:9pt">rank<sub>q</sub> = position of the first relevant document for query q; RR = 0 if no relevant document is retrieved. MRR lies between 0 and 1 (1 = first result always correct).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 160" width="620">
+  <g font-size="11">
+    <text x="10" y="34" font-weight="600">Query 1</text><text x="10" y="80" font-weight="600">Query 2</text><text x="10" y="126" font-weight="600">Query 3</text>
+    <g transform="translate(80,18)">
+      <rect width="56" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="28" y="17" text-anchor="middle">rank 1 ✓</text>
+      <rect x="62" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="90" y="17" text-anchor="middle">rank 2</text>
+      <rect x="124" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="152" y="17" text-anchor="middle">rank 3</text>
+      <rect x="186" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="214" y="17" text-anchor="middle">rank 4</text>
+    </g>
+    <g transform="translate(80,64)">
+      <rect width="56" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="28" y="17" text-anchor="middle">rank 1 ✗</text>
+      <rect x="62" width="56" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="90" y="17" text-anchor="middle">rank 2 ✗</text>
+      <rect x="124" width="56" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="152" y="17" text-anchor="middle">rank 3 ✓</text>
+      <rect x="186" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="214" y="17" text-anchor="middle">rank 4</text>
+    </g>
+    <g transform="translate(80,110)">
+      <rect width="56" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="28" y="17" text-anchor="middle">rank 1 ✗</text>
+      <rect x="62" width="56" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="17" text-anchor="middle">rank 2 ✓</text>
+      <rect x="124" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="152" y="17" text-anchor="middle">rank 3</text>
+      <rect x="186" width="56" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="214" y="17" text-anchor="middle">rank 4</text>
+    </g>
+    <text x="350" y="36" fill="#1d4ed8">RR = 1/1 = 1.000</text><text x="350" y="82" fill="#1d4ed8">RR = 1/3 = 0.333</text><text x="350" y="128" fill="#1d4ed8">RR = 1/2 = 0.500</text>
+    <rect x="490" y="54" width="180" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="580" y="75" text-anchor="middle" font-weight="600">MRR = (1 + 0.333 + 0.5)/3</text><text x="580" y="93" text-anchor="middle" font-weight="600">= 0.611</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="465" y1="32" x2="488" y2="66" marker-end="url(#ar)"/><line x1="465" y1="78" x2="488" y2="78" marker-end="url(#ar)"/><line x1="465" y1="124" x2="488" y2="92" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 3.1</b> Mean Reciprocal Rank: only the rank of the first relevant result (✓) of each query counts.</figcaption>
+</figure>
+
+<h3>F-Score (F-measure)</h3>
+<p>Precision and recall pull in opposite directions, so one number that balances both is useful. The <b>harmonic mean</b> is used instead of the arithmetic mean because it is <b>high only when both P and R are high</b>. If either is near zero, F is near zero. (Arithmetic mean of P = 1, R = 0.01 is 0.505, which looks good but is useless; F = 0.0198.)</p>
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">F<sub>1</sub> = 2PR / (P + R) &nbsp;&nbsp;&nbsp; F<sub>β</sub> = (1 + β<sup>2</sup>) P R / (β<sup>2</sup> P + R)</div>
+<p style="font-size:9pt">β = 1 weighs P and R equally; <b>β &gt; 1 gives more weight to recall</b> (e.g., F<sub>2</sub> for legal/medical search); β &lt; 1 gives more weight to precision (e.g., F<sub>0.5</sub> for web search). In Baeza-Yates, F(j) = 2 / (1/r(j) + 1/P(j)) at the j-th ranked document.</p>
+</div>
+
+<h3>E-measure</h3>
+<div class="box formula"><div class="bh">Formula (van Rijsbergen)</div>
+<div class="eq">E(j) = 1 − (1 + b<sup>2</sup>) / ( b<sup>2</sup>/r(j) + 1/P(j) ) &nbsp;&nbsp; = 1 − F<sub>b</sub></div>
+<p style="font-size:9pt">r(j), P(j) = recall and precision at the j-th document; b = user parameter. b = 1 → E = 1 − F<sub>1</sub>. E is an <b>error-type</b> measure: <b>lower E = better</b>. Mathematically, b &gt; 1 weights recall more and b &lt; 1 weights precision more. (Some textbook wordings state this the other way; the formula above is the reliable reference.)</p>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p><b>MRR:</b> three queries, first relevant document at ranks 1, 3, 2 → MRR = (1 + 1/3 + 1/2)/3 = <b>0.611</b> (Fig 3.1).</p>
+<p><b>F and E:</b> P = 0.75, R = 0.5625 → F<sub>1</sub> = 2(0.75)(0.5625)/(1.3125) = <b>0.643</b>; E (b = 1) = 1 − 0.643 = <b>0.357</b>. F<sub>2</sub> = 5PR/(4P + R) = <b>0.592</b> (closer to R); F<sub>0.5</sub> = <b>0.703</b> (closer to P).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p><b>MRR</b>: A college website's search box: students type "exam timetable" and need the one correct page at the top. MRR measures that. <b>F-score</b>: a spam filter should catch most spam (recall) without blocking genuine mail (precision); F balances both.</p>
+</div>
+
+<table>
+<colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup>
+<tr><th>Measure</th><th>Captures</th><th>Best for</th><th>Range / direction</th></tr>
+<tr><td><b>MRR</b></td><td>Rank of first relevant result</td><td>QA, navigational/known-item search</td><td>0–1, higher better</td></tr>
+<tr><td><b>F-Score</b></td><td>Balance of P and R</td><td>Overall effectiveness, classifiers</td><td>0–1, higher better</td></tr>
+<tr><td><b>E-measure</b></td><td>Weighted error of P and R</td><td>User-specific P/R preference</td><td>0–1, lower better</td></tr>
+</table>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write each <b>formula</b>, say what each symbol means, and work a <b>small example</b> (the MRR of 3 queries; F from P, R).</li>
+<li>Explain <b>why the harmonic mean</b> is used in F. This point is often asked orally and is a mark-fetcher in writing.</li>
+<li>For "MRR, NDCG, E-measure" (9M), give about 3 marks each; NDCG is in Topic 3.6.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Explain MRR and F-Score measures used in performance evaluation <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q2 b, Nov/Dec 2023 Q2 b. For "MRR and NDCG" (May/Jun 2025 Q1 a, Nov/Dec 2025 Q1 a), use the MRR part here + the NDCG answer from Topic 3.6; May/Jun 2026 Q2 b (6M).</p>
+<p><b>MRR (3).</b> Definition; RR = 1/rank of first relevant; MRR = mean over queries; Fig 3.1 example → 0.611; used for QA / known-item search; limitation: ignores the other relevant documents.</p>
+<p><b>F-Score (3).</b> Harmonic mean F = 2PR/(P+R); general F<sub>β</sub>; why harmonic (penalises imbalance); example P = 0.75, R = 0.5625 → F = 0.643; used as a single summary of effectiveness.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Define and explain MRR, NDCG and E-measure <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q2 b.</p>
+<p><b>MRR (3).</b> Formula, meaning and 3-query example (Fig 3.1).</p>
+<p><b>NDCG (3).</b> Graded relevance; DCG = Σ rel<sub>i</sub>/log<sub>2</sub>(i+1); NDCG = DCG/IDCG; small example (Topic 3.6).</p>
+<p><b>E-measure (3).</b> E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/r + 1/P); b = 1 → 1 − F; lower is better; b sets the P/R importance; example E = 0.357.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">reciprocal rank</span><span class="chip">first relevant document</span><span class="chip">MRR</span><span class="chip">harmonic mean</span><span class="chip">F<sub>1</sub>, F<sub>β</sub></span><span class="chip">E = 1 − F</span><span class="chip">van Rijsbergen</span><span class="chip">single-value summary</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.3 -->
+<!--TOPIC 3.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>User-oriented measures</b> evaluate an IR system <b>from the viewpoint of a particular user</b>, taking into account the documents the user <b>already knows</b> are relevant. They are needed because relevance is <b>subjective</b>: different users judge the same answer differently. The four measures are <b>coverage ratio, novelty ratio, relative recall and recall effort</b> (Baeza-Yates &amp; Ribeiro-Neto).</p>
+</div>
+
+<h3>Explanation</h3>
+<p>Precision and recall assume that the set of relevant documents R is fixed and known, but in practice it depends on the user. Let:</p>
+<ul>
+<li><b>U</b> = set of relevant documents <b>known to the user</b> (before searching);</li>
+<li><b>R<sub>k</sub></b> = relevant documents <b>retrieved that the user already knew</b> (R<sub>k</sub> ⊆ U ∩ A);</li>
+<li><b>R<sub>u</sub></b> = relevant documents <b>retrieved that were previously unknown</b> to the user.</li>
+</ul>
+<table>
+<colgroup><col style="width:20%"><col style="width:30%"><col style="width:50%"></colgroup>
+<tr><th>Measure</th><th>Formula</th><th>Meaning</th></tr>
+<tr><td><b>Coverage ratio</b></td><td>|R<sub>k</sub>| / |U|</td><td>Fraction of the relevant documents known to the user that the system retrieved. High coverage → the system finds what the user expects.</td></tr>
+<tr><td><b>Novelty ratio</b></td><td>|R<sub>u</sub>| / (|R<sub>u</sub>| + |R<sub>k</sub>|)</td><td>Fraction of the relevant retrieved documents that are <b>new</b> to the user. High novelty → the system reveals new relevant information.</td></tr>
+<tr><td><b>Relative recall</b></td><td>(|R<sub>k</sub>| + |R<sub>u</sub>|) / (number of relevant docs the user expected to find)</td><td>How many relevant documents were found compared with what the user wanted.</td></tr>
+<tr><td><b>Recall effort</b></td><td>(number of relevant docs the user expected to find) / (number of docs examined to find them)</td><td>How much effort (documents examined) the user spent to reach the expected relevant documents.</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 240" width="600">
+  <rect x="10" y="10" width="660" height="206" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="30" font-size="11" fill="#5b6474">Collection</text>
+  <ellipse cx="250" cy="115" rx="190" ry="85" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="110" y="70" font-size="12" fill="#1d4ed8" font-weight="600">Relevant docs |R|</text>
+  <ellipse cx="430" cy="115" rx="190" ry="85" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5"/>
+  <text x="510" y="70" font-size="12" fill="#92400e" font-weight="600">Answer set |A|</text>
+  <ellipse cx="262" cy="138" rx="96" ry="38" fill="#dcfce7" fill-opacity="0.7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="182" y="140" font-size="11" fill="#15803d" font-weight="600">Known to</text><text x="182" y="154" font-size="11" fill="#15803d" font-weight="600">user |U|</text>
+  <text x="296" y="144" font-size="12" font-weight="700" fill="#166534">R<tspan dy="4" font-size="9">k</tspan></text>
+  <text x="338" y="88" font-size="12" font-weight="700" fill="#7c2d12">R<tspan dy="4" font-size="9">u</tspan></text>
+  <text x="340" y="232" text-anchor="middle" font-size="10.5" fill="#5b6474">R<tspan dy="3" font-size="8">k</tspan><tspan dy="-3"> = relevant, retrieved, already known · R</tspan><tspan dy="3" font-size="8">u</tspan><tspan dy="-3"> = relevant, retrieved, previously unknown</tspan></text>
+</svg>
+<figcaption><b>Fig 3.2</b> Sets used by user-oriented measures: the relevant set, the answer set, and the user's known relevant documents.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>A user already knows |U| = 10 relevant papers. The system's answer contains 4 of them (|R<sub>k</sub>| = 4) plus 6 relevant papers the user did not know (|R<sub>u</sub>| = 6). The user expected to find 15 relevant papers and examined 30 documents.</p>
+<p>Coverage = 4/10 = <b>0.40</b>; Novelty = 6/(6 + 4) = <b>0.60</b>; Relative recall = (4 + 6)/15 = <b>0.667</b>; Recall effort = 15/30 = <b>0.50</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A PhD student searching Google Scholar already knows 10 key papers. If the search returns most of them (high coverage) the student trusts the system; if it also shows several good papers the student had never seen (high novelty), the search is truly valuable.</p>
+</div>
+
+<div class="cols2">
+<div class="pc good"><h4>Advantages</h4><ul><li>Reflect real user satisfaction</li><li>Distinguish "finding the known" from "discovering the new"</li><li>Measure effort, not just result quality</li></ul></div>
+<div class="pc bad"><h4>Limitations</h4><ul><li>Depend on each user's prior knowledge (subjective)</li><li>Hard to collect at scale</li><li>Not comparable across users</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>This question appeared in <b>all 8 papers</b>; learn the <b>four names, formulas and Fig 3.2</b> perfectly.</li>
+<li>Define the symbols <b>U, R<sub>k</sub>, R<sub>u</sub></b> before the formulas; examiners check this.</li>
+<li>For the 9-mark version ("explain them in detail"), add the numerical example and a pros/limits line.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: User-oriented measures used in performance evaluation of IR systems <span class="mk">6 / 9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 a, May/Jun 2023 Q2 a, Nov/Dec 2023 Q2 a, May/Jun 2025 Q2 a, Nov/Dec 2025 Q2 a (6M); May/Jun 2024 Q2 a, Nov/Dec 2024 Q2 a (9M); May/Jun 2026 Q1 c (6M).</p>
+<p><b>Need (1).</b> Relevance is user-dependent; these measures consider what the user already knows.</p>
+<p><b>Symbols + diagram (1½).</b> U, R<sub>k</sub>, R<sub>u</sub>, A; Fig 3.2.</p>
+<p><b>Measures (3½):</b></p>
+<ol>
+<li>Coverage = |R<sub>k</sub>|/|U|.</li>
+<li>Novelty = |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|).</li>
+<li>Relative recall = relevant found / relevant expected.</li>
+<li>Recall effort = relevant expected / documents examined.</li>
+</ol>
+<p>Give one line of meaning each.</p>
+<p><b>For 9M add (3).</b> The worked example (0.40, 0.60, 0.667, 0.50), interpretation (high coverage = trust; high novelty = discovery), and limitations (subjective, hard to collect).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">user-oriented</span><span class="chip">coverage ratio</span><span class="chip">novelty ratio</span><span class="chip">relative recall</span><span class="chip">recall effort</span><span class="chip">U, R<sub>k</sub>, R<sub>u</sub></span><span class="chip">subjective relevance</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.6 -->
+<!--TOPIC 3.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>DCG (Discounted Cumulative Gain)</b> measures the usefulness (gain) of a ranked result list using <b>graded relevance</b> (e.g., 0–3). Each document's gain is <b>discounted by the logarithm of its rank</b>, so relevant documents appearing <b>lower</b> in the list contribute less. <b>NDCG (Normalized DCG)</b> divides DCG by the <b>ideal DCG (IDCG)</b>, i.e. the DCG of the best possible ordering, so the score lies in <b>[0, 1]</b> and can be compared across queries.</p>
+</div>
+
+<h3>Explanation</h3>
+<p>Precision and recall treat relevance as yes/no and ignore order inside the list. Real users (i) value <b>highly relevant</b> documents more than partially relevant ones and (ii) look mainly at the <b>top</b> of the list. DCG captures both (Järvelin &amp; Kekäläinen, 2002):</p>
+<ol class="steps">
+<li>Assign each retrieved document a <b>graded relevance</b> rel<sub>i</sub> (e.g., 3 = highly relevant, 2 = relevant, 1 = marginal, 0 = not relevant).</li>
+<li><b>Discount</b> each gain by log<sub>2</sub>(i + 1) according to its rank i.</li>
+<li><b>Sum</b> the discounted gains up to a cut-off p → DCG@p.</li>
+<li>Sort the same relevance values in the best order and compute the <b>ideal DCG</b> (IDCG@p).</li>
+<li><b>NDCG@p = DCG@p / IDCG@p</b> (1.0 = perfect ranking).</li>
+</ol>
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">DCG@p = Σ<sub>i=1</sub><sup>p</sup> rel<sub>i</sub> / log<sub>2</sub>(i + 1) &nbsp;&nbsp;&nbsp; NDCG@p = DCG@p / IDCG@p</div>
+<p style="font-size:9pt">Variants: original form DCG = rel<sub>1</sub> + Σ<sub>i≥2</sub> rel<sub>i</sub>/log<sub>2</sub> i; industry form uses gain (2<sup>rel<sub>i</sub></sup> − 1) to stress highly relevant documents. State the form you use.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 196" width="620">
+  <line x1="50" y1="160" x2="340" y2="160" stroke="#94a3b8"/><line x1="50" y1="160" x2="50" y2="20" stroke="#94a3b8"/>
+  <g>
+    <rect x="62" y="70" width="30" height="90" fill="#93c5fd"/><rect x="62" y="70" width="30" height="90" fill="#2563eb"/>
+    <rect x="108" y="100" width="30" height="60" fill="#93c5fd"/><rect x="108" y="122" width="30" height="38" fill="#2563eb"/>
+    <rect x="154" y="70" width="30" height="90" fill="#93c5fd"/><rect x="154" y="115" width="30" height="45" fill="#2563eb"/>
+    <rect x="200" y="158" width="30" height="2" fill="#93c5fd"/>
+    <rect x="246" y="130" width="30" height="30" fill="#93c5fd"/><rect x="246" y="148" width="30" height="12" fill="#2563eb"/>
+    <rect x="292" y="100" width="30" height="60" fill="#93c5fd"/><rect x="292" y="139" width="30" height="21" fill="#2563eb"/>
+  </g>
+  <g font-size="10" text-anchor="middle"><text x="77" y="174">1</text><text x="123" y="174">2</text><text x="169" y="174">3</text><text x="215" y="174">4</text><text x="261" y="174">5</text><text x="307" y="174">6</text><text x="195" y="190">rank i</text></g>
+  <g font-size="10" text-anchor="middle" fill="#1d4ed8"><text x="77" y="64">3</text><text x="123" y="94">2</text><text x="169" y="64">3</text><text x="215" y="152">0</text><text x="261" y="124">1</text><text x="307" y="94">2</text></g>
+  <text x="44" y="24" text-anchor="end" font-size="10">gain</text>
+  <g font-size="10.5"><rect x="60" y="8" width="12" height="10" fill="#93c5fd"/><text x="76" y="17">relevance rel<tspan dy="3" font-size="8">i</tspan></text><rect x="180" y="8" width="12" height="10" fill="#2563eb"/><text x="196" y="17">discounted rel<tspan dy="3" font-size="8">i</tspan><tspan dy="-3">/log</tspan><tspan dy="3" font-size="8">2</tspan><tspan dy="-3">(i+1)</tspan></text></g>
+  <rect x="370" y="20" width="300" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-size="10.5">
+    <text x="382" y="40" font-weight="600">System ranking: rel = [3, 2, 3, 0, 1, 2]</text>
+    <text x="382" y="58">DCG = 3 + 1.262 + 1.5 + 0 + 0.387 + 0.712 = 6.861</text>
+    <text x="382" y="84" font-weight="600">Ideal ranking: [3, 3, 2, 2, 1, 0]</text>
+    <text x="382" y="102">IDCG = 3 + 1.893 + 1 + 0.861 + 0.387 + 0 = 7.141</text>
+    <text x="382" y="134" font-weight="700" fill="#15803d">NDCG@6 = 6.861 / 7.141 = 0.961</text>
+    <text x="382" y="156" fill="#5b6474">close to 1 → near-ideal ordering</text>
+  </g>
+</svg>
+<figcaption><b>Fig 3.3</b> DCG: each document's graded relevance (light) is reduced by a log discount of its rank (dark); NDCG compares with the ideal ordering.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical (DCG and NDCG)</div>
+<p>Graded relevance of the top 6 results: [3, 2, 3, 0, 1, 2].</p>
+<p>DCG = 3/1 + 2/1.585 + 3/2 + 0/2.322 + 1/2.585 + 2/2.807 = 3 + 1.262 + 1.5 + 0 + 0.387 + 0.712 = <b>6.861</b></p>
+<p>Ideal order [3, 3, 2, 2, 1, 0]: IDCG = 3 + 3/1.585 + 2/2 + 2/2.322 + 1/2.585 + 0 = 3 + 1.893 + 1 + 0.861 + 0.387 = <b>7.141</b></p>
+<p>NDCG@6 = 6.861/7.141 = <b>0.961</b></p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>On an e-commerce site, for the query "running shoes", a perfect pair from a top brand (rel 3) shown at position 1 is much more valuable than the same pair at position 9. Search teams at Amazon, Flipkart and Bing optimise <b>NDCG@10</b> when tuning ranking.</p>
+</div>
+
+<div class="cols2">
+<div class="pc good"><h4>Advantages</h4><ul><li>Uses <b>graded</b> relevance</li><li>Rewards <b>early</b> placement of good results</li><li>NDCG comparable across queries (0–1)</li></ul></div>
+<div class="pc bad"><h4>Limitations</h4><ul><li>Needs graded judgements (costly)</li><li>Choice of discount/gain affects values</li><li>IDCG needs all relevant documents known</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Always solve a <b>small table example</b>: rank, rel, log<sub>2</sub>(i+1), rel/log; then DCG, IDCG, NDCG.</li>
+<li>Mention <b>graded relevance</b>, <b>position discount</b> and <b>normalisation by the ideal ranking</b>; these three words carry the marks.</li>
+<li>For "DCG and F-Score" (6M), give 3 marks to each; F-Score is in Topic 3.5.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Explain in detail the term NDCG with a suitable example <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q1 c, Nov/Dec 2024 Q1 b; the NDCG part of May/Jun 2025 Q1 a, Nov/Dec 2025 Q1 a, May/Jun 2024 Q2 b.</p>
+<p><b>Definition (1½).</b> Graded relevance, log discount by rank, normalised by ideal DCG.</p>
+<p><b>Formulas (1½).</b> DCG@p = Σ rel<sub>i</sub>/log<sub>2</sub>(i+1); NDCG = DCG/IDCG; range 0–1.</p>
+<p><b>Example (3).</b> rel = [3,2,3,0,1,2] → DCG 6.861, IDCG 7.141, NDCG 0.961 (Fig 3.3).</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Explain DCG and F-Score measures <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q2 b, Nov/Dec 2025 Q2 b.</p>
+<p><b>DCG (3).</b> Definition, formula, why discount, and a small example (DCG = 6.861).</p>
+<p><b>F-Score (3).</b> F = 2PR/(P+R), harmonic mean, F<sub>β</sub>, example P = 0.75, R = 0.5625 → 0.643.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">graded relevance</span><span class="chip">cumulative gain</span><span class="chip">log<sub>2</sub>(i+1) discount</span><span class="chip">ideal DCG</span><span class="chip">NDCG ∈ [0,1]</span><span class="chip">NDCG@10</span><span class="chip">Järvelin &amp; Kekäläinen</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.1 -->
+<!--TOPIC 3.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Precision</b> is the fraction of <b>retrieved</b> documents that are <b>relevant</b>: P = |R<sub>a</sub>| / |A|. It measures <b>accuracy / exactness</b> of the answer.</p>
+<p><b>Recall</b> is the fraction of <b>relevant</b> documents that are <b>retrieved</b>: R = |R<sub>a</sub>| / |R|. It measures <b>completeness / coverage</b>.</p>
+</div>
+
+<h3>Why are performance evaluation measures needed in IR?</h3>
+<ul>
+<li>IR returns <b>ranked, approximate</b> answers (unlike exact database queries), so we must measure <b>how good</b> the answers are.</li>
+<li>To <b>compare</b> different retrieval models/algorithms (Boolean vs vector vs probabilistic, BM25 vs neural) objectively.</li>
+<li>To <b>tune</b> parameters (stemming, weighting, query expansion) and check that changes improve results.</li>
+<li>To judge <b>user satisfaction</b> and system efficiency (response time, space) for deployment decisions.</li>
+<li>To support standard <b>benchmarks</b> (TREC, CLEF) and reproducible research.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="640">
+  <rect x="10" y="12" width="330" height="186" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="22" y="32" font-size="11" fill="#5b6474">Collection</text>
+  <circle cx="135" cy="110" r="70" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="225" cy="110" r="70" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="95" y="112" font-size="12" font-weight="600" fill="#1d4ed8">R</text><text x="78" y="128" font-size="10" fill="#1d4ed8">relevant</text>
+  <text x="255" y="112" font-size="12" font-weight="600" fill="#92400e">A</text><text x="243" y="128" font-size="10" fill="#92400e">retrieved</text>
+  <text x="180" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">R<tspan dy="4" font-size="9">a</tspan></text>
+  <text x="175" y="194" text-anchor="middle" font-size="10.5" fill="#5b6474">P = |R<tspan dy="3" font-size="8">a</tspan><tspan dy="-3">|/|A| · R = |R</tspan><tspan dy="3" font-size="8">a</tspan><tspan dy="-3">|/|R|</tspan></text>
+  <!-- PR curve -->
+  <line x1="400" y1="170" x2="660" y2="170" stroke="#475569" marker-end="url(#ar)"/><line x1="400" y1="170" x2="400" y2="20" stroke="#475569" marker-end="url(#ar)"/>
+  <text x="655" y="188" text-anchor="end" font-size="11">Recall</text><text x="392" y="28" text-anchor="end" font-size="11">Precision</text>
+  <path d="M405,32 C470,40 520,70 560,110 S630,158 650,164" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="440" cy="36" r="4" fill="#dc2626"/><text x="448" y="50" font-size="10">few results: high P, low R</text>
+  <circle cx="640" cy="160" r="4" fill="#dc2626"/><text x="546" y="150" font-size="10">return everything: R = 1, low P</text>
+  <text x="530" y="198" text-anchor="middle" font-size="10.5" fill="#5b6474">trade-off: improving one usually lowers the other</text>
+</svg>
+<figcaption><b>Fig 3.4</b> (a) Sets behind precision and recall; (b) the precision–recall trade-off curve.</figcaption>
+</figure>
+
+<h3>Trade-off between recall and precision</h3>
+<ul>
+<li>To increase <b>recall</b>, the system returns <b>more documents</b> (broader query, OR terms, synonyms, stemming). This also brings in non-relevant documents, so <b>precision falls</b>.</li>
+<li>To increase <b>precision</b>, the system returns <b>fewer, surer</b> documents (narrow query, AND terms, phrases). Some relevant documents are missed, so <b>recall falls</b>.</li>
+<li>Extremes: returning the <b>whole collection</b> gives R = 1 but very low P; returning <b>one perfect document</b> gives P = 1 but very low R.</li>
+<li>The trade-off is shown by a <b>precision–recall curve</b> (usually interpolated at 11 standard recall levels 0, 0.1, …, 1.0). A better system has a curve <b>higher and to the right</b>.</li>
+<li>Which matters more depends on the task: <b>web search → precision</b> (top 10 must be good); <b>legal/patent/medical search → recall</b> (must not miss anything).</li>
+</ul>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">P = |R ∩ A| / |A| &nbsp;&nbsp;&nbsp; R = |R ∩ A| / |R| &nbsp;&nbsp;&nbsp; P@k = relevant in top k / k</div>
+<div class="eq">Interpolated precision: P<sub>interp</sub>(r<sub>j</sub>) = max<sub>r ≥ r<sub>j</sub></sub> P(r) &nbsp;&nbsp; (11-point curve, r<sub>j</sub> = 0, 0.1, …, 1.0)</div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A library has <b>20</b> books on "machine learning". A search returns <b>10</b> books, of which <b>8</b> are about ML. Precision = 8/10 = 80% (most results are useful); recall = 8/20 = 40% (more than half the ML books were missed). A lawyer searching case law cares about recall; a student searching Google cares about precision.</p>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>Precision</th><th>Recall</th></tr>
+<tr><td>Question answered</td><td>How many retrieved are relevant?</td><td>How many relevant were retrieved?</td></tr>
+<tr><td>Denominator</td><td>Retrieved |A|</td><td>Relevant |R|</td></tr>
+<tr><td>Measures</td><td>Exactness / purity</td><td>Completeness / coverage</td></tr>
+<tr><td>Known without full judgement?</td><td>Yes (judge the retrieved docs)</td><td>No (needs all relevant docs; estimated by pooling)</td></tr>
+<tr><td>Important for</td><td>Web search, recommendations</td><td>Legal, patent, medical systematic reviews</td></tr>
+</table>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write <b>both formulas with the Venn diagram</b> (Fig 3.4a), give a <b>numerical example</b> and <b>justify</b> each ("precision = user satisfaction with what is shown; recall = nothing important is missed").</li>
+<li>For the trade-off, draw the <b>PR curve</b> and give the two extremes.</li>
+<li>For the 9M "Precision, Recall, F-Score", add the F formula and example from Topic 3.5.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Define precision and recall; examples; justify their use / explain in detail <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 b, Nov/Dec 2023 Q1 c, May/Jun 2025 Q1 c, Nov/Dec 2025 Q2 c; May/Jun 2026 Q1 b (6M).</p>
+<p><b>Definitions + formulas (2).</b> P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|; Fig 3.4(a).</p>
+<p><b>Examples (2).</b> Library example: P = 80%, R = 40%; one example where P is high but R is low and vice versa.</p>
+<p><b>Justification (2).</b> P reflects user effort/satisfaction (fewer junk results); R reflects completeness (critical for legal/medical). Together they show the trade-off and are the basis of PR curves, F and MAP.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Why are evaluation measures needed? Trade-off between recall and precision <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q1 a.</p>
+<p><b>Need (2).</b> Approximate ranked retrieval, comparing systems, tuning, user satisfaction, benchmarks.</p>
+<p><b>Trade-off (4).</b> Definitions of P and R; broader retrieval ↑R ↓P, narrower ↑P ↓R; the two extremes; PR curve (Fig 3.4b); task dependence (web vs legal).</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Define and explain precision, recall and F-Score <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q1 b.</p>
+<p><b>Precision (3).</b> Definition, formula, meaning, example (8/10 = 0.8).</p>
+<p><b>Recall (3).</b> Definition, formula, meaning, example (8/20 = 0.4); Venn diagram.</p>
+<p><b>F-Score (3).</b> Harmonic mean 2PR/(P+R) = 2(0.8)(0.4)/1.2 = <b>0.533</b>; F<sub>β</sub>; why harmonic; trade-off note.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">precision = |R<sub>a</sub>|/|A|</span><span class="chip">recall = |R<sub>a</sub>|/|R|</span><span class="chip">exactness vs completeness</span><span class="chip">trade-off</span><span class="chip">PR curve</span><span class="chip">11-point interpolation</span><span class="chip">P@k</span><span class="chip">TREC</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.2 -->
+<!--TOPIC 3.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Precision–recall <b>numericals</b> apply P = <b>relevant retrieved / total retrieved</b> and R = <b>relevant retrieved / total relevant</b>. For a <b>ranked</b> answer list, P and R are computed <b>at each relevant document</b> as you move down the ranking, giving the points of the precision–recall curve.</p>
+</div>
+
+<h3>Method (follow these steps in every numerical)</h3>
+<ol class="steps">
+<li>Identify |R| (total relevant), |A| (total retrieved) and |R<sub>a</sub>| (relevant among retrieved).</li>
+<li>P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|; give each as a fraction and a percentage.</li>
+<li>For a ranked list: at each relevant document's rank k, P = (relevant so far)/k and R = (relevant so far)/|R|; tabulate.</li>
+<li>Optionally compute F<sub>1</sub> = 2PR/(P + R) and draw the PR curve.</li>
+</ol>
+
+<h4>Problem 1 (Nov/Dec 2022 Q1 a): ranked answer set</h4>
+<p>|R| = 10 relevant docs {d3, d5, d9, d25, d39, d44, d50, d70, d80, d120}; 15 documents retrieved; relevant ones (underlined in the paper) appear at ranks <b>1 (d120), 3 (d50), 6 (d9), 10 (d25), 15 (d3)</b>.</p>
+<table>
+<colgroup><col style="width:14%"><col style="width:16%"><col style="width:22%"><col style="width:24%"><col style="width:24%"></colgroup>
+<tr><th class="c">Rank k</th><th class="c">Document</th><th class="c">Relevant so far</th><th class="c">Precision = rel/k</th><th class="c">Recall = rel/10</th></tr>
+<tr><td class="c">1</td><td class="c">d120</td><td class="c">1</td><td class="c">1/1 = 100%</td><td class="c">10%</td></tr>
+<tr><td class="c">3</td><td class="c">d50</td><td class="c">2</td><td class="c">2/3 = 66.7%</td><td class="c">20%</td></tr>
+<tr><td class="c">6</td><td class="c">d9</td><td class="c">3</td><td class="c">3/6 = 50%</td><td class="c">30%</td></tr>
+<tr><td class="c">10</td><td class="c">d25</td><td class="c">4</td><td class="c">4/10 = 40%</td><td class="c">40%</td></tr>
+<tr><td class="c">15</td><td class="c">d3</td><td class="c">5</td><td class="c">5/15 = 33.3%</td><td class="c">50%</td></tr>
+</table>
+<p><b>Overall</b> (whole answer set): P = 5/15 = <b>33.3%</b>, R = 5/10 = <b>50%</b>. Interpolated precision at the 11 standard recall levels: 0–10% → 100%, 20% → 66.7%, 30% → 50%, 40% → 40%, 50% → 33.3%, 60–100% → 0 (no further relevant documents retrieved). Average precision (over all 10 relevant) = (1 + 0.667 + 0.5 + 0.4 + 0.333)/10 = <b>0.29</b>.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="560">
+  <line x1="80" y1="160" x2="600" y2="160" stroke="#475569" marker-end="url(#ar)"/><line x1="80" y1="160" x2="80" y2="14" stroke="#475569" marker-end="url(#ar)"/>
+  <g font-size="10" text-anchor="middle"><text x="80" y="176">0</text><text x="180" y="176">20%</text><text x="280" y="176">40%</text><text x="380" y="176">60%</text><text x="480" y="176">80%</text><text x="580" y="176">100%</text><text x="610" y="164" text-anchor="start">Recall</text></g>
+  <g font-size="10" text-anchor="end"><text x="74" y="164">0</text><text x="74" y="104">50%</text><text x="74" y="34">100%</text></g>
+  <text x="86" y="14" font-size="10.5">Precision</text>
+  <g stroke="#e2e8f0"><line x1="80" y1="100" x2="600" y2="100"/><line x1="80" y1="40" x2="600" y2="40"/></g>
+  <polyline points="80,40 130,40 180,80 230,100 280,112 330,120 330,160 580,160" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <g fill="#dc2626"><circle cx="130" cy="40" r="4.5"/><circle cx="180" cy="80" r="4.5"/><circle cx="230" cy="100" r="4.5"/><circle cx="280" cy="112" r="4.5"/><circle cx="330" cy="120" r="4.5"/></g>
+  <g font-size="10" fill="#b91c1c"><text x="138" y="36">(10%, 100%)</text><text x="188" y="76">(20%, 66.7%)</text><text x="238" y="96">(30%, 50%)</text><text x="288" y="108">(40%, 40%)</text><text x="338" y="116">(50%, 33.3%)</text></g>
+</svg>
+<figcaption><b>Fig 3.5</b> Precision–recall curve for Problem 1 (red points = values at each relevant document; blue = interpolated curve).</figcaption>
+</figure>
+
+<h4>Problem 2 (Nov/Dec 2023 Q1 a)</h4>
+<p>|R| = 160 relevant records; |A| = 120 retrieved; |R<sub>a</sub>| = 90. &nbsp; P = 90/120 = <b>0.75 (75%)</b>; &nbsp; R = 90/160 = <b>0.5625 (56.25%)</b>; &nbsp; F<sub>1</sub> = 2(0.75)(0.5625)/(1.3125) = <b>0.643</b>.</p>
+
+<h4>Problem 3 (Nov/Dec 2024 Q1 a): sets</h4>
+<p>Rq = {d3, d7, d8, d11, d14, d19, d23, d25} → |R| = 8. &nbsp; S = {d1, d2, d3, d7, d9, d10, d14, d20, d23, d24, d25} → |A| = 11.</p>
+<p>R ∩ S = {d3, d7, d14, d23, d25} → |R<sub>a</sub>| = 5. &nbsp; P = 5/11 = <b>0.4545 (45.45%)</b>; &nbsp; R = 5/8 = <b>0.625 (62.5%)</b>; &nbsp; F<sub>1</sub> = 2×5/(11 + 8) = <b>0.526</b>. Missed relevant: d8, d11, d19. Non-relevant retrieved: d1, d2, d9, d10, d20, d24.</p>
+
+<h4>Problem 4 (May/Jun 2025 Q1 b, Nov/Dec 2025 Q1 b)</h4>
+<p>"80 records on a particular topic" = 80 relevant records in the database (|R| = 80); |A| = 60 retrieved; |R<sub>a</sub>| = 45.</p>
+<p>P = 45/60 = <b>0.75 (75%)</b>; &nbsp; R = 45/80 = <b>0.5625 (56.25%)</b>; &nbsp; F<sub>1</sub> = <b>0.643</b>. (State the assumption "80 records on the topic are the relevant set" in your answer.)</p>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write <b>given data → formula → substitution → answer in % </b>. Each step carries marks.</li>
+<li>For ranked lists, always make the <b>rank table</b> and say "precision at 10% recall is 100%" etc. Drawing the PR curve earns extra credit.</li>
+<li>State assumptions clearly (e.g., "records on the topic = relevant records").</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer format for any precision/recall numerical <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 a, Nov/Dec 2023 Q1 a, Nov/Dec 2024 Q1 a, May/Jun 2025 Q1 b, Nov/Dec 2025 Q1 b.</p>
+<p><b>Given (1):</b> list |R|, |A|, |R<sub>a</sub>| (or the relevant ranks).</p>
+<p><b>Formulas (1):</b> P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|.</p>
+<p><b>Calculation (3):</b> substitute values (or the rank table for ranked lists).</p>
+<p><b>Result + interpretation (1):</b> e.g., "75% of the retrieved records are useful, but only 56% of all relevant records were found → the system favours precision."</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">|R|, |A|, |R<sub>a</sub>|</span><span class="chip">relevant retrieved</span><span class="chip">precision at recall levels</span><span class="chip">rank table</span><span class="chip">interpolation</span><span class="chip">average precision</span><span class="chip">F<sub>1</sub></span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.4 -->
+<!--TOPIC 3.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>query</b> is the formal expression of a user's <b>information need</b> submitted to an IR system (keywords, Boolean expression, natural-language question, or a visual specification). <b>Query specification techniques in information visualization</b> are the <b>interface methods</b> that let users <b>build, view and modify queries visually</b> rather than typing complex syntax: e.g. <b>forms and menus, Venn diagrams, filter-flow diagrams, block-oriented layouts (InfoCrystal), magic lenses and dynamic-query sliders</b>.</p>
+</div>
+
+<h3>Why visual query specification?</h3>
+<p>Most users find <b>Boolean syntax</b> hard: they confuse AND/OR ("cats and dogs" usually means either), mis-nest brackets, and cannot see how many results each part of the query gives. Visual techniques make the query structure <b>visible</b> and give <b>immediate feedback</b>.</p>
+
+<h3>Techniques used to specify queries</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Technique</th><th>Description</th></tr>
+<tr><td><b>Command-line / Boolean syntax</b></td><td>The user types operators: (cancer AND (treatment OR therapy)) NOT animal. Powerful but error-prone.</td></tr>
+<tr><td><b>Forms and menus</b></td><td>Fill-in fields (title, author, date) and drop-down Boolean choices ("all of these words", "any of these words", "none of these words"), as in Google Advanced Search. Faceted forms let users pick attribute values.</td></tr>
+<tr><td><b>Natural language / free text</b></td><td>The user types a sentence or keywords; the system extracts terms and ranks results (no operators needed).</td></tr>
+<tr><td><b>Venn diagrams</b></td><td>Each term is a circle; the user selects regions (overlaps = AND, union = OR, outside = NOT), with result counts shown per region.</td></tr>
+<tr><td><b>Filter-flow</b> (Young &amp; Shneiderman)</td><td>Data flows left to right through "pipes"; each filter narrows the flow (sequential = AND), parallel pipes = OR; pipe width shows how many documents pass.</td></tr>
+<tr><td><b>Block-oriented / InfoCrystal</b></td><td>Iconic layout that shows all possible Boolean combinations of n terms with document counts; the user clicks the combination wanted.</td></tr>
+<tr><td><b>Magic lenses</b></td><td>Transparent filter windows placed over a dataset; overlapping lenses combine filters (AND/OR).</td></tr>
+<tr><td><b>Dynamic queries (direct manipulation)</b></td><td>Sliders, check boxes and buttons for attributes (year, price, rating); results update instantly as the user drags (e.g., FilmFinder; price sliders on shopping sites).</td></tr>
+<tr><td><b>Query by example / relevance feedback</b></td><td>The user points to a good document ("more like this"), and the system forms the query from it.</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <text x="105" y="16" text-anchor="middle" font-size="11.5" font-weight="600">(a) Venn-diagram query</text>
+  <circle cx="80" cy="96" r="50" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb"/><circle cx="135" cy="96" r="50" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706"/>
+  <path d="M107.5,54 A50,50 0 0 1 107.5,138 A50,50 0 0 1 107.5,54 z" fill="#86efac" stroke="#16a34a"/>
+  <g font-size="10.5"><text x="52" y="100">cancer</text><text x="142" y="100">therapy</text><text x="107" y="170" text-anchor="middle" fill="#15803d">click overlap = AND (42 docs)</text></g>
+  <line x1="215" y1="22" x2="215" y2="182" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="445" y="16" text-anchor="middle" font-size="11.5" font-weight="600">(b) Filter-flow</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="232" y="76" width="54" height="34" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="259" y="97">all docs</text>
+    <rect x="312" y="76" width="66" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="345" y="97">"cancer"</text>
+    <rect x="404" y="50" width="66" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="437" y="69">"therapy"</text>
+    <rect x="404" y="106" width="66" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="437" y="125">"treatment"</text>
+    <rect x="496" y="76" width="66" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="529" y="92">NOT</text><text x="529" y="104">"animal"</text>
+    <rect x="588" y="76" width="54" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="615" y="97">results</text>
+  </g>
+  <g stroke="#475569" fill="none">
+    <line x1="286" y1="93" x2="310" y2="93" stroke-width="7" stroke="#94a3b8"/>
+    <path d="M378,90 L392,90 L392,65 L402,65" stroke-width="4" stroke="#94a3b8"/><path d="M378,96 L392,96 L392,121 L402,121" stroke-width="3" stroke="#94a3b8"/>
+    <path d="M470,65 L482,65 L482,90 L494,90" stroke-width="3" stroke="#94a3b8"/><path d="M470,121 L482,121 L482,96 L494,96" stroke-width="2" stroke="#94a3b8"/>
+    <line x1="562" y1="93" x2="586" y2="93" stroke-width="3" stroke="#94a3b8"/>
+  </g>
+  <text x="445" y="160" text-anchor="middle" font-size="10" fill="#5b6474">series = AND · parallel branches = OR · pipe width = number of docs</text>
+  <text x="445" y="182" text-anchor="middle" font-size="10" fill="#5b6474">(c) Dynamic query: year [2015 ━━●━━ 2024] · rating ≥ 4 ★ → list updates instantly</text>
+</svg>
+<figcaption><b>Fig 3.6</b> Visual query specification: (a) Venn diagram, (b) filter-flow; (c) dynamic-query sliders.</figcaption>
+</figure>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>On Amazon or Flipkart you rarely type a Boolean query; you type "laptop" and then tick <b>facets</b> (brand = Dell OR HP; RAM = 16 GB) and drag a <b>price slider</b>. Each action refines the query visually and the results change immediately. These are dynamic queries plus faceted forms.</p>
+</div>
+
+<div class="cols2">
+<div class="pc good"><h4>Advantages</h4><ul><li>No need to learn Boolean syntax</li><li>Immediate visual feedback and result counts</li><li>Fewer errors with AND/OR/NOT</li><li>Encourages exploration</li></ul></div>
+<div class="pc bad"><h4>Limitations</h4><ul><li>Visual layouts get cluttered beyond 3–4 terms</li><li>Need a fast system for instant updates</li><li>Less expressive than full query languages</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Begin with "Define query" (it is asked explicitly in May/Jun 2024), then list <b>6–8 techniques</b> with one line each.</li>
+<li>Draw at least <b>one visual technique</b> (Venn or filter-flow). Diagrams are expected in visualization answers.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Techniques used to specify query in information visualization <span class="mk">6 / 9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 c, Nov/Dec 2024 Q1 c, May/Jun 2025 Q2 c, Nov/Dec 2025 Q1 c (6M); May/Jun 2024 Q1 a (9M, with "Define Query"); May/Jun 2026 Q1 a (6M).</p>
+<p><b>Define query (1).</b> Formal expression of an information need given to the IR system.</p>
+<p><b>Why visual specification (1).</b> Boolean syntax is hard; visual methods give feedback.</p>
+<p><b>Techniques (4; 6 for 9M):</b> command-line Boolean; forms and menus/faceted; natural language; Venn diagrams; filter-flow; InfoCrystal/block-oriented; magic lenses; dynamic queries (sliders); query by example.</p>
+<p><b>Diagram (+2 for 9M).</b> Fig 3.6; one real example (shopping facets/sliders).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">query = information need</span><span class="chip">Boolean syntax</span><span class="chip">forms &amp; menus</span><span class="chip">faceted search</span><span class="chip">Venn diagram</span><span class="chip">filter-flow</span><span class="chip">InfoCrystal</span><span class="chip">magic lens</span><span class="chip">dynamic queries</span><span class="chip">direct manipulation</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.7 -->
+<!--TOPIC 3.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Measures used to evaluate system performance</b> in IR quantify <b>retrieval effectiveness</b> (how good the answers are) and <b>efficiency</b> (time and space). Besides the basic precision and recall, <b>alternative measures</b> include <b>single-value summaries</b> (F, E, P@k, R-precision, MAP, MRR, NDCG), <b>user-oriented measures</b> (coverage, novelty, relative recall, recall effort), and others such as <b>fallout</b> and <b>precision histograms</b>.</p>
+</div>
+
+<h3>Measures explained</h3>
+<table class="long">
+<colgroup><col style="width:24%"><col style="width:36%"><col style="width:40%"></colgroup>
+<tr><th>Measure</th><th>Formula / idea</th><th>Use</th></tr>
+<tr><td><b>Precision, Recall</b></td><td>|R<sub>a</sub>|/|A|, |R<sub>a</sub>|/|R|</td><td>Basic effectiveness (Topic 3.1)</td></tr>
+<tr><td><b>Fallout</b></td><td>non-relevant retrieved / total non-relevant</td><td>How much junk is let through (false-positive rate)</td></tr>
+<tr><td><b>P@k</b></td><td>relevant in top k / k</td><td>Web search (P@10: first page)</td></tr>
+<tr><td><b>R-precision</b></td><td>precision at rank |R|</td><td>Single number when |R| is known</td></tr>
+<tr><td><b>Average precision / MAP</b></td><td>mean of precision at each relevant document; MAP = mean over queries</td><td>Standard TREC summary of the whole ranking</td></tr>
+<tr><td><b>Harmonic mean F</b></td><td>2PR/(P+R)</td><td>Balance of P and R (Topic 3.5)</td></tr>
+<tr><td><b>E-measure</b></td><td>1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P)</td><td>User-weighted P/R error</td></tr>
+<tr><td><b>MRR</b></td><td>mean of 1/rank of first relevant</td><td>QA / known-item search</td></tr>
+<tr><td><b>DCG / NDCG</b></td><td>graded gain with log discount</td><td>Graded relevance, ranking quality (Topic 3.6)</td></tr>
+<tr><td><b>User-oriented</b></td><td>coverage, novelty, relative recall, recall effort</td><td>User-specific view (Topic 3.3)</td></tr>
+<tr><td><b>Precision histogram</b></td><td>R-precision(A) − R-precision(B) per query, plotted</td><td>Compare two algorithms query by query</td></tr>
+<tr><td><b>Efficiency measures</b></td><td>response time, index size, throughput</td><td>Speed and space performance</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 168" width="640">
+  <rect x="270" y="8" width="150" height="30" rx="7" fill="#e0e7ff" stroke="#4f46e5"/><text x="345" y="28" text-anchor="middle" font-size="11.5" font-weight="600">IR evaluation measures</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="20" y="64" width="150" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="83">Set-based</text>
+    <rect x="190" y="64" width="150" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="265" y="83">Rank-based / single value</text>
+    <rect x="360" y="64" width="150" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="435" y="83">User-oriented</text>
+    <rect x="530" y="64" width="140" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="600" y="83">Efficiency</text>
+    <text x="95" y="114">precision, recall</text><text x="95" y="130">fallout, F, E</text>
+    <text x="265" y="114">P@k, R-precision, MAP</text><text x="265" y="130">MRR, DCG, NDCG</text>
+    <text x="435" y="114">coverage, novelty</text><text x="435" y="130">relative recall, recall effort</text>
+    <text x="600" y="114">response time</text><text x="600" y="130">index size, throughput</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3" fill="none"><path d="M345,38 L345,50 L95,50 L95,62" marker-end="url(#ar)"/><path d="M345,50 L265,50 L265,62" marker-end="url(#ar)"/><path d="M345,50 L435,50 L435,62" marker-end="url(#ar)"/><path d="M345,50 L600,50 L600,62" marker-end="url(#ar)"/></g>
+  <text x="340" y="160" text-anchor="middle" font-size="10.5" fill="#5b6474">effectiveness (quality of answers) = first three groups · efficiency = speed/space</text>
+</svg>
+<figcaption><b>Fig 3.7</b> Families of measures used to evaluate IR system performance.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical (from Problem 1, Topic 3.2)</div>
+<p>R-precision: |R| = 10, so look at the top 10: relevant at ranks 1, 3, 6, 10 → 4/10 = <b>0.40</b>. P@5 = 2/5 = <b>0.40</b>. Average precision = (1 + 0.667 + 0.5 + 0.4 + 0.333)/10 = <b>0.29</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>TREC (Text REtrieval Conference, run by NIST) compares search systems every year with MAP, P@10 and NDCG on shared collections, so a new algorithm can claim "MAP improved from 0.25 to 0.31".</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>"Alternative measures" in Baeza-Yates means mainly the <b>harmonic mean F</b>, the <b>E-measure</b> and the <b>user-oriented measures</b>. Write these first, then add P@k, R-precision, MAP, MRR, NDCG.</li>
+<li>Draw the taxonomy (Fig 3.7) to organise the answer.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Measures / alternative measures used to evaluate system performance <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q1 b, May/Jun 2023 Q1 b, Nov/Dec 2023 Q1 b.</p>
+<p><b>Intro (1).</b> Effectiveness vs efficiency; P and R alone are not enough (two numbers, binary relevance).</p>
+<p><b>Alternative measures (4):</b></p>
+<ul>
+<li>F = 2PR/(P+R).</li>
+<li>E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P).</li>
+<li>User-oriented: coverage, novelty, relative recall, recall effort.</li>
+<li>Rank-based: P@k, R-precision, MAP, MRR, NDCG; precision histogram; fallout.</li>
+</ul>
+<p><b>Diagram (1).</b> Fig 3.7.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">effectiveness vs efficiency</span><span class="chip">fallout</span><span class="chip">P@k</span><span class="chip">R-precision</span><span class="chip">MAP</span><span class="chip">harmonic mean</span><span class="chip">E-measure</span><span class="chip">precision histogram</span><span class="chip">TREC</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.8 -->
+<!--TOPIC 3.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>relevance judgement</b> is a <b>human assessment</b> of whether (or how much) a document is <b>relevant to an information need/query</b>. It may be <b>binary</b> (relevant / not) or <b>graded</b> (0–3). <b>Group relevance judgements</b> are obtained from <b>several assessors</b> judging the same documents and combining their decisions. <b>Pseudo relevance feedback</b> (blind feedback) <b>assumes the top-k retrieved documents are relevant</b> and uses them to <b>expand/re-weight the query automatically</b>, without asking the user.</p>
+</div>
+
+<h3>Relevance judgement</h3>
+<ul>
+<li>Relevance judgements form the <b>ground truth</b> ("qrels") needed to compute precision, recall, MAP and NDCG.</li>
+<li>They are made by <b>assessors</b> (experts or crowd workers) reading each document against a written description of the information need.</li>
+<li>For large collections, <b>pooling</b> is used: only the union of the top-k results of many systems is judged; unjudged documents are assumed non-relevant (TREC method).</li>
+<li>Relevance is <b>subjective</b>, <b>situational</b> (it depends on what the user already knows) and can be <b>graded</b>.</li>
+</ul>
+
+<h3>Group relevance judgements</h3>
+<ul>
+<li>The same documents are judged by <b>two or more assessors</b>; the final label is decided by <b>majority vote</b>, averaging graded scores, or discussion/adjudication.</li>
+<li>Agreement between judges is measured by the <b>kappa statistic</b>: κ = (P(A) − P(E)) / (1 − P(E)), where P(A) is the observed agreement and P(E) the agreement expected by chance. κ &gt; 0.8 is good agreement, 0.67–0.8 is fair, and &lt; 0.67 makes the evaluation doubtful.</li>
+<li>Group judgements <b>reduce individual bias</b> and give more reliable test collections.</li>
+</ul>
+
+<h3>Pseudo relevance feedback (blind feedback)</h3>
+<ol class="steps">
+<li>Run the <b>original query</b> and get a ranked list.</li>
+<li><b>Assume the top k documents</b> (e.g., k = 10) are relevant; no user input is needed.</li>
+<li><b>Select expansion terms</b>: the most frequent/highly weighted terms in those top documents (e.g., top 20 terms by TF-IDF).</li>
+<li><b>Modify the query</b>, e.g. with the Rocchio formula, adding these terms with weights.</li>
+<li><b>Re-run</b> the expanded query and return the new ranking.</li>
+</ol>
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">Rocchio: q<sub>m</sub> = α q<sub>0</sub> + β (1/|D<sub>r</sub>|) Σ<sub>d ∈ D<sub>r</sub></sub> d − γ (1/|D<sub>n</sub>|) Σ<sub>d ∈ D<sub>n</sub></sub> d &nbsp;&nbsp; (pseudo RF: D<sub>r</sub> = top-k, usually γ = 0)</div>
+<div class="eq">Kappa: κ = (P(A) − P(E)) / (1 − P(E))</div>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 150" width="640">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="50" width="86" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="53" y="67">original</text><text x="53" y="81">query q<tspan dy="3" font-size="8">0</tspan></text>
+    <rect x="120" y="50" width="86" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="163" y="67">IR system</text><text x="163" y="81">(search)</text>
+    <rect x="230" y="50" width="96" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="278" y="67">ranked list</text><text x="278" y="81">take top-k</text>
+    <rect x="350" y="50" width="104" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="402" y="67">assume relevant;</text><text x="402" y="81">extract terms</text>
+    <rect x="478" y="50" width="90" height="40" rx="6" fill="#fff7ed" stroke="#ea580c"/><text x="523" y="67">expanded</text><text x="523" y="81">query q<tspan dy="3" font-size="8">m</tspan></text>
+    <rect x="592" y="50" width="80" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="632" y="67">final</text><text x="632" y="81">results</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="96" y1="70" x2="118" y2="70" marker-end="url(#ar)"/><line x1="206" y1="70" x2="228" y2="70" marker-end="url(#ar)"/><line x1="326" y1="70" x2="348" y2="70" marker-end="url(#ar)"/><line x1="454" y1="70" x2="476" y2="70" marker-end="url(#ar)"/><line x1="568" y1="70" x2="590" y2="70" marker-end="url(#ar)"/></g>
+  <path d="M523,90 C523,130 163,130 163,92" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="343" y="140" text-anchor="middle" font-size="10" fill="#b91c1c">second retrieval with the expanded query (no user involvement)</text>
+  <text x="343" y="30" text-anchor="middle" font-size="10.5" fill="#5b6474">e.g. q<tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> = "jaguar speed" → top docs mention "cat", "wildlife" → q</tspan><tspan dy="3" font-size="8">m</tspan><tspan dy="-3"> = jaguar speed cat wildlife</tspan></text>
+</svg>
+<figcaption><b>Fig 3.8</b> Pseudo (blind) relevance feedback: the top-k results are assumed relevant and used to expand the query automatically.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical: kappa for two judges</div>
+<p>400 documents; both say relevant = 300, both non-relevant = 70, J1 rel/J2 non = 20, J1 non/J2 rel = 10.</p>
+<p>P(A) = (300 + 70)/400 = 0.925. Pooled P(non) = (80 + 90)/800 = 0.2125, P(rel) = 0.7875. P(E) = 0.2125<sup>2</sup> + 0.7875<sup>2</sup> = 0.665.</p>
+<p>κ = (0.925 − 0.665)/(1 − 0.665) = <b>0.776</b>, i.e. fair-to-good agreement.</p>
+</div>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Basis</th><th>Explicit relevance feedback</th><th>Pseudo relevance feedback</th></tr>
+<tr><td>Who judges</td><td>The user marks results relevant / not</td><td>No one; top-k assumed relevant</td></tr>
+<tr><td>User effort</td><td>High</td><td>None</td></tr>
+<tr><td>Risk</td><td>Low (true judgements)</td><td><b>Query drift</b> if the top results are bad</td></tr>
+<tr><td>Typical gain</td><td>Large</td><td>Moderate, improves recall on average</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>TREC uses several NIST assessors to build relevance judgements for its test collections. Search engines use pseudo-RF-like query expansion: searching "COVID jab" also matches "vaccine", because top results commonly contain that word.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Three parts: define <b>relevance judgement</b> (ground truth, binary/graded, pooling); <b>group judgements</b> (multiple assessors, majority, <b>kappa</b>); <b>pseudo RF</b> (top-k assumed relevant, Rocchio, query drift).</li>
+<li>Draw Fig 3.8; the kappa formula is a bonus point.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Relevance judgement; group relevance judgements; pseudo relevance feedback <span class="mk">6 / 9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q2 c (6M), Nov/Dec 2024 Q2 b (9M); May/Jun 2026 Q2 c (6M).</p>
+<p><b>Relevance judgement (2/3).</b> Definition; binary/graded; assessors; qrels; pooling; subjective nature.</p>
+<p><b>Group relevance judgements (2/3).</b> Multiple judges; majority/average; kappa formula (+ the 0.776 example for 9M); reduces bias.</p>
+<p><b>Pseudo relevance feedback (2/3).</b> Steps 1–5, Rocchio formula, Fig 3.8; advantage (no user effort, better recall); risk (query drift).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">relevance judgement</span><span class="chip">ground truth / qrels</span><span class="chip">assessor</span><span class="chip">pooling</span><span class="chip">group judgement</span><span class="chip">kappa statistic</span><span class="chip">pseudo / blind feedback</span><span class="chip">top-k assumed relevant</span><span class="chip">Rocchio</span><span class="chip">query drift</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 3.9 -->
+<!--TOPIC 3.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Interface support for the search process</b> refers to the features of a search user interface that <b>help users at every stage of searching</b>:</p>
+<ul>
+<li>choosing <b>starting points</b>;</li>
+<li><b>formulating</b> queries;</li>
+<li><b>viewing results in context</b>;</li>
+<li><b>giving relevance feedback</b>;</li>
+<li><b>keeping track of history</b> and managing the search session.</li>
+</ul>
+<p>Information visualization (overviews, clusters, graphs, highlighting) is used to make this support effective.</p>
+</div>
+
+<h3>Explanation: support at each stage of the search process</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Stage</th><th>Interface support and visualization</th></tr>
+<tr><td><b>Starting points</b></td><td>Lists of collections/sources, <b>category hierarchies</b> (directories), <b>overviews</b> of the collection (topic maps, clusters, Scatter/Gather), examples and wizards.</td></tr>
+<tr><td><b>Query specification</b></td><td>Forms, menus, facets, auto-complete and spelling correction, visual Boolean tools (Topic 3.4), query previews showing result counts.</td></tr>
+<tr><td><b>Viewing results in context</b></td><td>Document surrogates (title, URL, <b>snippet/KWIC</b> with highlighted query terms); <b>TileBars</b> (where the terms occur in each document); clustering of results; thumbnails; sorting and filtering.</td></tr>
+<tr><td><b>Relevance feedback</b></td><td>"More like this" buttons, mark relevant/non-relevant, suggested query terms.</td></tr>
+<tr><td><b>Process / session support</b></td><td><b>Search history</b>, saved queries, bookmarks, back/forward, multiple windows / window management, comparison of result sets, alerts.</td></tr>
+<tr><td><b>Visualization techniques</b></td><td><b>Overview + detail</b>, <b>focus + context</b> (fisheye views), zooming and panning, brushing and linking, 3-D views such as cone trees.</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="620">
+  <rect x="10" y="8" width="660" height="196" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <rect x="24" y="20" width="430" height="28" rx="5" fill="#fff" stroke="#64748b"/><text x="34" y="39" font-size="11">information retrieval evaluation</text>
+  <rect x="460" y="20" width="60" height="28" rx="5" fill="#2563eb"/><text x="490" y="39" text-anchor="middle" font-size="11" fill="#fff">Search</text>
+  <text x="530" y="32" font-size="9.5" fill="#5b6474">auto-complete,</text><text x="530" y="44" font-size="9.5" fill="#5b6474">spelling suggestion</text>
+  <rect x="24" y="58" width="118" height="136" rx="5" fill="#eef4ff" stroke="#93b4ef"/>
+  <g font-size="10"><text x="32" y="74" font-weight="600">Facets / overview</text><text x="32" y="92">☑ Journal (120)</text><text x="32" y="108">☐ Conference (85)</text><text x="32" y="124">☐ Thesis (12)</text><text x="32" y="146" font-weight="600">Year</text><text x="32" y="162">2015 ━━●━ 2025</text><text x="32" y="184" fill="#5b6474">starting points</text></g>
+  <rect x="150" y="58" width="304" height="136" rx="5" fill="#fff" stroke="#cbd5e1"/>
+  <g font-size="10">
+    <text x="160" y="76" fill="#1d4ed8" font-weight="600">1. Evaluation measures in IR</text><text x="160" y="90" fill="#475569">…<tspan font-weight="700">precision</tspan> and <tspan font-weight="700">recall</tspan> are used…</text>
+    <rect x="390" y="68" width="56" height="8" fill="#e2e8f0"/><rect x="398" y="68" width="8" height="8" fill="#2563eb"/><rect x="420" y="68" width="6" height="8" fill="#2563eb"/>
+    <text x="160" y="112" fill="#1d4ed8" font-weight="600">2. NDCG explained</text><text x="160" y="126" fill="#475569">…graded <tspan font-weight="700">relevance</tspan> with discount…</text>
+    <rect x="390" y="104" width="56" height="8" fill="#e2e8f0"/><rect x="430" y="104" width="10" height="8" fill="#2563eb"/>
+    <text x="160" y="148" fill="#1d4ed8" font-weight="600">3. TREC test collections</text><text x="160" y="162" fill="#475569">…pooling and <tspan font-weight="700">evaluation</tspan>…</text>
+    <text x="300" y="186" text-anchor="middle" fill="#5b6474">results in context: snippets (KWIC) + TileBars</text>
+  </g>
+  <rect x="462" y="58" width="196" height="64" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <g font-size="10"><text x="470" y="74" font-weight="600">Preview / detail</text><text x="470" y="90">selected doc with highlighted</text><text x="470" y="104">terms · "more like this" (RF)</text></g>
+  <rect x="462" y="130" width="196" height="64" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <g font-size="10"><text x="470" y="146" font-weight="600">History / session</text><text x="470" y="162">q1: IR evaluation → 220</text><text x="470" y="176">q2: + NDCG → 18 · saved ★</text></g>
+</svg>
+<figcaption><b>Fig 3.9</b> A search interface that supports the whole search process: query aids, facets/overview, results in context, preview with feedback, and history.</figcaption>
+</figure>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p><b>Google Scholar</b>: auto-complete while typing, year filters (starting points / refinement), snippets with bold terms (context), "Related articles" and "Cited by" (feedback-like exploration), and "My library" (saved items / history).</p>
+</div>
+
+<div class="cols2">
+<div class="pc good"><h4>Benefits</h4><ul><li>Faster, less frustrating search</li><li>Users understand why results matched</li><li>Supports iterative refinement</li></ul></div>
+<div class="pc bad"><h4>Design challenges</h4><ul><li>Screen clutter vs information</li><li>Must stay fast with large data</li><li>Different users need different support</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Organise the answer <b>by stage of the search process</b> (starting points → query → results in context → feedback → history). This structure shows understanding.</li>
+<li>Name concrete visual tools: <b>KWIC, TileBars, Scatter/Gather, cone trees, fisheye, overview + detail</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Define and explain interface support for the search process related to visualization <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q2 c, Nov/Dec 2023 Q2 c; May/Jun 2026 Q2 a (6M).</p>
+<p><b>Definition (1).</b> UI features that help users through all stages of searching, using visualization.</p>
+<p><b>Stages with support (4):</b></p>
+<ul>
+<li>Starting points: directories, overviews, clusters.</li>
+<li>Query specification: forms, facets, auto-complete, visual Boolean.</li>
+<li>Results in context: KWIC snippets, TileBars, clustering.</li>
+<li>Relevance feedback: "more like this".</li>
+<li>History / window management.</li>
+</ul>
+<p><b>Diagram (1).</b> Fig 3.9.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">starting points</span><span class="chip">overviews</span><span class="chip">Scatter/Gather</span><span class="chip">query previews</span><span class="chip">KWIC snippets</span><span class="chip">TileBars</span><span class="chip">relevance feedback</span><span class="chip">search history</span><span class="chip">overview + detail</span><span class="chip">focus + context</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Core measures</h4><ul>
+<li>P = |R<sub>a</sub>|/|A| (exactness), R = |R<sub>a</sub>|/|R| (completeness); trade-off shown by the PR curve.</li>
+<li>Ranked numericals: P and R at each relevant document; 11-point interpolation; AP.</li>
+<li>Why evaluate: compare, tune, user satisfaction, benchmarks.</li></ul></div>
+<div class="pc"><h4>Single-value and graded measures</h4><ul>
+<li>F = 2PR/(P+R); F<sub>β</sub>; E = 1 − F<sub>b</sub>.</li>
+<li>MRR = mean 1/rank of first relevant.</li>
+<li>DCG = Σ rel/log<sub>2</sub>(i+1); NDCG = DCG/IDCG.</li>
+<li>Also P@k, R-precision, MAP, fallout.</li></ul></div>
+<div class="pc"><h4>User view</h4><ul>
+<li>Coverage |R<sub>k</sub>|/|U|; novelty |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|); relative recall; recall effort.</li>
+<li>Relevance judgements: assessors, pooling, kappa; pseudo RF: top-k assumed relevant, Rocchio.</li></ul></div>
+<div class="pc"><h4>Visualization</h4><ul>
+<li>Query specification: Boolean, forms/menus, NL, Venn, filter-flow, InfoCrystal, magic lens, dynamic queries.</li>
+<li>Interface support: starting points, query aids, results in context (KWIC, TileBars), feedback, history.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
+<div class="rv-grid">
+<div class="rv"><h4>MRR, F, E (9×)</h4><ul><li>MRR = (1/|Q|)Σ 1/rank<sub>q</sub>; ex 0.611</li><li>F = 2PR/(P+R); F<sub>β</sub> = (1+β<sup>2</sup>)PR/(β<sup>2</sup>P+R)</li><li>E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P); lower better</li><li>Harmonic mean punishes imbalance</li></ul></div>
+<div class="rv"><h4>User-oriented (8×, every paper!)</h4><ul><li>Coverage = |R<sub>k</sub>|/|U|</li><li>Novelty = |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|)</li><li>Relative recall = found / expected</li><li>Recall effort = expected / examined</li></ul></div>
+<div class="rv"><h4>DCG / NDCG (7×)</h4><ul><li>Graded rel, discount log<sub>2</sub>(i+1)</li><li>NDCG = DCG/IDCG ∈ [0,1]</li><li>[3,2,3,0,1,2] → 6.861/7.141 = 0.961</li></ul></div>
+<div class="rv"><h4>Precision &amp; recall (7×)</h4><ul><li>P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|</li><li>Trade-off: broad ↑R ↓P; narrow ↑P ↓R</li><li>Web → P; legal/medical → R</li><li>PR curve, 11-point interpolation</li></ul></div>
+<div class="rv"><h4>Numericals (5×)</h4><ul><li>90/120 = 75%, 90/160 = 56.25%</li><li>45/60 = 75%, 45/80 = 56.25%</li><li>5/11 = 45.45%, 5/8 = 62.5%</li><li>Ranked: 100, 66.7, 50, 40, 33.3% at 10–50% R</li></ul></div>
+<div class="rv"><h4>Query specification (6×)</h4><ul><li>Boolean command line; forms &amp; menus; NL</li><li>Venn; filter-flow; InfoCrystal; magic lens</li><li>Dynamic queries (sliders), facets</li></ul></div>
+<div class="rv"><h4>Alternative measures (3×)</h4><ul><li>F, E, user-oriented (BY)</li><li>P@k, R-precision, MAP, MRR, NDCG</li><li>Fallout, precision histogram, efficiency</li></ul></div>
+<div class="rv"><h4>Relevance judgements (3×)</h4><ul><li>Human ground truth; pooling</li><li>Group: majority; κ = (P(A)−P(E))/(1−P(E))</li><li>Pseudo RF: top-k assumed relevant → expand (Rocchio)</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Interface support (2×) and must-draw diagrams</h4><ul><li>Starting points → query aids → results in context (KWIC, TileBars) → feedback → history/session</li><li>Figs: 3.1 MRR · 3.2 user-oriented sets · 3.3 DCG · 3.4 P/R Venn + trade-off · 3.5 PR curve · 3.6 visual queries · 3.8 pseudo RF · 3.9 search UI</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>Precision</b>: |R<sub>a</sub>|/|A|</div><div><b>Recall</b>: |R<sub>a</sub>|/|R|</div><div><b>Fallout</b>: non-rel retrieved / non-rel</div>
+<div><b>P@k</b>: precision in top k</div><div><b>R-precision</b>: P at rank |R|</div><div><b>MAP</b>: mean average precision</div>
+<div><b>F<sub>1</sub></b>: harmonic mean</div><div><b>F<sub>β</sub></b>: β &gt; 1 favours recall</div><div><b>E-measure</b>: 1 − F</div>
+<div><b>MRR</b>: 1/rank of first hit</div><div><b>DCG</b>: graded, discounted</div><div><b>NDCG</b>: DCG/IDCG</div>
+<div><b>Coverage</b>: |R<sub>k</sub>|/|U|</div><div><b>Novelty</b>: new relevant share</div><div><b>Relative recall</b>: found/expected</div>
+<div><b>Recall effort</b>: expected/examined</div><div><b>Qrels</b>: relevance judgements</div><div><b>Pooling</b>: judge union of top-k</div>
+<div><b>Kappa</b>: judge agreement</div><div><b>Pseudo RF</b>: blind feedback</div><div><b>Rocchio</b>: query modification</div>
+<div><b>Query drift</b>: RF risk</div><div><b>Venn query</b>: visual Boolean</div><div><b>Filter-flow</b>: pipes = AND/OR</div>
+<div><b>Dynamic query</b>: sliders</div><div><b>KWIC</b>: keyword in context</div><div><b>TileBars</b>: term location bars</div>
+<div><b>Scatter/Gather</b>: cluster browsing</div><div><b>Overview + detail</b>: visual UI</div><div><b>TREC</b>: NIST benchmark</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>MRR / F-Score / E-measure (often paired with NDCG)</td><td class="c">9×</td><td>3.5, 3.6</td></tr>
+<tr><td>User-oriented measures (in every paper)</td><td class="c">8×</td><td>3.3</td></tr>
+<tr><td>NDCG / DCG with example</td><td class="c">7×</td><td>3.6</td></tr>
+<tr><td>Precision and recall definitions, trade-off</td><td class="c">7×</td><td>3.1</td></tr>
+<tr><td>Precision–recall numerical</td><td class="c">5×</td><td>3.2</td></tr>
+<tr><td>Techniques to specify query in visualization</td><td class="c">6×</td><td>3.4</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 3</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition with formula</li><li>Symbols defined (R, A, R<sub>a</sub>, U, R<sub>k</sub>, R<sub>u</sub>)</li><li>Worked number example</li><li>Diagram (Venn / curve / bar)</li><li>Use / limitation line</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Do not swap the denominators of P and R.</li><li>Show every substitution step in numericals.</li><li>NDCG: say which DCG formula you use.</li><li>6-mark parts: about 8 minutes each; do not overrun.</li></ul></div>
+</div>
+</section>

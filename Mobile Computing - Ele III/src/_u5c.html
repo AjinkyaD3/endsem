@@ -1,0 +1,414 @@
+<!-- ===================================================== 5.4 -->
+<!--TOPIC 5.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>WML (Wireless Markup Language)</b> is the <b>XML-based markup language of WAP</b> used to write content for small mobile devices. A WML document is a <b>deck of cards</b>: the <b>deck</b> is the unit downloaded from the server, and the user sees and interacts with <b>one card at a time</b>. WML supports text, images, user input, navigation, variables and events, and works together with <b>WMLScript</b> for client-side logic.</p>
+</div>
+
+<h3>WML deck and cards</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <rect x="10" y="22" width="440" height="160" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/><text x="230" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">WML deck (one file, one download from the gateway)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="28" y="50" width="100" height="100" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="78" y="70" font-weight="700">Card 1: home</text><text x="78" y="90" font-size="9.5">text, welcome</text><text x="78" y="105" font-size="9.5">link "Next"</text>
+    <rect x="168" y="50" width="100" height="100" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="218" y="70" font-weight="700">Card 2: menu</text><text x="218" y="90" font-size="9.5">input field,</text><text x="218" y="105" font-size="9.5">select, do / go</text>
+    <rect x="308" y="50" width="100" height="100" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="358" y="70" font-weight="700">Card 3: result</text><text x="358" y="90" font-size="9.5">shows variable</text><text x="358" y="105" font-size="9.5">$(user)</text>
+    <rect x="530" y="50" width="120" height="100" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="590" y="75" font-weight="700">Next deck</text><text x="590" y="92" font-size="9.5">other.wml</text><text x="590" y="107" font-size="9.5">(on the server)</text>
+  </g>
+  <g stroke-width="1.8"><line x1="128" y1="100" x2="166" y2="100" stroke="#16a34a" marker-end="url(#arg)"/><line x1="268" y1="100" x2="306" y2="100" stroke="#16a34a" marker-end="url(#arg)"/><line x1="408" y1="100" x2="528" y2="100" stroke="#d97706" stroke-dasharray="5 3" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="147" y="94">#menu</text><text x="287" y="94">#result</text><text x="490" y="90" fill="#b45309">new request</text><text x="490" y="118" fill="#b45309">via gateway</text></g>
+  <text x="230" y="202" text-anchor="middle" font-size="10" fill="#475569">Navigation between cards of the same deck is local: no network round trip.</text>
+</svg>
+<figcaption><b>Fig 5.12</b> WML deck of cards and navigation.</figcaption>
+</figure>
+
+<pre class="code">&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml"&gt;
+&lt;wml&gt;
+  &lt;card id="home" title="Welcome"&gt;
+    &lt;p&gt;Hello! &lt;a href="#menu"&gt;Next&lt;/a&gt;&lt;/p&gt;
+  &lt;/card&gt;
+  &lt;card id="menu" title="Menu"&gt;
+    &lt;p&gt;Name: &lt;input name="user" /&gt;
+      &lt;do type="accept" label="Go"&gt;&lt;go href="#result"/&gt;&lt;/do&gt;&lt;/p&gt;
+  &lt;/card&gt;
+  &lt;card id="result" title="Result"&gt;
+    &lt;p&gt;Welcome, $(user)&lt;/p&gt;
+  &lt;/card&gt;
+&lt;/wml&gt;</pre>
+
+<h3>Features of WML</h3>
+<div class="cols2">
+<div class="pc use"><h4>Language features</h4><ul><li><b>Deck / card</b> organisation reduces round trips</li><li><b>Text and images</b> (WBMP bitmaps), text formatting (bold, italic, align)</li><li><b>User input</b>: input, select / option lists, fieldset</li><li><b>Navigation</b>: anchors, <code>&lt;go&gt;</code>, <code>&lt;prev&gt;</code>, history stack, softkeys via <code>&lt;do&gt;</code></li><li><b>Variables</b> and state: <code>$(name)</code> in card text and URLs</li><li><b>Events</b>: onenterforward, onenterbackward, ontimer, onpick; <code>&lt;timer&gt;</code></li></ul></div>
+<div class="pc use"><h4>System features</h4><ul><li><b>XML based</b>, case-sensitive, well-formed</li><li><b>Compiled to binary WML (WBXML)</b> by the gateway: compact</li><li>Supports <b>WMLScript</b> (JavaScript-like, compiled to bytecode, libraries: Lang, String, URL, Dialogs)</li><li>Designed for small screens, limited keypad, low memory</li><li>Works with <b>WTA</b> to start calls and use phone features</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>HTML</th><th>WML</th></tr>
+<tr><td><b>Unit</b></td><td>Page</td><td>Deck of cards</td></tr>
+<tr><td><b>Syntax</b></td><td>Forgiving, tags may be unclosed</td><td>Strict XML, case-sensitive</td></tr>
+<tr><td><b>Transmission</b></td><td>Text</td><td>Binary (tokenised) form</td></tr>
+<tr><td><b>Scripting</b></td><td>JavaScript</td><td>WMLScript</td></tr>
+<tr><td><b>Display</b></td><td>Large, rich</td><td>Small, limited</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Small, fast on slow links</li><li>Fewer network round trips</li><li>Simple for small devices</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Limited layout and media</li><li>Strict syntax, little tool support</li><li>Replaced by XHTML MP (WAP 2.0)</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>WAP news, weather, stocks</li><li>Mobile banking forms</li><li>Ring-tone and ticket portals</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: round trips saved by decks</div>
+<div class="eq">Without decks: 1 request per page &nbsp;&nbsp; With a deck of n cards: 1 request for n cards (when the cards are visited in the same deck)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: round trips with a deck</div>
+<p>A form wizard has 5 screens. With separate pages: 5 requests; at 1 s round-trip time on GSM that is <b>5 s</b> of waiting. As one deck of 5 cards: <b>1 request</b>, 1 s for the download (plus transmission time), and the 4 later screens appear instantly, a saving of <b>4 s</b> (80% of the waiting time).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A bus-ticket booking on an early WAP phone: all steps (choose city, date, passenger name, confirm) are cards in one deck, so after the first download the user moves between steps instantly, and only the final confirmation goes to the server.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain in detail WML and explain its features" (N22 9M) and M23 "Explanation 3M + Features 6M" (filed here on inference). Draw <b>Fig 5.12</b>, write the sample deck and list at least 8 features.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: WML and its features <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q5 a, M23 Q5 a.</p>
+<p>Definition and deck / card concept (1) + Fig 5.12 (2) + sample code (1) + features (4) + comparison with HTML and advantages (1). For M23: Explanation 3M (definition, deck, card, WMLScript) and Features 6M (language and system features).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">WML</span><span class="chip">deck</span><span class="chip">card</span><span class="chip">WMLScript</span><span class="chip">WBXML</span><span class="chip">WBMP</span><span class="chip">variables $(x)</span><span class="chip">do / go</span><span class="chip">WTA</span><span class="chip">XML</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.9 -->
+<!--TOPIC 5.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>In the mobile transport layer, <b>fast retransmit / fast recovery</b> misbehave because TCP interprets <b>packet loss and delay caused by handover</b> as congestion; and <b>time-out freezing</b> addresses the problem that <b>long disconnections</b> make TCP time out, back off exponentially and restart in slow start. The proposed solutions are <b>forced fast retransmit</b> (for short loss at handover) and <b>transmission / time-out freezing</b> (for long interruptions).</p>
+</div>
+
+<h3>Problem 1: fast retransmit and fast recovery after handover</h3>
+<ol class="steps">
+<li>During a <b>handover</b> the mobile node moves from one foreign agent to another; packets already sent to the old FA are lost or delayed, and the mobile node cannot send ACKs for a short while.</li>
+<li>TCP at the fixed sender sees missing ACKs, or later a series of duplicate ACKs, and <b>assumes congestion</b>: it reduces ssthresh and cwnd (fast recovery) or times out and falls back to <b>slow start</b>, although the network is not congested.</li>
+<li>After the handover the mobile node may have to wait for the sender's retransmission timer (RTO, at least 1 s) before data flows again.</li>
+</ol>
+<p><b>Solution: forced fast retransmit</b> (Caceres and Iftode): after the handover, as soon as the MN receives the first packet from the new FA, it <b>sends the last ACK three times (3 duplicate ACKs)</b>. This <b>forces the fixed sender to fast-retransmit</b> the lost segment immediately instead of waiting for the timeout, so transmission resumes in about one RTT.</p>
+
+<h3>Problem 2: timeout during long disconnections, and time-out freezing</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g font-size="10.5" font-weight="700"><text x="8" y="30" fill="#b91c1c">Standard TCP</text><text x="8" y="118" fill="#15803d">With freezing</text></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="70" y="40" width="70" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="105" y="59">sending</text>
+    <rect x="140" y="40" width="200" height="30" fill="#fecaca" stroke="#dc2626"/><text x="240" y="59">disconnected (20 s): RTO back-off</text>
+    <rect x="340" y="40" width="110" height="30" fill="#e2e8f0" stroke="#64748b"/><text x="395" y="59">idle until RTO (11 s)</text>
+    <rect x="450" y="40" width="40" height="30" fill="#fde68a" stroke="#d97706"/><text x="470" y="59" font-size="8.5">slow</text>
+    <rect x="490" y="40" width="170" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="575" y="59">full rate again</text>
+    <rect x="70" y="128" width="70" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="105" y="147">sending</text>
+    <rect x="140" y="128" width="200" height="30" fill="#bfdbfe" stroke="#2563eb"/><text x="240" y="147">frozen: timers and cwnd kept</text>
+    <rect x="340" y="128" width="320" height="30" fill="#bbf7d0" stroke="#16a34a"/><text x="500" y="147">resumes at once at full window</text>
+  </g>
+  <g stroke="#dc2626" stroke-width="1.5"><line x1="150" y1="34" x2="150" y2="40"/><line x1="170" y1="34" x2="170" y2="40"/><line x1="210" y1="34" x2="210" y2="40"/><line x1="290" y1="34" x2="290" y2="40"/><line x1="450" y1="34" x2="450" y2="40"/></g>
+  <g font-size="8.5" fill="#b91c1c" text-anchor="middle"><text x="150" y="30">1s</text><text x="170" y="30">3s</text><text x="210" y="30">7s</text><text x="290" y="30">15s</text><text x="450" y="30">31 s: next RTO</text></g>
+  <g stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"><line x1="140" y1="76" x2="140" y2="170"/><line x1="340" y1="76" x2="340" y2="170"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="140" y="188">link lost (t = 0)</text><text x="340" y="188">link back (t = 20 s)</text><text x="500" y="98" fill="#b91c1c" font-weight="700">11 s idle + slow start wasted</text></g>
+  <text x="340" y="208" text-anchor="middle" font-size="10" fill="#475569">time (1 second = 10 px)</text>
+</svg>
+<figcaption><b>Fig 5.13</b> Standard TCP versus time-out freezing during a 20-second disconnection.</figcaption>
+</figure>
+<ol class="steps">
+<li>When the link is interrupted (tunnel, handover, no coverage), TCP's timer expires, the sender <b>retransmits</b> into a dead link and <b>doubles the timeout each time</b> (exponential back-off: 1, 2, 4, 8, 16 s).</li>
+<li>Even after the link returns, TCP waits for the <b>next scheduled retransmission</b>, then restarts with <b>slow start</b>. Throughput is lost for the whole back-off period.</li>
+<li><b>Solution: transmission / time-out freezing</b> (Goff et al.): the <b>MAC / link layer detects the problem</b> (weak signal, handover, disconnection) and <b>informs TCP</b> before a timeout happens; TCP <b>freezes</b> its state (<b>stops the retransmission timer, keeps cwnd, ssthresh and RTT estimate</b>) and does not send.</li>
+<li>When the <b>connection returns</b>, the lower layer informs TCP; it <b>resumes at once</b> from the frozen state (the receiver may retransmit the last ACK to restart the sender).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Forced fast retransmit</th><th>Time-out freezing</th></tr>
+<tr><td><b>Problem solved</b></td><td>Handover loss, sender waits for RTO</td><td>Long disconnections, RTO back-off and slow start</td></tr>
+<tr><td><b>Who acts</b></td><td>Mobile node (3 duplicate ACKs)</td><td>Lower layer informs TCP; TCP freezes</td></tr>
+<tr><td><b>Needs</b></td><td>Change at mobile node only</td><td>MAC / TCP interaction (cross-layer), change at end systems</td></tr>
+<tr><td><b>Advantages</b></td><td>Simple, quick restart (about 1 RTT)</td><td>Independent of outage length; keeps window; no slow start</td></tr>
+<tr><td><b>Disadvantages</b></td><td>Window still halved; helps only after a short break</td><td>Needs lower-layer support and new interfaces; also fails if the outage is not predicted</td></tr>
+</table>
+
+<h3>Other mobile-TCP improvements (for completeness)</h3>
+<table>
+<colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>Scheme</th><th>Idea</th></tr>
+<tr><td><b>Selective retransmission (SACK)</b></td><td>Receiver reports exactly which segments are missing, so the sender retransmits only those (not everything after the gap).</td></tr>
+<tr><td><b>Transaction-oriented TCP (T/TCP)</b></td><td>Combines connection set-up, data and teardown into fewer packets for short transactions.</td></tr>
+<tr><td><b>I-TCP, Snooping, M-TCP</b></td><td>See topics 5.5 to 5.7.</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formula: time lost without freezing</div>
+<div class="eq">Idle time = time of next RTO after reconnection - reconnection time &nbsp;&nbsp; RTO times: 2<sup>n</sup> - 1 seconds (initial RTO = 1 s)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: 20-second outage</div>
+<p>Timeouts occur at <b>1, 3, 7, 15, 31 s</b>. The link is back at 20 s, but the next retransmission is at 31 s: <b>11 s idle</b>. Then slow start from cwnd = 1: reaching a former window of 32 segments (RTT = 100 ms, ssthresh = 16) takes 4 RTT + 16 RTT = <b>2 s</b>. Total delay &asymp; <b>13 s</b>. With <b>time-out freezing</b> the sender restarts at <b>20 s</b> with its old window, so the delay after reconnection is about one RTT (0.1 s), saving about <b>12.9 s</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>You are downloading on a train that passes through a 20-second tunnel. Plain TCP keeps timing out inside the tunnel and then sits idle for 11 more seconds after you exit, restarting slowly. With freezing, the phone's radio tells TCP "link lost", TCP waits quietly, and the moment the signal returns the download continues at full speed.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Discuss the problem of fast retransmit and timeout freezing in mobile transport layer and determine the proposed solution for the same" (N24, M26 10M). Write <b>both</b> problems with their solutions, <b>Fig 5.13</b>, the comparison table and the 20-second numerical.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Fast retransmit and time-out freezing in the mobile transport layer <span class="mk">10 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q6 a, M26 Q6 a.</p>
+<p>Why TCP fails in mobile networks (1) + fast retransmit problem and forced fast retransmit (3) + time-out problem and time-out freezing with Fig 5.13 (3) + comparison table (1) + numerical (1) + other schemes in one line (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">forced fast retransmit</span><span class="chip">3 duplicate ACKs</span><span class="chip">time-out freezing</span><span class="chip">RTO back-off</span><span class="chip">slow start restart</span><span class="chip">MAC layer notification</span><span class="chip">handover</span><span class="chip">SACK</span><span class="chip">T/TCP</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.11 -->
+<!--TOPIC 5.11-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>mobile agent</b> is a <b>software program that can move (migrate) autonomously from host to host in a network</b>, carrying its <b>code, data and execution state</b>, to perform a task on behalf of its owner, and then return with the result. It runs on each visited host inside an <b>agent platform (agent server)</b>. Instead of sending many requests across the network, the computation goes to the data.</p>
+</div>
+
+<h3>Mobile agent versus client-server</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <text x="165" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">(a) Client-server: many round trips</text>
+  <text x="515" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">(b) Mobile agent: one trip out and back</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="15" y="70" width="80" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="55" y="97">Client</text><text x="55" y="112" font-size="9">(mobile)</text>
+    <rect x="235" y="40" width="100" height="120" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="285" y="95">Server /</text><text x="285" y="110">data</text>
+    <rect x="365" y="70" width="80" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="405" y="97">Client</text><text x="405" y="112" font-size="9">(mobile)</text>
+    <rect x="520" y="32" width="70" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="555" y="54">Host A</text>
+    <rect x="600" y="100" width="70" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="635" y="122">Host B</text>
+    <rect x="520" y="170" width="70" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="555" y="192">Host C</text>
+  </g>
+  <g stroke="#dc2626" stroke-width="1.6"><line x1="97" y1="78" x2="233" y2="62" marker-end="url(#arr)"/><line x1="233" y1="78" x2="97" y2="94" marker-end="url(#arr)"/><line x1="97" y1="102" x2="233" y2="102" marker-end="url(#arr)"/><line x1="233" y1="116" x2="97" y2="116" marker-end="url(#arr)"/><line x1="97" y1="124" x2="233" y2="140" marker-end="url(#arr)"/><line x1="233" y1="150" x2="97" y2="128" marker-end="url(#arr)"/></g>
+  <g stroke="#16a34a" stroke-width="2"><line x1="447" y1="85" x2="518" y2="55" marker-end="url(#arg)"/><line x1="592" y1="60" x2="632" y2="98" marker-end="url(#arg)"/><line x1="632" y1="138" x2="592" y2="176" marker-end="url(#arg)"/><line x1="518" y1="188" x2="447" y2="120" marker-end="url(#arg)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="165" y="190" fill="#b91c1c">request, reply, request, reply ... over the slow wireless link</text><text x="165" y="204">connection must stay up for the whole session</text>
+  <text x="440" y="60" fill="#15803d" font-weight="700">1 dispatch agent</text><text x="610" y="84" fill="#15803d">2 visit A, B</text><text x="610" y="160" fill="#15803d">3 visit C</text><text x="440" y="165" fill="#15803d" font-weight="700">4 return result</text>
+  <text x="515" y="224" fill="#334155">client may disconnect while the agent works</text></g>
+</svg>
+<figcaption><b>Fig 5.14</b> Client-server communication versus a mobile agent that visits hosts and returns the result.</figcaption>
+</figure>
+
+<h3>Features of a mobile agent</h3>
+<div class="cols2">
+<div class="pc use"><h4>Core features</h4><ul><li><b>Mobility</b>: moves with code, data and (strong mobility) execution state</li><li><b>Autonomy</b>: acts on its own, makes decisions</li><li><b>Reactivity</b>: senses and responds to its environment</li><li><b>Pro-activeness</b>: goal-directed, takes initiative</li><li><b>Social ability</b>: communicates with other agents and hosts</li></ul></div>
+<div class="pc use"><h4>Operational features</h4><ul><li><b>Asynchronous operation</b>: owner can disconnect and reconnect later</li><li><b>Reduces network load and latency</b>: processing near the data</li><li><b>Adaptability / learning</b> to the host environment</li><li><b>Persistence, fault tolerance</b>, robustness</li><li><b>Platform independence</b> (e.g. Java, Aglets), parallel execution by cloning</li></ul></div>
+</div>
+<ol class="steps">
+<li><b>Creation</b> and <b>dispatch</b>: the owner creates the agent with its task and itinerary and sends it.</li>
+<li><b>Migration</b>: the agent server serialises the agent (code, data, state) and transfers it over the network to the next host.</li>
+<li><b>Execution</b> at the host inside a secure sandbox using local resources; the agent may <b>clone</b> itself or communicate with others.</li>
+<li><b>Return / retract</b>: the agent comes back (or messages) with the result; it is then <b>disposed</b>.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Client-server / RPC</th><th>Mobile agent</th></tr>
+<tr><td><b>Interaction</b></td><td>Many request / reply messages</td><td>One trip; interaction is local at the host</td></tr>
+<tr><td><b>Connection</b></td><td>Must stay up</td><td>Can be disconnected meanwhile</td></tr>
+<tr><td><b>Network load</b></td><td>High</td><td>Low</td></tr>
+<tr><td><b>Flexibility</b></td><td>Fixed server interface</td><td>Code moves, new behaviour on the fly</td></tr>
+<tr><td><b>Security</b></td><td>Simpler</td><td>Harder: malicious agent or host</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Saves bandwidth and time on slow, costly wireless links</li><li>Works with intermittent connection</li><li>Dynamic deployment</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Security risks (hosts and agents)</li><li>Needs an agent platform on every host</li><li>Migration overhead, lack of standards</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Mobile e-commerce shopping agents</li><li>Information retrieval, data mining</li><li>Network management, monitoring</li><li>Mobile computing with disconnected operation</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: traffic comparison</div>
+<div class="eq">Client-server traffic = number of interactions &times; (request + reply size) &nbsp;&nbsp; Agent traffic = agent code + state + result</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: bytes over the wireless link</div>
+<p>A task needs 100 interactions of 2 KB each (request + reply) = <b>200 KB</b> over the wireless link; at 9.6 kb/s this takes 200,000 &times; 8 / 9600 = <b>166.7 s</b>. A mobile agent of 10 KB (code and state) returns 5 KB of results: <b>15 KB</b>, which takes 15,000 &times; 8 / 9600 = <b>12.5 s</b>. Traffic and time are reduced by <b>92.5%</b> (13 times), and the user need not stay connected while the agent runs.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A shopping agent: you send it from your phone with "find the cheapest 128 GB phone". It visits the servers of several online shops, compares prices locally at each shop, and comes back with a single best-price result while your phone was offline.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b> with the same text: "What is Mobile Agent? Describe different features of Mobile Agent" (M24, N25 8M). Give definition, <b>Fig 5.14</b>, life-cycle steps, at least 8 features, advantages, disadvantages and applications.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile agent and its features <span class="mk">8 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q6 a, N25 Q6 a.</p>
+<p>Definition (1) + Fig 5.14 (2) + features (3) + life-cycle (1) + advantages, disadvantages, application (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile agent</span><span class="chip">agent server</span><span class="chip">migration</span><span class="chip">autonomy</span><span class="chip">asynchronous</span><span class="chip">itinerary</span><span class="chip">clone</span><span class="chip">Aglets</span><span class="chip">sandbox</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.12 -->
+<!--TOPIC 5.12-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>requirements for the evolution of a new mobile IP protocol</b> are the conditions that a protocol for supporting node mobility on the Internet must satisfy: <b>compatibility, transparency, scalability and efficiency, and security</b>. They explain why <b>plain IP cannot support mobility</b> (the IP address is both identity and location) and why <b>Mobile IP</b> uses a home address, a care-of address and a home agent.</p>
+</div>
+
+<h3>Requirements and how Mobile IP meets them</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="255" y="88" width="170" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/><text x="340" y="112" font-weight="700" font-size="12">New mobile IP</text><text x="340" y="130" font-size="10">protocol</text>
+    <rect x="20" y="15" width="205" height="68" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="122" y="34" font-weight="700">Compatibility</text><text x="122" y="50" font-size="9.5">works with existing IP, routers</text><text x="122" y="64" font-size="9.5">and hosts; no change at the CN</text>
+    <rect x="455" y="15" width="205" height="68" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="557" y="34" font-weight="700">Transparency</text><text x="557" y="50" font-size="9.5">invisible to TCP and apps;</text><text x="557" y="64" font-size="9.5">home address and sessions kept</text>
+    <rect x="20" y="150" width="205" height="68" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="122" y="169" font-weight="700">Scalability and efficiency</text><text x="122" y="185" font-size="9.5">millions of nodes, little extra</text><text x="122" y="199" font-size="9.5">signalling and header overhead</text>
+    <rect x="455" y="150" width="205" height="68" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="557" y="169" font-weight="700">Security</text><text x="557" y="185" font-size="9.5">authenticated registration,</text><text x="557" y="199" font-size="9.5">replay protection, privacy</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5"><line x1="225" y1="72" x2="268" y2="92" marker-end="url(#ar)"/><line x1="455" y1="72" x2="412" y2="92" marker-end="url(#ar)"/><line x1="225" y1="158" x2="268" y2="140" marker-end="url(#ar)"/><line x1="455" y1="158" x2="412" y2="140" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 5.15</b> The four requirements of a new mobile IP protocol.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Requirement</th><th>Meaning</th><th>How Mobile IP satisfies it</th></tr>
+<tr><td><b>Compatibility</b></td><td>The protocol must work with current IP, routers and hosts, and with fixed hosts</td><td>New elements only at the home agent and foreign agent and the mobile node; the CN is unchanged; standard IP addressing and routing</td></tr>
+<tr><td><b>Transparency</b></td><td>Mobility must be hidden from higher layers; connections survive a move</td><td>The home address stays constant; the HA tunnels packets to the COA</td></tr>
+<tr><td><b>Scalability and efficiency</b></td><td>Must handle a very large number of mobile nodes with minimum extra traffic</td><td>Only HA and FA keep state; routers in the Internet need no per-node routes; small registration messages and one tunnel header</td></tr>
+<tr><td><b>Security</b></td><td>Prevent false redirection of traffic and denial of service</td><td>Mandatory MN-HA authentication, identification field against replay; MN-FA, FA-HA optional</td></tr>
+</table>
+
+<h3>Why plain IP cannot do it (reasons for a new protocol)</h3>
+<ul>
+<li><b>Address = location</b>: routing is by network prefix, so a moved host needs a new address.</li>
+<li><b>Host-specific routes</b> for every mobile node would make Internet routing tables explode (not scalable).</li>
+<li><b>Changing the IP address</b> breaks TCP connections, and updating DNS is too slow.</li>
+<li><b>Evolution</b> (Mobile IPv6): no foreign agent needed, route optimisation built in, IPsec security, larger address space, fast and hierarchical handover.</li>
+</ul>
+
+<div class="box numerical"><div class="bh">Solved numerical: scalability of the home agent (registrations per second = nodes / lifetime)</div>
+<p>For <b>1,000,000</b> mobile nodes with a registration lifetime of <b>1800 s</b> (30 minutes): 1,000,000 / 1800 = <b>556 registrations per second</b>. If a request and its reply total 200 bytes, the signalling load is 556 &times; 200 = 111,111 B/s = <b>0.89 Mb/s</b>, which is small, so the design scales. Instead, host-specific routes would add <b>1,000,000 entries</b> to every Internet router table.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Your permanent postal address is at home; wherever you travel, the post office forwards your mail to your current hotel. Senders never need to know the hotel (compatibility, transparency), the post office handles millions of such forwardings (scalability), and it checks your signed instruction before redirecting the mail (security).</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>once</b>: "Explain the requirements for the evolution of new mobile IP protocol" (N23 Q5 b, 9M). It sits in Q5 (Unit 5) but is about Mobile IP and is also cross-listed to topic 4.1. Write the <b>four requirements</b> with explanations, <b>Fig 5.15</b>, how Mobile IP satisfies each and why plain IP is not enough.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Requirements for a new mobile IP protocol <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: N23 Q5 b.</p>
+<p>Need for mobility support, address = location problem (2) + four requirements, each with 2 lines (4) + Fig 5.15 (1) + how Mobile IP meets them (table) (1) + evolution to Mobile IPv6 (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">compatibility</span><span class="chip">transparency</span><span class="chip">scalability</span><span class="chip">efficiency</span><span class="chip">security</span><span class="chip">home address</span><span class="chip">care-of address</span><span class="chip">Mobile IPv6</span><span class="chip">authentication</span></div>
+<hr class="topic-end">
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">&#10003;</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>TCP in mobile networks</h4><ul>
+<li>TCP assumes loss = congestion; wireless errors, handover and disconnection cause window cuts, timeouts, slow start.</li>
+<li>Slow start doubles cwnd per RTT to ssthresh, then +1 per RTT; 3 dup ACKs: fast retransmit; timeout: cwnd = 1.</li></ul></div>
+<div class="pc"><h4>I-TCP, Snooping TCP, M-TCP</h4><ul>
+<li>I-TCP: two connections at the AP; semantics lost.</li>
+<li>Snooping: one connection; agent caches, retransmits locally, suppresses duplicate ACKs.</li>
+<li>M-TCP: supervisory host sets window = 0 on disconnection; sender frozen; resumes at full speed.</li>
+<li>Forced fast retransmit and time-out freezing for handover and outages.</li></ul></div>
+<div class="pc"><h4>WAP</h4><ul>
+<li>Model: WAP client, WAP gateway, origin server.</li>
+<li>Stack: WAE, WSP, WTP, WTLS, WDP, bearers; WTP classes 0, 1, 2.</li>
+<li>WML: deck of cards, WMLScript, binary WBXML.</li>
+<li>WAP access uses a gateway and compiled content; traditional access is direct HTTP / TCP.</li></ul></div>
+<div class="pc"><h4>Mobile agents and Mobile IP requirements</h4><ul>
+<li>Mobile agent: code, data, state migrate; autonomous, asynchronous, saves bandwidth.</li>
+<li>Mobile IP requirements: compatibility, transparency, scalability and efficiency, security.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>I-TCP</b></td><td>Splits TCP into two connections at the access point.</td></tr>
+<tr><td><b>Snooping TCP</b></td><td>Transparent agent that caches and retransmits locally and hides duplicate ACKs.</td></tr>
+<tr><td><b>M-TCP</b></td><td>Supervisory host freezes the sender with a zero window during disconnection.</td></tr>
+<tr><td><b>Time-out freezing</b></td><td>TCP stops timers and keeps its window while the link is down.</td></tr>
+<tr><td><b>WAP gateway</b></td><td>Converts WAP protocols and content to HTTP / HTML and back.</td></tr>
+<tr><td><b>WML</b></td><td>XML-based markup for WAP, organised as decks of cards.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 5 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Saying I-TCP keeps end-to-end semantics.</li><li>Forgetting zero window in M-TCP.</li><li>Writing WTLS as the transaction layer.</li><li>Mixing 3 duplicate ACKs with timeout.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the figure with all elements named.</li><li>Always give a comparison table.</li><li>Use numbers: 3 dup ACKs, 1-2-4-8 s, 3 vs 9 packets.</li><li>State both advantages and disadvantages.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 5</h2>
+<div class="rv-grid">
+<div class="rv"><h4>I-TCP / Snooping (7x)</h4><ul><li>I-TCP: split, AP proxy, semantics lost</li><li>Snooping: 1 connection, cache, local retx, dup-ACK drop</li><li>Snooping is transparent (not with IPsec)</li></ul></div>
+<div class="rv"><h4>M-TCP (6x)</h4><ul><li>SH-TCP + M-TCP, supervisory host</li><li>Withhold last ACK, window = 0</li><li>Persist mode, resume at full speed</li><li>Weak: loss retransmitted by sender</li></ul></div>
+<div class="rv"><h4>Slow start etc. (4x)</h4><ul><li>cwnd 1, 2, 4, 8 ... to ssthresh</li><li>3 dup ACKs: retransmit, ssthresh = cwnd / 2</li><li>Timeout: cwnd = 1</li></ul></div>
+<div class="rv"><h4>WAP model (4x)</h4><ul><li>Client, gateway, origin server</li><li>Gateway encodes WML to binary</li><li>WSP / WTP to HTTP / TCP</li></ul></div>
+<div class="rv"><h4>Compare TCPs (4x)</h4><ul><li>Connections, semantics, loss, disconnection</li><li>I-TCP latency; snooping not isolated; M-TCP low BER</li></ul></div>
+<div class="rv"><h4>WAP stack, WTP (3x)</h4><ul><li>WAE, WSP, WTP, WTLS, WDP, bearers</li><li>WTP class 0 / 1 / 2: Invoke, Result, Ack</li><li>3 packets vs 9 for TCP</li></ul></div>
+<div class="rv"><h4>Traditional TCP (3x)</h4><ul><li>3-way handshake, seq / ack, window</li><li>RTO = SRTT + 4 RTTVAR</li><li>Loss = congestion assumption fails on wireless</li></ul></div>
+<div class="rv"><h4>WAP vs web (3x)</h4><ul><li>Micro-browser vs browser, WML vs HTML</li><li>WAP gateway vs direct HTTP</li><li>Deck of cards vs page</li></ul></div>
+<div class="rv"><h4>WML (2x)</h4><ul><li>Deck, card, WMLScript, WBXML</li><li>Input, select, do / go, variables</li></ul></div>
+<div class="rv"><h4>Fast retx + freezing (2x)</h4><ul><li>Forced fast retransmit: 3 dup ACKs after handover</li><li>Freezing: MAC informs TCP, keep cwnd</li><li>20 s outage: 11 s idle + 2 s ramp</li></ul></div>
+<div class="rv"><h4>Mobile agent (2x) / Req. (1x)</h4><ul><li>Agent: mobility, autonomy, asynchronous, low traffic</li><li>Mobile IP: compatibility, transparency, scalability, security</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>I-TCP: 1.30 Mb/s end-to-end vs 14.2 Mb/s on the 10 ms wireless hop (1% loss) · M-TCP: 1, 3, 7, 15, 31 s back-off · cwnd 1, 2, 4, 8, 16, then 17 to 20 · RTO 180 ms, then 205 ms · CSD 9.6 kb/s: 1500 B HTML 1.33 s vs 400 B WML 0.42 s · agent 200 KB vs 15 KB</li><li>Figures: 5.1 I-TCP · 5.2 Snooping · 5.3 M-TCP · 5.4 cwnd graph · 5.5 WAP model · 5.6 compare · 5.7 WAP stack · 5.8 WTP · 5.9 TCP header · 5.10 TCP handshake · 5.11 WAP vs web · 5.12 WML deck · 5.13 freezing · 5.14 mobile agent · 5.15 requirements</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>I-TCP</b>: split connection</div><div><b>Snooping TCP</b>: local retransmit</div><div><b>M-TCP</b>: zero window</div>
+<div><b>SH</b>: supervisory host</div><div><b>Persist mode</b>: sender waits</div><div><b>Semantics</b>: end-to-end ACK</div>
+<div><b>cwnd / ssthresh</b>: window / threshold</div><div><b>Slow start</b>: doubles per RTT</div><div><b>Dup ACK x3</b>: fast retransmit</div>
+<div><b>Fast recovery</b>: no slow start</div><div><b>RTO</b>: SRTT + 4 RTTVAR</div><div><b>Forced fast retx</b>: after handover</div>
+<div><b>Time-out freezing</b>: keep state</div><div><b>SACK</b>: selective ACK</div><div><b>T/TCP</b>: fewer packets</div>
+<div><b>WAP</b>: wireless app protocol</div><div><b>WAE</b>: application env.</div><div><b>WSP</b>: session</div>
+<div><b>WTP</b>: transaction, 3 classes</div><div><b>WTLS</b>: security</div><div><b>WDP</b>: datagram</div>
+<div><b>Gateway</b>: converts protocols</div><div><b>WML</b>: deck of cards</div><div><b>WMLScript</b>: client script</div>
+<div><b>WBXML</b>: binary WML</div><div><b>Mobile agent</b>: moving code</div><div><b>Asynchronous</b>: offline operation</div>
+<div><b>Compatibility</b>: works with IP</div><div><b>Transparency</b>: hidden mobility</div><div><b>Scalability</b>: many nodes</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Indirect TCP and Snooping TCP with diagram</td><td class="c">7x</td><td>5.5</td></tr>
+<tr><td>Working of Mobile TCP with advantages and disadvantages</td><td class="c">6x</td><td>5.6</td></tr>
+<tr><td>Slow start, fast retransmit / fast recovery</td><td class="c">4x</td><td>5.1</td></tr>
+<tr><td>WAP model architecture</td><td class="c">4x</td><td>5.2</td></tr>
+<tr><td>Compare I-TCP, Snooping TCP and M-TCP</td><td class="c">4x</td><td>5.7 (+5.5, 5.6)</td></tr>
+<tr><td>WAP protocol stack in detail; WTP</td><td class="c">3x</td><td>5.3</td></tr>
+<tr><td>Traditional TCP; TCP mechanisms with advantages and disadvantages</td><td class="c">3x</td><td>5.8</td></tr>
+<tr><td>WAP-based access vs traditional access; Mobile WWW architecture</td><td class="c">3x</td><td>5.10</td></tr>
+<tr><td>WML and its features</td><td class="c">2x</td><td>5.4</td></tr>
+<tr><td>Fast retransmit and timeout-freezing problems and solutions</td><td class="c">2x</td><td>5.9</td></tr>
+<tr><td>Mobile agent and its features</td><td class="c">2x</td><td>5.11</td></tr>
+<tr><td>Requirements for a new mobile IP protocol</td><td class="c">1x</td><td>5.12 (+4.1)</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 5</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Problem: TCP assumes loss = congestion</li><li>Neat figure of the scheme</li><li>Working in numbered steps</li><li>Comparison table</li><li>Advantages and disadvantages</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Name the three nodes: FH, AP / SH / agent, MH.</li><li>For compare questions write 8 or more rows.</li><li>For WAP, show gateway and protocol layers.</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>

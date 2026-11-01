@@ -1,0 +1,108 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Syllabus supplement: topics not yet asked in past papers</h2>
+<div class="supp-intro">The topics below are listed in the SPPU 2019 syllabus for Unit IV (Project Tracking, Monitoring and Control) but did not appear in the past papers as separate questions: <b>cost monitoring and the four steps of cost management, partial completion reporting, the SCM tools TFS and Ansible with the Git case study, and contract management (stages, challenges, benefits)</b>. They can still come in the exam.</div>
+
+<h3 class="supp">S4.1 Cost monitoring and the four steps of project cost management <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Project cost management</b> is the set of processes that make sure the project is <b>completed within the approved budget</b>. <b>Cost monitoring</b> compares the <b>actual cost</b> with the <b>planned cost</b> at regular intervals, finds the <b>variance</b>, and triggers corrective action. The <b>four steps</b> are: <b>resource planning, cost estimating, cost budgeting and cost control</b>.</p></div>
+<table>
+<colgroup><col style="width:5%"><col style="width:22%"><col style="width:73%"></colgroup>
+<tr><th>#</th><th>Step</th><th>What is done</th></tr>
+<tr><td>1</td><td><b>Resource planning</b></td><td>Decide which people, equipment, tools and materials are needed and how much of each, from the WBS.</td></tr>
+<tr><td>2</td><td><b>Cost estimating</b></td><td>Estimate the cost of resources for each activity (analogous, parametric / COCOMO, bottom-up, three-point).</td></tr>
+<tr><td>3</td><td><b>Cost budgeting</b></td><td>Allocate the total estimate to activities and time periods: gives the <b>cost baseline</b> (S-curve) and reserves.</td></tr>
+<tr><td>4</td><td><b>Cost control</b></td><td>Monitor actual cost against the baseline, analyse variances (earned value), forecast, manage changes, take corrective action.</td></tr>
+</table>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g stroke="#475569" stroke-width="1.5"><line x1="60" y1="190" x2="650" y2="190" marker-end="url(#ar)"/><line x1="60" y1="190" x2="60" y2="14" marker-end="url(#ar)"/></g>
+  <polyline points="60,190 140,180 220,158 300,125 380,90 460,58 540,38 620,30" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <polyline points="60,190 140,178 220,150 300,112 380,78" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <line x1="380" y1="78" x2="380" y2="90" stroke="#dc2626" stroke-width="3"/>
+  <g font-size="10" fill="#334155"><text x="425" y="110" fill="#1d4ed8" font-weight="700">planned cost (baseline, S-curve)</text><text x="425" y="126" fill="#b91c1c" font-weight="700">actual cost to date (dashed)</text><text x="388" y="75" fill="#b91c1c">cost variance now</text><text x="620" y="18" text-anchor="end" fill="#475569">BAC (budget at completion)</text>
+  <text x="355" y="208" text-anchor="middle">time</text><text x="14" y="110" transform="rotate(-90 14,110)" text-anchor="middle">cumulative cost</text></g>
+</svg>
+<figcaption><b>Fig 4.15</b> Cost baseline (S-curve) and actual cost used for cost monitoring.</figcaption></figure>
+<div class="box formula"><div class="bh">Cost monitoring formulas</div><div class="eq">CV = EV - AC &nbsp;&nbsp; CPI = EV / AC &nbsp;&nbsp; EAC = BAC / CPI &nbsp;&nbsp; VAC = BAC - EAC</div></div>
+<div class="box numerical"><div class="bh">Solved numerical: monitoring a cost overrun</div>
+<p>BAC = Rs 10,00,000; at this date the work done is worth EV = Rs 3,50,000 and the actual cost is AC = Rs 4,00,000. <b>CV = 3,50,000 - 4,00,000 = -Rs 50,000</b> (over budget); <b>CPI = 3.5 / 4.0 = 0.875</b>; forecast <b>EAC = 10,00,000 / 0.875 = Rs 11,42,857</b>; <b>VAC = -Rs 1,42,857</b>. The manager must find the cause and act (cut scope, add efficiency, or ask for more budget).</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + four steps table (3) + Fig 4.15 and monitoring idea (2) + formulas and numerical (2). Link with earned value analysis (topic 4.7).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">cost management</span><span class="chip">resource planning</span><span class="chip">cost estimating</span><span class="chip">cost budgeting</span><span class="chip">cost control</span><span class="chip">cost variance</span><span class="chip">CPI / EAC</span><span class="chip">S-curve</span></div>
+
+<h3 class="supp">S4.2 Partial completion reporting <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Partial completion reporting</b> is the way progress is reported for <b>activities that are started but not finished</b>. Because "percent complete" is hard to judge, simple <b>rules</b> or <b>weighted milestones</b> are used instead of guesses, which avoids the <b>"99% complete" syndrome</b> (an activity stays at 90 to 99% for a long time).</p></div>
+<table>
+<colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup>
+<tr><th>Method</th><th>Rule</th><th>Remark</th></tr>
+<tr><td><b>0 / 100 rule</b></td><td>0% until finished, then 100%</td><td>Conservative; progress seems late</td></tr>
+<tr><td><b>50 / 50 rule</b></td><td>50% when started, 100% when finished</td><td>Common compromise</td></tr>
+<tr><td><b>Weighted steps (milestones)</b></td><td>Activity split into steps with weights; credit for finished steps (e.g. design 30%, code 40%, test 30%)</td><td>Most objective for long activities</td></tr>
+<tr><td><b>Subjective % complete</b></td><td>Team member's estimate</td><td>Often over-optimistic</td></tr>
+<tr><td><b>Time-remaining estimate</b></td><td>Report "days still needed" instead of % done</td><td>Used with revised estimates</td></tr>
+</table>
+<p><b>Data collection</b> for the report can be by <b>phone, online forms or in-person interviews</b>: online is cheap and fast, phone is quick for follow-up, in-person gives the best detail but costs most time.</p>
+<div class="box numerical"><div class="bh">Solved numerical: percent complete under different rules</div>
+<p>A project has 5 activities of 10 days each (50 days). A and B are finished, C and D are started, E has not started. <b>0/100 rule</b>: finished work = 20 days, 20 / 50 = <b>40%</b>. <b>50/50 rule</b>: 20 + 5 + 5 = 30 days, 30 / 50 = <b>60%</b>. <b>Weighted steps</b> for C (design and code done = 60% weight) and D (design done = 30%): 20 + 6 + 3 = 29 days = <b>58%</b>. The same status gives 40%, 60% or 58%, so the rule must be fixed in the plan.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 marks)</div><p>Definition (1) + problem of "99% complete" (1) + table of methods (3) + numerical (1).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">partial completion</span><span class="chip">0/100 rule</span><span class="chip">50/50 rule</span><span class="chip">weighted steps</span><span class="chip">99% syndrome</span><span class="chip">progress reporting</span></div>
+
+<h3 class="supp">S4.3 SCM tools: TFS and Ansible; case study with Git <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Software Configuration Management (SCM) tools</b> control and track versions of code, configurations and builds. <b>Git</b> is a distributed version control system. <b>TFS (Team Foundation Server)</b>, now <b>Azure DevOps Server</b>, is Microsoft's on-premises platform with version control (Git or TFVC), work-item tracking, build, test and reports. <b>Ansible</b> is an <b>agentless configuration-management and automation tool</b> that applies the desired state to servers using <b>YAML playbooks</b> over SSH.</p></div>
+<table>
+<colgroup><col style="width:17%"><col style="width:27%"><col style="width:28%"><col style="width:28%"></colgroup>
+<tr><th>Point</th><th>Git</th><th>TFS / Azure DevOps Server</th><th>Ansible</th></tr>
+<tr><td><b>Purpose</b></td><td>Version control of source code</td><td>Full ALM: repos, work items, builds, tests, reports</td><td>Configuration management, deployment, automation</td></tr>
+<tr><td><b>Model</b></td><td>Distributed, every clone has full history</td><td>Centralised TFVC or Git; server-based</td><td>Agentless push over SSH, declarative YAML</td></tr>
+<tr><td><b>Key items</b></td><td>commit, branch, merge, tag, remote</td><td>changeset / commit, work item, build definition, release</td><td>inventory, playbook, module, role, idempotence</td></tr>
+<tr><td><b>SCM task</b></td><td>Version control, change history</td><td>Change control, traceability of work to code</td><td>Environment configuration kept as code</td></tr>
+</table>
+<figure class="fig">
+<svg viewBox="0 0 680 150" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="40" width="130" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="75" y="64" font-weight="700">Working directory</text><text x="75" y="80" font-size="9.5">edit files</text>
+    <rect x="190" y="40" width="130" height="56" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="255" y="64" font-weight="700">Staging area</text><text x="255" y="80" font-size="9.5">git add</text>
+    <rect x="370" y="40" width="130" height="56" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="435" y="64" font-weight="700">Local repository</text><text x="435" y="80" font-size="9.5">git commit</text>
+    <rect x="550" y="40" width="120" height="56" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="610" y="64" font-weight="700">Remote repo</text><text x="610" y="80" font-size="9.5">git push / pull</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="140" y1="68" x2="188" y2="68" marker-end="url(#ar)"/><line x1="320" y1="68" x2="368" y2="68" marker-end="url(#ar)"/><line x1="500" y1="68" x2="548" y2="68" marker-end="url(#ar)"/></g>
+  <text x="340" y="130" text-anchor="middle" font-size="10" fill="#475569">Every commit is a snapshot with a hash id; branches and tags mark versions.</text>
+</svg>
+<figcaption><b>Fig 4.16</b> Git workflow: working directory, staging area, local and remote repository.</figcaption></figure>
+<pre class="code">git init                          # start tracking the Online Shopping project
+git add . ; git commit -m "v1.0: catalogue and cart"
+git branch payment ; git checkout payment      # develop the payment feature
+git commit -am "add payment gateway"
+git checkout main ; git merge payment          # merge the feature into main
+git tag v1.1                                   # mark release 1.1
+git log --oneline ; git diff v1.0 v1.1         # view versions and changes
+git push origin main                           # share with the team</pre>
+<p><b>Case study: tracking versions of the Online Shopping System with Git</b>: v1.0 (catalogue, cart), v1.1 (payment, merged from branch <i>payment</i>), v1.2 (bug fixes); any version can be restored with <code>git checkout v1.0</code>, and <code>git log</code> shows who changed what and when. An <b>Ansible playbook</b> then installs the same version on test and production servers; <b>TFS / Azure DevOps</b> links each commit to its work item.</p>
+<div class="box numerical"><div class="bh">Solved numerical: storage of 100 versions</div>
+<p>A 2 MB file with 100 versions, each changing 1% of the content. Storing full copies: 100 &times; 2 MB = <b>200 MB</b>. Storing the first version plus differences (delta compression, as Git packfiles do): 2 + 99 &times; (0.01 &times; 2) = 2 + 1.98 = <b>3.98 MB</b>, a saving of <b>98%</b>.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div><p>SCM and its tasks (1) + comparison table of Git, TFS, Ansible (3) + Fig 4.16 and Git commands for the case study (3) + advantages and use (1) + numerical (1). For Git use topic 4.6 as well.</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SCM</span><span class="chip">Git</span><span class="chip">commit / branch / merge / tag</span><span class="chip">TFS</span><span class="chip">Azure DevOps Server</span><span class="chip">TFVC</span><span class="chip">Ansible</span><span class="chip">playbook</span><span class="chip">agentless</span><span class="chip">idempotent</span></div>
+
+<h3 class="supp">S4.4 Contract management: stages, challenges, benefits <span class="prio p5">Syllabus only</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Contract management</b> is the process of <b>creating, negotiating, executing, monitoring and closing contracts</b> with customers and suppliers so that obligations are met, risks are controlled and value is obtained. In software projects it covers contracts for development, outsourcing, licences and services (types of contracts are in topic 4.9).</p></div>
+<figure class="fig">
+<svg viewBox="0 0 680 130" width="650">
+  <g font-size="10" text-anchor="middle" font-weight="700">
+    <polygon points="10,30 115,30 135,60 115,90 10,90" fill="#dbeafe" stroke="#2563eb"/><text x="68" y="55">1 Initiation</text><text x="68" y="70" font-weight="400" font-size="9">needs, RFP</text>
+    <polygon points="125,30 230,30 250,60 230,90 125,90 145,60" fill="#dbeafe" stroke="#2563eb"/><text x="190" y="55">2 Drafting</text><text x="190" y="70" font-weight="400" font-size="9">terms, SLAs</text>
+    <polygon points="240,30 345,30 365,60 345,90 240,90 260,60" fill="#fef3c7" stroke="#d97706"/><text x="305" y="55">3 Negotiation</text><text x="305" y="70" font-weight="400" font-size="9">price, scope</text>
+    <polygon points="355,30 460,30 480,60 460,90 355,90 375,60" fill="#fef3c7" stroke="#d97706"/><text x="420" y="55">4 Approval</text><text x="420" y="70" font-weight="400" font-size="9">sign, award</text>
+    <polygon points="470,30 575,30 595,60 575,90 470,90 490,60" fill="#dcfce7" stroke="#16a34a"/><text x="535" y="55">5 Administration</text><text x="535" y="70" font-weight="400" font-size="9">monitor, change</text>
+    <polygon points="585,30 670,30 670,90 585,90 605,60" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="55">6 Closure</text><text x="640" y="70" font-weight="400" font-size="9">review, renew</text>
+  </g>
+</svg>
+<figcaption><b>Fig 4.17</b> The stages of contract management.</figcaption></figure>
+<div class="cols2">
+<div class="pc bad"><h4>Challenges</h4><ul><li>Unclear or changing requirements and scope creep</li><li>Poor tracking of obligations, deadlines, renewals</li><li>Vendor lock-in, unfair risk allocation</li><li>Compliance and legal changes</li><li>Disputes, delays, quality of delivery</li><li>Scattered documents, lack of visibility</li></ul></div>
+<div class="pc good"><h4>Benefits</h4><ul><li>Lower risk and fewer disputes</li><li>Cost control and savings</li><li>Compliance and audit trail</li><li>Better supplier relationship and performance</li><li>Visibility and efficiency (templates, alerts)</li><li>Clear scope, deliverables and payments</li></ul></div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: penalty clause</div>
+<p>A Rs 50,00,000 contract has a delay penalty of 0.5% of the contract value per week, capped at 10%. The vendor is 6 weeks late: penalty = 0.005 &times; 50,00,000 &times; 6 = <b>Rs 1,50,000</b> (3%), below the cap of 0.10 &times; 50,00,000 = <b>Rs 5,00,000</b>. The cap is reached after 20 weeks of delay.</p></div>
+<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + six stages with Fig 4.17 (3) + challenges (2) + benefits (2).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">contract management</span><span class="chip">stages</span><span class="chip">RFP</span><span class="chip">negotiation</span><span class="chip">SLA</span><span class="chip">penalty clause</span><span class="chip">scope creep</span><span class="chip">compliance</span></div>

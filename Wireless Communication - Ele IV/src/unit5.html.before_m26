@@ -1,0 +1,809 @@
+<style>svg text{stroke:none}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+
+<!-- ===================================================== 5.1 -->
+<!--TOPIC 5.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Security</b> in wireless communication means <b>protecting information and the network from unauthorised access, interception, modification and disruption</b>, based on the goals of <b>confidentiality, integrity, availability, authentication and non-repudiation</b>. The <b>security issues</b> of the mobile generations (1G to 4G) are the weaknesses and attacks that each generation's design allowed, and which the next generation tried to fix.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="150" height="150" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="85" y="52" font-weight="600">1G (analog)</text><text x="85" y="72" font-size="9.5">AMPS, NMT, TACS</text><text x="85" y="92" font-size="9.5">no encryption</text><text x="85" y="106" font-size="9.5">eavesdropping</text><text x="85" y="120" font-size="9.5">cloning (MIN / ESN)</text><text x="85" y="134" font-size="9.5">subscription fraud</text>
+    <rect x="175" y="30" width="160" height="150" rx="8" fill="#fed7aa" stroke="#ea580c"/><text x="255" y="52" font-weight="600">2G (GSM, CDMA)</text><text x="255" y="72" font-size="9.5">one-way authentication</text><text x="255" y="86" font-size="9.5">weak A5/1, A5/2</text><text x="255" y="100" font-size="9.5">fake BTS / IMSI catcher</text><text x="255" y="114" font-size="9.5">SIM cloning (COMP128)</text><text x="255" y="128" font-size="9.5">no integrity protection</text>
+    <rect x="350" y="30" width="160" height="150" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="430" y="52" font-weight="600">3G (UMTS)</text><text x="430" y="72" font-size="9.5">mutual authentication, f8/f9</text><text x="430" y="86" font-size="9.5">weak core (SS7)</text><text x="430" y="100" font-size="9.5">downgrade to 2G</text><text x="430" y="114" font-size="9.5">IMSI sent in clear at attach</text><text x="430" y="128" font-size="9.5">KASUMI cryptanalysis</text>
+    <rect x="525" y="30" width="145" height="150" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="597" y="52" font-weight="600">4G (LTE)</text><text x="597" y="72" font-size="9.5">AES / SNOW 3G, IPsec</text><text x="597" y="86" font-size="9.5">IP-based attacks, DoS</text><text x="597" y="100" font-size="9.5">Diameter / GTP flaws</text><text x="597" y="114" font-size="9.5">rogue eNodeB</text><text x="597" y="128" font-size="9.5">location privacy</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5"><line x1="160" y1="105" x2="173" y2="105" marker-end="url(#ar)"/><line x1="335" y1="105" x2="348" y2="105" marker-end="url(#ar)"/><line x1="510" y1="105" x2="523" y2="105" marker-end="url(#ar)"/></g>
+  <text x="340" y="205" text-anchor="middle" font-size="10" fill="#5b6474">each generation fixed some problems and added new ones</text>
+</svg>
+<figcaption><b>Fig 5.1</b> Main security issues of 1G, 2G, 3G and 4G networks.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:12%"><col style="width:44%"><col style="width:44%"></colgroup>
+<tr><th>Generation</th><th>Security features</th><th>Security issues and challenges</th></tr>
+<tr><td><b>1G</b></td><td>Only a subscriber identity (MIN) and equipment serial number (ESN); analog FM voice</td><td><b>No encryption</b>: anyone with a scanner can eavesdrop; <b>cloning</b> by copying MIN/ESN; <b>fraud</b> and call theft; no authentication of the network; no privacy of location</td></tr>
+<tr><td><b>2G (GSM)</b></td><td>SIM, authentication with secret key K<sub>i</sub>, encryption of radio link (A5), TMSI for identity privacy</td><td><b>One-way authentication</b> (network authenticates user, not the reverse) so <b>fake base stations / IMSI catchers</b> work; weak ciphers <b>A5/1</b> (broken by rainbow tables), A5/2 (very weak); COMP128 flaw allows <b>SIM cloning</b>; <b>no integrity</b> protection of signalling and SMS; SMS interception; SS7 attacks; encryption only on the radio link</td></tr>
+<tr><td><b>3G (UMTS)</b></td><td><b>Mutual authentication</b>, 128-bit keys, integrity protection (f9), KASUMI cipher (f8), longer keys</td><td>Core network and SS7/MAP signalling still weak; <b>IMSI sent in clear</b> at first attach; <b>downgrade attacks</b> to 2G; theoretical attacks on KASUMI (related-key); DoS on signalling; subscriber tracking</td></tr>
+<tr><td><b>4G (LTE)</b></td><td>EPS-AKA, 128-bit AES / SNOW 3G / ZUC for encryption and integrity, separate keys for NAS and AS, IPsec on backhaul</td><td><b>IP-based threats</b> (malware, DoS, botnets); <b>Diameter and GTP</b> vulnerabilities; <b>rogue base stations</b> and IMSI catchers; <b>downgrade to 2G/3G</b>; location tracking and privacy; weak backhaul/ femtocell security; VoLTE and IMS attacks</td></tr>
+</table>
+
+<h3>Common attack types across generations</h3>
+<ul>
+<li><b>Eavesdropping / interception</b> (confidentiality), <b>cloning and impersonation</b> (authentication), <b>man-in-the-middle with fake base stations</b>, <b>message modification and replay</b> (integrity), <b>jamming and DoS</b> (availability), <b>location tracking</b> (privacy).</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In 1G days a criminal captured a phone's MIN/ESN with a scanner and cloned it, making calls charged to the victim. In 2G, a fake base station ("IMSI catcher") set up near a crowd forces phones to connect and use a weak cipher so calls can be intercepted.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "What is security? What are the different security issues in 1G, 2G, 3G and 4G?" (5×) and "Enlist and explain... challenges in 1G, 2G, 3G and 4G communication model" (once). Start with the <b>definition of security (CIA)</b>, then a <b>generation-wise table</b> (features, issues) and Fig 5.1.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Security and its issues in 1G, 2G, 3G and 4G <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q5 a, May/Jun 2023 Q5 b, Nov/Dec 2023 Q5 a, Nov/Dec 2024 Q5 b, May/Jun 2025 Q5 b; May/Jun 2026 Q6 b (9M).</p>
+<p>Definition and security goals (2) + Fig 5.1 (1) + generation-wise table (5) + attack types (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">confidentiality</span><span class="chip">integrity</span><span class="chip">authentication</span><span class="chip">cloning</span><span class="chip">A5/1</span><span class="chip">IMSI catcher</span><span class="chip">downgrade attack</span><span class="chip">Diameter / SS7</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.4 -->
+<!--TOPIC 5.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Multimedia security</b> is the protection of <b>multimedia content (audio, video, images, streaming media, VoIP and AR/VR data)</b> during creation, transmission, storage and use against <b>eavesdropping, tampering, piracy, impersonation and denial of service</b>, while respecting real-time and bandwidth needs. In <b>5G and 6G</b>, which carry huge volumes of video, live streaming, immersive XR and holographic content, multimedia security combines <b>network-level security</b> with <b>content-level protection</b> (encryption, watermarking, authentication, DRM).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="10" width="660" height="48" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="30" font-weight="600">Content layer</text><text x="340" y="46" font-size="9.5">encryption (AES-GCM) · watermarking · DRM · deepfake detection · content authentication</text>
+    <rect x="10" y="66" width="660" height="48" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="86" font-weight="600">Transport / application layer</text><text x="340" y="102" font-size="9.5">SRTP, DTLS, TLS 1.3, QUIC · secure signalling (SIP over TLS, IMS) · API security</text>
+    <rect x="10" y="122" width="660" height="48" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="142" font-weight="600">5G / 6G network security</text><text x="340" y="158" font-size="9.5">5G-AKA / EAP-AKA′ · SUCI (hidden identity) · 256-bit algorithms · user-plane integrity · slice isolation · IPsec</text>
+    <rect x="10" y="178" width="660" height="48" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="198" font-weight="600">6G enablers</text><text x="340" y="214" font-size="9.5">AI-based threat detection · post-quantum crypto · blockchain · physical-layer security · zero-trust · privacy-preserving learning</text>
+  </g>
+  <text x="340" y="244" text-anchor="middle" font-size="10" fill="#5b6474">defence in depth: protection at every layer</text>
+</svg>
+<figcaption><b>Fig 5.2</b> Layers of multimedia security in 5G and 6G.</figcaption>
+</figure>
+
+<h3>Threats to multimedia in 5G / 6G</h3>
+<ul>
+<li><b>Eavesdropping and interception</b> of voice/video calls and streams; <b>man-in-the-middle</b> via rogue base stations.</li>
+<li><b>Content tampering and deepfakes</b> (AI-generated fake audio/video), <b>piracy</b> and illegal redistribution.</li>
+<li><b>Denial of service</b> and <b>jamming</b> of real-time streams; <b>quality-of-service attacks</b> on slices.</li>
+<li><b>Privacy leaks</b>: user identity, location and viewing habits; insecure <b>edge computing</b> and IoT cameras.</li>
+</ul>
+<h3>Security measures</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Technique</th><th>Role</th></tr>
+<tr><td><b>Encryption</b></td><td>AES (128/256) in GCM/CTR; SRTP for RTP media; selective or full encryption of video; E2E encryption in IMS/VoNR.</td></tr>
+<tr><td><b>Authentication and key management</b></td><td>5G-AKA / EAP-AKA′ with home-network control; SUCI protects the permanent identity (SUPI).</td></tr>
+<tr><td><b>Integrity protection</b></td><td>Control plane and (optionally) user plane integrity in 5G; digital signatures for content.</td></tr>
+<tr><td><b>Watermarking and fingerprinting</b></td><td>Embed ownership/user ID in media to trace piracy; robust to compression.</td></tr>
+<tr><td><b>DRM and access control</b></td><td>Licence servers, key rotation, secure players (Widevine, FairPlay).</td></tr>
+<tr><td><b>Network slicing and edge security</b></td><td>Isolation of media slices, secure MEC (multi-access edge computing), zero-trust.</td></tr>
+<tr><td><b>6G additions</b></td><td>AI-driven anomaly and deepfake detection, post-quantum cryptography, blockchain-based provenance, physical-layer security, privacy-preserving (federated) learning, semantic communication security.</td></tr>
+</table>
+<div class="box formula"><div class="bh">Cost of encryption for video (idea)</div>
+<div class="eq">Encryption overhead ≈ stream bit-rate × CPU cost per bit; selective encryption protects only key frames (I-frames) to save processing.</div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A live 8K cricket stream over 5G uses SRTP-encrypted video, the viewer authenticates through the network's 5G-AKA, a watermark identifies the subscriber if the stream is re-broadcast, and the operator's AI system detects a deepfake clip circulating on social media.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> (4× under Q6 plus once under Q7, Nov/Dec 2023 Q7 b, where it is filed in Unit 6 and cross-listed here): "What is multimedia security? Explain multimedia security in 5G and 6G." Give <b>definition, threats, measures table, Fig 5.2</b>, and 6G enablers. (Details of 5G/6G specifications are at textbook level.)</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Multimedia security in 5G and 6G <span class="mk">8–9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q6 b, May/Jun 2024 Q6 b, Nov/Dec 2024 Q6 a, Nov/Dec 2025 Q6 a (9M); Nov/Dec 2023 Q7 b (8M, filed under Unit 6).</p>
+<p>Definition (1½) + threats (1½) + Fig 5.2 (2) + measures table for 5G (2) + 6G enablers (1½) + example (½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">multimedia security</span><span class="chip">SRTP</span><span class="chip">watermarking</span><span class="chip">DRM</span><span class="chip">deepfake</span><span class="chip">5G-AKA</span><span class="chip">SUCI</span><span class="chip">network slicing</span><span class="chip">zero trust</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.5 -->
+<!--TOPIC 5.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Bluetooth</b> is a short-range (10 m) wireless technology in the 2.4 GHz ISM band. The <b>Bluetooth security architecture</b> is the set of mechanisms (<b>pairing, authentication, key generation, encryption, security modes and authorisation levels</b>) that protect Bluetooth links from eavesdropping, impersonation and unauthorised access.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 270" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="40" y="10" width="110" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="31" font-weight="600">Device A (claimant)</text>
+    <rect x="530" y="10" width="110" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="585" y="31" font-weight="600">Device B (verifier)</text>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="3 3"><line x1="95" y1="44" x2="95" y2="255"/><line x1="585" y1="44" x2="585" y2="255"/></g>
+  <g stroke="#475569" stroke-width="1.4" font-size="10">
+    <line x1="100" y1="70" x2="580" y2="70" marker-end="url(#ar)"/><text x="340" y="64" text-anchor="middle" fill="#334155">1. connection / pairing request, exchange IO capabilities</text>
+    <line x1="580" y1="100" x2="100" y2="100" marker-end="url(#ar)"/><text x="340" y="94" text-anchor="middle" fill="#334155">2. public keys exchanged (ECDH P-192/P-256), nonces</text>
+    <line x1="100" y1="130" x2="580" y2="130" marker-end="url(#ar)"/><text x="340" y="124" text-anchor="middle" fill="#334155">3. user confirms numeric comparison / enters passkey</text>
+    <line x1="580" y1="160" x2="100" y2="160" marker-end="url(#ar)"/><text x="340" y="154" text-anchor="middle" fill="#334155">4. authentication challenge AU_RAND (E1)</text>
+    <line x1="100" y1="190" x2="580" y2="190" marker-end="url(#ar)"/><text x="340" y="184" text-anchor="middle" fill="#334155">5. response SRES = E1(link key, AU_RAND, BD_ADDR)</text>
+    <line x1="100" y1="220" x2="580" y2="220" marker-end="url(#arg)" stroke="#16a34a"/><text x="340" y="214" text-anchor="middle" fill="#15803d">6. encryption on (E0 / AES-CCM) with key K<tspan font-size="8" dy="3">C</tspan></text>
+  </g>
+  <text x="340" y="262" text-anchor="middle" font-size="10" fill="#5b6474">link key stored for later reconnection (bonding)</text>
+</svg>
+<figcaption><b>Fig 5.3</b> Bluetooth pairing, authentication and encryption sequence.</figcaption>
+</figure>
+
+<h3>Components of the Bluetooth security architecture</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Component</th><th>Details</th></tr>
+<tr><td><b>Pairing</b></td><td>Creates a shared secret. <b>Legacy pairing</b> uses a PIN (4-16 digits) to derive an initialisation key K<sub>init</sub> (weak against eavesdropping). <b>Secure Simple Pairing (SSP, v2.1)</b> uses <b>Elliptic Curve Diffie-Hellman</b> with four association models: <b>Just Works, Numeric Comparison, Passkey Entry, Out-of-Band (NFC)</b>. <b>Secure Connections (v4.1)</b> uses P-256 and AES-CMAC.</td></tr>
+<tr><td><b>Keys</b></td><td><b>Link key K<sub>AB</sub></b> (128-bit, long-term or temporary), <b>encryption key K<sub>C</sub></b> (derived from the link key and a random number via E3; 8-128 bits negotiable), <b>initialisation key</b> and <b>unit key</b> (legacy).</td></tr>
+<tr><td><b>Authentication</b></td><td>Challenge-response with algorithm <b>E1</b> (SAFER+ based): verifier sends 128-bit random AU_RAND, claimant returns SRES; ACO used to generate K<sub>C</sub>. Secure Connections uses HMAC-SHA-256 / AES-CMAC.</td></tr>
+<tr><td><b>Encryption</b></td><td><b>E0</b> stream cipher (legacy, up to 128 bit) or <b>AES-CCM</b> (Secure Connections) for confidentiality and integrity.</td></tr>
+<tr><td><b>Security modes</b></td><td><b>Mode 1</b>: no security. <b>Mode 2</b>: service-level (after link set-up, per service via security manager). <b>Mode 3</b>: link-level (authentication before link established). <b>Mode 4</b>: service-level with SSP (required levels 0-3).</td></tr>
+<tr><td><b>Trust and service levels</b></td><td>Devices are <b>trusted</b> (paired, full access) or <b>untrusted</b> (restricted); services need authorisation, authentication and/or encryption.</td></tr>
+<tr><td><b>Bluetooth Low Energy</b></td><td>LE pairing with LE Secure Connections (ECDH P-256), AES-CCM encryption, privacy using resolvable private addresses.</td></tr>
+</table>
+
+<h3>Threats and countermeasures</h3>
+<ul>
+<li><b>Bluejacking</b> (unsolicited messages), <b>bluesnarfing</b> (data theft via OBEX), <b>bluebugging</b> (taking control), <b>eavesdropping on legacy pairing</b>, <b>man-in-the-middle</b> in Just Works, <b>BlueBorne</b> and KNOB (key-length downgrade) attacks.</li>
+<li><b>Countermeasures</b>: use SSP/Secure Connections, non-discoverable mode, long random passkeys, update firmware, minimum 16-byte key, disable Bluetooth when unused.</li>
+</ul>
+
+<div class="box numerical"><div class="bh">Solved numerical: PIN strength</div>
+<p>A legacy 4-digit PIN has 10<sup>4</sup> = <b>10,000</b> possibilities. An attacker who recorded the pairing messages can test all of them offline in under a second, then derive the link key. A 6-digit passkey in SSP gives 10<sup>6</sup> possibilities but is protected by ECDH commitments, so each guess must be tried online with a 1/10<sup>6</sup> chance: a <b>man-in-the-middle succeeds with probability 10<sup>-6</sup></b> per attempt.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When you pair a phone with wireless earbuds, both display a 6-digit number; you confirm that they match (numeric comparison). The phone stores the link key, and after that the earbuds reconnect and encrypt audio automatically.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> ("Explain Bluetooth Security Architecture in detail", 4×; and combined with UMTS or WEP/WPA2 short notes). Cover <b>pairing, keys, authentication (E1), encryption (E0, AES-CCM), security modes 1-4, trust levels</b> with Fig 5.3.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Bluetooth security architecture in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q5 a, May/Jun 2025 Q6 a, Nov/Dec 2025 Q6 b; Nov/Dec 2024 Q5 a (with UMTS, Topic 5.7); part of Nov/Dec 2023 Q4 a.</p>
+<p>Definition (1) + Fig 5.3 and sequence (2) + component table (4) + threats and countermeasures (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">pairing</span><span class="chip">link key</span><span class="chip">E0 / E1 / E3</span><span class="chip">Secure Simple Pairing</span><span class="chip">ECDH</span><span class="chip">security modes</span><span class="chip">AES-CCM</span><span class="chip">bluesnarfing</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.2 -->
+<!--TOPIC 5.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>GSM (Global System for Mobile communications)</b> is the 2G digital cellular system. Its security uses the <b>SIM card</b> (holding the secret key K<sub>i</sub> and IMSI) and the network's <b>AuC</b> to provide <b>subscriber authentication, radio-link encryption and identity privacy</b>. <b>Security issues and challenges in GSM</b> are the weaknesses in these mechanisms (and in the design) that allow attacks.</p>
+</div>
+
+<h3>GSM security mechanism</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="120" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="70" y="40" font-weight="600">Mobile station</text><text x="70" y="56" font-size="9.5">SIM: K<tspan font-size="8" dy="3">i</tspan><tspan dy="-3">, IMSI, A3/A8</tspan></text>
+    <rect x="280" y="20" width="120" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="40" font-weight="600">BTS / MSC / VLR</text><text x="340" y="56" font-size="9.5">verifies, A5 cipher</text>
+    <rect x="550" y="20" width="120" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="610" y="40" font-weight="600">HLR / AuC</text><text x="610" y="56" font-size="9.5">K<tspan font-size="8" dy="3">i</tspan><tspan dy="-3">, generates triplets</tspan></text>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="3 3"><line x1="70" y1="70" x2="70" y2="215"/><line x1="340" y1="70" x2="340" y2="215"/><line x1="610" y1="70" x2="610" y2="215"/></g>
+  <g stroke="#475569" stroke-width="1.4" font-size="10" fill="#334155">
+    <line x1="340" y1="95" x2="605" y2="95" marker-end="url(#ar)"/><text x="470" y="89" text-anchor="middle">1. request triplet for IMSI</text>
+    <line x1="605" y1="120" x2="345" y2="120" marker-end="url(#ar)"/><text x="470" y="114" text-anchor="middle">2. RAND, SRES, K<tspan font-size="8" dy="3">c</tspan></text>
+    <line x1="335" y1="145" x2="75" y2="145" marker-end="url(#ar)"/><text x="205" y="139" text-anchor="middle">3. RAND (challenge)</text>
+    <line x1="75" y1="170" x2="335" y2="170" marker-end="url(#ar)"/><text x="205" y="164" text-anchor="middle">4. SRES' = A3(K<tspan font-size="8" dy="3">i</tspan><tspan dy="-3">, RAND)</tspan></text>
+    <line x1="335" y1="195" x2="75" y2="195" marker-end="url(#arg)" stroke="#16a34a"/><text x="205" y="189" text-anchor="middle" fill="#15803d">5. SRES' = SRES ✓ → encrypt with A5(K<tspan font-size="8" dy="3">c</tspan><tspan dy="-3">)</tspan></text>
+  </g>
+</svg>
+<figcaption><b>Fig 5.4</b> GSM authentication and key agreement: the network sends RAND; the SIM computes SRES and K<sub>c</sub>.</figcaption>
+</figure>
+<ul>
+<li><b>Authentication</b> (A3): SRES = A3(K<sub>i</sub>, RAND); <b>key generation</b> (A8): K<sub>c</sub> = A8(K<sub>i</sub>, RAND); <b>encryption</b> (A5/1, A5/2, A5/3) on the radio link; <b>TMSI</b> hides the IMSI.</li>
+<li>The secret K<sub>i</sub> never leaves the SIM and the AuC.</li>
+</ul>
+
+<h3>Security issues and challenges (sorted by security goal)</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<tr><th>Goal</th><th>Issue / challenge</th></tr>
+<tr><td><b>Authentication</b></td><td><b>One-way only</b>: the network authenticates the phone, not vice versa, so a <b>fake BTS (IMSI catcher)</b> can impersonate the network. <b>SIM cloning</b> through the weak <b>COMP128</b> algorithm (K<sub>i</sub> recovered with chosen challenges). <b>SIM-swap fraud</b>.</td></tr>
+<tr><td><b>Confidentiality</b></td><td><b>Weak ciphers</b>: A5/2 broken in real time, A5/1 broken with rainbow tables and fast hardware; encryption only <b>on the air interface</b>, so traffic is clear on the backhaul and in the core; operator can disable encryption (A5/0), and phones may not warn.</td></tr>
+<tr><td><b>Integrity</b></td><td><b>No integrity protection</b> of signalling and data: messages can be modified or replayed; SMS spoofing.</td></tr>
+<tr><td><b>Privacy</b></td><td>IMSI revealed on first attach or on request (IMSI catching); location tracking; call and SMS interception; SS7 attacks reveal location and divert calls.</td></tr>
+<tr><td><b>Availability</b></td><td>Jamming of the radio channel; signalling-channel flooding and DoS; fake BTS forcing phones to 2G.</td></tr>
+<tr><td><b>Other challenges</b></td><td>Fixed 64-bit K<sub>c</sub> (effective 54 bits), key not refreshed often, secret algorithms (security by obscurity) leaked, subscriber-side limited processing, roaming trust between operators.</td></tr>
+</table>
+<p><b>Countermeasures / evolution</b>: A5/3 (KASUMI) and A5/4, mutual authentication and integrity in UMTS/LTE, encrypted backhaul (IPsec), IMSI-catcher detection apps, SIM-swap protections, disabling 2G.</p>
+
+<div class="box numerical"><div class="bh">Solved numerical: effective key length</div>
+<p>K<sub>c</sub> is 64 bits but 10 bits are forced to zero, so the effective key space is 2<sup>54</sup> ≈ 1.8 × 10<sup>16</sup>. With a rainbow-table or FPGA attack this is feasible in minutes to hours, unlike 128-bit keys (2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup>).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A fraudster uses a fake GSM base station near a stadium. Phones with strong signal attach to it (the phone cannot verify the network), the attacker forces A5/0 or a weak cipher and reads SMS one-time passwords.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> ("Explain security issues and challenges in GSM", 4×; "How can you sort the security issues and challenges found in GSM", Nov/Dec 2023: classify them by security goal as in the table). Give <b>mechanism (Fig 5.4) + issues sorted into authentication, confidentiality, integrity, privacy, availability</b> + countermeasures.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Security issues and challenges in GSM <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q6 a, Nov/Dec 2023 Q6 a, May/Jun 2024 Q5 a, Nov/Dec 2025 Q5 a; May/Jun 2026 Q6 a (9M).</p>
+<p>GSM security overview (2) + Fig 5.4 (2) + issues table (4) + countermeasures (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SIM / K<sub>i</sub></span><span class="chip">A3 / A8 / A5</span><span class="chip">RAND, SRES, K<sub>c</sub></span><span class="chip">one-way authentication</span><span class="chip">fake BTS</span><span class="chip">COMP128</span><span class="chip">IMSI catcher</span><span class="chip">SS7</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.3 -->
+<!--TOPIC 5.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Visible Light Communication (VLC)</b> is a <b>wireless optical communication technology that uses visible light (380-780 nm, about 385-790 THz) emitted by LEDs as the carrier</b> to transmit data, while the same light is used for illumination. Information is sent by <b>intensity modulation</b> of the LED at speeds too fast for the eye to notice, and is received by a <b>photodiode or image sensor</b>. It is standardised in <b>IEEE 802.15.7</b>; <b>Li-Fi</b> is the networked implementation (Unit 4, Topic 4.6).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="40" width="90" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="55" y="60">Data</text><text x="55" y="75" font-size="9.5">source</text>
+    <rect x="115" y="40" width="100" height="46" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="165" y="58">Encoder,</text><text x="165" y="73">modulator</text>
+    <rect x="230" y="40" width="90" height="46" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="275" y="58">LED driver</text><text x="275" y="73" font-size="9.5">+ LED</text>
+    <rect x="390" y="40" width="90" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="435" y="58">Photodiode /</text><text x="435" y="73">image sensor</text>
+    <rect x="495" y="40" width="90" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="540" y="58">Amplifier,</text><text x="540" y="73">demodulator</text>
+    <rect x="600" y="40" width="70" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="635" y="58">Data</text><text x="635" y="73">sink</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="100" y1="63" x2="113" y2="63" marker-end="url(#ar)"/><line x1="215" y1="63" x2="228" y2="63" marker-end="url(#ar)"/><line x1="480" y1="63" x2="493" y2="63" marker-end="url(#ar)"/><line x1="585" y1="63" x2="598" y2="63" marker-end="url(#ar)"/></g>
+  <path d="M320,63 L388,63" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+  <text x="354" y="34" text-anchor="middle" font-size="10" fill="#b45309">visible light channel</text>
+  <text x="354" y="100" text-anchor="middle" font-size="9.5" fill="#5b6474">line of sight / reflections</text>
+  <g font-size="10" fill="#334155" text-anchor="middle"><text x="340" y="135">Modulation: OOK, VPPM (IEEE 802.15.7), PAM, CSK (colour), OFDM (DCO-OFDM)</text><text x="340" y="153">Wavelength 380-780 nm  →  frequency f = c/λ = 789 THz … 385 THz</text><text x="340" y="171">Noise: sunlight, other lamps, shot noise; dimming control must not break communication</text></g>
+</svg>
+<figcaption><b>Fig 5.5</b> Block diagram of a visible light communication system.</figcaption>
+</figure>
+
+<h3>Explanation</h3>
+<ul>
+<li><b>Transmitter</b>: LED (white phosphor LED or RGB LED), driver circuit, modulator; dimming support through VPPM or PWM.</li>
+<li><b>Channel</b>: line-of-sight or diffuse reflected light; no regulation of the optical spectrum; blocked by opaque objects.</li>
+<li><b>Receiver</b>: PIN photodiode or avalanche photodiode (fast), or <b>camera image sensor</b> (optical camera communication, slow but available in phones).</li>
+<li><b>Uplink</b>: infrared, RF, or another VLC channel.</li>
+</ul>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Visible band: 380 nm → f = 3×10<sup>8</sup>/380×10<sup>-9</sup> = <b>789 THz</b>; 780 nm → <b>385 THz</b>. Usable spectrum ≈ 400 THz, about 10<sup>4</sup> times the entire radio spectrum up to 300 GHz. A white LED with ~3 MHz modulation bandwidth can carry about 10 Mbit/s with OOK; with blue filter and OFDM, Gbit/s links have been shown.</p>
+</div>
+
+<h3>Applications</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Application</th><th>Use</th></tr>
+<tr><td><b>Li-Fi indoor access</b></td><td>High-speed wireless Internet through ceiling LEDs in offices, classrooms.</td></tr>
+<tr><td><b>Indoor positioning</b></td><td>Each lamp transmits its ID: shops, museums, airports (accuracy under 10 cm).</td></tr>
+<tr><td><b>RF-sensitive places</b></td><td>Hospitals, aircraft cabins, petrochemical plants, mines (no radio emissions).</td></tr>
+<tr><td><b>Vehicle communication (V2V, V2I)</b></td><td>Headlights, tail lights and traffic lights exchange safety data.</td></tr>
+<tr><td><b>Underwater communication</b></td><td>Blue-green light propagates in water better than RF.</td></tr>
+<tr><td><b>Smart city and IoT</b></td><td>Street lamps as data access points; secure short-range links.</td></tr>
+<tr><td><b>Security</b></td><td>Data confined to a room; hard to intercept from outside.</td></tr>
+</table>
+<div class="cols2">
+<div class="pc good"><h4>Advantages</h4><ul><li>Huge, license-free spectrum</li><li>High speed, low latency</li><li>No RF interference, safe, secure</li><li>Reuses lighting infrastructure, energy efficient</li></ul></div>
+<div class="pc bad"><h4>Limitations</h4><ul><li>Line of sight, blocked by obstacles</li><li>Short range, sunlight noise outdoors</li><li>Requires light on (dimming issues)</li><li>Uplink needed, mobility handover between lamps</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A supermarket installs VLC-enabled LED lights. A shopper's phone camera reads the lamp ID and the app shows the aisle map and offers on nearby items with centimetre accuracy, where GPS does not work indoors.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> ("Explain in details Visible Light Communication. Also explain its applications", 4×; "VLC and Distributed Ledger", Nov/Dec 2023, with Topic 5.10). Give definition, <b>Fig 5.5</b>, working, <b>applications table (6+)</b>, advantages and limitations.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Visible Light Communication and its applications <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q5 b, May/Jun 2023 Q6 a, Nov/Dec 2025 Q5 b; Nov/Dec 2023 Q6 b (VLC 5M + Distributed Ledger 4M, Topic 5.10); May/Jun 2026 Q5 a (9M).</p>
+<p>Definition (1) + Fig 5.5 and working (3) + applications (3) + advantages/limitations (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">VLC</span><span class="chip">LED</span><span class="chip">photodiode</span><span class="chip">IEEE 802.15.7</span><span class="chip">intensity modulation</span><span class="chip">Li-Fi</span><span class="chip">indoor positioning</span><span class="chip">V2V</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.6 -->
+<!--TOPIC 5.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Wireless security tools</b> are software and hardware used to <b>discover, monitor, test and analyse wireless networks and devices</b> for vulnerabilities and attacks (by administrators, penetration testers and researchers). <b>Kismet</b> is an <b>open-source passive wireless network detector, sniffer and wireless intrusion detection system (WIDS)</b>. <b>URH (Universal Radio Hacker)</b> is an <b>open-source suite for investigating unknown wireless protocols</b> using software-defined radio (SDR).</p>
+</div>
+
+<h3>Kismet</h3>
+<ul>
+<li><b>Passive</b> detection: puts the Wi-Fi card in <b>monitor mode</b> and listens, without sending packets, so it finds <b>hidden SSIDs</b> and all access points and clients in range.</li>
+<li>Supports <b>802.11 Wi-Fi, Bluetooth/BLE, Zigbee, RTL-SDR</b> (sensors, ADS-B) through "datasources"; works with <b>GPS</b> for mapping (wardriving).</li>
+<li><b>Functions</b>: network detection, packet capture (pcap logs for Wireshark), channel hopping, device fingerprinting, <b>WIDS alerts</b> (rogue AP, deauthentication flood, spoofed MAC, weak WEP).</li>
+<li>Architecture: <b>Kismet server</b> + web UI + remote capture drones.</li>
+</ul>
+<h3>URH: Universal Radio Hacker</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 150" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="105" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="62" y="50" font-weight="600">1. Record</text><text x="62" y="66" font-size="9.5">SDR: RTL-SDR,</text><text x="62" y="78" font-size="9.5">HackRF, USRP</text>
+    <rect x="130" y="30" width="105" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="182" y="50" font-weight="600">2. Demodulate</text><text x="182" y="66" font-size="9.5">ASK / FSK / PSK</text>
+    <rect x="250" y="30" width="105" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="302" y="50" font-weight="600">3. Analyse</text><text x="302" y="66" font-size="9.5">find fields,</text><text x="302" y="78" font-size="9.5">checksums</text>
+    <rect x="370" y="30" width="105" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="422" y="50" font-weight="600">4. Decode</text><text x="422" y="66" font-size="9.5">encodings, whitening,</text><text x="422" y="78" font-size="9.5">CRC</text>
+    <rect x="490" y="30" width="85" height="50" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="532" y="50" font-weight="600">5. Fuzz</text><text x="532" y="66" font-size="9.5">test robustness</text>
+    <rect x="590" y="30" width="80" height="50" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="630" y="50" font-weight="600">6. Simulate</text><text x="630" y="66" font-size="9.5">replay attack</text><text x="630" y="78" font-size="9.5">/ MITM</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="115" y1="55" x2="128" y2="55" marker-end="url(#ar)"/><line x1="235" y1="55" x2="248" y2="55" marker-end="url(#ar)"/><line x1="355" y1="55" x2="368" y2="55" marker-end="url(#ar)"/><line x1="475" y1="55" x2="488" y2="55" marker-end="url(#ar)"/><line x1="575" y1="55" x2="588" y2="55" marker-end="url(#ar)"/></g>
+  <text x="340" y="115" text-anchor="middle" font-size="10" fill="#5b6474">URH workflow: from raw radio signal to understood protocol, then security testing</text>
+</svg>
+<figcaption><b>Fig 5.6</b> Workflow of the Universal Radio Hacker.</figcaption>
+</figure>
+<ul>
+<li><b>Record and demodulate</b> signals from key fobs, garage doors, IoT sensors, remote controls (ISM bands 433/868/915 MHz).</li>
+<li><b>Interpretation</b>: automatic detection of modulation parameters (bit length, centre, noise), split into messages, label fields (preamble, address, data, CRC).</li>
+<li><b>Decoding</b> of encodings (NRZ, Manchester, whitening), <b>fuzzing</b> and <b>simulation</b> (replay/ man-in-the-middle) to test device security. Written in Python with a GUI.</li>
+</ul>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Kismet</th><th>URH</th></tr>
+<tr><td><b>Purpose</b></td><td>Detect and monitor wireless networks, WIDS</td><td>Reverse-engineer unknown radio protocols</td></tr>
+<tr><td><b>Mode</b></td><td>Passive sniffing, monitor mode</td><td>Record, analyse, transmit with SDR</td></tr>
+<tr><td><b>Targets</b></td><td>Wi-Fi, Bluetooth, Zigbee</td><td>Any ISM-band protocol (433 MHz etc.)</td></tr>
+<tr><td><b>Hardware</b></td><td>Monitor-mode Wi-Fi card, BT dongle</td><td>SDR: RTL-SDR, HackRF, LimeSDR, USRP</td></tr>
+<tr><td><b>Output</b></td><td>Network list, alerts, pcap</td><td>Protocol fields, decoded bits, test results</td></tr>
+</table>
+<p style="font-size:9pt"><b>Other tools</b>: Aircrack-ng (WEP/WPA cracking), Wireshark (packet analysis), NetStumbler, Wifite, Reaver (WPS), Bettercap. <b>Ethics</b>: use only on networks and devices you own or have written permission to test.</p>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A security team runs Kismet on a laptop in the office: it reveals an unauthorised access point with the company SSID (rogue AP) and a flood of deauthentication frames. Another team uses URH with a HackRF to record a 433 MHz car-key signal, finds that it has no rolling code, and replays it to open a test car.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> ("What are wireless security tools? Explain URH and Kismet in details", 4×; "What do you know about Kismet, URH (Universal Radio Hacker)?" Nov/Dec 2024). Define tools, then give <b>Kismet and URH each with features and a workflow figure (Fig 5.6)</b> and the comparison table.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Wireless security tools; URH and Kismet <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q6 b, May/Jun 2024 Q5 b, Nov/Dec 2024 Q6 b, May/Jun 2025 Q6 b; May/Jun 2026 Q5 b (9M).</p>
+<p>Wireless security tools (1½) + Kismet (3) + URH with Fig 5.6 (3) + comparison and other tools (1½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Kismet</span><span class="chip">URH</span><span class="chip">SDR</span><span class="chip">monitor mode</span><span class="chip">WIDS</span><span class="chip">pcap</span><span class="chip">fuzzing</span><span class="chip">replay attack</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.7 -->
+<!--TOPIC 5.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>UMTS (Universal Mobile Telecommunications System)</b> is the 3G system based on WCDMA. <b>UMTS security</b> is the 3GPP security architecture that adds to GSM security: <b>mutual authentication</b> of user and network, <b>integrity protection of signalling</b>, <b>stronger encryption (KASUMI)</b> with 128-bit keys, and protection of the network domain. It is based on the <b>Authentication and Key Agreement (AKA)</b> protocol using a secret key K shared between the USIM and the home network (AuC).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 270" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="10" width="130" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="75" y="30" font-weight="600">USIM / MS</text><text x="75" y="45" font-size="9.5">K, SQN, f1–f5</text>
+    <rect x="270" y="10" width="140" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="30" font-weight="600">VLR/SGSN, RNC</text><text x="340" y="45" font-size="9.5">serving network</text>
+    <rect x="540" y="10" width="130" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="605" y="30" font-weight="600">HLR / AuC</text><text x="605" y="45" font-size="9.5">K, SQN, f1–f5</text>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="3 3"><line x1="75" y1="54" x2="75" y2="258"/><line x1="340" y1="54" x2="340" y2="258"/><line x1="605" y1="54" x2="605" y2="258"/></g>
+  <g stroke="#475569" stroke-width="1.4" font-size="10" fill="#334155">
+    <line x1="80" y1="80" x2="335" y2="80" marker-end="url(#ar)"/><text x="208" y="74" text-anchor="middle">1. IMSI / TMSI</text>
+    <line x1="345" y1="100" x2="600" y2="100" marker-end="url(#ar)"/><text x="472" y="94" text-anchor="middle">2. authentication data request</text>
+    <line x1="600" y1="125" x2="345" y2="125" marker-end="url(#ar)"/><text x="472" y="119" text-anchor="middle">3. vectors: RAND, XRES, CK, IK, AUTN</text>
+    <line x1="335" y1="150" x2="80" y2="150" marker-end="url(#ar)"/><text x="208" y="144" text-anchor="middle">4. RAND, AUTN</text>
+    <text x="85" y="172" text-anchor="start" font-size="9.5" fill="#b91c1c">verify AUTN → network authenticated</text>
+    <line x1="80" y1="195" x2="335" y2="195" marker-end="url(#ar)"/><text x="208" y="189" text-anchor="middle">5. RES (user authenticated if RES = XRES)</text>
+    <line x1="335" y1="225" x2="80" y2="225" marker-end="url(#arg)" stroke="#16a34a"/><text x="208" y="219" text-anchor="middle" fill="#15803d">6. security mode command: f8 (cipher) + f9 (integrity)</text>
+  </g>
+</svg>
+<figcaption><b>Fig 5.7</b> UMTS Authentication and Key Agreement (AKA) message sequence.</figcaption>
+</figure>
+
+<h3>Security features</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Feature</th><th>Description</th></tr>
+<tr><td><b>Mutual authentication</b></td><td>The USIM checks <b>AUTN</b> (contains MAC and sequence number SQN, so the network is genuine and the challenge is fresh); the network checks <b>RES = XRES</b>. Fixes the fake-base-station weakness of GSM.</td></tr>
+<tr><td><b>Key agreement</b></td><td>From K and RAND, functions f3, f4 give <b>CK</b> (128-bit cipher key) and <b>IK</b> (128-bit integrity key); f1 = MAC, f2 = RES, f5 = anonymity key AK.</td></tr>
+<tr><td><b>Confidentiality</b></td><td>Function <b>f8</b> using the <b>KASUMI</b> block cipher (64-bit block, 128-bit key) in stream mode, applied between the mobile and the RNC (not only to the BTS).</td></tr>
+<tr><td><b>Integrity protection</b></td><td>Function <b>f9</b> (KASUMI based MAC) protects RRC signalling messages against modification and replay.</td></tr>
+<tr><td><b>Identity privacy</b></td><td>Temporary identities (TMSI, P-TMSI); IMSI sent only when needed.</td></tr>
+<tr><td><b>Network domain security</b></td><td>Protection of MAP/SS7 signalling between operators (MAPsec, IPsec).</td></tr>
+<tr><td><b>Security domains</b></td><td>Network access, network domain, user domain, application domain, visibility and configurability.</td></tr>
+</table>
+<h3>Weaknesses</h3>
+<ul>
+<li>IMSI is sent in clear at first attach; <b>downgrade to GSM</b> is possible; SS7/MAP signalling still attacked; <b>KASUMI</b> has theoretical related-key attacks (sandwich attack); security ends at the RNC (core traffic not encrypted unless IPsec is used).</li>
+</ul>
+
+<div class="box numerical"><div class="bh">Solved numerical: freshness check by SQN</div>
+<p>The network includes sequence number SQN = 1001 (concealed by AK). The USIM stores SQN<sub>MS</sub> = 1000. Since 1001 &gt; 1000 and within the allowed window, AUTN is accepted and SQN<sub>MS</sub> becomes 1001. A replayed old challenge with SQN = 1000 would be <b>rejected</b> (not greater than the stored value), preventing replay by a fake base station. Key length: CK and IK are 128 bits: 2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup> possibilities, versus 2<sup>54</sup> effective in GSM.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When a 3G phone attaches, it verifies the network's AUTN; a fake base station without the key cannot produce a valid AUTN, so the phone refuses it (unless the attacker forces a downgrade to 2G).</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b> ("Explain in detail UMTS Security", May/Jun 2024; with Bluetooth in Nov/Dec 2024; as part of short notes Nov/Dec 2023 Q4 a). Give the <b>AKA message sequence (Fig 5.7)</b>, the five functions f1-f5, f8, f9, mutual authentication, and weaknesses.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: UMTS security <span class="mk">9 marks (about 4–5 when combined)</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q6 a (9M), Nov/Dec 2024 Q5 a (UMTS about 5M + Bluetooth 4M, Topic 5.5), part of Nov/Dec 2023 Q4 a.</p>
+<p>Overview and goals (1½) + Fig 5.7 and AKA steps (3) + feature table (3) + weaknesses (1½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">AKA</span><span class="chip">RAND / AUTN / XRES</span><span class="chip">CK / IK</span><span class="chip">KASUMI f8 / f9</span><span class="chip">mutual authentication</span><span class="chip">SQN</span><span class="chip">USIM</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.8 -->
+<!--TOPIC 5.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Post-quantum cryptography (PQC)</b> is the field of <b>cryptographic algorithms that run on ordinary computers but are believed to be secure against attacks by large quantum computers</b>. It is needed because <b>Shor's algorithm</b> would break RSA, Diffie-Hellman and elliptic-curve cryptography, which protect almost all current wireless (and Internet) security.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="200" height="86" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="110" y="42" font-weight="600">Broken by quantum</text><text x="110" y="62" font-size="9.5">RSA, DH, ECC, ECDSA</text><text x="110" y="76" font-size="9.5">Shor's algorithm:</text><text x="110" y="90" font-size="9.5">polynomial-time factoring / DLP</text>
+    <rect x="240" y="20" width="200" height="86" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="340" y="42" font-weight="600">Weakened only</text><text x="340" y="62" font-size="9.5">AES, SHA-2 / SHA-3</text><text x="340" y="76" font-size="9.5">Grover's algorithm: square-root</text><text x="340" y="90" font-size="9.5">speed-up → double key length</text>
+    <rect x="470" y="20" width="200" height="86" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="570" y="42" font-weight="600">Post-quantum families</text><text x="570" y="62" font-size="9.5">lattice, code-based, hash-based,</text><text x="570" y="76" font-size="9.5">multivariate, isogeny</text><text x="570" y="90" font-size="9.5">(classical computers)</text>
+    <rect x="10" y="125" width="660" height="85" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="340" y="145" font-weight="600">NIST standards (2024)</text>
+    <text x="340" y="165" font-size="10">ML-KEM (Kyber), FIPS 203: key encapsulation · ML-DSA (Dilithium), FIPS 204: signatures · SLH-DSA (SPHINCS+), hash-based signatures</text>
+    <text x="340" y="185" font-size="10" fill="#5b6474">Also: QKD (quantum key distribution) uses quantum physics, but PQC needs no quantum hardware</text>
+  </g>
+</svg>
+<figcaption><b>Fig 5.8</b> Effect of quantum computers on cryptography and the post-quantum families.</figcaption>
+</figure>
+
+<h3>PQC families</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:46%"><col style="width:32%"></colgroup>
+<tr><th>Family</th><th>Hard problem</th><th>Examples</th></tr>
+<tr><td><b>Lattice-based</b></td><td>Learning With Errors, shortest vector</td><td>CRYSTALS-Kyber (ML-KEM), Dilithium (ML-DSA), Falcon</td></tr>
+<tr><td><b>Code-based</b></td><td>Decoding random linear codes</td><td>Classic McEliece, HQC</td></tr>
+<tr><td><b>Hash-based</b></td><td>Security of hash functions</td><td>SPHINCS+ (SLH-DSA), XMSS, LMS</td></tr>
+<tr><td><b>Multivariate</b></td><td>Solving multivariate quadratic equations</td><td>Rainbow (broken), UOV</td></tr>
+<tr><td><b>Isogeny-based</b></td><td>Isogenies between elliptic curves</td><td>SIKE (broken in 2022), CSIDH</td></tr>
+</table>
+<h3>Relevance to wireless networks (5G / 6G)</h3>
+<ul>
+<li>5G-AKA, TLS, IPsec, SUCI (ECIES) and signatures use ECC and RSA, which are quantum-vulnerable; <b>"harvest now, decrypt later"</b> attacks threaten long-lived data.</li>
+<li><b>Migration</b>: crypto-agility, hybrid schemes (classical + PQC), larger keys and signatures (impact on bandwidth, latency and SIM/IoT memory), AES-256 and symmetric 256-bit keys in 3GPP.</li>
+<li>6G designs plan PQC and quantum-safe key management from the start.</li>
+</ul>
+<div class="box numerical"><div class="bh">Solved numerical: Grover's effect on key search</div>
+<p>Searching a k-bit key classically takes 2<sup>k</sup> trials; Grover needs about 2<sup>k/2</sup>. AES-128: 2<sup>128</sup> → 2<sup>64</sup> quantum steps (reduced margin). <b>AES-256: 2<sup>256</sup> → 2<sup>128</sup></b>, still secure. Hence 256-bit symmetric keys are recommended for the post-quantum era. Shor's algorithm, however, breaks a 2048-bit RSA modulus in polynomial time (about n<sup>3</sup> operations, n = 2048), so asymmetric algorithms must be replaced.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Chrome and Cloudflare already use a hybrid key exchange X25519 + Kyber768 for TLS: even if a quantum computer breaks X25519 later, the recorded traffic stays protected by the lattice-based part.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>twice</b> ("What is post-quantum cryptography? Explain in details", May/Jun 2025; with Molecular Communication in Nov/Dec 2023). Give <b>quantum threat (Shor, Grover), families table, NIST standards, migration for wireless</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Post-quantum cryptography <span class="mk">9 marks (5 when combined)</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q5 a (9M); Nov/Dec 2023 Q5 b (PQC about 5M + molecular communication 4M, Topic 5.9).</p>
+<p>Definition and quantum threat (2) + Fig 5.8 (2) + families table (2) + NIST standards and migration for 5G/6G (2) + numerical/example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Shor's algorithm</span><span class="chip">Grover's algorithm</span><span class="chip">lattice-based</span><span class="chip">Kyber / ML-KEM</span><span class="chip">hash-based signatures</span><span class="chip">crypto-agility</span><span class="chip">harvest now decrypt later</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.9 -->
+<!--TOPIC 5.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Molecular communication</b> is a bio-inspired communication paradigm in which <b>information is carried by molecules</b> (such as ions, hormones, DNA fragments, neurotransmitters) released by a transmitter, <b>propagating (mainly by diffusion) through a fluid medium</b>, and detected by a receiver. It is the basis of <b>nanonetworks</b> and the <b>Internet of Bio-Nano Things</b>, where nano-machines cannot use electromagnetic waves because of size.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="50" width="120" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="70" y="75" font-weight="600">Transmitter</text><text x="70" y="92" font-size="9.5">encodes data in</text><text x="70" y="105" font-size="9.5">molecule release</text>
+    <rect x="550" y="50" width="120" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="610" y="75" font-weight="600">Receiver</text><text x="610" y="92" font-size="9.5">receptors detect</text><text x="610" y="105" font-size="9.5">concentration / type</text>
+  </g>
+  <g fill="#f59e0b"><circle cx="170" cy="85" r="4"/><circle cx="200" cy="105" r="4"/><circle cx="235" cy="80" r="4"/><circle cx="270" cy="100" r="4"/><circle cx="305" cy="75" r="4"/><circle cx="340" cy="105" r="4"/><circle cx="375" cy="85" r="4"/><circle cx="410" cy="110" r="4"/><circle cx="445" cy="80" r="4"/><circle cx="480" cy="100" r="4"/><circle cx="515" cy="90" r="4"/></g>
+  <g stroke="#94a3b8" stroke-dasharray="3 3" fill="none"><path d="M135,90 C250,50 400,140 545,90"/></g>
+  <g font-size="10" text-anchor="middle" fill="#334155"><text x="340" y="30">propagation by diffusion (random walk) in fluid, with noise</text><text x="340" y="160" fill="#5b6474">1) encode  2) emit  3) propagate  4) receive  5) decode</text></g>
+</svg>
+<figcaption><b>Fig 5.9</b> A molecular communication system: transmitter, diffusion channel, receiver.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Component</th><th>Description</th></tr>
+<tr><td><b>Transmitter</b></td><td>Encodes information by the <b>number, type or timing</b> of released molecules: <b>concentration shift keying (CSK)</b>, molecule-type shift keying, timing/pulse position modulation.</td></tr>
+<tr><td><b>Propagation channel</b></td><td><b>Diffusion</b> (Brownian motion; slow, short range), diffusion with flow (drift), active transport (molecular motors, bacteria), gap junctions or pheromones. Subject to noise, <b>inter-symbol interference</b> (leftover molecules) and degradation.</td></tr>
+<tr><td><b>Receiver</b></td><td>Receptors bind molecules and trigger a reaction; decoding by <b>threshold on the concentration</b> or reaction products.</td></tr>
+</table>
+<div class="box formula"><div class="bh">Diffusion time (one dimension)</div>
+<div class="eq">t ≈ d<sup>2</sup> / (2D)</div>
+<p style="font-size:9pt">d = distance, D = diffusion coefficient (small molecules in water: about 10<sup>-9</sup> m<sup>2</sup>/s).</p>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>d = 10 µm (10<sup>-5</sup> m), D = 10<sup>-9</sup> m<sup>2</sup>/s: t ≈ (10<sup>-5</sup>)<sup>2</sup> / (2 × 10<sup>-9</sup>) = 10<sup>-10</sup> / 2×10<sup>-9</sup> = <b>0.05 s</b>. For d = 1 mm the time grows with d<sup>2</sup>: 10<sup>-6</sup> / 2×10<sup>-9</sup> = <b>500 s</b>. Diffusion is therefore suitable only for micrometre to millimetre distances and low data rates (bits per second or less).</p>
+</div>
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Works at nano scale, in water/blood</li><li>Biocompatible, energy efficient</li><li>Inspired by nature</li></ul></div>
+<div class="pc bad"><h4>Challenges</h4><ul><li>Very slow, short range</li><li>Noise and ISI, random delay</li><li>Hard to model, standardise, build</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Targeted drug delivery</li><li>In-body health monitoring (Internet of Bio-Nano Things)</li><li>Environmental sensing, lab-on-chip</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Nanobots in the bloodstream release a signalling molecule when they detect a tumour; neighbouring nanobots sense its concentration and release a drug, a nano-network communicating without radio waves.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once, inside Nov/Dec 2023 Q5 b ("post-quantum cryptography and Molecular Communication", about 4-5 marks each). Give <b>definition, three components (Fig 5.9), modulation, diffusion model, challenges and applications</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Molecular communication <span class="mk">4–5 marks (part)</span></div><div class="ab">
+<p class="lead">Fits: part of Nov/Dec 2023 Q5 b.</p>
+<p>Definition (1) + Fig 5.9 and components (2) + diffusion formula/numerical (1) + applications and challenges (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">molecular communication</span><span class="chip">diffusion</span><span class="chip">nanonetwork</span><span class="chip">concentration shift keying</span><span class="chip">receptor</span><span class="chip">Internet of Bio-Nano Things</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.10 -->
+<!--TOPIC 5.10-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Distributed Ledger</b> (Distributed Ledger Technology, DLT) is a <b>database that is replicated, shared and synchronised across many nodes</b> without a central authority; records are added by <b>consensus</b> and cannot be altered without detection. <b>Blockchain</b> is the best-known distributed ledger: records are grouped in <b>blocks chained by cryptographic hashes</b>.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10" text-anchor="middle">
+    <rect x="10" y="20" width="150" height="100" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="40" font-weight="600" font-size="10.5">Block 1 (genesis)</text><text x="85" y="62">prev hash: 0000</text><text x="85" y="78">Merkle root</text><text x="85" y="94">transactions</text><text x="85" y="110">hash: A91F…</text>
+    <rect x="200" y="20" width="150" height="100" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="275" y="40" font-weight="600" font-size="10.5">Block 2</text><text x="275" y="62">prev hash: A91F…</text><text x="275" y="78">Merkle root</text><text x="275" y="94">transactions</text><text x="275" y="110">hash: 5C07…</text>
+    <rect x="390" y="20" width="150" height="100" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="465" y="40" font-weight="600" font-size="10.5">Block 3</text><text x="465" y="62">prev hash: 5C07…</text><text x="465" y="78">Merkle root</text><text x="465" y="94">transactions</text><text x="465" y="110">hash: 77D2…</text>
+    <rect x="570" y="40" width="100" height="60" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="620" y="74">next block…</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.6"><line x1="160" y1="70" x2="198" y2="70" marker-end="url(#arg)"/><line x1="350" y1="70" x2="388" y2="70" marker-end="url(#arg)"/><line x1="540" y1="70" x2="568" y2="70" marker-end="url(#arg)"/></g>
+  <text x="340" y="150" text-anchor="middle" font-size="10" fill="#334155">changing any block changes its hash and breaks every later link → tampering is detected</text>
+  <text x="340" y="170" text-anchor="middle" font-size="10" fill="#5b6474">every node keeps a copy; new blocks accepted by consensus (PoW, PoS, PBFT)</text>
+</svg>
+<figcaption><b>Fig 5.10</b> A blockchain: hash-linked blocks replicated on all nodes.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Feature</th><th>Meaning</th></tr>
+<tr><td><b>Decentralisation</b></td><td>No single owner; all participants hold a copy.</td></tr>
+<tr><td><b>Immutability</b></td><td>Hash chaining; altering history needs control of most of the network.</td></tr>
+<tr><td><b>Consensus</b></td><td>Proof of Work, Proof of Stake, PBFT (Byzantine fault tolerance) to agree on the next block.</td></tr>
+<tr><td><b>Transparency and traceability</b></td><td>All transactions are visible and auditable (permissioned or public).</td></tr>
+<tr><td><b>Smart contracts</b></td><td>Programs on the ledger executed automatically when conditions are met.</td></tr>
+<tr><td><b>Types</b></td><td>Public (Bitcoin, Ethereum), private, consortium (Hyperledger).</td></tr>
+</table>
+<h3>Role in wireless networks and security</h3>
+<ul>
+<li><b>Identity and authentication</b> of devices without a central server; <b>IoT security</b> (firmware integrity, device registry).</li>
+<li><b>Decentralised spectrum sharing</b> and dynamic spectrum access with smart contracts; <b>roaming and billing settlement</b> between operators.</li>
+<li><b>Secure data sharing</b> and logging for 5G/6G network slicing and edge computing; supply-chain and audit trails.</li>
+<li><b>Challenges</b>: scalability and throughput, latency, energy use (PoW), storage, privacy, standardisation.</li>
+</ul>
+<div class="box numerical"><div class="bh">Solved numerical: tamper detection by hashes</div>
+<p>Block 2 stores the hash of Block 1 (A91F…). If an attacker changes one transaction in Block 1, its hash changes (for example to B3E8…), so the stored value in Block 2 no longer matches. The attacker would have to recompute Blocks 2, 3, … and also out-compute the honest network, which is impractical (for PoW, control of more than 50% of the hash power).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Mobile operators in different countries settle roaming charges using a shared blockchain: each partner sees the same signed usage records, and automatic smart contracts calculate payments, reducing disputes and settlement time from weeks to hours.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once, inside Nov/Dec 2023 Q6 b ("Visible Light Communication and Distributed Ledger", about 4 marks for the ledger). Give <b>definition, Fig 5.10, features, uses in wireless/6G</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Distributed ledger <span class="mk">4 marks (part)</span></div><div class="ab">
+<p class="lead">Fits: part of Nov/Dec 2023 Q6 b.</p>
+<p>Definition (1) + Fig 5.10 (1½) + features (1) + wireless uses (½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">distributed ledger</span><span class="chip">blockchain</span><span class="chip">hash</span><span class="chip">consensus</span><span class="chip">smart contract</span><span class="chip">immutability</span><span class="chip">decentralisation</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.11 -->
+<!--TOPIC 5.11-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>WEP (Wired Equivalent Privacy)</b> is the original IEEE 802.11 security protocol that encrypts Wi-Fi frames with the <b>RC4</b> stream cipher and a shared static key, intended to give security comparable to a wired LAN; it is <b>broken</b>. <b>WPA2 (Wi-Fi Protected Access 2)</b> is the Wi-Fi Alliance certification of <b>IEEE 802.11i</b>, using <b>AES-CCMP</b> encryption and a <b>4-way handshake</b> for per-session keys.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">WEP encryption of one frame</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="10" y="26" width="80" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="50" y="47">Plaintext</text>
+    <rect x="100" y="26" width="70" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="135" y="47">+ CRC-32</text>
+    <circle cx="205" cy="43" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="205" y="47" font-size="13">⊕</text>
+    <rect x="250" y="26" width="90" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="295" y="47">Ciphertext</text>
+    <rect x="100" y="90" width="70" height="34" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="135" y="111">RC4</text>
+    <rect x="10" y="90" width="80" height="34" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="50" y="104" font-size="9">key + IV</text><text x="50" y="116" font-size="9">(24-bit IV)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="90" y1="43" x2="98" y2="43" marker-end="url(#ar)"/><line x1="170" y1="43" x2="189" y2="43" marker-end="url(#ar)"/><line x1="219" y1="43" x2="248" y2="43" marker-end="url(#ar)"/><line x1="90" y1="107" x2="98" y2="107" marker-end="url(#ar)"/><path d="M170,107 C205,107 205,80 205,59" fill="none" marker-end="url(#ar)"/></g>
+  <text x="170" y="150" text-anchor="middle" font-size="9.5" fill="#b91c1c">frame sent = IV (clear) + ciphertext: IV reused → attack</text>
+  <line x1="355" y1="22" x2="355" y2="215" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">WPA2 4-way handshake</text>
+  <g font-size="10" text-anchor="middle"><rect x="380" y="24" width="90" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="425" y="42">Client (STA)</text><rect x="565" y="24" width="90" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="610" y="42">Access point</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="3 3"><line x1="425" y1="50" x2="425" y2="215"/><line x1="610" y1="50" x2="610" y2="215"/></g>
+  <g stroke="#475569" stroke-width="1.3" font-size="9.5" fill="#334155">
+    <line x1="605" y1="72" x2="430" y2="72" marker-end="url(#ar)"/><text x="517" y="68" text-anchor="middle">1: ANonce</text>
+    <line x1="430" y1="102" x2="605" y2="102" marker-end="url(#ar)"/><text x="517" y="98" text-anchor="middle">2: SNonce + MIC</text>
+    <line x1="605" y1="132" x2="430" y2="132" marker-end="url(#ar)"/><text x="517" y="128" text-anchor="middle">3: GTK + MIC (install PTK)</text>
+    <line x1="430" y1="162" x2="605" y2="162" marker-end="url(#ar)"/><text x="517" y="158" text-anchor="middle">4: ACK</text>
+  </g>
+  <text x="517" y="190" text-anchor="middle" font-size="9.5" fill="#15803d">PTK = PRF(PMK, ANonce, SNonce, MAC addresses)</text>
+</svg>
+<figcaption><b>Fig 5.11</b> WEP frame encryption (left) and the WPA2 4-way handshake (right).</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>WEP</th><th>WPA2</th></tr>
+<tr><td><b>Standard</b></td><td>IEEE 802.11 (1997)</td><td>IEEE 802.11i (2004), Wi-Fi Alliance WPA2</td></tr>
+<tr><td><b>Encryption</b></td><td>RC4, 40 or 104-bit key</td><td>AES-128 in CCM mode (CCMP)</td></tr>
+<tr><td><b>IV / nonce</b></td><td>24-bit IV, sent in clear, reused</td><td>48-bit packet number, never reused with a key</td></tr>
+<tr><td><b>Integrity</b></td><td>CRC-32 (linear, forgeable)</td><td>CCM MIC (8 bytes)</td></tr>
+<tr><td><b>Key management</b></td><td>Static shared key, manual</td><td>PMK to PTK/GTK per session by 4-way handshake</td></tr>
+<tr><td><b>Authentication</b></td><td>Open or shared key (weak)</td><td>PSK (passphrase, PBKDF2 4096) or 802.1X/EAP (Enterprise)</td></tr>
+<tr><td><b>Replay protection</b></td><td>None</td><td>Packet number checking</td></tr>
+<tr><td><b>Weaknesses</b></td><td>IV reuse, FMS/KoreK/PTW attacks recover key in minutes</td><td>Weak passphrase (dictionary), KRACK (2017), WPS PIN</td></tr>
+<tr><td><b>Status</b></td><td>Obsolete, never use</td><td>Common; replaced by WPA3 (SAE)</td></tr>
+</table>
+<h3>WEP weaknesses in brief</h3>
+<ul>
+<li><b>Small IV (24 bits)</b>: only 16.7 million values, so key streams repeat; two frames with the same IV leak plaintext XOR.</li>
+<li><b>FMS attack</b> on RC4 key scheduling; <b>CRC-32</b> allows bit flipping; no access-point authentication; no key management; <b>cracked in minutes</b> with aircrack-ng.</li>
+</ul>
+<h3>WPA2 working (steps)</h3>
+<ol class="steps">
+<li><b>Authentication</b>: PSK or 802.1X gives the pairwise master key (PMK).</li>
+<li><b>4-way handshake</b> exchanges nonces and derives the <b>PTK</b> (encryption and MIC keys) and delivers the group key GTK.</li>
+<li><b>Data protection</b>: each frame encrypted with AES in CTR mode and authenticated with CBC-MAC (CCMP), with a packet number as nonce.</li>
+</ol>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Many older routers had WEP: a student used aircrack-ng to capture about 40,000 packets and recovered the key in two minutes. Using WPA2-PSK with a 16-character random passphrase on the same router makes an offline dictionary attack impractical.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2023 Q4 a, in the four-part short notes, filed in Unit 4 and cross-listed here). Compare <b>WEP vs WPA2 with the table</b> and draw <b>Fig 5.11</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: WEP and WPA2 <span class="mk">4 marks (part)</span></div><div class="ab">
+<p class="lead">Fits: part of Nov/Dec 2023 Q4 a.</p>
+<p>WEP with weaknesses (2) + WPA2 with handshake (2); table or Fig 5.11 for the comparison.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">WEP</span><span class="chip">RC4</span><span class="chip">IV</span><span class="chip">CRC-32</span><span class="chip">WPA2</span><span class="chip">AES-CCMP</span><span class="chip">4-way handshake</span><span class="chip">KRACK</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Cellular security</h4><ul>
+<li>1G: no encryption, cloning. 2G: one-way auth, weak A5, fake BTS. 3G: mutual AKA, KASUMI, downgrade. 4G: IP threats, Diameter, rogue eNodeB.</li>
+<li>GSM: RAND, SRES, K<sub>c</sub>, A3/A8/A5; issues by goal.</li>
+<li>UMTS: AUTN, XRES, CK, IK, f8, f9.</li></ul></div>
+<div class="pc"><h4>Short-range and Wi-Fi security</h4><ul>
+<li>Bluetooth: pairing, link key, E1/E0, SSP, modes 1-4.</li>
+<li>WEP broken (RC4, 24-bit IV); WPA2 AES-CCMP, 4-way handshake.</li></ul></div>
+<div class="pc"><h4>Newer technologies</h4><ul>
+<li>VLC: 380-780 nm, LED, IEEE 802.15.7.</li>
+<li>Multimedia security: SRTP, watermark, DRM, 5G-AKA, SUCI, 6G AI and PQC.</li>
+<li>PQC: lattice (Kyber), hash-based; Shor vs Grover.</li>
+<li>Molecular communication; distributed ledger.</li></ul></div>
+<div class="pc"><h4>Tools</h4><ul>
+<li>Kismet: passive sniffer and WIDS.</li>
+<li>URH: SDR-based protocol reverse engineering.</li>
+<li>Others: Aircrack-ng, Wireshark.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>AKA</b></td><td>Authentication and Key Agreement: challenge-response producing session keys.</td></tr>
+<tr><td><b>IMSI catcher</b></td><td>Fake base station that makes phones reveal identity and use weak encryption.</td></tr>
+<tr><td><b>VLC</b></td><td>Data transmission by modulating visible light from LEDs.</td></tr>
+<tr><td><b>PQC</b></td><td>Algorithms on classical computers that resist quantum attacks.</td></tr>
+<tr><td><b>Kismet</b></td><td>Passive wireless detector, sniffer and intrusion detection system.</td></tr>
+<tr><td><b>URH</b></td><td>Software-defined-radio tool to analyse and attack unknown wireless protocols.</td></tr>
+<tr><td><b>Distributed ledger</b></td><td>Replicated, consensus-based, tamper-evident shared database.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 5 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Saying GSM authenticates the network (it does not).</li><li>Mixing RAND/SRES (GSM) with RAND/AUTN/XRES (UMTS).</li><li>Writing only definitions for VLC and ignoring applications.</li><li>Claiming PQC needs quantum computers.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Use generation-wise tables for 1G-4G.</li><li>Draw message sequences for GSM and UMTS.</li><li>Sort issues by confidentiality, integrity, authentication, privacy, availability.</li><li>Name tools with ethical use.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 5</h2>
+<div class="rv-grid">
+<div class="rv"><h4>1G-4G security (6×)</h4><ul><li>1G cloning, 2G A5/1 and fake BTS</li><li>3G mutual AKA, downgrade</li><li>4G IP, Diameter, rogue eNB</li></ul></div>
+<div class="rv"><h4>Multimedia security (5×)</h4><ul><li>SRTP, watermark, DRM, deepfake</li><li>5G-AKA, SUCI, slices</li><li>6G: AI, PQC, blockchain</li></ul></div>
+<div class="rv"><h4>Bluetooth (5×)</h4><ul><li>SSP: Just Works, numeric, passkey, OOB</li><li>E1, E0, AES-CCM; link key</li><li>Modes 1-4</li></ul></div>
+<div class="rv"><h4>GSM security (5×)</h4><ul><li>RAND → SRES, K<sub>c</sub>; A3/A8/A5</li><li>One-way auth, COMP128, A5/1</li><li>No integrity; fake BTS</li></ul></div>
+<div class="rv"><h4>VLC (5×)</h4><ul><li>380-780 nm; LED + photodiode</li><li>Apps: Li-Fi, positioning, V2V, underwater</li></ul></div>
+<div class="rv"><h4>Kismet and URH (5×)</h4><ul><li>Kismet passive, WIDS</li><li>URH: record, demod, analyse, fuzz, simulate</li></ul></div>
+<div class="rv"><h4>UMTS (3×)</h4><ul><li>AUTN, XRES, CK, IK, SQN</li><li>f8 / f9 KASUMI</li></ul></div>
+<div class="rv"><h4>PQC (2×) · Molecular (1×) · Ledger (1×) · WEP/WPA2 (1×)</h4><ul><li>Shor breaks RSA; Grover: AES-256</li><li>Diffusion t = d<sup>2</sup>/2D</li><li>Hash-chained blocks</li><li>RC4/24-bit IV vs AES-CCMP</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Figures to practise</h4><ul><li>5.1 generations · 5.2 multimedia layers · 5.3 Bluetooth sequence · 5.4 GSM AKA · 5.5 VLC · 5.6 URH · 5.7 UMTS AKA · 5.8 PQC · 5.9 molecular · 5.10 blockchain · 5.11 WEP/WPA2</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>CIA</b>: confidentiality, integrity, availability</div><div><b>Cloning</b>: copy identity</div><div><b>A5/1</b>: GSM cipher</div>
+<div><b>IMSI catcher</b>: fake BTS</div><div><b>SRES</b>: GSM response</div><div><b>K<sub>c</sub></b>: GSM cipher key</div>
+<div><b>AKA</b>: auth + key agreement</div><div><b>AUTN</b>: network token</div><div><b>KASUMI</b>: 3G block cipher</div>
+<div><b>f8 / f9</b>: cipher / integrity</div><div><b>SSP</b>: Secure Simple Pairing</div><div><b>E0 / E1</b>: BT cipher / auth</div>
+<div><b>VLC</b>: visible light comm.</div><div><b>IEEE 802.15.7</b>: VLC standard</div><div><b>SRTP</b>: secure RTP</div>
+<div><b>SUCI</b>: concealed identity</div><div><b>Watermark</b>: hidden ownership mark</div><div><b>Kismet</b>: passive sniffer</div>
+<div><b>URH</b>: radio hacker</div><div><b>SDR</b>: software radio</div><div><b>Shor</b>: breaks RSA/ECC</div>
+<div><b>Grover</b>: halves key bits</div><div><b>Kyber</b>: lattice KEM</div><div><b>Diffusion</b>: molecular channel</div>
+<div><b>Blockchain</b>: hash-linked blocks</div><div><b>RC4 / IV</b>: WEP</div><div><b>CCMP</b>: WPA2 AES mode</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Security issues in 1G, 2G, 3G, 4G</td><td class="c">6×</td><td>5.1</td></tr>
+<tr><td>Multimedia security in 5G and 6G</td><td class="c">5×</td><td>5.4</td></tr>
+<tr><td>Bluetooth security architecture</td><td class="c">5×</td><td>5.5</td></tr>
+<tr><td>Security issues and challenges in GSM</td><td class="c">5×</td><td>5.2</td></tr>
+<tr><td>Visible Light Communication and applications</td><td class="c">5×</td><td>5.3</td></tr>
+<tr><td>Wireless security tools: URH and Kismet</td><td class="c">5×</td><td>5.6</td></tr>
+<tr><td>UMTS security</td><td class="c">3×</td><td>5.7</td></tr>
+<tr><td>Post-quantum cryptography; molecular communication; distributed ledger; WEP/WPA2</td><td class="c">1–2×</td><td>5.8 to 5.11</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 5</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Define security and the goals involved</li><li>Architecture or message-sequence figure</li><li>Table: feature, issue, countermeasure</li><li>Numerical or example</li><li>Conclusion with evolution to next generation</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Name algorithms: A3, A5, A8, KASUMI, E0, AES-CCMP.</li><li>Separate GSM and UMTS authentication clearly.</li><li>Combined questions: split marks as the question suggests.</li><li>9 marks ≈ 13 minutes.</li></ul></div>
+</div>
+</section>

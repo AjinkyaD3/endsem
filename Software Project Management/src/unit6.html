@@ -1,0 +1,1029 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+<!--IDX-START-->
+<h3>Syllabus-order index (SPPU 2019 syllabus)</h3>
+<table style="font-size:8.6pt">
+<colgroup><col style="width:66%"><col style="width:34%"></colgroup>
+<tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
+<tr><td>Application Lifecycle Management and Azure DevOps</td><td><b>6.3, 6.2, 6.8</b></td></tr><tr><td>Traceability, collaboration, extensibility</td><td><b>6.12</b></td></tr><tr><td>Visibility</td><td><b>6.1</b></td></tr><tr><td>Difference between Microsoft TFS and Azure DevOps</td><td><b>6.14</b></td></tr><tr><td>Metrics in agile practice; metrics for project management</td><td><b>6.5, 6.6</b></td></tr><tr><td>Agile project management in Azure DevOps and TFS</td><td><b>6.7, 6.4</b></td></tr><tr><td>Also asked: templates, branching and merging, CI/CD, best practices</td><td><b>6.9, 6.10, 6.11, 6.13</b></td></tr>
+</table>
+<!--IDX-END-->
+
+<!-- ===================================================== 6.3 -->
+<!--TOPIC 6.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Application Lifecycle Management (ALM)</b> is the <b>coordination of all activities and tools needed to manage a software application from the first idea until it is retired</b>: requirements, design, development, testing, deployment, maintenance and retirement. It combines <b>people, process and tools</b> with <b>traceability, collaboration and governance</b> throughout. The <b>application life cycle</b> is the sequence of phases through which the application passes.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 230" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="120" height="56" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="70" y="42" font-weight="600">1. Plan and</text><text x="70" y="56" font-weight="600">requirements</text><text x="70" y="69" font-size="9.5">ideas, backlog</text>
+    <rect x="155" y="20" width="120" height="56" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="215" y="42" font-weight="600">2. Design and</text><text x="215" y="56" font-weight="600">architecture</text><text x="215" y="69" font-size="9.5">models, prototypes</text>
+    <rect x="300" y="20" width="120" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="360" y="42" font-weight="600">3. Development</text><text x="360" y="56" font-size="9.5">code, version control,</text><text x="360" y="69" font-size="9.5">build</text>
+    <rect x="445" y="20" width="110" height="56" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="500" y="42" font-weight="600">4. Testing</text><text x="500" y="56" font-size="9.5">unit, integration,</text><text x="500" y="69" font-size="9.5">UAT</text>
+    <rect x="580" y="20" width="90" height="56" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="625" y="42" font-weight="600">5. Release</text><text x="625" y="56" font-size="9.5">deploy to</text><text x="625" y="69" font-size="9.5">production</text>
+    <rect x="445" y="130" width="125" height="56" rx="8" fill="#ecfccb" stroke="#65a30d"/><text x="507" y="152" font-weight="600">6. Operate and</text><text x="507" y="166" font-weight="600">maintain</text><text x="507" y="179" font-size="9.5">monitor, fix, support</text>
+    <rect x="270" y="130" width="140" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="340" y="152" font-weight="600">7. Feedback and</text><text x="340" y="166" font-weight="600">improvement</text><text x="340" y="179" font-size="9.5">new requirements</text>
+    <rect x="100" y="130" width="130" height="56" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="165" y="152" font-weight="600">8. Retire</text><text x="165" y="166" font-size="9.5">end of life, archive</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4" fill="none">
+    <line x1="130" y1="48" x2="153" y2="48" marker-end="url(#ar)"/><line x1="275" y1="48" x2="298" y2="48" marker-end="url(#ar)"/><line x1="420" y1="48" x2="443" y2="48" marker-end="url(#ar)"/><line x1="555" y1="48" x2="578" y2="48" marker-end="url(#ar)"/>
+    <path d="M625,78 C625,120 600,150 572,158" marker-end="url(#ar)"/><line x1="445" y1="158" x2="412" y2="158" marker-end="url(#ar)"/><line x1="270" y1="158" x2="232" y2="158" marker-end="url(#ar)"/>
+    <path d="M340,128 C320,100 120,95 75,78" stroke="#16a34a" stroke-dasharray="5 4" marker-end="url(#arg)"/>
+  </g>
+  <text x="340" y="215" text-anchor="middle" font-size="10" fill="#15803d">traceability, collaboration and governance span all phases; feedback restarts the cycle (agile iterations)</text>
+</svg>
+<figcaption><b>Fig 6.1</b> Application life cycle with its phases.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Phase</th><th>Activities and Azure DevOps support</th></tr>
+<tr><td><b>1. Plan / requirements</b></td><td>Collect needs, user stories, prioritise the backlog, plan sprints. <i>Azure Boards.</i></td></tr>
+<tr><td><b>2. Design / architecture</b></td><td>Design UI and system, diagrams, prototypes, wikis. <i>Wiki, Boards.</i></td></tr>
+<tr><td><b>3. Development</b></td><td>Write code, review, commit, branch, merge. <i>Azure Repos (Git), IDE.</i></td></tr>
+<tr><td><b>4. Testing</b></td><td>Unit, integration, system and acceptance testing, test plans, bug tracking. <i>Test Plans, Pipelines.</i></td></tr>
+<tr><td><b>5. Release / deployment</b></td><td>Build, package, deploy to environments with approvals. <i>Azure Pipelines, Artifacts.</i></td></tr>
+<tr><td><b>6. Operate and maintain</b></td><td>Monitor, fix bugs, support users, apply updates. <i>Azure Monitor, Boards (bugs).</i></td></tr>
+<tr><td><b>7. Feedback and improvement</b></td><td>Collect usage and user feedback; create new backlog items.</td></tr>
+<tr><td><b>8. Retirement</b></td><td>Decommission, migrate data, archive.</td></tr>
+</table>
+<p style="font-size:9pt">ALM is often grouped into three areas: <b>governance</b> (requirements, project management), <b>development</b> (build, test) and <b>operations</b> (deploy, monitor, support).</p>
+
+<h3>Key features of Azure DevOps that support ALM</h3>
+<ul>
+<li><b>Azure Boards</b>: work items, backlogs, Kanban, sprints (plan and track).</li>
+<li><b>Azure Repos</b>: Git version control, pull requests, branch policies.</li>
+<li><b>Azure Pipelines</b>: CI/CD build and release automation.</li>
+<li><b>Azure Test Plans</b>: manual, exploratory and automated test management.</li>
+<li><b>Azure Artifacts</b>: package feeds (NuGet, npm, Maven).</li>
+<li><b>Traceability</b> between work items, commits, builds, tests and releases; <b>dashboards and analytics</b>.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>For a food-delivery app: ideas become backlog items (plan); designers publish mock-ups (design); developers push code to Git (develop); the pipeline runs automated tests (test); a release goes to production after approval (release); crash reports create bugs (operate); and ratings create new stories (feedback).</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>The <b>most repeated Unit 6 question: 8×</b> in several wordings ("application life cycle with its phases", "describe in brief ALM", "different stages of ALM process", "ALM process in detail"). Define ALM, draw <b>Fig 6.1</b>, explain the phases in a table and name the Azure DevOps services.</li>
+<li>Nov/Dec 2023 (7M) adds <b>key features of Azure DevOps</b> that support ALM: use the list above (and Topic 6.8).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Application life cycle / ALM process <span class="mk">6–7 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q8 a, May/Jun 2023 Q8 b, May/Jun 2024 Q8 a, May/Jun 2025 Q8 a, Nov/Dec 2025 Q8 a (6M); Nov/Dec 2024 Q8 c (5M, ALM process in detail); Nov/Dec 2023 Q8 a (7M, stages + Azure DevOps features); May/Jun 2026 Q7 b (6M).</p>
+<p><b>6M:</b> definition (1) + Fig 6.1 (2) + phases table (2½) + tools (½). <b>7M:</b> as above (4) + key Azure DevOps features (3).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ALM</span><span class="chip">life cycle phases</span><span class="chip">governance</span><span class="chip">traceability</span><span class="chip">requirements</span><span class="chip">deployment</span><span class="chip">maintenance</span><span class="chip">retirement</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.1 -->
+<!--TOPIC 6.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Visibility in DevOps</b> means that <b>everyone involved (developers, testers, operations, managers, customers) can see, at any time and in real time, the state of the work, code, builds, tests, releases and production</b>. It removes silos, supports quick decisions and builds trust. In <b>Azure DevOps</b> visibility is enabled through dashboards, boards and work item tracking, reporting and notifications.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <ellipse cx="340" cy="110" rx="85" ry="38" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="340" y="106" font-weight="600">Visibility</text><text x="340" y="121" font-size="9.5">one shared view</text>
+    <rect x="20" y="12" width="170" height="52" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="105" y="32" font-weight="600">1. Dashboards</text><text x="105" y="48" font-size="9.5">widgets: sprint, build, tests</text>
+    <rect x="255" y="6" width="170" height="52" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="26" font-weight="600">2. Boards and queries</text><text x="340" y="42" font-weight="600" font-size="0"> </text><text x="340" y="42" font-size="9.5">Kanban, backlogs, charts</text>
+    <rect x="490" y="12" width="170" height="52" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="575" y="32" font-weight="600">3. Reports and analytics</text><text x="575" y="48" font-size="9.5">Analytics, Power BI</text>
+    <rect x="20" y="158" width="170" height="52" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="105" y="178" font-weight="600">4. Notifications</text><text x="105" y="194" font-size="9.5">email, Teams/Slack alerts</text>
+    <rect x="255" y="162" width="170" height="52" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="340" y="182" font-weight="600">5. Wiki and delivery plans</text><text x="340" y="198" font-size="9.5">docs, roadmap</text>
+    <rect x="490" y="158" width="170" height="52" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="575" y="178" font-weight="600">6. Pipeline status</text><text x="575" y="194" font-size="9.5">build / release badges</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="150" y1="64" x2="270" y2="95" marker-end="url(#ar)"/><line x1="340" y1="58" x2="340" y2="70" marker-end="url(#ar)"/><line x1="530" y1="64" x2="410" y2="95" marker-end="url(#ar)"/><line x1="150" y1="158" x2="270" y2="128" marker-end="url(#ar)"/><line x1="340" y1="162" x2="340" y2="150" marker-end="url(#ar)"/><line x1="530" y1="158" x2="410" y2="128" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.2</b> Ways of enabling visibility in Azure DevOps (the three primary ways are 1, 2 and 3; the others support them).</figcaption>
+</figure>
+
+<h3>Three primary ways of enabling visibility in Azure DevOps</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Way</th><th>How it provides visibility</th></tr>
+<tr><td><b>1. Dashboards and widgets</b></td><td>Configurable team dashboards show sprint burndown, velocity, build and release status, test results, work-item charts, code-coverage trends and bug counts in one place.</td></tr>
+<tr><td><b>2. Boards, backlogs and queries</b></td><td>Kanban boards, sprint taskboards and backlogs show who works on what and its state; saved <b>queries</b> and charts show custom views (e.g., "high-priority open bugs").</td></tr>
+<tr><td><b>3. Reporting and analytics</b></td><td>Analytics views, Power BI and built-in reports (cumulative flow, lead and cycle time, velocity) show trends and let managers see progress across teams.</td></tr>
+</table>
+<h3>Other supporting ways</h3>
+<ul>
+<li><b>Notifications and service hooks</b>: alerts on build failures, pull requests, work-item changes; integration with Teams or Slack.</li>
+<li><b>Wiki, delivery plans and pipeline status</b>: shared documentation, cross-team roadmap, build badges in the repository.</li>
+<li><b>Traceability</b> links work item → commit → build → release (Topic 6.12).</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A manager opens the team dashboard on Monday: the sprint burndown shows the team is 6 points behind, the build widget shows the last build failed, and the bug query lists 3 critical bugs. A Teams message from the pipeline had already alerted the team to the failed build.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "What is visibility in DevOps? What are the different ways to enable visibility in Azure DevOps?" (5×, 6M) and "three primary ways" (May/Jun 2023, 5M) and "Visibility" in a short note (Nov/Dec 2024). Define visibility, give <b>three primary ways (dashboards, boards/queries, reporting)</b> plus notifications and wiki.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Visibility in DevOps and ways to enable it in Azure DevOps <span class="mk">5–6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q7 a, May/Jun 2024 Q8 b, May/Jun 2025 Q7 a, Nov/Dec 2025 Q8 b (6M); May/Jun 2023 Q8 a (5M, "three primary ways"); Nov/Dec 2024 Q8 b (ii) (part); part of May/Jun 2026 Q8 b.</p>
+<p>Definition and importance (1½) + three primary ways with Fig 6.2 (3) + supporting ways (1) + example (½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">visibility</span><span class="chip">dashboard</span><span class="chip">widgets</span><span class="chip">Kanban board</span><span class="chip">query</span><span class="chip">Analytics / Power BI</span><span class="chip">notifications</span><span class="chip">transparency</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.5 -->
+<!--TOPIC 6.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Metrics for developer practices</b> are <b>measurements of how developers write, test, integrate and deliver code</b>, used to assess code quality, productivity and the health of the development process. They are collected automatically from tools (Git, build, test and static-analysis tools) and shown on dashboards.</p>
+</div>
+
+<h3>Four (and more) metrics for developer practices</h3>
+<table>
+<colgroup><col style="width:22%"><col style="width:46%"><col style="width:32%"></colgroup>
+<tr><th>Metric</th><th>Meaning and formula</th><th>Good sign</th></tr>
+<tr><td><b>1. Code coverage</b></td><td>Percentage of code executed by automated tests = (lines tested / total lines) × 100.</td><td>≥ 70–80%</td></tr>
+<tr><td><b>2. Defect density</b></td><td>Defects per size of code = defects / KLOC (or per function point).</td><td>Low and falling</td></tr>
+<tr><td><b>3. Build success rate</b></td><td>Successful builds / total builds × 100 (CI health).</td><td>≥ 90%, quickly fixed breaks</td></tr>
+<tr><td><b>4. Lead time / cycle time</b></td><td>Time from commit (or start of work) to running in production.</td><td>Short, stable</td></tr>
+<tr><td>Cyclomatic complexity</td><td>Number of independent paths in a method; measures maintainability.</td><td>≤ 10 per method</td></tr>
+<tr><td>Code churn</td><td>Lines added, modified, deleted over time; high churn = instability.</td><td>Stable after design</td></tr>
+<tr><td>Technical debt</td><td>Estimated effort to fix code smells and shortcuts.</td><td>Low and managed</td></tr>
+<tr><td>Pull-request review time</td><td>Time for a PR to be reviewed and merged.</td><td>Hours, not days</td></tr>
+<tr><td>Deployment frequency, MTTR, change failure rate</td><td>DORA metrics: how often we release, how fast we recover, share of releases that fail.</td><td>Frequent, fast, few failures</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 170" width="620">
+  <text x="340" y="14" text-anchor="middle" font-size="11" font-weight="600">Developer metrics on a dashboard (illustrative)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="26" width="150" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="85" y="46" font-weight="600">Code coverage</text>
+    <rect x="30" y="70" width="110" height="18" fill="#e2e8f0"/><rect x="30" y="70" width="83" height="18" fill="#16a34a"/><text x="85" y="110" font-size="14" font-weight="600">75%</text><text x="85" y="136" font-size="9.5" fill="#5b6474">target 80%</text>
+    <rect x="175" y="26" width="150" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="250" y="46" font-weight="600">Build success</text>
+    <g><rect x="190" y="90" width="12" height="40" fill="#16a34a"/><rect x="206" y="90" width="12" height="40" fill="#16a34a"/><rect x="222" y="90" width="12" height="40" fill="#dc2626"/><rect x="238" y="90" width="12" height="40" fill="#16a34a"/><rect x="254" y="90" width="12" height="40" fill="#16a34a"/><rect x="270" y="90" width="12" height="40" fill="#16a34a"/><rect x="286" y="90" width="12" height="40" fill="#16a34a"/><rect x="302" y="90" width="12" height="40" fill="#16a34a"/></g><text x="250" y="76" font-size="9.5" fill="#5b6474">last 8 builds: 7 passed (87.5%)</text>
+    <rect x="340" y="26" width="150" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="415" y="46" font-weight="600">Defect density</text><text x="415" y="95" font-size="16" font-weight="600">1.8</text><text x="415" y="115" font-size="9.5" fill="#5b6474">defects per KLOC</text><text x="415" y="136" font-size="9.5" fill="#15803d">down from 2.6</text>
+    <rect x="505" y="26" width="165" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="587" y="46" font-weight="600">Lead time</text><text x="587" y="95" font-size="16" font-weight="600">2.5 days</text><text x="587" y="115" font-size="9.5" fill="#5b6474">commit to production</text><text x="587" y="136" font-size="9.5" fill="#15803d">target ≤ 3 days</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.3</b> Four developer-practice metrics shown as dashboard tiles.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>A module has 12,000 lines; tests execute 9,000 lines → <b>coverage = 9,000/12,000 = 75%</b>. Testing found 22 defects in 12 KLOC → <b>defect density = 22/12 = 1.83 per KLOC</b>. In a week 8 builds ran, 7 passed → <b>build success rate = 87.5%</b>.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>The team adds a rule in Azure Pipelines: a pull request cannot be merged if code coverage falls below 80% or the build fails. Over three sprints coverage rises from 62% to 81% and production defects fall by a third.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> ("Explain any four metrics used for developer practices", 6M; N24 Q7 c metrics in agile practice). Pick <b>four</b>, give definition, formula and meaning for each, add Fig 6.3 and the example. Do not write more than the question asks, but extras may add marks.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Four metrics used for developer practices <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q8 b, May/Jun 2024 Q7 a, May/Jun 2025 Q8 b, Nov/Dec 2025 Q7 a; part of Nov/Dec 2024 Q7 c; part of May/Jun 2026 Q7 c.</p>
+<p>Introduction (1) + four metrics at 1 mark each with formula (4) + dashboard figure or example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">code coverage</span><span class="chip">defect density</span><span class="chip">build success rate</span><span class="chip">lead time</span><span class="chip">cyclomatic complexity</span><span class="chip">code churn</span><span class="chip">DORA metrics</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.6 -->
+<!--TOPIC 6.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Metrics in agile projects</b> are measurements used to <b>track progress, predictability, quality and flow</b> of agile teams. <b>Reports</b> are the charts and summaries built from these metrics (burndown, burnup, velocity, cumulative flow, lead/cycle time, bug trends), produced by tools such as Azure DevOps. <b>Metrics for project management</b> are the classic measures: schedule, cost, effort, quality and risk.</p>
+</div>
+
+<h3>Examples of reports for metrics in agile projects</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup>
+<tr><th>Report</th><th>What it shows</th><th>Question answered</th></tr>
+<tr><td><b>Sprint burndown</b></td><td>Remaining work (hours or points) per day vs ideal line</td><td>Will we finish the sprint?</td></tr>
+<tr><td><b>Burnup / release burnup</b></td><td>Work completed and total scope over time</td><td>How much is done; did scope change?</td></tr>
+<tr><td><b>Velocity</b></td><td>Story points completed per sprint</td><td>How much can we plan next sprint?</td></tr>
+<tr><td><b>Cumulative flow diagram (CFD)</b></td><td>Number of items in each state over time</td><td>Where are bottlenecks?</td></tr>
+<tr><td><b>Lead and cycle time</b></td><td>Time from request (or start) to done</td><td>How fast do we deliver?</td></tr>
+<tr><td><b>Bug trend / defect report</b></td><td>Bugs opened, closed, active</td><td>Is quality improving?</td></tr>
+<tr><td><b>Test results trend</b></td><td>Pass/fail over builds</td><td>Is the product stable?</td></tr>
+</table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="620">
+  <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="600">Sprint burndown</text>
+  <g stroke="#cbd5e1"><line x1="40" y1="150" x2="300" y2="150"/><line x1="40" y1="24" x2="40" y2="150"/></g>
+  <line x1="40" y1="30" x2="300" y2="150" stroke="#16a34a" stroke-dasharray="5 4"/>
+  <polyline points="40,30 82,40 124,62 166,72 208,96 250,108 300,128" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <g font-size="9.5" fill="#5b6474"><text x="170" y="168" text-anchor="middle">days of sprint</text><text x="225" y="132" fill="#15803d">ideal</text><text x="190" y="66" fill="#b91c1c">actual</text></g>
+  <line x1="350" y1="22" x2="350" y2="180" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">Velocity (story points per sprint)</text>
+  <g stroke="#cbd5e1"><line x1="390" y1="150" x2="660" y2="150"/></g>
+  <g><rect x="410" y="86" width="40" height="64" fill="#2563eb"/><rect x="470" y="70" width="40" height="80" fill="#2563eb"/><rect x="530" y="78" width="40" height="72" fill="#2563eb"/><rect x="590" y="60" width="40" height="90" fill="#2563eb"/></g>
+  <g font-size="10" text-anchor="middle" fill="#334155"><text x="430" y="80">24</text><text x="490" y="64">30</text><text x="550" y="72">27</text><text x="610" y="54">34</text><text x="430" y="166">S1</text><text x="490" y="166">S2</text><text x="550" y="166">S3</text><text x="610" y="166">S4</text></g>
+  <text x="520" y="182" text-anchor="middle" font-size="9.5" fill="#5b6474">average velocity = (24+30+27+34)/4 = 28.75</text>
+</svg>
+<figcaption><b>Fig 6.4</b> Two reports for agile metrics: sprint burndown and velocity.</figcaption>
+</figure>
+
+<h3>Metrics for project management (Nov/Dec 2024 Q7 c)</h3>
+<ul>
+<li><b>Schedule</b>: schedule variance, SPI, milestones met, on-time delivery.</li>
+<li><b>Cost</b>: cost variance, CPI, budget burn (Unit 4, earned value).</li>
+<li><b>Effort and productivity</b>: planned vs actual effort, story points per sprint.</li>
+<li><b>Quality</b>: defect density, escaped defects, test pass rate, customer satisfaction.</li>
+<li><b>Risk and scope</b>: open risks, scope change count.</li>
+</ul>
+<div class="box formula"><div class="bh">Velocity-based forecast</div>
+<div class="eq">Sprints needed = remaining backlog points / average velocity</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>Remaining backlog = 230 points; average velocity = 28.75 points → 230/28.75 = <b>8 sprints</b>. With 2-week sprints the release is about 16 weeks away.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In the sprint review the Scrum Master shows the burndown (slightly behind the ideal line), the velocity chart (stable at about 29) and the cumulative flow diagram (growing "Testing" band), which tells the team that testing is a bottleneck.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b> ("List any four examples of reports for metrics in agile projects", 5M; Nov/Dec 2024 and May/Jun 2026 ask "Metrics in agile practice and metrics for project management"). List <b>four reports with one line each</b> (burndown, velocity, CFD, lead/cycle time) and draw Fig 6.4.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Reports for metrics in agile projects <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q8 c, May/Jun 2024 Q7 c, May/Jun 2025 Q8 c, Nov/Dec 2025 Q7 c; Nov/Dec 2024 Q7 c (metrics in agile practice and project management, with Topic 6.5); May/Jun 2026 Q7 c (5M).</p>
+<p><b>4 examples:</b> definition (1) + four reports (3) + figure/use (1). <b>Nov/Dec 2024:</b> agile metrics (3) + project management metrics (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">burndown</span><span class="chip">burnup</span><span class="chip">velocity</span><span class="chip">cumulative flow</span><span class="chip">cycle time</span><span class="chip">bug trend</span><span class="chip">sprint report</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.2 -->
+<!--TOPIC 6.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>ALM tools</b> are <b>software products that support the management of the whole application life cycle in one integrated environment</b>: requirements, planning, source control, build, test, release, monitoring, and the collaboration and reporting between them. They provide <b>traceability</b> from a requirement to the code, tests and release.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 140" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="105" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="62" y="55" font-weight="600">Requirements</text><text x="62" y="70" font-size="9.5">and planning</text>
+    <rect x="130" y="30" width="105" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="182" y="55" font-weight="600">Source</text><text x="182" y="70" font-weight="600">control</text>
+    <rect x="250" y="30" width="105" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="302" y="55" font-weight="600">Build and</text><text x="302" y="70" font-weight="600">CI</text>
+    <rect x="370" y="30" width="105" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="422" y="55" font-weight="600">Test</text><text x="422" y="70" font-weight="600">management</text>
+    <rect x="490" y="30" width="85" height="60" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="532" y="55" font-weight="600">Release /</text><text x="532" y="70" font-weight="600">deploy</text>
+    <rect x="590" y="30" width="80" height="60" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="630" y="55" font-weight="600">Monitor</text><text x="630" y="70" font-size="9.5">feedback</text>
+    <rect x="10" y="104" width="660" height="26" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="340" y="121" font-size="10">common repository · traceability · dashboards and reports · security and roles · collaboration</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="115" y1="60" x2="128" y2="60" marker-end="url(#ar)"/><line x1="235" y1="60" x2="248" y2="60" marker-end="url(#ar)"/><line x1="355" y1="60" x2="368" y2="60" marker-end="url(#ar)"/><line x1="475" y1="60" x2="488" y2="60" marker-end="url(#ar)"/><line x1="575" y1="60" x2="588" y2="60" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.5</b> An integrated ALM tool covers all phases with a common repository and traceability.</figcaption>
+</figure>
+
+<h3>Features to consider while choosing an ALM tool</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Feature</th><th>Why it matters</th></tr>
+<tr><td><b>Coverage of the life cycle</b></td><td>Requirements, planning, version control, build, test, release, monitoring in one tool.</td></tr>
+<tr><td><b>Traceability</b></td><td>Link requirement ↔ code ↔ test ↔ defect ↔ release for impact analysis and audits.</td></tr>
+<tr><td><b>Integration</b></td><td>With IDEs, Git, CI/CD, cloud, Teams/Slack, third-party tools via APIs.</td></tr>
+<tr><td><b>Methodology support</b></td><td>Agile (Scrum, Kanban), waterfall, hybrid; customisable processes and workflows.</td></tr>
+<tr><td><b>Collaboration and visibility</b></td><td>Boards, dashboards, wikis, notifications for distributed teams.</td></tr>
+<tr><td><b>Reporting and analytics</b></td><td>Metrics, burndown, custom reports.</td></tr>
+<tr><td><b>Scalability, security, compliance</b></td><td>Permissions, audit trail, large teams.</td></tr>
+<tr><td><b>Deployment and cost</b></td><td>Cloud or on-premise; licence model; total cost of ownership.</td></tr>
+<tr><td><b>Usability and support</b></td><td>Learning curve, documentation, vendor support, community.</td></tr>
+</table>
+<h3>Examples of ALM tools</h3>
+<ul>
+<li><b>Microsoft Azure DevOps</b> (formerly TFS / VSTS), <b>Atlassian Jira + Bitbucket + Confluence</b>, <b>GitLab</b>, <b>GitHub</b> (with Actions/Projects).</li>
+<li><b>IBM Engineering Lifecycle Management</b> (Rational Team Concert / DOORS), <b>Micro Focus / OpenText ALM</b>, <b>Broadcom Rally</b>, <b>Polarion</b>, <b>CollabNet VersionOne</b>.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A company compares Azure DevOps and Jira: it picks Azure DevOps because its developers use Visual Studio and Azure cloud, it needs built-in CI/CD and test management, and traceability reports for client audits.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> with identical three parts: <b>define ALM tools; features to consider when choosing; list some examples</b>. Each part gets about 2 marks.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: ALM tools, features for choosing one, examples <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q7 b, May/Jun 2024 Q7 b, May/Jun 2025 Q7 b, Nov/Dec 2025 Q7 b; May/Jun 2026 Q8 a (6M).</p>
+<p>Definition with Fig 6.5 (2) + six to eight features (3) + five examples (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ALM tool</span><span class="chip">traceability</span><span class="chip">integration</span><span class="chip">customisation</span><span class="chip">Azure DevOps</span><span class="chip">Jira</span><span class="chip">GitLab</span><span class="chip">IBM ELM</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.4 -->
+<!--TOPIC 6.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Azure Boards</b> (written "Azure Borad" in some papers) is the <b>work-tracking service of Azure DevOps</b> used to plan, track and discuss work across the team. It provides <b>work items, backlogs, Kanban boards, sprint taskboards, queries, dashboards and delivery plans</b> and supports Agile, Scrum, CMMI and Basic processes.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="10" width="170" height="190" rx="8" fill="#f8fafc" stroke="#94a3b8"/><text x="95" y="30" font-weight="600">Work item hierarchy</text>
+    <rect x="30" y="42" width="130" height="30" rx="5" fill="#e0e7ff" stroke="#4f46e5"/><text x="95" y="62">Epic</text>
+    <rect x="30" y="84" width="130" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="104">Feature</text>
+    <rect x="30" y="126" width="130" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="95" y="146">User story</text>
+    <rect x="30" y="164" width="60" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="60" y="183">Task</text>
+    <rect x="100" y="164" width="60" height="28" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="130" y="183">Bug</text>
+    <rect x="200" y="10" width="470" height="190" rx="8" fill="#f8fafc" stroke="#94a3b8"/><text x="435" y="30" font-weight="600">Kanban board (Sprint 4)</text>
+    <rect x="212" y="42" width="140" height="150" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="282" y="58">New</text>
+    <rect x="360" y="42" width="140" height="150" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="430" y="58">Active</text>
+    <rect x="508" y="42" width="150" height="150" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="583" y="58">Closed</text>
+    <rect x="220" y="68" width="124" height="34" rx="4" fill="#fff" stroke="#94a3b8"/><text x="282" y="82" font-size="9.5">Story 12: wishlist</text><text x="282" y="95" font-size="9">3 pts · unassigned</text>
+    <rect x="368" y="68" width="124" height="34" rx="4" fill="#fff" stroke="#2563eb"/><text x="430" y="82" font-size="9.5">Story 8: checkout</text><text x="430" y="95" font-size="9">5 pts · Asha</text>
+    <rect x="368" y="110" width="124" height="34" rx="4" fill="#fff" stroke="#dc2626"/><text x="430" y="124" font-size="9.5">Bug 21: cart total</text><text x="430" y="137" font-size="9">sev 2 · Ravi</text>
+    <rect x="516" y="68" width="134" height="34" rx="4" fill="#fff" stroke="#16a34a"/><text x="583" y="82" font-size="9.5">Story 5: login</text><text x="583" y="95" font-size="9">8 pts · done</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.6</b> Azure Boards: a work-item hierarchy and a Kanban board.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Feature</th><th>Use</th></tr>
+<tr><td><b>Work items</b></td><td>Track Epics, Features, User Stories, Tasks, Bugs, Issues with fields, state, assignee, links, attachments and discussion.</td></tr>
+<tr><td><b>Backlogs</b></td><td>Ordered lists of work for product and portfolio levels; prioritise and estimate.</td></tr>
+<tr><td><b>Kanban boards</b></td><td>Visualise flow in columns, WIP limits, swim-lanes, drag-and-drop.</td></tr>
+<tr><td><b>Sprints / taskboards</b></td><td>Plan sprint capacity, break stories into tasks, track burndown.</td></tr>
+<tr><td><b>Queries and charts</b></td><td>Filter work items, bulk edit, share charts on dashboards.</td></tr>
+<tr><td><b>Delivery plans</b></td><td>Calendar view of features across teams.</td></tr>
+<tr><td><b>Integration</b></td><td>Links to commits, pull requests, builds, releases and tests (traceability).</td></tr>
+</table>
+
+<h3>Different ways to manage work items in Azure Boards (Nov/Dec 2023)</h3>
+<ul>
+<li><b>Backlog</b>: create, prioritise, estimate, assign to iterations (sprints) and area paths.</li>
+<li><b>Kanban board</b>: move cards across columns; set WIP limits.</li>
+<li><b>Sprint taskboard</b>: tasks and remaining work for the current sprint.</li>
+<li><b>Queries</b>: flat or tree queries; bulk update fields, tags or state.</li>
+<li><b>Links and hierarchy</b>: parent-child, related, predecessor-successor, commits and PRs.</li>
+<li><b>Rules and automation</b>: state rules, notifications, "done" automation from pull requests.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>For an online shopping app the product owner creates the Epic "Checkout", Features "Payment" and "Address book", user stories under them, and the team splits each story into tasks in the sprint taskboard. A bug found in testing is linked to the story that caused it.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b> (4× as "What is Azure Board? Explain with suitable example?", 5M; once as a part of Nov/Dec 2023 Q8 b). Include definition, features, <b>Fig 6.6 (board with items)</b> and an example. The papers print "Azure Borad"; the service is Azure Boards.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is Azure Boards? Explain with example <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q7 c, May/Jun 2024 Q8 c, May/Jun 2025 Q7 c, Nov/Dec 2025 Q8 c; part of Nov/Dec 2023 Q8 b.</p>
+<p>Definition (1) + features (2) + Fig 6.6 (1) + example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Azure Boards</span><span class="chip">work item</span><span class="chip">backlog</span><span class="chip">Kanban board</span><span class="chip">sprint</span><span class="chip">epic / story / task</span><span class="chip">query</span><span class="chip">delivery plan</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.7 -->
+<!--TOPIC 6.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Agile Project Management</b> is an <b>iterative, collaborative approach that delivers working software in short cycles (sprints), welcoming change and continuous feedback</b>. <b>Azure DevOps</b> (cloud) and <b>Azure DevOps Server / Team Foundation Server (TFS)</b> (on-premises, the older name of the server product) provide integrated tools to run agile projects: backlog, sprints, Kanban, code, builds, tests and reports.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="130" height="64" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="75" y="42" font-weight="600">Product backlog</text><text x="75" y="58" font-size="9.5">epics, features,</text><text x="75" y="70" font-size="9.5">user stories</text>
+    <rect x="160" y="20" width="130" height="64" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="225" y="42" font-weight="600">Sprint planning</text><text x="225" y="58" font-size="9.5">capacity, sprint</text><text x="225" y="70" font-size="9.5">backlog, tasks</text>
+    <rect x="310" y="20" width="130" height="64" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="375" y="42" font-weight="600">Sprint execution</text><text x="375" y="58" font-size="9.5">taskboard, stand-up,</text><text x="375" y="70" font-size="9.5">Git, CI builds</text>
+    <rect x="460" y="20" width="100" height="64" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="510" y="42" font-weight="600">Review</text><text x="510" y="58" font-size="9.5">demo, test,</text><text x="510" y="70" font-size="9.5">feedback</text>
+    <rect x="580" y="20" width="90" height="64" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="625" y="42" font-weight="600">Retro-</text><text x="625" y="56" font-weight="600">spective</text><text x="625" y="72" font-size="9.5">improve</text>
+    <rect x="10" y="120" width="660" height="70" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="340" y="140" font-weight="600">Azure DevOps / TFS services</text>
+    <text x="340" y="160" font-size="10">Boards (backlog, Kanban, sprints) · Repos (Git / TFVC) · Pipelines (CI/CD) · Test Plans · Artifacts · Dashboards and reports</text>
+    <text x="340" y="178" font-size="9.5" fill="#5b6474">TFS = on-premises server (now Azure DevOps Server); same agile tools, hosted by the company</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="140" y1="52" x2="158" y2="52" marker-end="url(#ar)"/><line x1="290" y1="52" x2="308" y2="52" marker-end="url(#ar)"/><line x1="440" y1="52" x2="458" y2="52" marker-end="url(#ar)"/><line x1="560" y1="52" x2="578" y2="52" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.7</b> Agile project management in Azure DevOps and TFS: the Scrum cycle and supporting services.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Agile activity</th><th>Support in Azure DevOps / TFS</th></tr>
+<tr><td><b>Backlog management</b></td><td>Product backlog with epics, features and stories; ordering and estimating (story points).</td></tr>
+<tr><td><b>Sprint planning</b></td><td>Iteration paths, team capacity, sprint backlog, task breakdown.</td></tr>
+<tr><td><b>Daily work</b></td><td>Sprint taskboard and Kanban board; WIP limits; daily stand-up view.</td></tr>
+<tr><td><b>Continuous integration</b></td><td>Pipelines build and test every commit; feedback in minutes.</td></tr>
+<tr><td><b>Testing</b></td><td>Test Plans for exploratory, manual and automated tests, linked to stories.</td></tr>
+<tr><td><b>Review and retrospective</b></td><td>Dashboards, burndown and velocity; retrospective extension/ boards.</td></tr>
+<tr><td><b>Reporting</b></td><td>Burndown, velocity, CFD, lead/cycle time, delivery plans.</td></tr>
+</table>
+<h3>Two benefits of using Azure DevOps for agile project management (Nov/Dec 2023)</h3>
+<ul>
+<li><b>Single integrated platform</b>: planning, code, build, test and release in one place with traceability.</li>
+<li><b>Real-time visibility and metrics</b>: dashboards, burndown and velocity improve transparency and predictability.</li>
+<li>Also: flexible processes (Scrum, Agile, CMMI), automation, cloud or on-premise choice.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A 6-member team plans a two-week sprint: the Product Owner orders the backlog, the team pulls 24 points, tracks tasks on the taskboard, merges code through pull requests with a validating build, and demonstrates the increment to stakeholders at the review.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b> in different forms: "Agile Project Management in Azure DevOps and TFS" (M23 Q7 b 6M, N24 Q8 a 6M, M26 Q8 c 5M) and "What is Agile Project Management? List two benefits of using Azure DevOps" (N23 Q7 a, 7M). Define agile PM, mention TFS, show Fig 6.7 and the table, give benefits.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Agile project management in Azure DevOps and TFS <span class="mk">6–7 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q7 b (6M), Nov/Dec 2024 Q8 a (6M), Nov/Dec 2023 Q7 a (7M, with two benefits); supports Nov/Dec 2024 Q7 a (Topic 6.13); May/Jun 2026 Q8 c (5M).</p>
+<p>Definition of agile PM and TFS (1½) + Fig 6.7 (2) + table of activities (2) + benefits (½–1½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">agile</span><span class="chip">Scrum</span><span class="chip">sprint</span><span class="chip">backlog</span><span class="chip">TFS</span><span class="chip">Azure DevOps Server</span><span class="chip">taskboard</span><span class="chip">velocity</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.8 -->
+<!--TOPIC 6.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Azure DevOps</b> is Microsoft's integrated set of <b>cloud services for the whole software development life cycle</b>: planning, source control, build and release automation, testing and package management. Its <b>fundamental components</b> are the five services <b>Azure Boards, Azure Repos, Azure Pipelines, Azure Test Plans and Azure Artifacts</b>, along with project dashboards, wiki and extensions. <b>Features of Azure DevOps project management</b> are the capabilities of these services used to plan and track projects.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="120" height="100" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="70" y="44" font-weight="600">Azure Boards</text><text x="70" y="64" font-size="9.5">plan and track</text><text x="70" y="78" font-size="9.5">work items, Kanban,</text><text x="70" y="92" font-size="9.5">sprints</text>
+    <rect x="145" y="20" width="120" height="100" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="205" y="44" font-weight="600">Azure Repos</text><text x="205" y="64" font-size="9.5">Git / TFVC repos,</text><text x="205" y="78" font-size="9.5">pull requests,</text><text x="205" y="92" font-size="9.5">branch policies</text>
+    <rect x="280" y="20" width="120" height="100" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="340" y="44" font-weight="600">Azure Pipelines</text><text x="340" y="64" font-size="9.5">CI/CD for any</text><text x="340" y="78" font-size="9.5">language, cloud,</text><text x="340" y="92" font-size="9.5">YAML</text>
+    <rect x="415" y="20" width="120" height="100" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="475" y="44" font-weight="600">Azure Test Plans</text><text x="475" y="64" font-size="9.5">manual, exploratory,</text><text x="475" y="78" font-size="9.5">automated tests,</text><text x="475" y="92" font-size="9.5">test results</text>
+    <rect x="550" y="20" width="120" height="100" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="610" y="44" font-weight="600">Azure Artifacts</text><text x="610" y="64" font-size="9.5">package feeds:</text><text x="610" y="78" font-size="9.5">NuGet, npm, Maven,</text><text x="610" y="92" font-size="9.5">Python</text>
+    <rect x="10" y="136" width="660" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="340" y="161" font-size="10">Common: dashboards · wiki · notifications · extensions marketplace · permissions · analytics</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.8</b> The five fundamental components (services) of Azure DevOps.</figcaption>
+</figure>
+
+<h3>Features of Azure DevOps project management</h3>
+<ul>
+<li><b>Work item tracking</b> with backlogs, Kanban boards and sprint planning.</li>
+<li><b>Flexible process templates</b> (Basic, Agile, Scrum, CMMI) that can be customised.</li>
+<li><b>Dashboards, charts and reports</b> for progress and quality.</li>
+<li><b>Integrated version control, CI/CD and test management</b> with end-to-end traceability.</li>
+<li><b>Collaboration</b>: discussions on work items, wiki, Teams/Slack integration, notifications.</li>
+<li><b>Security and permissions</b>, cloud (Azure DevOps Services) or on-premises (Server), extensions marketplace.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A team uses Boards to plan, Repos to store code, Pipelines to build, Test Plans for QA, and Artifacts to share an internal NuGet library, all under one login and with one traceable history.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>3 times</b>: "Feature of Azure DevOps Project Management" (5M), "fundamental components of Azure DevOps" (6M), and part of Nov/Dec 2023 Q8 a. Name <b>all five services</b> with one line each and Fig 6.8.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Features and fundamental components of Azure DevOps <span class="mk">5–6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q7 a (5M), Nov/Dec 2024 Q7 b (6M); part of Nov/Dec 2023 Q8 a; part of May/Jun 2026 Q7 a; part of May/Jun 2026 Q7 b.</p>
+<p>Definition (1) + five components with Fig 6.8 (3) + features (1–2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Azure Boards</span><span class="chip">Azure Repos</span><span class="chip">Azure Pipelines</span><span class="chip">Test Plans</span><span class="chip">Artifacts</span><span class="chip">dashboards</span><span class="chip">extensions</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.12 -->
+<!--TOPIC 6.12-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Traceability</b> is the ability to <b>follow a requirement forward and backward through design, code, tests, builds and releases</b>. <b>Visibility</b> is the ability of all stakeholders to <b>see the current state</b> of work and delivery (Topic 6.1). <b>Collaboration</b> is the <b>working together of team members and stakeholders</b> through shared tools, discussion and feedback. <b>Extensibility</b> is the ability to <b>extend and customise the platform and connect it to other tools</b> through extensions, REST APIs and service hooks.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 160" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="110" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="65" y="40" font-weight="600">Requirement</text><text x="65" y="55" font-size="9.5">user story</text>
+    <rect x="145" y="20" width="110" height="46" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="40" font-weight="600">Code</text><text x="200" y="55" font-size="9.5">branch, commits, PR</text>
+    <rect x="280" y="20" width="110" height="46" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="335" y="40" font-weight="600">Build</text><text x="335" y="55" font-size="9.5">pipeline run</text>
+    <rect x="415" y="20" width="110" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="470" y="40" font-weight="600">Test</text><text x="470" y="55" font-size="9.5">test case, result, bug</text>
+    <rect x="550" y="20" width="120" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="610" y="40" font-weight="600">Release</text><text x="610" y="55" font-size="9.5">version, environment</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="120" y1="43" x2="143" y2="43" marker-end="url(#ar)"/><line x1="255" y1="43" x2="278" y2="43" marker-end="url(#ar)"/><line x1="390" y1="43" x2="413" y2="43" marker-end="url(#ar)"/><line x1="525" y1="43" x2="548" y2="43" marker-end="url(#ar)"/></g>
+  <path d="M610,70 C610,125 65,125 65,72" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arg)"/>
+  <text x="340" y="120" text-anchor="middle" font-size="10" fill="#15803d">traceable both ways: from a release back to the requirement, and from a requirement to where it ships</text>
+  <text x="340" y="148" text-anchor="middle" font-size="10" fill="#5b6474">collaboration happens around every link: comments, @mentions, reviews, wiki, Teams/Slack</text>
+</svg>
+<figcaption><b>Fig 6.9</b> End-to-end traceability, with collaboration around each link.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+<tr><th>Term</th><th>Meaning</th><th>In Azure DevOps</th></tr>
+<tr><td><b>Traceability</b></td><td>Links requirement ↔ code ↔ build ↔ test ↔ defect ↔ release; supports impact analysis, audit, compliance</td><td>Work item links to commits, PRs, builds, test cases and releases; traceability queries and reports</td></tr>
+<tr><td><b>Visibility</b></td><td>Everyone sees status, progress and problems</td><td>Dashboards, boards, analytics, pipeline status</td></tr>
+<tr><td><b>Collaboration</b></td><td>Team and stakeholders discuss, review and decide together</td><td>Work-item discussion and @mentions, pull-request comments, wiki, Teams/Slack integration, shared boards</td></tr>
+<tr><td><b>Extensibility</b></td><td>The tool can be extended and integrated, so the team is not locked into the built-in features</td><td>Marketplace extensions (for example for Jenkins, Slack, SonarQube), REST APIs, <b>service hooks</b> (webhooks to other services), custom pipeline tasks, customisable work-item types and fields</td></tr>
+</table>
+
+<h3>Extensibility in Azure DevOps (May/Jun 2026)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 245" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="230" y="70" width="220" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><text x="340" y="92" font-weight="700">Azure DevOps core</text><text x="340" y="110" font-size="9.5">Boards · Repos · Pipelines</text><text x="340" y="124" font-size="9.5">Test Plans · Artifacts</text><text x="340" y="140" font-size="9.5" fill="#1d4ed8">process, work items, dashboards</text>
+    <rect x="10" y="10" width="150" height="58" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="85" y="32" font-weight="700">REST APIs / CLI</text><text x="85" y="48" font-size="9.5">scripts, bots, custom apps</text>
+    <rect x="10" y="100" width="150" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="85" y="122" font-weight="700">Extensions</text><text x="85" y="138" font-size="9.5">Marketplace: widgets, tasks</text>
+    <rect x="10" y="182" width="150" height="56" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="85" y="204" font-weight="700">Service hooks</text><text x="85" y="220" font-size="9.5">events to other services</text>
+    <rect x="520" y="10" width="150" height="58" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="595" y="32" font-weight="700">Custom apps</text><text x="595" y="48" font-size="9.5">dashboards, reports, scripts</text>
+    <rect x="520" y="100" width="150" height="58" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="595" y="122" font-weight="700">Third-party tools</text><text x="595" y="138" font-size="9.5">Jenkins, Jira, SonarQube</text>
+    <rect x="520" y="182" width="150" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="595" y="204" font-weight="700">Chat and cloud</text><text x="595" y="220" font-size="9.5">Slack, Teams, Azure Functions</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="160" y1="40" x2="228" y2="85" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="160" y1="129" x2="228" y2="129" marker-end="url(#ar)"/><line x1="228" y1="155" x2="162" y2="198" marker-start="url(#ar)"/><line x1="452" y1="85" x2="518" y2="40" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="452" y1="129" x2="518" y2="129" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="452" y1="155" x2="518" y2="205" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.10</b> Extensibility of Azure DevOps: APIs, extensions and service hooks connect it with other tools.</figcaption></figure>
+<table>
+<colgroup><col style="width:23%"><col style="width:45%"><col style="width:32%"></colgroup>
+<tr><th>Mechanism</th><th>What it does</th><th>Example</th></tr>
+<tr><td><b>REST APIs and CLI</b></td><td>Read and change work items, builds, repos, releases from code or scripts (authenticated with a personal access token or OAuth)</td><td>Script that creates bugs from a monitoring alert</td></tr>
+<tr><td><b>Extensions (Marketplace)</b></td><td>Add UI elements (hubs, widgets, menu actions), pipeline tasks, custom controls; built with web technologies and published to the Marketplace</td><td>Code-quality widget, deployment task</td></tr>
+<tr><td><b>Service hooks / webhooks</b></td><td>Send events (build completed, work item updated, PR created) to external services</td><td>Slack or Teams message when a build fails</td></tr>
+<tr><td><b>Custom process and fields</b></td><td>Inherit a process (Agile, Scrum, CMMI) and add work-item types, fields, states, rules</td><td>"Security review" field on user stories</td></tr>
+<tr><td><b>Pipeline extensibility</b></td><td>Custom pipeline tasks, templates, agents, YAML steps calling external tools</td><td>Run SonarQube analysis in CI</td></tr>
+<tr><td><b>Integration with Azure</b></td><td>Azure Functions, Logic Apps, Key Vault, other services</td><td>Auto-deploy after approval</td></tr>
+</table>
+<div class="box numerical"><div class="bh">Solved numerical: effort saved by automation (assumed times)</div>
+<p>Updating the status of work items by hand takes 5 minutes each; 20 items a day, 22 working days a month: 5 &times; 20 &times; 22 = 2200 minutes = <b>36.7 hours per month</b>. A REST-API script / service hook updates them from build results automatically: if developing it takes 16 hours once, it pays back in <b>16 / 36.7 = 0.44 month</b> (about 2 weeks) and then saves 36.7 hours every month.</p></div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Auditors ask which tests covered "refund policy". The team opens story 45, which links to 3 commits, the PR, build 2.3.17, 8 test cases (all passed) and the production release 2.4: full traceability. In the same story the tester and designer discussed edge cases using @mentions.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked twice (Nov/Dec 2024 Q8 b: traceability, visibility, collaboration, 6M, 2 marks each; May/Jun 2026 Q8 b adds extensibility, 6M). Give definition, benefit and Azure DevOps support for each, with Fig 6.9. With four items (May/Jun 2026) give about 1.5 marks each: 2-3 lines per item.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Short notes on traceability, visibility and collaboration <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q8 b; May/Jun 2026 Q8 b (6M).</p>
+<p><b>3 items (Nov/Dec 2024, 6M):</b> traceability (2, Fig 6.9) + visibility (2, see Topic 6.1) + collaboration (2) with Azure DevOps examples.</p>
+<p><b>4 items (May/Jun 2026, 6M):</b> traceability (1.5) + visibility (1.5) + collaboration (1.5) + extensibility (1.5): definition and one Azure DevOps feature for each, as in the table above.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">traceability</span><span class="chip">visibility</span><span class="chip">collaboration</span><span class="chip">linked work items</span><span class="chip">impact analysis</span><span class="chip">audit trail</span><span class="chip">@mention</span><span class="chip">extensibility</span><span class="chip">service hooks</span><span class="chip">REST API</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.9 -->
+<!--TOPIC 6.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>process template</b> in Azure DevOps defines the <b>work item types, workflow states, fields, backlogs and reports</b> that a project uses; each template implements a methodology. The methodologies supported are <b>Agile, Scrum, CMMI</b> (and <b>Basic</b>). <b>Customizing a process template</b> means copying a system process and changing its work item types, fields, states, rules and layouts to fit the organisation.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 160" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="150" height="110" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="85" y="42" font-weight="600">Basic</text><text x="85" y="62" font-size="9.5">Epic, Issue, Task</text><text x="85" y="76" font-size="9.5">simplest, Kanban</text><text x="85" y="100" font-size="9.5" fill="#15803d">small teams</text>
+    <rect x="175" y="20" width="160" height="110" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="255" y="42" font-weight="600">Agile</text><text x="255" y="62" font-size="9.5">Epic, Feature, User Story,</text><text x="255" y="76" font-size="9.5">Task, Bug, Issue</text><text x="255" y="100" font-size="9.5" fill="#1d4ed8">agile / hybrid teams</text>
+    <rect x="350" y="20" width="160" height="110" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="430" y="42" font-weight="600">Scrum</text><text x="430" y="62" font-size="9.5">Epic, Feature, Product</text><text x="430" y="76" font-size="9.5">Backlog Item, Task, Bug,</text><text x="430" y="90" font-size="9.5">Impediment</text><text x="430" y="110" font-size="9.5" fill="#b45309">Scrum teams</text>
+    <rect x="525" y="20" width="145" height="110" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="597" y="42" font-weight="600">CMMI</text><text x="597" y="62" font-size="9.5">Requirement, Change</text><text x="597" y="76" font-size="9.5">Request, Risk, Review,</text><text x="597" y="90" font-size="9.5">Issue, Task, Bug</text><text x="597" y="110" font-size="9.5" fill="#b91c1c">formal, audited projects</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.11</b> The four standard process templates and their work item types.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:18%"><col style="width:46%"><col style="width:36%"></colgroup>
+<tr><th>Template</th><th>Methodology</th><th>Suited to</th></tr>
+<tr><td><b>Agile</b></td><td>Agile planning with user stories, tasks, bugs; Kanban and sprints</td><td>Teams using agile or hybrid practices</td></tr>
+<tr><td><b>Scrum</b></td><td>Scrum: product backlog items, sprints, impediments, velocity</td><td>Scrum teams</td></tr>
+<tr><td><b>CMMI</b></td><td>Formal process improvement: requirements, change requests, risks, reviews, tracking of estimates and actuals</td><td>Regulated, audited, plan-driven projects</td></tr>
+<tr><td><b>Basic</b></td><td>Simple issue tracking</td><td>Small, new teams</td></tr>
+</table>
+<p style="font-size:9pt">Azure DevOps Server (TFS) also supports <b>Kanban</b> boards on any template, and waterfall-style planning can be modelled by customising the process.</p>
+
+<h3>Customizing the process template</h3>
+<ol class="steps">
+<li><b>Choose a base</b> system process (Agile, Scrum, CMMI or Basic); the system processes are read-only.</li>
+<li><b>Create an inherited process</b> (Organisation settings → Process → Create inherited process).</li>
+<li><b>Customise work item types</b>: add new types (e.g., "Change Request"), add or hide <b>fields</b>, modify the <b>layout</b> (pages, groups).</li>
+<li><b>Customise workflow states</b> (e.g., add "In Review") and <b>rules</b> (make fields required, default values, automate state changes).</li>
+<li><b>Customise backlog levels</b> and boards (columns), and add custom queries and reports.</li>
+<li><b>Apply</b> the inherited process to the project (or change the project's process); changes appear for all projects using it. (In older TFS/on-premise XML models the same is done by editing the XML definitions with the <i>witadmin</i> tool.)</li>
+</ol>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A bank inherits the Agile process, adds a "Compliance approved" required field to User Story, adds a state "Security review" between Active and Resolved, and creates a "Change Request" type, so that its agile teams follow the bank's audit rules.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked twice, both in May/Jun 2023 (Q7 c "methodologies supported by Azure DevOps server" 6M; Q8 c "customizing the process template" 6M). Name <b>Agile, Scrum, CMMI (+ Basic)</b> and give the <b>steps of customisation</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Methodologies supported; customizing the process template <span class="mk">6 marks each</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q7 c (methodologies) and Q8 c (customising).</p>
+<p><b>Methodologies:</b> definition (1) + Fig 6.11 and table (4) + Kanban/others (1). <b>Customising:</b> definition (1) + six steps (4) + example (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">process template</span><span class="chip">Agile</span><span class="chip">Scrum</span><span class="chip">CMMI</span><span class="chip">Basic</span><span class="chip">inherited process</span><span class="chip">work item type</span><span class="chip">custom field</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.10 -->
+<!--TOPIC 6.10-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Branching</b> creates an <b>independent line of development</b> from a point in the code history, so that features, fixes or experiments can be developed without disturbing the main code. <b>Merging</b> <b>combines the changes of a branch back</b> into another branch (usually main). In Azure DevOps this is done in <b>Azure Repos (Git)</b> using branches, <b>pull requests</b> and <b>branch policies</b>.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="30" y1="50" x2="640" y2="50"/>
+    <path d="M110,50 C130,90 140,100 170,100 L270,100 C300,100 310,70 330,52" stroke="#d97706"/>
+    <path d="M200,50 C220,130 240,150 270,150 L420,150 C450,150 470,80 490,52" stroke="#7c3aed"/>
+  </g>
+  <g font-size="10.5" text-anchor="middle">
+    <circle cx="50" cy="50" r="8" fill="#2563eb"/><circle cx="110" cy="50" r="8" fill="#2563eb"/><circle cx="200" cy="50" r="8" fill="#2563eb"/><circle cx="330" cy="50" r="9" fill="#16a34a"/><circle cx="490" cy="50" r="9" fill="#16a34a"/><circle cx="600" cy="50" r="8" fill="#2563eb"/>
+    <circle cx="190" cy="100" r="7" fill="#d97706"/><circle cx="250" cy="100" r="7" fill="#d97706"/>
+    <circle cx="290" cy="150" r="7" fill="#7c3aed"/><circle cx="350" cy="150" r="7" fill="#7c3aed"/><circle cx="410" cy="150" r="7" fill="#7c3aed"/>
+    <text x="30" y="30" text-anchor="start" font-weight="600">main</text>
+    <text x="150" y="122" fill="#b45309">feature/login</text><text x="360" y="174" fill="#6d28d9">feature/payment</text>
+    <text x="330" y="30" fill="#15803d">PR #12 merge</text><text x="490" y="30" fill="#15803d">PR #15 merge</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.12</b> Feature branches created from main, merged back by pull requests.</figcaption>
+</figure>
+
+<h3>How branching and merging are done and used in Azure DevOps</h3>
+<ol class="steps">
+<li><b>Create a branch</b> from main for each work item (<i>feature/login</i>); link it to the Azure Boards work item.</li>
+<li><b>Commit</b> changes on the branch; push to Azure Repos; the pipeline builds the branch.</li>
+<li><b>Open a pull request (PR)</b> into main with reviewers and a description linked to the work item.</li>
+<li><b>Branch policies</b> enforce: minimum reviewers, successful build validation, linked work item, comment resolution.</li>
+<li><b>Merge</b> the PR: merge commit, squash merge, rebase and fast-forward, or semi-linear merge; resolve <b>conflicts</b> if needed.</li>
+<li>The linked work item moves to Done; the branch is deleted; <b>release branches</b> or tags mark versions.</li>
+</ol>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Branching strategy</th><th>Description</th></tr>
+<tr><td><b>Feature branching</b></td><td>One short-lived branch per feature or bug; merged by PR.</td></tr>
+<tr><td><b>Git Flow</b></td><td>main, develop, feature, release and hotfix branches; for scheduled releases.</td></tr>
+<tr><td><b>Trunk-based</b></td><td>Small changes merged to main daily with feature flags; fits continuous delivery.</td></tr>
+<tr><td><b>Release branches</b></td><td>Stabilise a version while new work continues on main.</td></tr>
+</table>
+<h3>How it supports agile project management</h3>
+<ul>
+<li><b>Parallel work</b>: several stories developed at the same time without conflict.</li>
+<li><b>Quality</b>: code review and build validation before merge; small, frequent integrations.</li>
+<li><b>Traceability</b>: branch, commits and PR linked to the user story and to the release.</li>
+<li><b>Flexibility</b>: hotfix branches fix production quickly; experimental branches are risk-free.</li>
+<li><b>Continuous integration</b> for fast feedback each sprint.</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Asha creates <i>feature/wishlist</i> for story 12, pushes three commits, opens a PR; Ravi reviews, the pipeline passes, and the PR is squash-merged into main. Story 12 turns Done automatically and appears in the sprint release notes.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2023 Q7 b, 10M). Cover <b>definitions, steps with PR and branch policies, strategies, Fig 6.12, and the link to agile</b> (traceability, parallel work).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Branching and merging in Azure DevOps to support agile <span class="mk">10 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q7 b.</p>
+<p>Definitions (1½) + Fig 6.12 (2) + six steps (3) + strategies table (1½) + support for agile (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">branch</span><span class="chip">merge</span><span class="chip">pull request</span><span class="chip">branch policy</span><span class="chip">squash merge</span><span class="chip">Git Flow</span><span class="chip">conflict</span><span class="chip">Azure Repos</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.11 -->
+<!--TOPIC 6.11-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Continuous Integration (CI)</b> is the practice of <b>merging code changes into the shared repository frequently, with each change automatically built and tested</b>. <b>Continuous Delivery/Deployment (CD)</b> <b>automatically releases the tested build</b> to test, staging and production environments. <b>Azure Pipelines</b> is the Azure DevOps service that automates CI/CD for any language and platform.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="30" width="100" height="56" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="60" y="52" font-weight="600">Commit / PR</text><text x="60" y="68" font-size="9.5">to Azure Repos</text>
+    <rect x="125" y="30" width="100" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="175" y="52" font-weight="600">Build</text><text x="175" y="68" font-size="9.5">compile, restore</text>
+    <rect x="240" y="30" width="100" height="56" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="290" y="52" font-weight="600">Test</text><text x="290" y="68" font-size="9.5">unit, code coverage</text>
+    <rect x="355" y="30" width="100" height="56" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="405" y="52" font-weight="600">Publish</text><text x="405" y="68" font-size="9.5">artifact</text>
+    <rect x="470" y="30" width="95" height="56" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="517" y="52" font-weight="600">Deploy Dev/Test</text><text x="517" y="68" font-size="9.5">automatic</text>
+    <rect x="580" y="30" width="90" height="56" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="625" y="52" font-weight="600">Staging →</text><text x="625" y="66" font-weight="600">Production</text><text x="625" y="80" font-size="9.5">approval gate</text>
+    <rect x="10" y="108" width="445" height="26" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="232" y="125" font-size="10">CONTINUOUS INTEGRATION (every commit)</text>
+    <rect x="470" y="108" width="200" height="26" rx="5" fill="#f0fdf4" stroke="#86efac"/><text x="570" y="125" font-size="10">CONTINUOUS DELIVERY</text>
+    <text x="340" y="162" font-size="10" fill="#5b6474">feedback to the team within minutes: failed build → notification → fix</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="110" y1="58" x2="123" y2="58" marker-end="url(#ar)"/><line x1="225" y1="58" x2="238" y2="58" marker-end="url(#ar)"/><line x1="340" y1="58" x2="353" y2="58" marker-end="url(#ar)"/><line x1="455" y1="58" x2="468" y2="58" marker-end="url(#ar)"/><line x1="565" y1="58" x2="578" y2="58" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.13</b> CI/CD pipeline in Azure Pipelines.</figcaption>
+</figure>
+
+<h3>Steps to implement CI/CD in an agile project</h3>
+<ol class="steps">
+<li><b>Keep code in Azure Repos (Git)</b>; use short-lived branches and pull requests.</li>
+<li><b>Create a build (CI) pipeline</b> in YAML (<code>azure-pipelines.yml</code>) triggered on commits/PRs to main: restore, build, run unit tests, publish test and coverage results and the build artifact.</li>
+<li><b>Add branch policy "build validation"</b> so a PR merges only if the pipeline passes.</li>
+<li><b>Create a release (CD) pipeline</b> with stages: Dev → Test → Staging → Production; deploy the same artifact in each stage.</li>
+<li><b>Add approvals and gates</b> (manual approval, quality gates, work-item query, health checks) before production.</li>
+<li><b>Monitor and improve</b>: pipeline dashboards, notifications, rollback; each sprint delivers a potentially releasable increment.</li>
+</ol>
+<pre class="code"><span class="c"># azure-pipelines.yml (simplified)</span>
+<span class="k">trigger</span>: [ main ]
+<span class="k">stages</span>:
+- <span class="k">stage</span>: Build
+  <span class="k">jobs</span>:
+  - <span class="k">job</span>: build_test
+    <span class="k">steps</span>:
+    - <span class="k">script</span>: dotnet build --configuration Release
+    - <span class="k">script</span>: dotnet test --collect:"Code Coverage"
+    - <span class="k">publish</span>: $(Build.ArtifactStagingDirectory)
+- <span class="k">stage</span>: DeployTest
+  <span class="k">dependsOn</span>: Build
+  <span class="k">jobs</span>: [ { deployment: Test, environment: test } ]</pre>
+
+<h3>Different ways to manage work items in Azure Boards (second part)</h3>
+<ul>
+<li><b>Backlog</b> (prioritise and estimate), <b>Kanban board</b> (flow and WIP limits), <b>Sprint taskboard</b> (tasks, remaining work).</li>
+<li><b>Queries and bulk edit</b>, <b>tags</b>, <b>area and iteration paths</b>, <b>parent-child links</b>, and <b>linking commits/PRs/builds</b> to work items so that CI/CD results update the board (Topic 6.4).</li>
+</ul>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When a developer merges a PR, the pipeline builds and tests in 6 minutes, deploys to Test automatically, and after the product owner's approval deploys to Production the same day; the linked story is marked Done and appears in the release report.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2023 Q8 b, 10M, two parts: CI/CD with Azure Pipelines, and ways to manage work items in Azure Boards). Give about 6 marks to CI/CD (definitions, Fig 6.13, steps, YAML) and 4 marks to Boards (Topic 6.4).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: CI/CD with Azure Pipelines; managing work items in Azure Boards <span class="mk">10 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q8 b.</p>
+<p>CI/CD definitions (1) + Fig 6.13 (2) + six steps with YAML (3) + ways to manage work items (4).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">CI</span><span class="chip">CD</span><span class="chip">Azure Pipelines</span><span class="chip">YAML pipeline</span><span class="chip">build validation</span><span class="chip">artifact</span><span class="chip">approval gate</span><span class="chip">release stage</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.13 -->
+<!--TOPIC 6.13-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Best practices for agile management</b> are the proven working habits that help agile teams deliver value predictably: <b>short iterations, a prioritised backlog, continuous feedback, transparency, automation and continuous improvement</b>.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="620">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="14" width="150" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="85" y="38">Prioritised backlog</text>
+    <rect x="175" y="14" width="150" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="38">Short sprints (1–4 wks)</text>
+    <rect x="340" y="14" width="150" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="415" y="38">Daily stand-up</text>
+    <rect x="505" y="14" width="165" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="587" y="38">Definition of done</text>
+    <rect x="10" y="70" width="150" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="85" y="94">Continuous integration</text>
+    <rect x="175" y="70" width="150" height="40" rx="6" fill="#ecfccb" stroke="#65a30d"/><text x="250" y="94">Test automation</text>
+    <rect x="340" y="70" width="150" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="415" y="94">WIP limits, Kanban</text>
+    <rect x="505" y="70" width="165" height="40" rx="6" fill="#fce7f3" stroke="#db2777"/><text x="587" y="94">Customer collaboration</text>
+    <rect x="10" y="126" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="85" y="150">Review and demo</text>
+    <rect x="175" y="126" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="250" y="150">Retrospective</text>
+    <rect x="340" y="126" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="415" y="150">Transparency (dashboards)</text>
+    <rect x="505" y="126" width="165" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="587" y="150">Sustainable pace</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.14</b> Twelve best practices for agile management.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>Practice</th><th>Explanation and Azure DevOps support</th></tr>
+<tr><td><b>Maintain a prioritised backlog</b></td><td>Product owner orders items by value; refine regularly (Boards backlog).</td></tr>
+<tr><td><b>Short iterations and sprint planning</b></td><td>Deliver working software every 1–4 weeks (iteration paths, capacity).</td></tr>
+<tr><td><b>Daily stand-up</b></td><td>15-minute sync: progress, plans, impediments (taskboard).</td></tr>
+<tr><td><b>Definition of done and acceptance criteria</b></td><td>Shared quality standard for every story.</td></tr>
+<tr><td><b>Continuous integration and test automation</b></td><td>Fast feedback and fewer defects (Pipelines, Test Plans).</td></tr>
+<tr><td><b>Limit work in progress</b></td><td>Finish before starting new work (Kanban WIP limits).</td></tr>
+<tr><td><b>Customer collaboration and feedback</b></td><td>Sprint reviews and demos; adapt to change.</td></tr>
+<tr><td><b>Retrospectives and continuous improvement</b></td><td>Inspect and adapt the process each sprint.</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A team ends each two-week sprint with a demo to the client and a retrospective. The retrospective finds long PR waiting times; they agree a rule "review within 4 hours", and cycle time drops from 6 to 4 days.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (Nov/Dec 2024 Q7 a, 6M). Give <b>at least 8 practices</b> with one line each, and name the agile ceremonies; Fig 6.14 as a summary.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Best practices for agile management <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q7 a.</p>
+<p>Definition (1) + eight practices (4) + figure or Azure DevOps support (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">prioritised backlog</span><span class="chip">sprint</span><span class="chip">stand-up</span><span class="chip">definition of done</span><span class="chip">WIP limit</span><span class="chip">retrospective</span><span class="chip">continuous improvement</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.14 -->
+<!--TOPIC 6.14-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Microsoft Team Foundation Server (TFS)</b> is Microsoft's <b>on-premises</b> application lifecycle management product (version control, work-item tracking, build, test and release) that was first released in 2005. <b>Azure DevOps</b> is its successor: <b>Azure DevOps Services</b> is the <b>cloud (SaaS)</b> version that was earlier called Visual Studio Team Services (VSTS), and <b>Azure DevOps Server</b> is the <b>new name of TFS</b>, from the 2019 release onwards.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 150" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="150" height="48" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="85" y="40" font-weight="600">TFS 2005 ... 2018</text><text x="85" y="56" font-size="9.5">on-premises server</text>
+    <rect x="10" y="90" width="150" height="48" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="85" y="110" font-weight="600">Visual Studio Online</text><text x="85" y="126" font-size="9.5">later VSTS (cloud)</text>
+    <rect x="260" y="20" width="170" height="48" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="345" y="40" font-weight="600">Azure DevOps Server</text><text x="345" y="56" font-size="9.5">2019 onwards, on-premises</text>
+    <rect x="260" y="90" width="170" height="48" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="345" y="110" font-weight="600">Azure DevOps Services</text><text x="345" y="126" font-size="9.5">2018 onwards, cloud</text>
+    <rect x="510" y="45" width="160" height="62" rx="6" fill="#f8fafc" stroke="#64748b"/><text x="590" y="64" font-weight="600">Same five services</text><text x="590" y="80" font-size="9.5">Boards, Repos, Pipelines,</text><text x="590" y="94" font-size="9.5">Test Plans, Artifacts</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="160" y1="44" x2="258" y2="44" marker-end="url(#ar)"/><line x1="160" y1="114" x2="258" y2="114" marker-end="url(#ar)"/><line x1="430" y1="44" x2="508" y2="70" marker-end="url(#ar)"/><line x1="430" y1="114" x2="508" y2="86" marker-end="url(#ar)"/></g>
+  <text x="209" y="38" text-anchor="middle" font-size="9" fill="#5b6474">renamed</text><text x="209" y="108" text-anchor="middle" font-size="9" fill="#5b6474">renamed</text>
+</svg>
+<figcaption><b>Fig 6.15</b> From TFS and VSTS to Azure DevOps Server and Azure DevOps Services.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
+<tr><th>Point</th><th>Microsoft TFS</th><th>Azure DevOps (Services / Server)</th></tr>
+<tr><td><b>Name</b></td><td>Team Foundation Server (up to TFS 2018).</td><td>Azure DevOps Server (on-premises, from 2019) and Azure DevOps Services (cloud, from 2018).</td></tr>
+<tr><td><b>Hosting</b></td><td>Only on-premises: you install it on your own servers.</td><td>Services is hosted by Microsoft in the cloud; Server can still be installed on-premises.</td></tr>
+<tr><td><b>Setup and maintenance</b></td><td>The organization installs, patches and backs up the server and database.</td><td>Services needs no server administration; Microsoft maintains it.</td></tr>
+<tr><td><b>Updates</b></td><td>Periodic releases that must be installed manually.</td><td>Services is updated continuously by Microsoft; Server gets periodic releases.</td></tr>
+<tr><td><b>Services included</b></td><td>Version control (TFVC, Git), work-item tracking, build, release, test management.</td><td>Azure Boards, Repos, Pipelines (multi-stage YAML CI/CD), Test Plans and Artifacts (package feeds).</td></tr>
+<tr><td><b>Build agents</b></td><td>Self-hosted build agents only.</td><td>Microsoft-hosted agents (Services) as well as self-hosted agents.</td></tr>
+<tr><td><b>Customization</b></td><td>On-premises XML process model.</td><td>Services uses the inheritance process model; Server supports both.</td></tr>
+<tr><td><b>Cost</b></td><td>Server licence plus client access licences (CAL), plus hardware and staff.</td><td>Services: pay per user with a free tier for small teams; Server: licence-based.</td></tr>
+<tr><td><b>Data control</b></td><td>Full control, data stays inside the organization.</td><td>Services stores data in Microsoft data centres; Server keeps data on-premises.</td></tr>
+<tr><td><b>Integration</b></td><td>Mainly with Visual Studio and Microsoft tools.</td><td>Also GitHub, Slack, Jenkins, Azure cloud, REST APIs and Marketplace extensions.</td></tr>
+</table>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A start-up with six developers uses <b>Azure DevOps Services</b>: it signs up online, gets boards, repos and hosted pipelines in minutes and pays nothing for the first five users. A bank that must keep source code inside its own data centre uses <b>Azure DevOps Server</b> (the on-premises successor of TFS) on its own servers.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked once (May/Jun 2026 Q7 a, 6M: "Difference between Microsoft TFS and Azure DevOps"). The syllabus (Unit VI) lists "Difference between Microsoft TFS and Azure DevOps".</li>
+<li>Write a <b>table with 6-8 rows</b> (hosting, setup, updates, services, agents, customization, cost, integration) and one line on the history (TFS renamed). 6M means about 6 clear points.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Difference between Microsoft TFS and Azure DevOps <span class="mk">6 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2026 Q7 a (6M); related to Topic 6.8 (features and components of Azure DevOps).</p>
+<p><b>TFS</b> (Team Foundation Server) is Microsoft's on-premises ALM tool for version control, work-item tracking, build, test and release. <b>Azure DevOps</b> is its modern successor: <b>Azure DevOps Services</b> is the cloud version (earlier VSTS) and <b>Azure DevOps Server</b> is TFS renamed.</p>
+<p>(1) <b>Hosting</b>: TFS only on your own servers; Azure DevOps Services is cloud-hosted by Microsoft. (2) <b>Maintenance</b>: TFS needs installation, patching and backup by the organization; Services needs none. (3) <b>Updates</b>: TFS releases are installed manually; Services is updated continuously. (4) <b>Features</b>: Azure DevOps adds Azure Boards, Azure Pipelines with YAML and hosted agents, Test Plans and Azure Artifacts. (5) <b>Cost</b>: TFS needs licence, hardware and administrators; Services is pay-per-user with a free tier. (6) <b>Integration</b>: Azure DevOps integrates with GitHub, Slack, Jenkins and Azure through extensions and REST APIs. Present as a two-column table.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">TFS</span><span class="chip">VSTS</span><span class="chip">Azure DevOps Server</span><span class="chip">Azure DevOps Services</span><span class="chip">on-premises vs cloud</span><span class="chip">SaaS</span><span class="chip">hosted agents</span><span class="chip">inheritance process</span></div>
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>ALM and Azure DevOps</h4><ul>
+<li>ALM: idea to retirement; phases: plan, design, develop, test, release, operate, feedback, retire.</li>
+<li>Azure DevOps: Boards, Repos, Pipelines, Test Plans, Artifacts.</li>
+<li>ALM tool features: traceability, integration, methodology support, reporting.</li></ul></div>
+<div class="pc"><h4>Visibility, Boards, traceability</h4><ul>
+<li>Visibility: dashboards, boards/queries, reporting; plus notifications, wiki.</li>
+<li>Boards: epic, feature, story, task, bug; backlog, Kanban, sprints, queries.</li>
+<li>Traceability links requirement to code, build, test, release.</li></ul></div>
+<div class="pc"><h4>Metrics</h4><ul>
+<li>Developer: code coverage, defect density, build success rate, lead time (also complexity, churn).</li>
+<li>Agile reports: burndown, burnup, velocity, CFD, lead/cycle time, bug trend.</li>
+<li>Project: schedule, cost, effort, quality.</li></ul></div>
+<div class="pc"><h4>Agile in Azure DevOps</h4><ul>
+<li>Process templates: Basic, Agile, Scrum, CMMI; customise by inheriting.</li>
+<li>Branching and merging with PRs and policies; CI/CD with YAML pipelines.</li>
+<li>Best practices: backlog, short sprints, stand-up, DoD, CI, WIP limits, retrospective.</li></ul></div>
+<div class="pc"><h4>TFS vs Azure DevOps</h4><ul>
+<li>TFS = on-premises; Azure DevOps Server = TFS renamed (2019); Azure DevOps Services = cloud (earlier VSTS).</li>
+<li>Differences: hosting, maintenance, updates, services, agents, cost, integration.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>ALM</b></td><td>Managing an application's whole life, from idea to retirement, with integrated people, process and tools.</td></tr>
+<tr><td><b>Azure DevOps</b></td><td>Microsoft's integrated services: Boards, Repos, Pipelines, Test Plans, Artifacts.</td></tr>
+<tr><td><b>TFS</b></td><td>Team Foundation Server, the on-premises predecessor of Azure DevOps Server.</td></tr>
+<tr><td><b>Visibility</b></td><td>Everyone can see the real-time state of work and delivery.</td></tr>
+<tr><td><b>CI / CD</b></td><td>Automatic build and test of every commit / automatic release of tested builds.</td></tr>
+<tr><td><b>Pull request</b></td><td>Request to merge a branch, reviewed and validated by policies.</td></tr>
+<tr><td><b>Velocity</b></td><td>Story points a team completes per sprint.</td></tr>
+<tr><td><b>TFS</b></td><td>Microsoft's on-premises ALM server (now called Azure DevOps Server).</td></tr>
+<tr><td><b>Azure DevOps Services</b></td><td>Microsoft's cloud (SaaS) ALM service, earlier called VSTS.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 6 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Confusing Azure Boards (planning) with Azure Repos (code) or Pipelines (CI/CD).</li><li>Writing only definitions for "ways to enable visibility" without naming dashboards, boards and reports.</li><li>Listing metrics without a formula or meaning.</li><li>Saying CI and CD are the same thing.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Sketch the pipeline, board or life cycle even for 5 marks.</li><li>Mention TFS as the on-premises predecessor.</li><li>Give one concrete example (e.g., an e-commerce sprint).</li><li>Use the exact service names in every point.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Application life cycle / ALM (8×)</h4><ul><li>Plan, design, develop, test, release, operate, feedback, retire</li><li>Governance, development, operations</li><li>Traceability and collaboration</li></ul></div>
+<div class="rv"><h4>Visibility (7×)</h4><ul><li>Dashboards, boards and queries, reports</li><li>Notifications, wiki, pipeline status</li></ul></div>
+<div class="rv"><h4>Azure Boards (5×)</h4><ul><li>Work items: epic, feature, story, task, bug</li><li>Backlog, Kanban, sprint taskboard, queries</li></ul></div>
+<div class="rv"><h4>Developer metrics (6×)</h4><ul><li>Coverage = tested/total × 100</li><li>Defect density = defects/KLOC</li><li>Build success rate, lead time</li></ul></div>
+<div class="rv"><h4>Agile reports (6×)</h4><ul><li>Burndown, burnup, velocity</li><li>Cumulative flow, lead/cycle time</li><li>Sprints needed = backlog / velocity</li></ul></div>
+<div class="rv"><h4>ALM tools (5×)</h4><ul><li>Define; features: lifecycle, traceability, integration, agile support, cost</li><li>Azure DevOps, Jira, GitLab, IBM ELM</li></ul></div>
+<div class="rv"><h4>Agile PM in Azure DevOps and TFS (5×)</h4><ul><li>Backlog → sprint → execution → review → retro</li><li>Benefits: integration, visibility</li></ul></div>
+<div class="rv"><h4>Components and features (5×)</h4><ul><li>Boards, Repos, Pipelines, Test Plans, Artifacts</li></ul></div>
+<div class="rv"><h4>Templates (2×)</h4><ul><li>Basic, Agile, Scrum, CMMI</li><li>Inherited process: types, fields, states, rules</li></ul></div>
+<div class="rv"><h4>Branching (1×) · CI/CD (1×)</h4><ul><li>Branch, PR, policies, merge, strategies</li><li>YAML build → test → publish → deploy; approvals</li></ul></div>
+<div class="rv"><h4>Traceability etc. (1×) · Best practices (1×)</h4><ul><li>Link req → code → build → test → release</li><li>Backlog, sprints, stand-up, DoD, WIP, retro</li></ul></div>
+<div class="rv"><h4>TFS vs Azure DevOps (1×)</h4><ul><li>TFS on-premises; Services in the cloud</li><li>Server = TFS renamed (2019)</li><li>Hosting, updates, agents, cost, integration</li></ul></div>
+<div class="rv"><h4>Figures</h4><ul><li>6.1 life cycle · 6.2 visibility · 6.3 developer metrics · 6.4 burndown/velocity · 6.5 ALM tool · 6.6 Boards · 6.7 agile PM · 6.8 components · 6.9 traceability · 6.10 extensibility · 6.11 templates · 6.12 branching · 6.13 CI/CD · 6.14 practices · 6.15 TFS vs Azure DevOps</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>ALM</b>: application lifecycle mgmt</div><div><b>Azure Boards</b>: work tracking</div><div><b>Azure Repos</b>: Git hosting</div>
+<div><b>Azure Pipelines</b>: CI/CD</div><div><b>Test Plans</b>: test management</div><div><b>Artifacts</b>: package feeds</div>
+<div><b>Dashboard</b>: widgets view</div><div><b>Work item</b>: tracked unit of work</div><div><b>Backlog</b>: ordered work list</div>
+<div><b>Sprint</b>: time-boxed iteration</div><div><b>Velocity</b>: points per sprint</div><div><b>Burndown</b>: remaining work</div>
+<div><b>CFD</b>: cumulative flow diagram</div><div><b>Code coverage</b>: % code tested</div><div><b>Defect density</b>: defects/KLOC</div>
+<div><b>Lead time</b>: request to done</div><div><b>Process template</b>: Agile/Scrum/CMMI</div><div><b>Inherited process</b>: customisable copy</div>
+<div><b>Branch</b>: parallel line of code</div><div><b>Pull request</b>: review + merge</div><div><b>Branch policy</b>: merge rules</div>
+<div><b>CI</b>: integrate often</div><div><b>CD</b>: deliver automatically</div><div><b>YAML</b>: pipeline as code</div>
+<div><b>Traceability</b>: end-to-end links</div><div><b>TFS</b>: on-prem server</div><div><b>Retrospective</b>: improve process</div>
+<div><b>TFS</b>: on-premises ALM</div><div><b>VSTS</b>: earlier cloud name</div><div><b>Azure DevOps Server</b>: TFS renamed</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Application life cycle with phases / ALM process</td><td class="c">8×</td><td>6.3</td></tr>
+<tr><td>Visibility in DevOps; ways to enable in Azure DevOps</td><td class="c">7×</td><td>6.1</td></tr>
+<tr><td>Azure Boards with example</td><td class="c">5×</td><td>6.4</td></tr>
+<tr><td>Four metrics for developer practices</td><td class="c">6×</td><td>6.5</td></tr>
+<tr><td>Four examples of reports for agile metrics</td><td class="c">6×</td><td>6.6</td></tr>
+<tr><td>ALM tools: define, features, examples</td><td class="c">5×</td><td>6.2</td></tr>
+<tr><td>Agile project management in Azure DevOps and TFS</td><td class="c">5×</td><td>6.7</td></tr>
+<tr><td>Features / components of Azure DevOps; process templates</td><td class="c">2–3×</td><td>6.8, 6.9</td></tr>
+<tr><td>Branching and merging; CI/CD; traceability; best practices</td><td class="c">1× each</td><td>6.10 to 6.13</td></tr>
+<tr><td>Difference between Microsoft TFS and Azure DevOps</td><td class="c">1×</td><td>6.14 (+6.8)</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 6</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition (expand ALM, CI/CD, TFS)</li><li>Diagram or screenshot-style sketch</li><li>Table of features or steps</li><li>Azure DevOps service names</li><li>Short example</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Name the Azure service for each point (Boards, Repos, Pipelines).</li><li>"Any four" means exactly four, explained.</li><li>Short questions (5–6 marks) need about 10 minutes and one figure.</li><li>Papers print "Azure Borad"; write Azure Boards.</li></ul></div>
+</div>
+</section>
+
+<!--WR-START-->
+<section class="section-break" id="writeready">
+<h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<div class="cols2">
+<div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>ALM stages: P-D-T-D-O-F</b> = Plan, Develop, Test, Deploy, Operate, Feedback (the circle starts again with the feedback).</li><li><b>Azure DevOps services: B-R-P-T-A</b> = Boards, Repos, Pipelines, Test Plans, Artifacts.</li><li><b>Azure DevOps is the new name of TFS / VSTS</b>: Services = cloud, Server = on-premises (TFS renamed in 2019).</li><li><b>Visibility ways</b>: dashboards, Boards and queries, notifications and alerts, reports and analytics, wiki, pipeline status.</li><li><b>Agile metric reports</b>: burn-down, burn-up, velocity, cumulative flow, lead time and cycle time.</li><li><b>Four short-note words for tools</b>: Traceability, Visibility, Collaboration, Extensibility (T-V-C-E).</li></ul></div>
+<div class="pc good"><h4>30-second sketches</h4><ul><li><b>ALM circle (20 s)</b>: a ring of six boxes Plan &rarr; Develop &rarr; Test &rarr; Deploy &rarr; Operate &rarr; Feedback with an arrow back to Plan; write 'traceability' in the middle.</li><li><b>Azure DevOps (15 s)</b>: five boxes in a row: Boards, Repos, Pipelines, Test Plans, Artifacts, with 'Azure DevOps' as a bar over them.</li></ul></div>
+</div>
+<h3>Write-ready answers</h3>
+<div class="answer"><div class="ah">Q: Explain Application Lifecycle Management (ALM) and the ALM process with Azure DevOps <span class="mk">5-7 marks</span></div><div class="ab"><p><b>Definition.</b> Application Lifecycle Management is the <b>management of a software application from the first idea until it is retired</b>: requirements, design, development, testing, release, operation and maintenance. It joins people, processes and tools so that work is <b>traceable</b> from a requirement to the code, the test and the release.</p>
+<p><b>Stages (draw the ring).</b> (1) <b>Plan</b>: ideas, requirements, backlog. (2) <b>Develop</b>: design and coding with version control. (3) <b>Test</b>: manual and automated tests. (4) <b>Deploy</b>: build and release through a pipeline. (5) <b>Operate</b>: run and monitor in production. (6) <b>Feedback</b>: crash reports and ratings become new backlog items; the cycle repeats.</p>
+<p><b>Azure DevOps support.</b> <b>Azure Boards</b> (work items, backlogs, Kanban, sprints), <b>Azure Repos</b> (Git, pull requests), <b>Azure Pipelines</b> (CI/CD), <b>Azure Test Plans</b> (test management) and <b>Azure Artifacts</b> (package feeds). Dashboards and analytics give visibility, and links between work items, commits, builds and releases give traceability.</p>
+<p><b>Benefits.</b> Better quality, faster delivery, fewer errors, full audit trail, better teamwork. <b>Example:</b> a food-delivery app: ideas become backlog items, developers push code to Git, the pipeline runs tests and releases, crash reports create bugs and stories.</p></div></div>
+<div class="answer"><div class="ah">Q: What is visibility in DevOps? What are the different ways to enable visibility in Azure DevOps? <span class="mk">5-6 marks</span></div><div class="ab"><p><b>Visibility</b> means that <b>everyone involved can see the current state of the work, the code, the builds and the releases</b> without asking. It builds trust, finds problems early and supports quick decisions.</p>
+<p><b>Ways to enable visibility in Azure DevOps.</b></p>
+<p>(1) <b>Dashboards</b>: widgets showing sprint burn-down, build status, test results and work items on one page, shared with the team and stakeholders. (2) <b>Azure Boards and queries</b>: Kanban boards, backlogs and sprint task boards show who is doing what and which work is blocked; saved queries and charts summarise it. (3) <b>Notifications and alerts</b>: e-mail or Teams / Slack messages when a build fails, a pull request is created or a work item changes. (4) <b>Reports and analytics</b>: velocity, cumulative flow, lead time and cycle time, test and pipeline analytics. (5) <b>Pipeline status</b> and release views, with status badges on the repository. (6) <b>Wiki and documentation</b> for shared knowledge. (7) <b>Linked work items</b> that connect requirement, code, build and release.</p>
+<p>Draw a small dashboard with three tiles (build status, burn-down, test pass rate). <b>Benefit:</b> the team sees and fixes a failing build within minutes, and the manager sees progress without a meeting.</p></div></div>
+</section>
+<!--WR-END-->

@@ -1,0 +1,978 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs></svg>
+<style>svg text{stroke:none}</style>
+
+<!--COVER-->
+<!--TOC-->
+<!--IDX-START-->
+<h3>Syllabus-order index (SPPU 2019 syllabus)</h3>
+<table style="font-size:8.6pt">
+<colgroup><col style="width:66%"><col style="width:34%"></colgroup>
+<tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
+<tr><td>Mobile IP: goals, requirements, entities, terminology, packet delivery</td><td><b>4.1, 4.2</b></td></tr><tr><td>Agent advertisement and discovery; registration</td><td><b>4.3, 4.1</b></td></tr><tr><td>Tunnelling and encapsulation; reverse tunnelling</td><td><b>4.2</b></td></tr><tr><td>Optimizations (triangular routing)</td><td><b>4.6</b></td></tr><tr><td>IPv6; DHCP</td><td><b>Supplement S4.3; 4.5</b></td></tr><tr><td>Ad hoc networks; DSDV and DSR</td><td><b>4.4, 4.9</b></td></tr><tr><td>AODV</td><td><b>Supplement S4.1</b></td></tr><tr><td>Hybrid routing: ZRP</td><td><b>4.8</b></td></tr><tr><td>Multicast routing: ODMRP</td><td><b>Supplement S4.2</b></td></tr><tr><td>VANET; MANET vs VANET; security</td><td><b>4.7; Supplement S4.4</b></td></tr>
+</table>
+<!--IDX-END-->
+
+<!-- ===================================================== 4.2 -->
+<!--TOPIC 4.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Tunnelling</b> in Mobile IP is the process of sending a packet <b>inside another packet</b> along a virtual path (the tunnel) between the <b>Home Agent (HA)</b> and the mobile node's <b>care-of address (COA)</b>. <b>Encapsulation</b> is putting the original packet (addressed to the mobile node's home address) as the payload of a new packet whose outer header is addressed to the COA; <b>decapsulation</b> removes the outer header at the tunnel end. <b>Reverse tunnelling</b> is the tunnel in the opposite direction, from the foreign network/COA back to the HA, used for packets sent by the mobile node.</p>
+</div>
+
+<h3>Tunnelling and reverse tunnelling</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <rect x="125" y="50" width="125" height="150" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="187" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Home network</text>
+  <rect x="385" y="50" width="285" height="150" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="527" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Foreign network</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="8" y="100" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="44" y="120">CN</text><text x="44" y="134" font-size="9">correspondent</text>
+    <rect x="140" y="100" width="95" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="187" y="120" font-weight="700">HA</text><text x="187" y="134" font-size="9">tunnel entry</text>
+    <rect x="400" y="100" width="100" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="450" y="120" font-weight="700">FA (COA)</text><text x="450" y="134" font-size="9">tunnel exit</text>
+    <rect x="585" y="100" width="75" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="622" y="120" font-weight="700">MN</text><text x="622" y="134" font-size="9">mobile node</text>
+  </g>
+  <g stroke-width="1.6" fill="none"><line x1="80" y1="112" x2="138" y2="112" stroke="#475569" marker-end="url(#ar)"/><line x1="235" y1="112" x2="398" y2="112" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arb)"/><line x1="500" y1="112" x2="583" y2="112" stroke="#475569" marker-end="url(#ar)"/>
+  <line x1="583" y1="134" x2="502" y2="134" stroke="#dc2626" marker-end="url(#arr)"/><line x1="398" y1="134" x2="237" y2="134" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr)"/><line x1="138" y1="134" x2="82" y2="134" stroke="#dc2626" marker-end="url(#arr)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="109" y="94">1 to home addr</text><text x="317" y="93" fill="#1d4ed8" font-weight="700">2 TUNNEL (encapsulated)</text><text x="317" y="106" fill="#1d4ed8">outer dst = COA</text><text x="542" y="94">3 decapsulate</text><text x="542" y="106">and deliver</text>
+  <text x="542" y="156" fill="#b91c1c">4 MN sends</text><text x="317" y="156" fill="#b91c1c" font-weight="700">5 REVERSE TUNNEL</text><text x="317" y="169" fill="#b91c1c">outer src = COA, dst = HA</text><text x="109" y="156" fill="#b91c1c">6 HA forwards to CN</text></g>
+  <text x="340" y="222" text-anchor="middle" font-size="10" fill="#475569">Blue: forward tunnel (HA to COA). Red: reverse tunnel (COA to HA) for packets sent by the mobile node.</text>
+</svg>
+<figcaption><b>Fig 4.1</b> Tunnelling (HA to COA) and reverse tunnelling (COA to HA) in Mobile IP.</figcaption>
+</figure>
+
+<h3>Why a tunnel is needed</h3>
+<ul>
+<li>Routers forward by the <b>destination network prefix</b>. A packet for the mobile node's <b>home address</b> is routed to the home network, but the node is in a foreign network.</li>
+<li>The destination address cannot simply be changed to the COA, because the <b>transport connection (TCP) is identified by the home address</b>; changing it would break the connection.</li>
+<li>So the HA <b>intercepts</b> the packet (using proxy ARP), puts it inside a new packet addressed to the COA (<b>encapsulation</b>), routers deliver it normally, and the tunnel end <b>decapsulates</b> it and delivers the original packet to the mobile node.</li>
+</ul>
+
+<h3>Encapsulation techniques (minimal encapsulation is the smallest)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <g font-size="10" text-anchor="middle">
+    <text x="10" y="35" font-weight="700" text-anchor="start">IP-in-IP</text><text x="10" y="50" font-size="9" text-anchor="start" fill="#475569">RFC 2003, +20 B</text>
+    <rect x="130" y="20" width="150" height="40" fill="#fecaca" stroke="#dc2626"/><text x="205" y="37">Outer IP header</text><text x="205" y="51" font-size="9">src HA, dst COA, proto 4</text>
+    <rect x="280" y="20" width="150" height="40" fill="#bfdbfe" stroke="#2563eb"/><text x="355" y="37">Original IP header</text><text x="355" y="51" font-size="9">src CN, dst MN home</text>
+    <rect x="430" y="20" width="120" height="40" fill="#e2e8f0" stroke="#64748b"/><text x="490" y="44">TCP / UDP data</text>
+    <text x="10" y="105" font-weight="700" text-anchor="start">Minimal enc.</text><text x="10" y="120" font-size="9" text-anchor="start" fill="#475569">RFC 2004, +8 or 12 B</text>
+    <rect x="130" y="90" width="150" height="40" fill="#fecaca" stroke="#dc2626"/><text x="205" y="107">Modified IP header</text><text x="205" y="121" font-size="9">src HA, dst COA, proto 55</text>
+    <rect x="280" y="90" width="100" height="40" fill="#fde68a" stroke="#d97706"/><text x="330" y="107">Min. forwarding</text><text x="330" y="121" font-size="9">hdr: orig dst [+src]</text>
+    <rect x="380" y="90" width="120" height="40" fill="#e2e8f0" stroke="#64748b"/><text x="440" y="114">TCP / UDP data</text>
+    <text x="10" y="175" font-weight="700" text-anchor="start">GRE</text><text x="10" y="190" font-size="9" text-anchor="start" fill="#475569">RFC 2784, +24 B</text>
+    <rect x="130" y="160" width="150" height="40" fill="#fecaca" stroke="#dc2626"/><text x="205" y="177">Outer IP header</text><text x="205" y="191" font-size="9">src HA, dst COA, proto 47</text>
+    <rect x="280" y="160" width="70" height="40" fill="#bbf7d0" stroke="#16a34a"/><text x="315" y="177">GRE hdr</text><text x="315" y="191" font-size="9">4 B</text>
+    <rect x="350" y="160" width="150" height="40" fill="#bfdbfe" stroke="#2563eb"/><text x="425" y="177">Original IP header</text><text x="425" y="191" font-size="9">src CN, dst MN home</text>
+    <rect x="500" y="160" width="120" height="40" fill="#e2e8f0" stroke="#64748b"/><text x="560" y="184">TCP / UDP data</text>
+  </g>
+</svg>
+<figcaption><b>Fig 4.2</b> Packet formats of IP-in-IP, minimal and GRE encapsulation for Mobile IP.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:27%"><col style="width:27%"><col style="width:26%"></colgroup>
+<tr><th>Point</th><th>IP-in-IP (RFC 2003)</th><th>Minimal (RFC 2004)</th><th>GRE (RFC 2784)</th></tr>
+<tr><td><b>Mandatory?</b></td><td>Yes, must be supported</td><td>Optional (M flag)</td><td>Optional (G flag)</td></tr>
+<tr><td><b>Method</b></td><td>New full outer IP header; original header kept intact</td><td>Original header modified, small forwarding header inserted</td><td>Outer IP + GRE header + original packet</td></tr>
+<tr><td><b>Outer protocol field</b></td><td>4</td><td>55</td><td>47</td></tr>
+<tr><td><b>Overhead</b></td><td>20 bytes</td><td>8 bytes (12 if source kept, S = 1)</td><td>24 bytes (20 + 4)</td></tr>
+<tr><td><b>Limitation</b></td><td>Largest overhead among IP-based</td><td>Cannot be used for already fragmented packets</td><td>Carries non-IP protocols too</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Transparent to the CN and to routers</li><li>Home address and TCP session unchanged</li><li>Works with existing IP routing</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Extra header overhead, risk of fragmentation</li><li>Longer path through HA</li><li>HA becomes bottleneck and single point of failure</li><li>Reverse tunnel adds delay</li></ul></div>
+<div class="pc use"><h4>Reverse tunnelling is used for</h4><ul><li>Ingress filtering by firewalls (source address must be topologically correct)</li><li>Keeping the TTL and multicast working</li><li>Hiding the MN's location (RFC 3024)</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: tunnelling overhead</div>
+<div class="eq">Overhead (%) = extra header bytes / (original packet bytes + extra header bytes) &times; 100</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: overhead of the three encapsulations</div>
+<p>For a small 100-byte voice packet: IP-in-IP adds 20 B: 20/120 = <b>16.7%</b>; minimal adds 8 B: 8/108 = <b>7.4%</b> (12 B: 10.7%); GRE adds 24 B: 24/124 = <b>19.4%</b>. For a 1000-byte packet: <b>1.96%</b>, <b>0.79%</b> and <b>2.34%</b>. For a full 1500-byte Ethernet packet, IP-in-IP produces 1520 bytes, exceeding the 1500-byte MTU, so the packet must be <b>fragmented</b> (or the inner packet limited to 1480 bytes). Minimal encapsulation saves 12 B (or 8 B) per packet compared with IP-in-IP.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>It is like postal redirection: a letter addressed to your home address arrives at your old post office, which puts it in a new envelope addressed to your hostel (care-of address). The hostel clerk opens the outer envelope and hands you the original letter, whose address was never changed. Your reply goes back through the same route (reverse tunnel) if the hostel's mail room only accepts mail from the home post office.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>8 times</b>, every paper: "What is Tunnelling and Encapsulation and Reverse Tunnelling in Mobile IP?" (N22 8M, M23 3+3+2, N23 8M), "Why is a Mobile IP packet forwarded through a tunnel? Explain minimal techniques of encapsulation" (M24, N25 9M), "Illustrate IP packet delivery with encapsulation and tunnelling" (N24, M26 10M), "Encapsulation process and its types" (M25 8M).</li>
+<li>Always draw <b>Fig 4.1</b>, <b>Fig 4.2</b>, give the three techniques with protocol numbers 4 / 55 / 47 and overhead 20 / 8 or 12 / 24 bytes, and the purpose of reverse tunnelling.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Tunnelling, encapsulation, reverse tunnelling; minimal encapsulation <span class="mk">8 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q4 b, M23 Q4 b, N23 Q3 a, M24 Q4 b, N24 Q3 a, M25 Q4 a, N25 Q4 a, M26 Q3 a.</p>
+<p><b>8M (tunnelling + encapsulation + reverse):</b> definitions (2) + Fig 4.1 (2) + working steps 1 to 6 (2) + reverse tunnelling purpose (1) + disadvantages (1). <b>9M (why tunnel + minimal encapsulation):</b> add the "why" list (2), Fig 4.2 and minimal-encapsulation fields (protocol 55, S bit, original destination, optional original source, 8 or 12 bytes) (4). <b>10M (IP packet delivery with encapsulation):</b> add the full path CN, HA, tunnel, FA, MN with Fig 4.1 and the overhead table. M23 is graded by parts: tunnelling 3, encapsulation 3, reverse tunnelling 2.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">tunnel</span><span class="chip">encapsulation</span><span class="chip">decapsulation</span><span class="chip">reverse tunnel</span><span class="chip">IP-in-IP</span><span class="chip">minimal encapsulation</span><span class="chip">GRE</span><span class="chip">care-of address</span><span class="chip">proxy ARP</span><span class="chip">ingress filtering</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.1 -->
+<!--TOPIC 4.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Mobile IP</b> (IETF RFC 5944 for IPv4, earlier RFC 3344/2002) is an Internet protocol that lets a <b>mobile node keep its permanent IP address (home address) while moving between networks</b>, so that ongoing connections (TCP) and incoming packets continue to work. It works at the network layer, is transparent to higher layers and to correspondent nodes, and uses a <b>home agent, foreign agent and care-of address</b>.</p>
+</div>
+
+<h3>Need of Mobile IP</h3>
+<ul>
+<li>An IP address identifies <b>both the host and its location (network prefix)</b>. Moving to another network means a new address, and routing to the old address fails.</li>
+<li>Changing the address <b>breaks TCP connections</b> (identified by the IP addresses and ports) and applications such as downloads, VoIP and VPN sessions.</li>
+<li>Updating DNS or asking every correspondent to change the address is not practical. Mobile IP needs <b>no change in the CN, routers or applications</b> (transparent), is scalable and secure.</li>
+</ul>
+
+<div class="box note"><div class="bh">Requirements for Mobile IP (the "new mobile IP protocol" question, N23 Q5 b)</div>
+<ul>
+<li><b>Compatibility</b>: works with the existing IP, routers and hosts; no change to the correspondent node; mobile IP hosts can talk to fixed IP hosts.</li>
+<li><b>Transparency</b>: mobility is invisible to the transport and application layers; the home IP address and TCP connections stay valid; applications need no change.</li>
+<li><b>Scalability and efficiency</b>: works for a huge number of nodes across the Internet; little extra signalling; adds only small headers; a MN away from home must not flood the network.</li>
+<li><b>Security</b>: registration messages must be <b>authenticated</b> (MN-HA authentication, replay protection with identification field) to stop false redirection; also location privacy.</li>
+</ul>
+</div>
+
+<h3>Entities and terminology</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Mobile Node (MN)</b></td><td>Host or router that changes its point of attachment; keeps a permanent home address.</td></tr>
+<tr><td><b>Home Network / Home Address</b></td><td>The network of the MN's permanent address, and that permanent address.</td></tr>
+<tr><td><b>Home Agent (HA)</b></td><td>Router on the home network; keeps the MN's current location (binding), intercepts its packets and <b>tunnels</b> them to the COA.</td></tr>
+<tr><td><b>Foreign Network / Foreign Agent (FA)</b></td><td>The visited network and its router; offers the COA, <b>decapsulates</b> tunnelled packets and delivers them to the MN.</td></tr>
+<tr><td><b>Care-of Address (COA)</b></td><td>Address at the tunnel end: <b>FA-COA</b> (the FA's own address, shared by many MNs) or <b>co-located COA</b> (an address obtained by the MN itself, e.g. from DHCP, and used when there is no FA).</td></tr>
+<tr><td><b>Correspondent Node (CN)</b></td><td>Any host communicating with the MN, fixed or mobile.</td></tr>
+<tr><td><b>Binding</b></td><td>Association of home address with current COA, with a lifetime, stored at the HA.</td></tr>
+<tr><td><b>Agent discovery / Registration / Tunnel</b></td><td>The three Mobile IP functions (see 4.3 and below).</td></tr>
+</table>
+
+<h3>Working and data transfer using IPv4</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 300" width="650">
+  <rect x="10" y="165" width="235" height="125" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="127" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Home network (10.1.1.0/24)</text>
+  <rect x="420" y="165" width="250" height="125" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="545" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Foreign network (20.2.2.0/24)</text>
+  <ellipse cx="325" cy="105" rx="95" ry="30" fill="#f1f5f9" stroke="#64748b"/><text x="325" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Internet</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="270" y="12" width="110" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="325" y="30">CN</text><text x="325" y="44" font-size="9">correspondent node</text>
+    <rect x="40" y="205" width="125" height="46" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="102" y="224" font-weight="700">Home Agent</text><text x="102" y="239" font-size="9">HoA 10.1.1.5 bound to COA</text>
+    <rect x="440" y="205" width="105" height="46" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="492" y="224" font-weight="700">Foreign Agent</text><text x="492" y="239" font-size="9">COA 20.2.2.1</text>
+    <rect x="580" y="205" width="82" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="621" y="224" font-weight="700">MN</text><text x="621" y="239" font-size="9">home 10.1.1.5</text>
+  </g>
+  <g stroke-width="1.6" fill="none"><line x1="325" y1="52" x2="325" y2="73" stroke="#475569" marker-end="url(#ar)"/><line x1="270" y1="118" x2="150" y2="203" stroke="#475569" marker-end="url(#ar)"/>
+  <line x1="165" y1="232" x2="438" y2="232" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arb)"/><line x1="545" y1="228" x2="578" y2="228" stroke="#475569" marker-end="url(#ar)"/>
+  <path d="M621 203 L621 120 L384 36" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arg)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="316" y="68" text-anchor="end">1 CN sends to home address 10.1.1.5</text><text x="168" y="159">HA intercepts</text><text x="205" y="226" fill="#1d4ed8" font-weight="700">2 tunnel to COA (IP-in-IP)</text><text x="492" y="262" text-anchor="middle">3 FA decapsulates, delivers to MN</text><text x="500" y="108" fill="#15803d" font-weight="700">4 MN replies directly to CN</text><text x="500" y="121" fill="#15803d">(source = home address)</text></g>
+</svg>
+<figcaption><b>Fig 4.3</b> Mobile IP architecture and data transfer to a mobile node using IPv4.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Agent discovery</b>: the MN learns whether it is at home or in a foreign network, and obtains a COA, from <b>agent advertisements</b> (4.3).</li>
+<li><b>Registration</b> (Fig 4.4): the MN sends a <b>Registration Request</b> (home address, HA address, COA, lifetime, identification, authentication) via the FA to the HA over UDP port 434; the HA stores the <b>binding</b> and returns a <b>Registration Reply</b>.</li>
+<li><b>Packet from CN to MN</b>: the CN sends to the home address; the HA <b>intercepts</b> it (proxy ARP) and <b>encapsulates</b> it to the COA (tunnel).</li>
+<li>The FA (or the MN itself for a co-located COA) <b>decapsulates</b> and delivers the packet to the MN.</li>
+<li><b>Packet from MN to CN</b>: the MN sends normally to the CN with its home address as source (<b>triangular routing</b>, see 4.6); with reverse tunnelling it goes through the FA and HA.</li>
+<li>On leaving, the MN <b>re-registers</b> (new COA) or <b>deregisters</b> on returning home.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g font-size="11" text-anchor="middle" font-weight="700"><text x="110" y="18">Mobile Node</text><text x="340" y="18">Foreign Agent</text><text x="570" y="18">Home Agent</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="110" y1="26" x2="110" y2="205"/><line x1="340" y1="26" x2="340" y2="205"/><line x1="570" y1="26" x2="570" y2="205"/></g>
+  <g stroke-width="1.6"><line x1="338" y1="48" x2="112" y2="48" stroke="#2563eb" marker-end="url(#arb)"/><line x1="112" y1="80" x2="338" y2="80" stroke="#16a34a" marker-end="url(#arg)"/><line x1="342" y1="108" x2="568" y2="108" stroke="#16a34a" marker-end="url(#arg)"/><line x1="568" y1="136" x2="342" y2="136" stroke="#7c3aed" marker-end="url(#ar)"/><line x1="338" y1="164" x2="112" y2="164" stroke="#7c3aed" marker-end="url(#ar)"/></g>
+  <g font-size="10" fill="#334155"><text x="125" y="42">1 Agent Advertisement (COA, flags)</text><text x="125" y="74">2 Registration Request</text><text x="352" y="102">3 Registration Request (relayed)</text><text x="352" y="130">4 Registration Reply (code 0 = accepted)</text><text x="125" y="158">5 Registration Reply (relayed)</text><text x="125" y="196" fill="#475569">Registration messages use UDP port 434; MN-HA authentication is mandatory.</text></g>
+</svg>
+<figcaption><b>Fig 4.4</b> Mobile IP registration through a foreign agent.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>FA care-of address</th><th>Co-located care-of address</th></tr>
+<tr><td><b>Obtained from</b></td><td>FA advertisement</td><td>DHCP or other method by the MN</td></tr>
+<tr><td><b>Tunnel exit</b></td><td>FA (decapsulates)</td><td>MN itself (decapsulates)</td></tr>
+<tr><td><b>Addresses used</b></td><td>One COA shared by many MNs (saves IPv4 addresses)</td><td>One public address per MN</td></tr>
+<tr><td><b>Needs FA?</b></td><td>Yes</td><td>No (works in any network)</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Seamless mobility, TCP sessions survive</li><li>Transparent to CN, routers, applications</li><li>Works on existing IP infrastructure</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Triangular routing, extra delay</li><li>Tunnel overhead, HA bottleneck</li><li>Security (spoofed registration) needs authentication</li><li>Registration latency on handoff</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Roaming laptops and phones</li><li>Vehicle and train internet</li><li>Mobile VPN, VoIP, streaming while moving</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Registration timing</div>
+<div class="eq">Re-registration is needed before the registration lifetime expires; binding is deleted when lifetime = 0.</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: delivery path and MTU</div>
+<p>MN home address 10.1.1.5, HA 10.1.1.1, COA 20.2.2.1, CN 30.3.3.3. Original packet: src 30.3.3.3, dst 10.1.1.5 (100 bytes). After IP-in-IP at the HA the packet is: <b>outer src 10.1.1.1, dst 20.2.2.1, protocol 4</b> (total 120 bytes); the FA strips the outer header and delivers the original 100-byte packet. Return packet: src 10.1.1.5, dst 30.3.3.3 (sent directly). The tunnel adds 20 / 120 = <b>16.7%</b> overhead for this small packet.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A student on a video call from the college Wi-Fi walks to a cafe with a different network. With Mobile IP the phone registers its new care-of address with its home agent; the friend's video stream (sent to the home address) is redirected by the home agent through a tunnel, and the call continues without being redialled.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>8 times</b> including combined ones: "Illustrate the need of Mobile IP and its working with a diagram" (M24 9M), "What is Mobile IP and explain its entities and terminology" (M25 8M), "What is Mobile IP and need of Mobile IP?" (N25 9M), "Illustrate with the diagram the process of data transfer to the mobile system using IPv4" (N24, M26 10M), and N23 Q5 b "requirements for the evolution of new mobile IP protocol" (asked under Unit 5, answer in the box above and in topic 5.12).</li>
+<li>Draw <b>Fig 4.3</b> and <b>Fig 4.4</b>, define MN, HA, FA, CN, COA (two types), home/foreign network, binding, and explain the three phases.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile IP: need, entities, terminology, working / data transfer <span class="mk">8 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q3 a, N24 Q4 a, M25 Q3 a, N25 Q3 b, M26 Q4 a (and N24 Q3 a, M26 Q3 a together with 4.2; N23 Q5 b new-protocol requirements, see 5.12).</p>
+<p><b>8M (entities and terminology):</b> definition (1) + need (2) + terminology table (3) + Fig 4.3 (2). <b>9M (need and working):</b> add the working steps and Fig 4.4. <b>10M (data transfer using IPv4):</b> Fig 4.3 with numbered steps (3) + addresses in the packet at each hop (3) + registration (2) + tunnelling and triangular routing (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">Mobile Node</span><span class="chip">Home Agent</span><span class="chip">Foreign Agent</span><span class="chip">care-of address</span><span class="chip">home address</span><span class="chip">binding</span><span class="chip">registration</span><span class="chip">tunnelling</span><span class="chip">UDP 434</span><span class="chip">triangular routing</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.3 -->
+<!--TOPIC 4.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Agent discovery</b> is the Mobile IP process by which a mobile node finds out <b>whether it is in its home network or a foreign network and obtains a care-of address</b>. <b>Mobility agents</b> (HA and FA) periodically send <b>agent advertisement</b> messages, and a mobile node may send an <b>agent solicitation</b> when it does not want to wait. The advertisement is an <b>ICMP router advertisement with a Mobility Agent Advertisement Extension</b> appended.</p>
+</div>
+
+<h3>Overlay of the agent advertisement packet</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 270" width="650">
+  <g font-size="9" fill="#475569" text-anchor="middle"><text x="100" y="33">0</text><text x="220" y="33">8</text><text x="340" y="33">16</text><text x="460" y="33">24</text><text x="580" y="33">31</text></g>
+  <g font-size="10" text-anchor="middle">
+    <text x="12" y="56" text-anchor="start" font-weight="700" fill="#1d4ed8">ICMP router</text><text x="12" y="69" text-anchor="start" font-weight="700" fill="#1d4ed8">advertisement</text>
+    <rect x="100" y="40" width="120" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="160" y="56">Type = 9</text>
+    <rect x="220" y="40" width="120" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="280" y="56">Code = 0 or 16</text>
+    <rect x="340" y="40" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="460" y="56">Checksum</text>
+    <rect x="100" y="64" width="120" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="160" y="80">Num addrs</text>
+    <rect x="220" y="64" width="120" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="280" y="80">Addr entry size</text>
+    <rect x="340" y="64" width="240" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="460" y="80">Lifetime</text>
+    <rect x="100" y="88" width="480" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="104">Router address (1 ... N)</text>
+    <rect x="100" y="112" width="480" height="24" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="128">Preference level (1 ... N)</text>
+    <text x="12" y="167" text-anchor="start" font-weight="700" fill="#b45309">Mobility agent</text><text x="12" y="180" text-anchor="start" font-weight="700" fill="#b45309">adv. extension</text>
+    <rect x="100" y="150" width="120" height="24" fill="#fef3c7" stroke="#d97706"/><text x="160" y="166">Type = 16</text>
+    <rect x="220" y="150" width="120" height="24" fill="#fef3c7" stroke="#d97706"/><text x="280" y="166">Length = 6 + 4N</text>
+    <rect x="340" y="150" width="240" height="24" fill="#fef3c7" stroke="#d97706"/><text x="460" y="166">Sequence number</text>
+    <rect x="100" y="174" width="240" height="24" fill="#fef3c7" stroke="#d97706"/><text x="220" y="190">Registration lifetime</text>
+    <rect x="340" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="355" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="370" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="385" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="400" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="415" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="430" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/><rect x="445" y="174" width="15" height="24" fill="#fde68a" stroke="#d97706"/>
+    <text x="347" y="190" font-size="9">R</text><text x="362" y="190" font-size="9">B</text><text x="377" y="190" font-size="9">H</text><text x="392" y="190" font-size="9">F</text><text x="407" y="190" font-size="9">M</text><text x="422" y="190" font-size="9">G</text><text x="437" y="190" font-size="9">r</text><text x="452" y="190" font-size="9">T</text>
+    <rect x="460" y="174" width="120" height="24" fill="#fef3c7" stroke="#d97706"/><text x="520" y="190">Reserved</text>
+    <rect x="100" y="198" width="480" height="24" fill="#fef3c7" stroke="#d97706"/><text x="340" y="214">Care-of address(es) (1 ... N)</text>
+  </g>
+  <text x="100" y="244" font-size="9.5" fill="#334155">Flags: R registration required, B busy, H home agent, F foreign agent, M minimal encapsulation,</text><text x="100" y="258" font-size="9.5" fill="#334155">G GRE encapsulation, r reserved, T reverse tunnelling supported. Code 16 = agent does not route common traffic.</text>
+</svg>
+<figcaption><b>Fig 4.5</b> Agent advertisement packet: ICMP router advertisement plus mobility agent advertisement extension (32-bit words).</figcaption>
+</figure>
+
+<h3>How the agent is discovered</h3>
+<ol class="steps">
+<li><b>Agent advertisement</b>: the HA and FA send the ICMP advertisement periodically (typically once per second) to the all-hosts <b>multicast 224.0.0.1</b> or broadcast address, with <b>TTL = 1</b>. The extension carries the COA(s), the <b>H and F bits</b> (agent type), the registration lifetime and the supported encapsulations (M, G, T).</li>
+<li><b>Agent solicitation</b>: a MN that has just arrived can send an <b>ICMP solicitation (type 10)</b> to 224.0.0.2; a mobility agent answers immediately with an advertisement.</li>
+<li><b>Move detection</b>: if advertisements come from its own <b>HA</b> (H bit, same network prefix) the MN is at home and uses normal IP; if they come from an <b>FA</b> (F bit) with a different prefix, or the lifetime of the old agent expires, the MN has moved.</li>
+<li>The MN takes the <b>COA</b> from the advertisement (FA-COA) and then <b>registers</b>. If no FA is present (no advertisement), it obtains a <b>co-located COA</b> via DHCP.</li>
+<li>The <b>sequence number</b> lets the MN detect agent reboot; the <b>B bit</b> (busy) tells that the FA cannot accept new registrations; the <b>R bit</b> requires registration even with a co-located COA.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Agent advertisement</th><th>Agent solicitation</th></tr>
+<tr><td><b>Sent by</b></td><td>HA / FA (periodic)</td><td>Mobile node (on demand)</td></tr>
+<tr><td><b>ICMP type</b></td><td>9 (router advertisement) + type 16 extension</td><td>10 (router solicitation)</td></tr>
+<tr><td><b>Destination</b></td><td>224.0.0.1 or 255.255.255.255</td><td>224.0.0.2 or 255.255.255.255</td></tr>
+<tr><td><b>Purpose</b></td><td>Announce agent, give COA, lifetime, flags</td><td>Ask for immediate advertisement after moving</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Length of the extension</div>
+<div class="eq">Length = 6 + 4 &times; N bytes, where N = number of care-of addresses (e.g. one COA: 10 bytes)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: size of an advertisement</div>
+<p>ICMP part for one router address: 8 bytes header (type, code, checksum, num addrs, entry size, lifetime) + 8 bytes (router address and preference) = <b>16 bytes</b>. Extension for one COA: type (1) + length (1) + sequence (2) + lifetime (2) + flags (1) + reserved (1) + COA (4) = <b>12 bytes</b> in total (the length field value is 6 + 4 &times; 1 = 10, excluding the type and length bytes). With a 20-byte IP header the advertisement is 20 + 16 + 12 = <b>48 bytes</b>. At one advertisement per second per agent this is only 384 bits/s of overhead.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Reuses ICMP router discovery</li><li>Fast move detection</li><li>Supports FA and co-located COA</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Periodic broadcast overhead</li><li>Slow detection if interval is large</li><li>Unauthenticated adverts can be spoofed</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Handoff between Wi-Fi networks</li><li>Roaming across subnets</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When you walk into a new building and your laptop joins its Wi-Fi, the building's gateway (foreign agent) announces itself once a second. Your laptop sees an advertisement with a new network prefix and the F bit set, concludes that it has moved, learns the care-of address from the message and registers it with the home agent at your university.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>5 times</b>: "How the agent can be discovered using Mobile IP? Give the overlay of agent advertisement packet which includes mobility extension" (N22 9M, N23 8M), "Discuss / Show the process of agent advertisement and discovery" (N24, M26 7M); M23 Q3 b prints only "Diagram [3] + Explanation [6]" (filed here).</li>
+<li>The <b>overlay figure (Fig 4.5)</b> is the key mark: reproduce the ICMP fields and the extension fields with the flag letters R B H F M G r T.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Agent advertisement and discovery <span class="mk">7 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q3 b, M23 Q3 b, N23 Q4 a, N24 Q3 b, M26 Q3 b.</p>
+<p><b>9M / 8M (with overlay):</b> definition (1) + Fig 4.5 with every field (3) + flags and field meanings (2) + discovery steps (2) + solicitation and move detection (1). <b>7M (process only):</b> definition (1) + steps 1 to 5 (3) + one small figure or table (2) + example (1). For M23 write the diagram (3M) and explanation (6M).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">agent advertisement</span><span class="chip">agent solicitation</span><span class="chip">ICMP type 9</span><span class="chip">mobility extension</span><span class="chip">H / F bits</span><span class="chip">R B M G T flags</span><span class="chip">care-of address</span><span class="chip">sequence number</span><span class="chip">224.0.0.1</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.4 -->
+<!--TOPIC 4.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>mobile ad hoc network (MANET)</b> is a self-organising wireless network of mobile nodes with no fixed infrastructure; every node also acts as a router. <b>DSDV (Destination-Sequenced Distance-Vector)</b> is a <b>table-driven (proactive)</b> routing protocol based on the Bellman-Ford distance-vector algorithm, using <b>destination sequence numbers</b> to avoid loops. <b>DSR (Dynamic Source Routing)</b> is an <b>on-demand (reactive) source-routing</b> protocol: routes are discovered only when needed and the full route is carried in each packet header.</p>
+</div>
+
+<h3>DSDV: working</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <text x="10" y="18" font-size="11" font-weight="700" fill="#334155">(a) All links up: node A's table has routes to B, C, D</text>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="90" cy="58" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="62">A</text>
+    <circle cx="250" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="62">B</text>
+    <circle cx="410" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="410" y="62">C</text>
+    <circle cx="570" cy="58" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="570" y="62">D</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="110" y1="58" x2="230" y2="58"/><line x1="270" y1="58" x2="390" y2="58"/><line x1="430" y1="58" x2="550" y2="58"/></g>
+  <g font-size="9.5" fill="#475569" text-anchor="middle"><text x="170" y="50">1 hop</text><text x="330" y="50">1 hop</text><text x="490" y="50">1 hop</text></g>
+  <text x="10" y="120" font-size="11" font-weight="700" fill="#334155">(b) Link C-D breaks: C advertises D with metric infinity and an ODD sequence number</text>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="90" cy="165" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="169">A</text>
+    <circle cx="250" cy="165" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="169">B</text>
+    <circle cx="410" cy="165" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="410" y="169">C</text>
+    <circle cx="570" cy="165" r="20" fill="#f1f5f9" stroke="#94a3b8"/><text x="570" y="169">D</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="110" y1="165" x2="230" y2="165"/><line x1="270" y1="165" x2="390" y2="165"/></g>
+  <line x1="430" y1="165" x2="550" y2="165" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/><text x="490" y="170" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700">X</text>
+  <g stroke="#dc2626" stroke-width="1.4"><line x1="395" y1="190" x2="268" y2="190" marker-end="url(#arr)"/><line x1="235" y1="190" x2="108" y2="190" marker-end="url(#arr)"/></g>
+  <text x="250" y="206" font-size="9.5" fill="#b91c1c" text-anchor="middle">update: D, metric = infinity, seq = D-237 (odd)</text>
+</svg>
+<figcaption><b>Fig 4.6</b> DSDV: a linear network A-B-C-D, and the update sent when the C-D link breaks.</figcaption>
+</figure>
+<table>
+<colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
+<tr><th>Destination</th><th>Next hop</th><th>Metric (hops)</th><th>Sequence number</th></tr>
+<tr><td>A</td><td>A</td><td>0</td><td>A-550</td></tr>
+<tr><td>B</td><td>B</td><td>1</td><td>B-102</td></tr>
+<tr><td>C</td><td>B</td><td>2</td><td>C-588</td></tr>
+<tr><td>D</td><td>B</td><td>3</td><td>D-236 (becomes <b>infinity, D-237</b> after the break)</td></tr>
+</table>
+<ol class="steps">
+<li>Each node keeps a <b>routing table</b>: destination, next hop, metric (hop count), destination sequence number, install time.</li>
+<li>Nodes <b>advertise their tables periodically</b> and when the topology changes: a <b>full dump</b> (many packets) occasionally and <b>incremental updates</b> (only changes, one packet) in between.</li>
+<li>Each destination tags its own advertisement with a <b>new even sequence number</b>. A node prefers the route with the <b>higher sequence number</b>; if equal, the <b>smaller metric</b>.</li>
+<li>When a node detects a <b>broken link</b>, it sets the metric to infinity and gives the route an <b>odd</b> sequence number (old number + 1); the destination later overrides it with a higher even number.</li>
+<li>A <b>settling time</b> delays advertising routes whose metric keeps changing, avoiding route fluctuation. Loops are avoided by the sequence numbers.</li>
+</ol>
+
+<h3>DSR: working</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 275" width="650">
+  <g stroke="#94a3b8" stroke-width="1.6"><line x1="68" y1="105" x2="162" y2="62"/><line x1="68" y1="115" x2="162" y2="158"/><line x1="198" y1="58" x2="312" y2="98"/><line x1="198" y1="162" x2="312" y2="122"/><line x1="348" y1="110" x2="462" y2="110"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="50" cy="110" r="20" fill="#dcfce7" stroke="#16a34a"/><text x="50" y="114">S</text>
+    <circle cx="180" cy="50" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="54">A</text>
+    <circle cx="180" cy="170" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="174">B</text>
+    <circle cx="330" cy="110" r="20" fill="#dbeafe" stroke="#2563eb"/><text x="330" y="114">C</text>
+    <circle cx="480" cy="110" r="20" fill="#fef3c7" stroke="#d97706"/><text x="480" y="114">D</text>
+  </g>
+  <g font-size="9.5" fill="#1d4ed8" font-weight="700" text-anchor="middle"><text x="95" y="72">RREQ [S]</text><text x="95" y="162">RREQ [S]</text><text x="270" y="72">RREQ [S,A]</text><text x="270" y="158">RREQ [S,B]</text><text x="405" y="98">RREQ [S,A,C]</text></g>
+  <g font-size="9.5" fill="#475569"><text x="520" y="100">Source S, target D, request id</text><text x="520" y="114">kept at every node; the copy [S,B]</text><text x="520" y="128">arriving later at C is discarded.</text><text x="520" y="152">D copies the route record into RREP</text><text x="520" y="166">and returns it to S.</text></g>
+  <text x="10" y="208" font-size="11" font-weight="700" fill="#15803d">RREP travels the reverse path with the route:</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="30" y="220" width="60" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="240">S</text>
+    <rect x="150" y="220" width="60" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="180" y="240">A</text>
+    <rect x="270" y="220" width="60" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="240">C</text>
+    <rect x="390" y="220" width="60" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="420" y="240">D</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.8"><line x1="388" y1="235" x2="332" y2="235" marker-end="url(#arg)"/><line x1="268" y1="235" x2="212" y2="235" marker-end="url(#arg)"/><line x1="148" y1="235" x2="92" y2="235" marker-end="url(#arg)"/></g>
+  <text x="480" y="239" font-size="10" fill="#15803d">RREP [S, A, C, D]</text>
+</svg>
+<figcaption><b>Fig 4.7</b> DSR route discovery: RREQ flooding with route record, and RREP returning the route.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Route discovery</b>: if the source has no route in its <b>route cache</b>, it floods a <b>Route Request (RREQ)</b> carrying source, target, a unique <b>request id</b> and a <b>route record</b>. Each intermediate node appends its own address and rebroadcasts; it <b>drops duplicates</b> (same source and id, or its own address already in the record).</li>
+<li>The <b>target</b> (or a node with a cached route) returns a <b>Route Reply (RREP)</b> with the complete route along the reverse path (or through its own discovery if links are not symmetric).</li>
+<li><b>Data forwarding</b>: the source puts the <b>whole route in the packet header</b> (source routing); intermediate nodes simply forward to the next address in the header, so they need no routing tables.</li>
+<li><b>Route maintenance</b>: if a link fails (no link-layer acknowledgement), the detecting node sends a <b>Route Error (RERR)</b> to the source, which removes all routes using that link, tries another cached route (or <b>salvages</b> the packet), or starts a new discovery.</li>
+<li><b>Optimisations</b>: route caching, overhearing (promiscuous mode) to learn routes, expanding-ring search to limit flooding, gratuitous route replies.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>DSDV</th><th>DSR</th></tr>
+<tr><td><b>Type</b></td><td>Proactive (table-driven), distance vector</td><td>Reactive (on-demand), source routing</td></tr>
+<tr><td><b>Routing information</b></td><td>Complete table at every node</td><td>Route cache; route carried in the packet</td></tr>
+<tr><td><b>Updates</b></td><td>Periodic and triggered (full / incremental)</td><td>Only when needed (RREQ, RREP, RERR)</td></tr>
+<tr><td><b>Route availability</b></td><td>Always (low start-up delay)</td><td>Discovery delay before first packet</td></tr>
+<tr><td><b>Loop avoidance</b></td><td>Destination sequence numbers</td><td>Source route in header, duplicate check</td></tr>
+<tr><td><b>Overhead</b></td><td>High control traffic, even if idle</td><td>Header grows with route length; flooding on discovery</td></tr>
+<tr><td><b>Scalability</b></td><td>Poor for large or highly mobile networks</td><td>Good for small to medium diameter</td></tr>
+</table>
+
+<div class="cols2">
+<div class="pc good"><h4>DSDV advantages / disadvantages</h4><ul><li>+ Loop-free, routes always ready</li><li>+ Simple, reuses distance vector</li><li>- Constant update overhead, wastes battery and bandwidth</li><li>- Slow convergence; poor with high mobility</li></ul></div>
+<div class="pc good"><h4>DSR advantages / disadvantages</h4><ul><li>+ No periodic updates, loop-free, multiple cached routes</li><li>+ Efficient when traffic is light</li><li>- Source-route header grows; RREQ flooding</li><li>- Stale cache, discovery delay, poor for large networks</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Cost of one DSR route discovery</div>
+<div class="eq">RREQ transmissions = number of nodes that rebroadcast once &nbsp;&nbsp; RREP transmissions = hops in the route &nbsp;&nbsp; DSR header &asymp; 4 B + 4 B per intermediate address</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: DSR route discovery in Fig 4.7</div>
+<p>S broadcasts RREQ [S] (1 transmission); A and B each rebroadcast once (RREQ [S,A], RREQ [S,B]: 2 transmissions); C accepts the first copy and rebroadcasts RREQ [S,A,C] once (1 transmission), the later copy [S,B] is discarded; D is the target. <b>RREQ transmissions = 1 + 2 + 1 = 4.</b> D returns the RREP along D-C-A-S: <b>3 unicast transmissions</b>. Total <b>7 packets</b> for a 3-hop route. Data packets then carry the route S, A, C, D with two intermediate addresses: header = 4 + 2 &times; 4 = <b>12 bytes</b>. DSDV in the same 5-node network would instead send a table update from every node every period, whether data is sent or not.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In a rescue operation, soldiers' radios form a MANET. With DSDV every radio keeps a map of all others and refreshes it continuously (always ready, but busy). With DSR a radio looks for a path to the commander only when it needs to talk, floods a request, gets the path back and then sends all data with that path written in the header.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>4 times</b>, always together: "Describe DSDV and DSR routing algorithms for adhoc networks" (N22 8M, N23 9M, M25 9M); M23 splits it as DSDV 4M + DSR 4M. Give <b>both</b> protocols in equal depth, <b>Fig 4.6</b>, <b>Fig 4.7</b>, a table of the DSDV routing entries and the comparison table.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: DSDV and DSR routing algorithms for ad hoc networks <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q3 a, M23 Q3 a, N23 Q4 b, M25 Q4 b.</p>
+<p><b>9M:</b> MANET and classification (1) + DSDV working with table and Fig 4.6 (3) + DSR discovery / maintenance with Fig 4.7 (3) + comparison table (1) + advantages and disadvantages (1). <b>8M / M23 (4 + 4):</b> DSDV 4M: table fields, sequence numbers, updates, broken link, advantages. DSR 4M: RREQ, RREP, route record, RERR, advantages.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">MANET</span><span class="chip">DSDV</span><span class="chip">DSR</span><span class="chip">proactive</span><span class="chip">reactive</span><span class="chip">sequence number</span><span class="chip">RREQ / RREP / RERR</span><span class="chip">route cache</span><span class="chip">source routing</span><span class="chip">settling time</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.5 -->
+<!--TOPIC 4.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>DHCP (Dynamic Host Configuration Protocol, RFC 2131)</b> is an application-layer client-server protocol that <b>automatically assigns an IP address and other network settings (subnet mask, default gateway, DNS server, lease time)</b> to hosts from a pool, for a limited <b>lease</b> time. It runs over UDP (server port 67, client port 68). In Mobile IP it gives a mobile node a <b>co-located care-of address</b> in a foreign network.</p>
+</div>
+
+<h3>DHCP protocol mechanism (DORA)</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 285" width="650">
+  <g font-size="11.5" text-anchor="middle" font-weight="700"><text x="130" y="18">DHCP Client</text><text x="550" y="18">DHCP Server</text></g>
+  <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="130" y1="26" x2="130" y2="195"/><line x1="550" y1="26" x2="550" y2="195"/></g>
+  <g stroke-width="1.8"><line x1="132" y1="50" x2="548" y2="50" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="90" x2="132" y2="90" stroke="#16a34a" marker-end="url(#arg)"/><line x1="132" y1="130" x2="548" y2="130" stroke="#2563eb" marker-end="url(#arb)"/><line x1="548" y1="170" x2="132" y2="170" stroke="#16a34a" marker-end="url(#arg)"/></g>
+  <g font-size="10.5" fill="#334155" text-anchor="middle"><text x="340" y="42" font-weight="700" fill="#1d4ed8">1 DHCPDISCOVER (broadcast)</text><text x="340" y="63" font-size="9.5">src 0.0.0.0:68, dst 255.255.255.255:67, "I need an IP address"</text>
+  <text x="340" y="82" font-weight="700" fill="#15803d">2 DHCPOFFER</text><text x="340" y="103" font-size="9.5">offered IP, mask, gateway, DNS, lease time</text>
+  <text x="340" y="122" font-weight="700" fill="#1d4ed8">3 DHCPREQUEST (broadcast)</text><text x="340" y="143" font-size="9.5">"I accept the offer from this server"</text>
+  <text x="340" y="162" font-weight="700" fill="#15803d">4 DHCPACK</text><text x="340" y="183" font-size="9.5">confirms the lease; client configures its interface</text></g>
+  <text x="10" y="222" font-size="11" font-weight="700" fill="#334155">Lease timeline</text>
+  <rect x="40" y="235" width="600" height="14" fill="#dcfce7" stroke="#16a34a"/>
+  <g stroke="#dc2626" stroke-width="1.6"><line x1="340" y1="228" x2="340" y2="256"/><line x1="565" y1="228" x2="565" y2="256"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="40" y="270">lease start</text><text x="340" y="270">T1 = 50%: renew (unicast request)</text><text x="565" y="270">T2 = 87.5%: rebind (broadcast)</text><text x="640" y="228">expiry</text></g>
+</svg>
+<figcaption><b>Fig 4.8</b> DHCP four-message exchange (DORA) and lease timers.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Discover</b>: a new client (no IP address) broadcasts DHCPDISCOVER; a <b>relay agent</b> forwards it if the server is on another subnet.</li>
+<li><b>Offer</b>: one or more servers reply with DHCPOFFER containing an unused address and configuration.</li>
+<li><b>Request</b>: the client chooses one offer and broadcasts DHCPREQUEST naming that server (other servers withdraw their offers).</li>
+<li><b>Acknowledge</b>: the server sends DHCPACK; the lease starts. A DHCPNAK refuses the request.</li>
+<li><b>Renewal</b>: at <b>T1 = 50%</b> of the lease the client asks the same server to renew; at <b>T2 = 87.5%</b> it broadcasts to any server (rebinding); the client may <b>release</b> the address earlier (DHCPRELEASE), or <b>decline</b> it if it detects a conflict (DHCPDECLINE).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Static IP</th><th>DHCP</th></tr>
+<tr><td><b>Configuration</b></td><td>Manual at each host</td><td>Automatic from a server</td></tr>
+<tr><td><b>Address reuse</b></td><td>Fixed, wasted when host is off</td><td>Leased and recycled</td></tr>
+<tr><td><b>Mobility</b></td><td>Must reconfigure in each network</td><td>New address on each network automatically</td></tr>
+<tr><td><b>Errors</b></td><td>Conflicts and typing errors</td><td>Central control, fewer conflicts</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Zero-configuration for users</li><li>Efficient reuse of the address pool</li><li>Central management, supports mobility</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Server is a single point of failure</li><li>Address changes between leases</li><li>Rogue DHCP servers and spoofing risk</li><li>New address breaks TCP sessions (hence Mobile IP)</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Campus and office LANs, Wi-Fi hotspots</li><li>Home routers</li><li>Co-located COA in Mobile IP</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Lease timers</div>
+<div class="eq">T1 = 0.5 &times; lease time &nbsp;&nbsp; T2 = 0.875 &times; lease time</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: lease and pool</div>
+<p>A server hands out addresses 192.168.1.10 to 192.168.1.200 with an 8-hour lease. Pool size = 200 - 10 + 1 = <b>191 addresses</b>. The client renews at T1 = 0.5 &times; 8 = <b>4 hours</b> and starts rebinding at T2 = 0.875 &times; 8 = <b>7 hours</b>; if no server answers by 8 hours it must stop using the address and send DHCPDISCOVER again. (A full /24 network has 2<sup>8</sup> - 2 = 254 usable host addresses.)</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When your phone joins the college Wi-Fi it broadcasts a DHCP discover, the router offers 192.168.1.57 with gateway and DNS, the phone requests it, and the router acknowledges for 8 hours. The same happens in a hotel, with a completely different address, without you typing anything.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain in detail the DHCP protocol mechanism" (N23 9M) and "Write a short note on: DHCP protocol mechanism" (M25 9M). Draw <b>Fig 4.8</b> with the four messages DORA, list what the offer carries, the lease timers and the role in Mobile IP.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: DHCP protocol mechanism <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: N23 Q3 b, M25 Q3 b.</p>
+<p>Definition and ports (1) + Fig 4.8 (3) + four steps with message contents (3) + lease renewal, relay agent, other messages (1) + advantages / disadvantages and use in Mobile IP (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">DHCP</span><span class="chip">DORA</span><span class="chip">DISCOVER</span><span class="chip">OFFER</span><span class="chip">REQUEST</span><span class="chip">ACK</span><span class="chip">lease</span><span class="chip">T1 / T2</span><span class="chip">UDP 67 / 68</span><span class="chip">relay agent</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.6 -->
+<!--TOPIC 4.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Triangular routing</b> is the <b>inefficient path</b> in basic Mobile IP: packets <b>from a correspondent node (CN) to the mobile node (MN)</b> go first to the home network and the <b>home agent (HA)</b>, which tunnels them to the care-of address, while packets <b>from the MN to the CN</b> go directly. The forward and return paths form a <b>triangle</b> (CN - HA - MN - CN), even when CN and MN are close to each other.</p>
+</div>
+
+<h3>The problem and its solution</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="650">
+  <text x="165" y="16" text-anchor="middle" font-size="11" font-weight="700">(a) Triangular routing (problem)</text>
+  <text x="515" y="16" text-anchor="middle" font-size="11" font-weight="700">(b) Route optimisation (solution)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="20" y="40" width="72" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="56" y="63">CN</text>
+    <rect x="125" y="170" width="80" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="165" y="193">HA</text>
+    <rect x="245" y="40" width="72" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="281" y="58">MN</text><text x="281" y="71" font-size="9">(FA, COA)</text>
+    <rect x="370" y="40" width="72" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="406" y="63">CN</text>
+    <rect x="475" y="170" width="80" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="515" y="193">HA</text>
+    <rect x="595" y="40" width="72" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="631" y="58">MN</text><text x="631" y="71" font-size="9">(FA, COA)</text>
+  </g>
+  <g stroke-width="1.8" fill="none"><line x1="56" y1="80" x2="145" y2="168" stroke="#2563eb" marker-end="url(#arb)"/><line x1="185" y1="168" x2="272" y2="80" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)"/><line x1="245" y1="66" x2="94" y2="66" stroke="#16a34a" marker-end="url(#arg)"/>
+  <line x1="442" y1="52" x2="593" y2="52" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)"/><line x1="593" y1="68" x2="444" y2="68" stroke="#16a34a" marker-end="url(#arg)"/><line x1="490" y1="168" x2="416" y2="82" stroke="#d97706" stroke-dasharray="5 3" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="55" y="140" text-anchor="middle">1 to home</text><text x="55" y="152" text-anchor="middle">address</text><text x="248" y="140" text-anchor="middle" fill="#1d4ed8" font-weight="700">2 tunnel to COA</text><text x="170" y="60" text-anchor="middle" fill="#15803d" font-weight="700">3 direct reply</text>
+  <text x="515" y="43" text-anchor="middle" fill="#1d4ed8" font-weight="700">CN tunnels directly to COA</text><text x="515" y="86" text-anchor="middle" fill="#15803d" font-weight="700">direct reply</text><text x="440" y="140" text-anchor="middle" fill="#b45309" font-weight="700">Binding update</text><text x="440" y="152" text-anchor="middle" fill="#b45309">(MN's COA)</text></g>
+  <text x="165" y="232" text-anchor="middle" font-size="10" fill="#b91c1c">path CN-HA-MN: long, via the home network</text><text x="515" y="232" text-anchor="middle" font-size="10" fill="#15803d">path CN-MN: short, via binding cache at the CN</text>
+</svg>
+<figcaption><b>Fig 4.9</b> Triangular routing in Mobile IP and its removal by route optimisation.</figcaption>
+</figure>
+
+<h3>Problems caused by triangular routing</h3>
+<ul>
+<li><b>Longer path and delay</b>: if the CN and MN are in the same far-away city and the HA is in the home country, every packet to the MN crosses the world and back.</li>
+<li><b>Wasted bandwidth and HA load</b>: the HA must process and encapsulate every packet; it is a bottleneck and single point of failure.</li>
+<li><b>Ingress filtering</b>: the MN's direct packets carry the home address as source, which a foreign-network firewall may drop (needs reverse tunnelling).</li>
+<li>Asymmetric paths, jitter for real-time traffic.</li>
+</ul>
+
+<h3>Solutions</h3>
+<ol class="steps">
+<li><b>Route optimisation</b>: when the HA tunnels a packet for the MN, it also sends the CN a <b>Binding Update</b> with the MN's current COA. The CN stores it in a <b>binding cache</b> and from then on <b>tunnels packets directly</b> to the COA (CN must be mobility-aware); the HA is bypassed.</li>
+<li><b>Smooth handoff</b>: when the MN moves, it asks the new FA to send a <b>Binding Update to the previous FA</b>, which forwards in-flight packets to the new COA and sends a <b>Binding Warning</b> to the CN to update its cache.</li>
+<li><b>Reverse tunnelling</b>: packets from the MN also go through the HA, making the path symmetric and avoiding ingress-filter drops (but it is longer, not shorter).</li>
+<li><b>Security</b>: binding updates must be <b>authenticated</b>, otherwise an attacker can redirect traffic (in Mobile IPv6 route optimisation is built in, protected by the return-routability procedure).</li>
+</ol>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Triangular routing (basic)</th><th>Route optimisation</th></tr>
+<tr><td><b>CN to MN path</b></td><td>CN - HA - COA - MN</td><td>CN - COA - MN</td></tr>
+<tr><td><b>HA load</b></td><td>Every packet</td><td>Only the first packet</td></tr>
+<tr><td><b>CN support</b></td><td>None needed</td><td>Binding cache, tunnelling at CN</td></tr>
+<tr><td><b>Delay</b></td><td>High</td><td>Low</td></tr>
+<tr><td><b>Security</b></td><td>Simple (HA authenticated)</td><td>Needs authenticated binding updates</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Path delay</div>
+<div class="eq">Delay (triangular) = d(CN,HA) + d(HA,COA) + d(COA,MN) &nbsp;&nbsp; Delay (optimised) = d(CN,COA) + d(COA,MN)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: delay with and without route optimisation</div>
+<p>Let the one-way delays be CN-HA = 40 ms, HA-FA = 50 ms, FA-MN = 5 ms, and the direct CN-FA = 10 ms (CN and MN are in nearby networks). <b>Triangular routing</b>: CN to MN = 40 + 50 + 5 = <b>95 ms</b>; MN to CN (direct) = 5 + 10 = <b>15 ms</b>; round trip = 110 ms. <b>With route optimisation</b>: CN to MN = 10 + 5 = <b>15 ms</b>, round trip = 30 ms. The forward delay is reduced by 95 / 15 = <b>6.3 times</b>, and the HA is free of data traffic.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Gains of optimisation</h4><ul><li>Shorter, faster path</li><li>Lower load on HA and home network</li><li>Better for VoIP / video</li></ul></div>
+<div class="pc bad"><h4>Costs</h4><ul><li>CN must support Mobile IP</li><li>Binding update overhead at every move</li><li>Needs strong authentication</li></ul></div>
+<div class="pc use"><h4>Where it matters</h4><ul><li>Roaming VoIP, video calls</li><li>Vehicle networks</li><li>Mobile IPv6 (built in)</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>You are in Bangalore and your friend in Bangalore calls your phone whose home network is in Delhi. Without optimisation, the friend's packets travel to Delhi's home agent and back to Bangalore, although you are in the same city. With route optimisation your friend's phone learns your care-of address and sends packets directly, so the call has low delay.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>, both as a pair "problem of Triangular Routing and the solution" (N24 7M "Discuss in detail", M26 7M "Summarise"). Give the definition, Fig 4.9 (a) and (b), 3 to 4 problems, route optimisation with binding update and binding cache, and the delay example.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Problem of triangular routing and the solution <span class="mk">7 marks</span></div><div class="ab">
+<p class="lead">Fits: N24 Q4 b, M26 Q4 b.</p>
+<p>Definition and Fig 4.9 a (2) + problems (2) + solution: route optimisation with binding update, binding cache, smooth handoff (2) + comparison or numerical (1). For "summarise" give the short version: definition, 3 problems, 3-line solution.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">triangular routing</span><span class="chip">route optimisation</span><span class="chip">binding update</span><span class="chip">binding cache</span><span class="chip">binding warning</span><span class="chip">reverse tunnel</span><span class="chip">ingress filtering</span><span class="chip">smooth handoff</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.7 -->
+<!--TOPIC 4.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>VANET (Vehicular Ad hoc Network)</b> is a special type of mobile ad hoc network in which <b>vehicles act as mobile nodes</b>, communicating with each other (<b>V2V</b>) and with <b>roadside units (RSUs)</b> and infrastructure (<b>V2I</b>) over short-range wireless links (IEEE 802.11p / DSRC, C-V2X) to provide <b>road safety, traffic efficiency and infotainment</b>. It is the basis of Intelligent Transportation Systems (ITS).</p>
+</div>
+
+<h3>VANET architecture</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 255" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="215" y="8" width="250" height="38" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="340" y="25" font-weight="700">Internet / Trusted Authority</text><text x="340" y="39" font-size="9">traffic management, certificates, cloud</text>
+    <rect x="95" y="78" width="100" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="145" y="99">RSU 1</text>
+    <rect x="290" y="78" width="100" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="340" y="99">Cellular tower</text>
+    <rect x="485" y="78" width="100" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="535" y="99">RSU 2</text>
+  </g>
+  <rect x="10" y="170" width="660" height="38" fill="#e2e8f0" stroke="#94a3b8"/><line x1="10" y1="189" x2="670" y2="189" stroke="#fff" stroke-dasharray="14 10" stroke-width="2"/>
+  <g font-size="10" text-anchor="middle">
+    <rect x="40" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="76" y="157">Car 1 OBU</text>
+    <rect x="175" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="211" y="157">Car 2 OBU</text>
+    <rect x="320" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="356" y="157">Car 3 OBU</text>
+    <rect x="470" y="140" width="72" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="506" y="157">Car 4 OBU</text>
+    <rect x="590" y="140" width="72" height="26" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="626" y="157">Truck OBU</text>
+  </g>
+  <g stroke-width="1.5" fill="none"><line x1="112" y1="153" x2="173" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="249" y1="153" x2="318" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="472" y1="153" x2="394" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/><line x1="588" y1="153" x2="544" y2="153" stroke="#16a34a" stroke-dasharray="4 3" marker-end="url(#arg)"/>
+  <line x1="90" y1="138" x2="125" y2="114" stroke="#2563eb" marker-end="url(#arb)"/><line x1="356" y1="138" x2="345" y2="114" stroke="#2563eb" marker-end="url(#arb)"/><line x1="506" y1="138" x2="525" y2="114" stroke="#2563eb" marker-end="url(#arb)"/>
+  <line x1="145" y1="78" x2="260" y2="46" stroke="#475569" marker-end="url(#ar)"/><line x1="340" y1="78" x2="340" y2="48" stroke="#475569" marker-end="url(#ar)"/><line x1="535" y1="78" x2="420" y2="46" stroke="#475569" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155"><text x="125" y="236" text-anchor="middle" fill="#15803d" font-weight="700">green dashed: V2V (ad hoc domain, 802.11p)</text><text x="395" y="236" text-anchor="middle" fill="#1d4ed8" font-weight="700">blue: V2I (infrastructure domain)</text><text x="590" y="236" text-anchor="middle" font-weight="700">OBU: on-board unit</text>
+  <text x="125" y="222" text-anchor="middle">In-vehicle domain: OBU + application unit (AU) + sensors</text></g>
+</svg>
+<figcaption><b>Fig 4.10</b> VANET architecture: in-vehicle, ad hoc (V2V) and infrastructure (V2I) domains.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>Components</h4><ul><li><b>OBU (On-Board Unit)</b>: radio, GPS, processor in each vehicle</li><li><b>AU (Application Unit)</b>: runs safety / infotainment apps</li><li><b>RSU (Road-Side Unit)</b>: fixed access point at the roadside, gateway to the Internet</li><li><b>Trusted authority</b>: issues certificates, handles privacy and revocation</li></ul></div>
+<div class="pc use"><h4>Communication modes</h4><ul><li><b>V2V</b>: vehicle to vehicle (pure ad hoc)</li><li><b>V2I</b>: vehicle to RSU / cellular</li><li><b>V2P / V2X</b>: pedestrian, everything</li><li>Standards: IEEE 802.11p (DSRC, 5.9 GHz), IEEE 1609 WAVE, C-V2X</li></ul></div>
+</div>
+<div class="cols3">
+<div class="pc use"><h4>Characteristics</h4><ul><li>Very high mobility, fast topology change</li><li>Predictable (road-bound) movement</li><li>No power limit, GPS available</li><li>Dense in traffic, sparse at night</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li><b>Safety</b>: collision, emergency brake warning</li><li><b>Efficiency</b>: traffic, tolling, route advice</li><li><b>Infotainment</b>: Internet, media</li></ul></div>
+<div class="pc bad"><h4>Challenges</h4><ul><li>Security and privacy of identity</li><li>Short contact time, intermittent links</li><li>Scalability, routing, latency under 100 ms</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>MANET</th><th>VANET</th></tr>
+<tr><td><b>Nodes</b></td><td>Laptops, phones, sensors</td><td>Vehicles with OBU, RSUs</td></tr>
+<tr><td><b>Mobility</b></td><td>Random, slow</td><td>High speed, along roads</td></tr>
+<tr><td><b>Power</b></td><td>Battery limited</td><td>Vehicle battery, effectively unlimited</td></tr>
+<tr><td><b>Topology change</b></td><td>Moderate</td><td>Very fast</td></tr>
+<tr><td><b>Position info</b></td><td>Usually none</td><td>GPS and digital maps</td></tr>
+<tr><td><b>Main use</b></td><td>General communication</td><td>Safety and traffic applications</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Link lifetime between two vehicles</div>
+<div class="eq">Contact time = 2R / v<sub>rel</sub> (head-on, passing) &nbsp;&nbsp; v<sub>rel</sub> = v<sub>1</sub> + v<sub>2</sub> (opposite) or |v<sub>1</sub> - v<sub>2</sub>| (same direction)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: contact time and beacon spacing</div>
+<p>Two cars approach each other, each at 100 km/h = 27.8 m/s, so v<sub>rel</sub> = 55.6 m/s (200 km/h). With a radio range R = 300 m the contact time is 2 &times; 300 / 55.6 = <b>10.8 s</b> (with R = 1000 m: 36 s). A safety beacon sent at 10 Hz is sent every 0.1 s, i.e. every 27.8 &times; 0.1 = <b>2.78 m</b> of travel. A 100 ms message delay means the vehicle has already moved <b>2.78 m</b>, so safety messages need latency far below 100 ms and frequent beacons.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A car ahead brakes hard on a highway in fog. Its OBU broadcasts an emergency-brake warning to vehicles behind; they receive it in milliseconds and warn their drivers (or brake automatically) long before the brake lights are visible. An RSU passes the warning to a traffic-control centre which can reroute vehicles.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Explain VANET Architecture in details" (M24 Q3 b, N25 Q3 a; both 9M). Draw <b>Fig 4.10</b> with OBU, RSU, V2V, V2I and the three domains; give components, communication modes, standards (802.11p, 5.9 GHz), characteristics, applications and challenges.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: VANET architecture in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q3 b, N25 Q3 a.</p>
+<p>Definition and difference from MANET (1) + Fig 4.10 (3) + components and domains (2) + communication modes and standards (1) + applications (1) + challenges (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">VANET</span><span class="chip">OBU</span><span class="chip">RSU</span><span class="chip">V2V</span><span class="chip">V2I</span><span class="chip">802.11p</span><span class="chip">DSRC 5.9 GHz</span><span class="chip">WAVE</span><span class="chip">ITS</span><span class="chip">C-V2X</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.8 -->
+<!--TOPIC 4.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>ZRP (Zone Routing Protocol)</b> is a <b>hybrid routing protocol</b> for ad hoc networks that combines <b>proactive routing inside a limited zone</b> around each node and <b>reactive routing between zones</b>. A node's <b>routing zone</b> consists of all nodes within <b>zone radius &rho; hops</b>. Routes inside the zone are always known (IARP); routes to nodes outside are found on demand by sending the query only to the <b>peripheral (border) nodes</b> of the zone (IERP with bordercasting, BRP).</p>
+</div>
+
+<h3>ZRP architecture and routing zone</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 235" width="650">
+  <ellipse cx="205" cy="121" rx="170" ry="96" fill="#fff7ed" stroke="#d97706" stroke-dasharray="6 4"/><text x="205" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">routing zone of S, radius rho = 2 hops</text>
+  <g stroke="#94a3b8" stroke-width="1.6"><line x1="96" y1="115" x2="184" y2="68"/><line x1="96" y1="115" x2="184" y2="162"/><line x1="216" y1="65" x2="314" y2="65"/><line x1="216" y1="165" x2="314" y2="165"/><line x1="344" y1="77" x2="446" y2="112"/><line x1="344" y1="153" x2="446" y2="120"/></g>
+  <g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3" fill="none"><line x1="98" y1="110" x2="182" y2="64" marker-end="url(#arr)"/><line x1="218" y1="60" x2="312" y2="60" marker-end="url(#arr)"/><line x1="98" y1="120" x2="182" y2="166" marker-end="url(#arr)"/><line x1="218" y1="170" x2="312" y2="170" marker-end="url(#arr)"/></g>
+  <g stroke="#16a34a" stroke-width="2" fill="none"><line x1="352" y1="82" x2="446" y2="108" marker-end="url(#arg)"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="80" cy="115" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="80" y="119" font-weight="700">S</text>
+    <circle cx="200" cy="65" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="69">A</text>
+    <circle cx="200" cy="165" r="16" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="169">B</text>
+    <circle cx="330" cy="65" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="330" y="69">C</text>
+    <circle cx="330" cy="165" r="16" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="330" y="169">D</text>
+    <circle cx="460" cy="115" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="460" y="119" font-weight="700">E</text>
+  </g>
+  <g font-size="9.5" fill="#334155"><text x="200" y="45" text-anchor="middle">interior</text><text x="200" y="200" text-anchor="middle">interior</text><text x="330" y="45" text-anchor="middle" fill="#c2410c" font-weight="700">peripheral</text><text x="330" y="200" text-anchor="middle" fill="#c2410c" font-weight="700">peripheral</text><text x="460" y="145" text-anchor="middle">destination (3 hops)</text>
+  <text x="495" y="48" fill="#b91c1c" font-weight="700">red: RREQ bordercast</text><text x="495" y="62" fill="#b91c1c">from S to C and D</text><text x="495" y="82" fill="#15803d" font-weight="700">green: C finds E in its own</text><text x="495" y="96" fill="#15803d">zone and sends the reply</text><text x="495" y="198" fill="#334155">Route found: S - A - C - E</text></g>
+</svg>
+<figcaption><b>Fig 4.11</b> ZRP routing zone (radius 2) and bordercast of a route request.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 680 190" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="130" y="6" width="400" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="330" y="25">Application / transport layer (TCP / UDP)</text>
+    <rect x="130" y="42" width="400" height="104" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-dasharray="5 3"/><text x="170" y="56" font-size="9.5" font-weight="700" fill="#6d28d9">ZRP</text>
+    <rect x="145" y="62" width="170" height="32" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="230" y="76" font-weight="700">IERP</text><text x="230" y="88" font-size="9">reactive, between zones</text>
+    <rect x="357" y="62" width="160" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="437" y="76" font-weight="700">BRP</text><text x="437" y="88" font-size="9">bordercast resolution</text>
+    <rect x="145" y="102" width="372" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="331" y="117" font-weight="700">IARP</text><text x="331" y="130" font-size="9">proactive link-state routing inside the zone (radius rho)</text>
+    <rect x="130" y="152" width="400" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="330" y="165">MAC / IP layer with NDP (neighbour discovery: link up / down)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="319" y1="78" x2="353" y2="78" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="230" y1="95" x2="230" y2="101" marker-end="url(#ar)"/><line x1="437" y1="95" x2="437" y2="101" marker-end="url(#ar)"/><line x1="331" y1="136" x2="331" y2="150" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 4.12</b> Components of the ZRP architecture: NDP, IARP, IERP and BRP.</figcaption>
+</figure>
+
+<ol class="steps">
+<li><b>Neighbour discovery (NDP)</b>: each node learns its 1-hop neighbours by beacons; link-up and link-down events are passed to IARP.</li>
+<li><b>IARP (Intra-zone Routing Protocol)</b>: proactive link-state updates are exchanged only within radius &rho;, so every node knows routes to all nodes in its zone (<b>interior nodes</b> at distance &lt; &rho;, <b>peripheral nodes</b> at distance exactly &rho;).</li>
+<li><b>Destination in the zone?</b> If yes, route immediately from the table (no delay, no discovery).</li>
+<li><b>IERP (Inter-zone Routing Protocol)</b>: if not, the source <b>bordercasts</b> a route request to its <b>peripheral nodes</b> using <b>BRP</b> (a multicast tree built from IARP topology). Each peripheral node checks <b>its own zone</b>; if the destination is there it replies with the route, otherwise it bordercasts further.</li>
+<li><b>Query control</b>: query detection (QD1/QD2) and early termination stop the same query from re-entering covered zones; this makes bordercasting cheaper than flooding.</li>
+<li><b>Adaptation</b>: &rho; = 1 behaves like pure reactive routing (flooding), &rho; = infinity like pure proactive routing; a suitable &rho; balances both.</li>
+</ol>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:26%"><col style="width:28%"></colgroup>
+<tr><th>Point</th><th>Proactive (DSDV)</th><th>Reactive (DSR)</th><th>Hybrid (ZRP)</th></tr>
+<tr><td><b>Route knowledge</b></td><td>All nodes</td><td>On demand only</td><td>Zone proactive, rest on demand</td></tr>
+<tr><td><b>Control overhead</b></td><td>High (periodic)</td><td>High flooding when traffic is heavy</td><td>Moderate: local updates, bordercast queries</td></tr>
+<tr><td><b>Start-up delay</b></td><td>None</td><td>High</td><td>None inside zone, moderate outside</td></tr>
+<tr><td><b>Scalability</b></td><td>Poor</td><td>Medium</td><td>Good (tunable radius)</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Lower overhead than pure proactive</li><li>Lower delay than pure reactive</li><li>Zone radius adapts to network</li><li>Scalable, bordercast reduces flooding</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Choosing a good zone radius is difficult</li><li>Proactive zone traffic with high mobility</li><li>Complex (four sub-protocols)</li><li>Zone-overlap redundancy in dense areas</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Large MANETs, military nets</li><li>Disaster-recovery networks</li><li>Sensor and vehicular networks</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Zone definition</div>
+<div class="eq">Routing zone(S) = { nodes X : hop distance d(S, X) &le; &rho; } &nbsp;&nbsp; Peripheral nodes = { X : d(S, X) = &rho; }</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: zone of S in Fig 4.11</div>
+<p>Hop distances from S (found by breadth-first search): A = 1, B = 1, C = 2, D = 2, E = 3. For &rho; = 2 the zone is {A, B, C, D}, so S keeps <b>4 proactive routes</b>; <b>interior nodes</b> = A, B; <b>peripheral nodes</b> = C, D. E is outside the zone (3 hops), so S bordercasts the query to C and D. Both have E at distance 1 in their own zones, so each can reply: routes <b>S-A-C-E</b> and <b>S-B-D-E</b>, both of <b>3 hops</b>. With &rho; = 1 the same discovery would need the query to travel through A, B, C, D (flooding); with &rho; = 3 S would know E already (5 table entries, more update traffic).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Think of a city delivery company: each driver knows all streets within a few kilometres (the zone), so nearby addresses need no lookup. For a far address, the driver asks the drivers at the edge of the zone, each of whom knows their own neighbourhood, until someone knows the destination.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b>: "Write a short note on Hybrid Routing ZRP Protocol, Explain with architecture" (M24 Q4 a, N25 Q4 b; both 9M). Define the zone and radius, draw <b>Fig 4.11</b> and <b>Fig 4.12</b>, explain IARP, IERP, BRP, NDP, bordercasting and compare with proactive and reactive protocols.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Hybrid routing: ZRP with architecture <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: M24 Q4 a, N25 Q4 b.</p>
+<p>Definition and hybrid idea (1) + Fig 4.11 zone with interior and peripheral nodes (2) + Fig 4.12 and components NDP, IARP, IERP, BRP (3) + working steps with bordercast (2) + comparison, advantages and disadvantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">ZRP</span><span class="chip">hybrid routing</span><span class="chip">zone radius</span><span class="chip">IARP</span><span class="chip">IERP</span><span class="chip">BRP</span><span class="chip">NDP</span><span class="chip">bordercasting</span><span class="chip">peripheral node</span><span class="chip">query control</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 4.9 -->
+<!--TOPIC 4.9-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>Ad hoc wireless networks have special problems that wired networks do not have. The <b>hidden terminal problem</b> occurs when two nodes that cannot hear each other transmit to the same receiver, causing a collision at the receiver. The <b>exposed terminal problem</b> occurs when a node refrains from transmitting to another node because it hears a nearby transmission that would not actually interfere with its receiver. <b>Mobility of nodes</b> and <b>resource constraints</b> (battery, bandwidth, processing, memory) are the other major issues.</p>
+</div>
+
+<h3>Hidden and exposed terminal problems</h3>
+<figure class="fig">
+<svg viewBox="0 0 700 250" width="650">
+  <text x="165" y="16" text-anchor="middle" font-size="11" font-weight="700">(a) Hidden terminal</text>
+  <text x="497" y="16" text-anchor="middle" font-size="11" font-weight="700">(b) Exposed terminal</text>
+  <g fill="none" stroke-dasharray="5 3"><circle cx="100" cy="110" r="70" stroke="#2563eb"/><circle cx="230" cy="110" r="70" stroke="#dc2626"/><circle cx="465" cy="110" r="70" stroke="#7c3aed"/></g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="100" cy="110" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="100" y="114">A</text>
+    <circle cx="165" cy="110" r="14" fill="#fef3c7" stroke="#d97706"/><text x="165" y="114">B</text>
+    <circle cx="230" cy="110" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="230" y="114">C</text>
+    <circle cx="400" cy="110" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="400" y="114">A</text>
+    <circle cx="465" cy="110" r="14" fill="#ede9fe" stroke="#7c3aed"/><text x="465" y="114">B</text>
+    <circle cx="530" cy="110" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="530" y="114">C</text>
+    <circle cx="595" cy="110" r="14" fill="#dcfce7" stroke="#16a34a"/><text x="595" y="114">D</text>
+  </g>
+  <g stroke-width="2" fill="none"><line x1="116" y1="102" x2="149" y2="102" stroke="#2563eb" marker-end="url(#arb)"/><line x1="214" y1="102" x2="181" y2="102" stroke="#dc2626" marker-end="url(#arr)"/>
+  <line x1="449" y1="118" x2="416" y2="118" stroke="#7c3aed" marker-end="url(#ar)"/><line x1="546" y1="102" x2="579" y2="102" stroke="#dc2626" stroke-dasharray="4 3" marker-end="url(#arr)"/></g>
+  <text x="165" y="92" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="700">X</text>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="165" y="34">collision at B</text>
+  <text x="165" y="200">A and C are out of each other's range,</text><text x="165" y="213">so both transmit to B at the same time.</text><text x="165" y="227" fill="#15803d" font-weight="700">Fix: RTS / CTS handshake</text>
+  <text x="497" y="34">B sends to A; C hears B and waits</text>
+  <text x="497" y="200">C could send to D without disturbing A,</text><text x="497" y="213">but C hears B (inside B's range) and defers.</text><text x="497" y="227" fill="#15803d" font-weight="700">Fix: RTS / CTS, directional antennas, separate channels</text></g>
+</svg>
+<figcaption><b>Fig 4.13</b> Hidden terminal problem (a) and exposed terminal problem (b); dashed circles show transmission ranges.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc bad"><h4>Hidden terminal problem</h4><ul><li>A and C are both in range of B but <b>not in range of each other</b>.</li><li>Carrier sensing at A and C finds the channel idle; both transmit; <b>collision at B</b>.</li><li>Effect: wasted bandwidth, retransmissions, lower throughput.</li><li><b>Solutions</b>: <b>RTS/CTS</b> (MACA, IEEE 802.11 DCF) so the receiver's CTS silences hidden nodes; busy-tone (BTMA); power control.</li></ul></div>
+<div class="pc bad"><h4>Exposed terminal problem</h4><ul><li>B is sending to A; C wants to send to D, but <b>C hears B</b> and defers.</li><li>C's transmission would not reach A, so waiting is <b>unnecessary</b>.</li><li>Effect: lower channel reuse and throughput.</li><li><b>Solutions</b>: RTS/CTS-aware schemes (C hears no CTS from A, so it may send), directional antennas, separate data and control channels (DBTMA), power control.</li></ul></div>
+</div>
+
+<h3>Mobility of nodes and resource constraints</h3>
+<div class="cols2">
+<div class="pc use"><h4>Mobility of nodes</h4><ul><li>Nodes move, so the <b>topology changes continuously</b>; links break and form frequently.</li><li>Routes become stale: packet loss, route re-discovery, extra control traffic.</li><li>TCP mistakes mobility loss for congestion.</li><li><b>Handled by</b>: adaptive routing (DSDV, DSR, AODV, ZRP), link-layer feedback, location-aided and multipath routing, caching and repair.</li></ul></div>
+<div class="pc use"><h4>Resource constraints</h4><ul><li><b>Battery</b>: limited energy; routing and relaying drain it.</li><li><b>Bandwidth</b>: shared, low-capacity wireless channel.</li><li><b>Processing and memory</b>: small devices cannot keep large tables.</li><li><b>Handled by</b>: energy-aware routing, sleep/power-save modes, data compression, lightweight protocols, clustering.</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Hidden terminal</th><th>Exposed terminal</th></tr>
+<tr><td><b>Cause</b></td><td>Sender cannot sense the other sender</td><td>Sender senses a transmission that does not interfere</td></tr>
+<tr><td><b>Result</b></td><td>Collision at receiver</td><td>Unneeded waiting, lost reuse</td></tr>
+<tr><td><b>Affects</b></td><td>Reliability</td><td>Throughput / efficiency</td></tr>
+<tr><td><b>Remedy</b></td><td>RTS/CTS, busy tone</td><td>Directional antennas, separate channels</td></tr>
+</table>
+
+<h3>Other issues of ad hoc networks (quick table)</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup>
+<tr><th>Issue</th><th>Why it arises</th><th>Typical remedy</th></tr>
+<tr><td><b>Dynamic topology</b></td><td>Nodes move; links appear and vanish</td><td>Adaptive / multipath routing</td></tr>
+<tr><td><b>Limited energy</b></td><td>Battery-powered nodes also relay traffic</td><td>Energy-aware routing, sleep modes</td></tr>
+<tr><td><b>Limited bandwidth</b></td><td>Shared wireless channel, interference</td><td>Spatial reuse, compression</td></tr>
+<tr><td><b>Security</b></td><td>No central authority, open medium</td><td>Authenticated routing, key management</td></tr>
+<tr><td><b>Scalability and QoS</b></td><td>Flat structure, multi-hop delay</td><td>Clustering, hybrid routing (ZRP)</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">RTS / CTS saving</div>
+<div class="eq">Time lost in a collision &asymp; data frame time; with RTS/CTS the collision costs only the RTS frame time</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: cost of a hidden-terminal collision</div>
+<p>On a 2 Mb/s link, a 1500-byte data frame takes 1500 &times; 8 / 2 &times; 10<sup>6</sup> = <b>6 ms</b>. If A and C collide at B, up to 6 ms of channel time is wasted per collision. An RTS frame (20 bytes) takes 20 &times; 8 / 2 &times; 10<sup>6</sup> = <b>80 &micro;s</b> and a CTS (14 bytes) = <b>56 &micro;s</b>. A collision of two RTS frames wastes only 80 &micro;s, i.e. <b>75 times less</b> (6 ms / 80 &micro;s), and the CTS from B silences the hidden terminal C for the whole data transfer. The price is a fixed RTS + CTS overhead of about 136 &micro;s per frame (plus inter-frame spaces).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Two people standing at opposite ends of a long hall (A and C) both shout to someone in the middle (B) at the same time; neither hears the other, so B hears noise (hidden terminal). In the exposed case, a speaker in the middle talks to the left; a person on the right who hears that voice stays silent even though talking to a friend further right would disturb no one.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>2 times</b> as a 3-part short note: "i) Hidden and exposed terminal problem ii) Mobility of nodes iii) Resource Constraint" (N22 Q4 a 9M; M23 Q4 a 3 + 3 + 3). Write 3 equal parts; draw <b>Fig 4.13</b> for part (i).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Hidden / exposed terminal, mobility, resource constraints <span class="mk">9 marks (3 + 3 + 3)</span></div><div class="ab">
+<p class="lead">Fits: N22 Q4 a, M23 Q4 a.</p>
+<p><b>(i) Hidden and exposed terminal (3M):</b> Fig 4.13, one definition and effect for each, RTS/CTS. <b>(ii) Mobility (3M):</b> topology change, route breaks, effect on routing and TCP, remedies. <b>(iii) Resource constraints (3M):</b> battery, bandwidth, CPU/memory, remedies.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">hidden terminal</span><span class="chip">exposed terminal</span><span class="chip">RTS / CTS</span><span class="chip">MACA</span><span class="chip">carrier sensing</span><span class="chip">collision</span><span class="chip">node mobility</span><span class="chip">battery</span><span class="chip">bandwidth</span><span class="chip">energy-aware routing</span></div>
+<hr class="topic-end">
+
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">&#10003;</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Mobile IP</h4><ul>
+<li>MN, HA, FA, CN, COA (FA-COA or co-located); home address stays fixed.</li>
+<li>Three phases: agent discovery, registration (UDP 434), tunnelling.</li>
+<li>Tunnel HA to COA; IP-in-IP (proto 4, +20 B), minimal (proto 55, +8/12 B), GRE (proto 47, +24 B).</li></ul></div>
+<div class="pc"><h4>Agent discovery, DHCP, triangular routing</h4><ul>
+<li>Advert = ICMP type 9 + extension type 16; flags R B H F M G r T; solicitation type 10.</li>
+<li>DHCP: DORA, UDP 67/68, T1 = 50%, T2 = 87.5%.</li>
+<li>Triangular routing: CN to HA to MN; fixed by route optimisation (binding update, binding cache); reverse tunnel for ingress filtering.</li></ul></div>
+<div class="pc"><h4>Ad hoc routing</h4><ul>
+<li>DSDV: proactive, distance vector, even/odd sequence numbers, full and incremental updates.</li>
+<li>DSR: reactive, source routing, RREQ with route record, RREP, RERR, route cache.</li>
+<li>ZRP: hybrid, zone radius, IARP / IERP / BRP / NDP, bordercast to peripheral nodes.</li></ul></div>
+<div class="pc"><h4>VANET and ad hoc issues</h4><ul>
+<li>VANET: OBU, RSU, V2V, V2I, 802.11p (5.9 GHz); safety, efficiency, infotainment.</li>
+<li>Hidden terminal: collision at receiver; exposed terminal: needless waiting; fix with RTS/CTS.</li>
+<li>Mobility changes topology; battery, bandwidth and CPU are limited.</li></ul></div>
+</div>
+
+<h3>One-line definitions to memorise</h3>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Term</th><th>One-line definition</th></tr>
+<tr><td><b>Mobile IP</b></td><td>Lets a node keep its home IP address while moving between networks.</td></tr>
+<tr><td><b>Tunnelling</b></td><td>Carrying a packet inside another packet from HA to COA.</td></tr>
+<tr><td><b>Triangular routing</b></td><td>CN to MN goes via HA but MN to CN goes directly.</td></tr>
+<tr><td><b>DSDV</b></td><td>Table-driven distance-vector protocol using destination sequence numbers.</td></tr>
+<tr><td><b>DSR</b></td><td>On-demand source-routing protocol with route discovery and maintenance.</td></tr>
+<tr><td><b>ZRP</b></td><td>Hybrid protocol: proactive in a zone, reactive between zones.</td></tr>
+</table>
+
+<h3>Common mistakes in Unit 4 answers</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Concept errors</h4><ul><li>Telling the CN the COA (basic Mobile IP hides it).</li><li>Mixing advertisement with registration.</li><li>Calling DSR table-driven.</li><li>Mixing hidden and exposed terminal.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Number the steps in the figure.</li><li>Write protocol numbers 4, 55, 47.</li><li>Draw the advert packet with flags.</li><li>End with a comparison table.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Tunnelling (8x)</h4><ul><li>HA intercepts, encapsulates to COA</li><li>IP-in-IP 4 / minimal 55 / GRE 47</li><li>+20 / +8 or 12 / +24 bytes</li><li>Reverse tunnel: ingress filtering, TTL</li></ul></div>
+<div class="rv"><h4>Mobile IP (8x)</h4><ul><li>MN, HA, FA, CN, COA, binding</li><li>Discovery, registration, tunnel</li><li>FA-COA vs co-located COA</li><li>Home address fixed; TCP survives</li></ul></div>
+<div class="rv"><h4>Agent advert (5x)</h4><ul><li>ICMP type 9 + extension type 16</li><li>Flags R B H F M G r T</li><li>Length = 6 + 4N; seq no.</li><li>Solicitation type 10; 224.0.0.1</li></ul></div>
+<div class="rv"><h4>DSDV / DSR (4x)</h4><ul><li>DSDV: table, seq no. even / odd, settling time</li><li>DSR: RREQ route record, RREP, RERR, cache</li><li>Proactive vs reactive; header vs table overhead</li></ul></div>
+<div class="rv"><h4>DHCP (2x)</h4><ul><li>Discover, Offer, Request, Ack</li><li>UDP 67 server, 68 client</li><li>T1 50%, T2 87.5%; relay agent</li></ul></div>
+<div class="rv"><h4>Triangular routing (2x)</h4><ul><li>CN-HA-MN long, MN-CN direct</li><li>Route optimisation: binding update and cache</li><li>95 ms to 15 ms example</li></ul></div>
+<div class="rv"><h4>VANET (2x)</h4><ul><li>OBU, AU, RSU, TA</li><li>V2V, V2I; 802.11p, 5.9 GHz</li><li>Contact time = 2R / vrel = 10.8 s</li></ul></div>
+<div class="rv"><h4>ZRP (2x)</h4><ul><li>IARP, IERP, BRP, NDP</li><li>Zone radius rho; peripheral nodes</li><li>Bordercast; rho = 1 reactive</li></ul></div>
+<div class="rv"><h4>Ad hoc issues (2x)</h4><ul><li>Hidden: collision at receiver</li><li>Exposed: needless deferral</li><li>RTS 20 B, CTS 14 B: 75x cheaper collision</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key formulas and numbers</h4><ul><li>Overhead % = extra header / (packet + extra header): 100-byte packet gives 16.7% (IP-in-IP), 7.4% (minimal 8 B), 19.4% (GRE) · Advert extension length = 6 + 4N bytes</li><li>Delay: triangular = d(CN,HA) + d(HA,COA) + d(COA,MN) = 40 + 50 + 5 = 95 ms; optimised = 10 + 5 = 15 ms (6.3 times faster) · DHCP lease 8 h: T1 = 4 h, T2 = 7 h</li><li>VANET contact time = 2R / vrel = 2 x 300 / 55.6 = 10.8 s · 10 Hz beacon = 2.78 m at 100 km/h · RTS 80 us, CTS 56 us vs 6 ms data frame (75 times cheaper collision)</li><li>DSR discovery in Fig 4.7: 4 RREQ + 3 RREP = 7 packets; header 4 + 2 x 4 = 12 bytes · ZRP rho = 2: zone {A,B,C,D}, peripheral C, D, route S-A-C-E</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>4.1 tunnel and reverse tunnel · 4.2 encapsulation formats · 4.3 Mobile IP data transfer · 4.4 registration · 4.5 advertisement packet · 4.6 DSDV · 4.7 DSR · 4.8 DHCP · 4.9 triangular routing · 4.10 VANET · 4.11 ZRP zone · 4.12 ZRP components · 4.13 hidden / exposed terminal</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>MN</b>: mobile node</div><div><b>HA</b>: home agent</div><div><b>FA</b>: foreign agent</div>
+<div><b>COA</b>: care-of address</div><div><b>Binding</b>: home address + COA</div><div><b>Tunnel</b>: HA to COA</div>
+<div><b>IP-in-IP</b>: proto 4</div><div><b>Minimal enc.</b>: proto 55</div><div><b>GRE</b>: proto 47</div>
+<div><b>Reverse tunnel</b>: MN to HA</div><div><b>UDP 434</b>: registration</div><div><b>ICMP 9 / 16</b>: advert + ext.</div>
+<div><b>Solicitation</b>: ICMP 10</div><div><b>DORA</b>: DHCP steps</div><div><b>T1 / T2</b>: 50% / 87.5%</div>
+<div><b>Triangular routing</b>: indirect path</div><div><b>Route optimisation</b>: binding update</div><div><b>Ingress filtering</b>: source check</div>
+<div><b>DSDV</b>: sequence numbers</div><div><b>DSR</b>: route record</div><div><b>RREQ / RREP / RERR</b>: DSR messages</div>
+<div><b>ZRP</b>: zone routing</div><div><b>IARP / IERP / BRP</b>: ZRP parts</div><div><b>Bordercast</b>: to peripheral nodes</div>
+<div><b>VANET</b>: vehicle network</div><div><b>OBU / RSU</b>: vehicle / roadside unit</div><div><b>802.11p</b>: DSRC radio</div>
+<div><b>Hidden terminal</b>: collision at B</div><div><b>Exposed terminal</b>: needless wait</div><div><b>RTS / CTS</b>: handshake fix</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Tunnelling, encapsulation, reverse tunnelling; minimal encapsulation; IP packet delivery</td><td class="c">8x</td><td>4.2 (+4.1)</td></tr>
+<tr><td>Mobile IP: need, entities, terminology, data transfer with IPv4; requirements</td><td class="c">8x</td><td>4.1 (+5.12)</td></tr>
+<tr><td>Agent advertisement and discovery with packet overlay</td><td class="c">5x</td><td>4.3</td></tr>
+<tr><td>DSDV and DSR routing for ad hoc networks</td><td class="c">4x</td><td>4.4</td></tr>
+<tr><td>DHCP protocol mechanism</td><td class="c">2x</td><td>4.5</td></tr>
+<tr><td>Triangular routing problem and solution</td><td class="c">2x</td><td>4.6</td></tr>
+<tr><td>VANET architecture</td><td class="c">2x</td><td>4.7</td></tr>
+<tr><td>ZRP hybrid routing with architecture</td><td class="c">2x</td><td>4.8</td></tr>
+<tr><td>Hidden / exposed terminal, node mobility, resource constraints</td><td class="c">2x</td><td>4.9</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 4</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure</h4><ol><li>Definition with full forms (HA, FA, COA)</li><li>Neat numbered figure</li><li>Steps matching the numbers in the figure</li><li>Table (techniques, protocols)</li><li>Advantages, disadvantages, example</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Label the tunnel entry (HA) and exit (FA/MN).</li><li>For DSDV + DSR give equal space to both.</li><li>Show the packet fields (src, dst, protocol).</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<!--WR-START-->
+<section class="section-break" id="writeready">
+<h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<div class="cols2">
+<div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>Mobile IP in three words: Discover, Register, Tunnel.</b> The mobile node discovers an agent (advertisement), registers its care-of address with the home agent, and the home agent tunnels packets to it.</li><li><b>Entities: MN, HN, HA, FA, CN, COA</b> (mobile node, home network, home agent, foreign agent, correspondent node, care-of address).</li><li><b>Triangular routing</b>: CN &rarr; HA &rarr; FA &rarr; MN, but MN &rarr; CN directly. Fix: route optimisation or reverse tunnelling (reverse tunnelling is used when ingress filtering or firewalls block the direct path).</li><li><b>Three encapsulations and their overhead</b>: IP-in-IP 20 bytes, minimal 8 (12) bytes, GRE 24 bytes.</li><li><b>COA types</b>: foreign-agent COA (FA's address, shared by many nodes) and co-located COA (an address the node gets itself, for example by DHCP).</li><li><b>Registration uses UDP port 434</b>; messages are Registration Request and Registration Reply.</li></ul></div>
+<div class="pc good"><h4>30-second sketches</h4><ul><li><b>Mobile IP (30 s)</b>: draw three clouds: Home network (HA), Internet, Foreign network (FA). Put MN in the foreign network and CN on the Internet. Draw a solid arrow CN &rarr; HA, a dashed arrow (tunnel) HA &rarr; FA &rarr; MN, and a thin arrow MN &rarr; CN.</li><li><b>Tunnel (15 s)</b>: draw a packet with two headers: outer (HA to COA) stuck on the original packet (CN to MN).</li></ul></div>
+</div>
+<h3>Write-ready answers</h3>
+<div class="answer"><div class="ah">Q: Explain Mobile IP: need, entities and data transfer with a diagram <span class="mk">9 marks</span></div><div class="ab"><p><b>Need.</b> A normal IP address identifies both a host and its network. If a laptop moves to another network it cannot keep its address (packets would go to the old network) and a new address would break existing connections. Mobile IP lets a node <b>keep one permanent (home) address</b> and still receive packets anywhere.</p>
+<p><b>Entities.</b> <b>Mobile node (MN)</b> moves between networks. <b>Home agent (HA)</b> is a router in the home network that holds the MN's location. <b>Foreign agent (FA)</b> is a router in the visited network. <b>Care-of address (COA)</b> is the current temporary address (of the FA, or a co-located address). <b>Correspondent node (CN)</b> is the node communicating with the MN.</p>
+<p><b>Working in three phases.</b> (1) <b>Agent discovery</b>: HA and FA broadcast <i>agent advertisements</i> (ICMP router discovery with a mobility extension); from the advertisement the MN knows whether it is at home or away and gets the COA. (2) <b>Registration</b>: the MN sends a Registration Request (through the FA) to the HA with its COA and lifetime; the HA records the binding and returns a Registration Reply. (3) <b>Data transfer</b>: the CN sends a packet to the MN's home address; the HA intercepts it and <b>tunnels</b> it (encapsulation) to the COA; the FA removes the outer header (decapsulation) and delivers it to the MN. The MN replies <b>directly</b> to the CN using its home address as the source.</p>
+<p>Draw the three-network diagram with the tunnel, and mention triangular routing and its remedies (route optimisation, reverse tunnelling).</p></div></div>
+<div class="answer"><div class="ah">Q: Explain tunnelling, encapsulation and reverse tunnelling in Mobile IP <span class="mk">9 marks</span></div><div class="ab"><p><b>Tunnelling.</b> A tunnel is a <b>virtual path between the home agent and the care-of address</b>: the HA wraps each packet meant for the mobile node inside a new IP packet addressed to the COA, so the internet delivers it by normal routing. The tunnel exit (the FA, or the MN itself for a co-located COA) takes the original packet out.</p>
+<p><b>Encapsulation</b> (adding the outer header at the HA) and <b>decapsulation</b> (removing it at the end of the tunnel). Three methods:</p>
+<table><tr><th>Method</th><th>Extra bytes</th><th>Notes</th></tr>
+<tr><td>IP-in-IP</td><td>20 (full outer header)</td><td>Mandatory; protocol field 4</td></tr>
+<tr><td>Minimal encapsulation</td><td>8 (12 if the original source is included)</td><td>Less overhead; cannot be used with fragmented packets</td></tr>
+<tr><td>GRE</td><td>24 (20 outer + 4 GRE)</td><td>Supports other protocols; more flexible</td></tr></table>
+<p><b>Example (IP-in-IP).</b> Original: source CN, destination MN home address. After the HA: outer source = HA, outer destination = COA, protocol 4. For a 100-byte packet the overhead is 20/120 = 16.7%.</p>
+<p><b>Reverse tunnelling.</b> Normally the MN sends packets directly to the CN with its home address as source. Routers that use <b>ingress filtering</b> drop such packets because the source address does not belong to the visited network, and firewalls may block them. In reverse tunnelling the MN (or FA) tunnels its packets <b>back to the HA</b>, which decapsulates and forwards them to the CN. It solves filtering and TTL problems and keeps the path symmetric, but it adds delay and load on the HA and makes triangular routing worse. Draw the figure with solid, dashed and reverse dashed arrows.</p></div></div>
+</section>
+<!--WR-END-->

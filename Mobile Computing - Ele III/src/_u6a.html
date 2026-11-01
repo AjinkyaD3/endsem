@@ -1,0 +1,298 @@
+<!-- ===================================================== 6.1 -->
+<!--TOPIC 6.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>mobile operating system</b> is system software that manages the <b>hardware and software resources of a mobile device</b> (smartphone, tablet, wearable): CPU, memory, battery, touch screen, sensors, camera and radios (cellular, Wi-Fi, Bluetooth, GPS, NFC). It provides <b>process and memory management, power management, networking, security, a touch-based user interface and an application framework</b>, all designed for <b>limited resources and constant connectivity</b>. Examples: Android, iOS, HarmonyOS, Symbian, Palm OS, Windows Phone, BlackBerry OS.</p>
+</div>
+
+<h3>Components of a mobile OS, with constraints and special features</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 262" width="650">
+  <g font-size="10.5" font-weight="700" text-anchor="middle"><text x="80" y="14" fill="#b91c1c">Constraints</text><text x="340" y="14" fill="#1d4ed8">Components (layers)</text><text x="600" y="14" fill="#15803d">Special features required</text></g>
+  <g font-size="10" text-anchor="middle">
+    <rect x="215" y="24" width="250" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="40" font-weight="700">Applications</text><text x="340" y="54" font-size="9">dialer, browser, camera, user apps</text>
+    <rect x="215" y="66" width="250" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="82" font-weight="700">Application framework / SDK APIs</text><text x="340" y="96" font-size="9">activity, window, notification, telephony</text>
+    <rect x="215" y="108" width="250" height="38" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="340" y="124" font-weight="700">Libraries and runtime</text><text x="340" y="138" font-size="9">graphics, media, database, VM / runtime</text>
+    <rect x="215" y="150" width="250" height="38" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="166" font-weight="700">Kernel</text><text x="340" y="180" font-size="9">process, memory, power, security, drivers</text>
+    <rect x="215" y="192" width="250" height="38" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="340" y="208" font-weight="700">Hardware</text><text x="340" y="222" font-size="9">CPU, RAM, battery, display, sensors, radios</text>
+  </g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="10" y="24" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="42">limited CPU power</text>
+    <rect x="10" y="60" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="78">small memory, no swap</text>
+    <rect x="10" y="96" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="114">limited battery</text>
+    <rect x="10" y="132" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="150">small screen, touch input</text>
+    <rect x="10" y="168" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="186">weak, changing network</text>
+    <rect x="10" y="204" width="140" height="28" rx="14" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="222">security, privacy risks</text>
+    <rect x="530" y="24" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="42">power management</text>
+    <rect x="530" y="60" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="78">low-memory killer</text>
+    <rect x="530" y="96" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="114">sleep, wake locks</text>
+    <rect x="530" y="132" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="150">touch / gesture UI</text>
+    <rect x="530" y="168" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="186">connectivity, handover</text>
+    <rect x="530" y="204" width="140" height="28" rx="14" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="222">sandbox, permissions</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"><line x1="150" y1="38" x2="213" y2="45"/><line x1="150" y1="110" x2="213" y2="165"/><line x1="465" y1="45" x2="528" y2="38"/><line x1="465" y1="165" x2="528" y2="110"/></g>
+  <text x="340" y="252" text-anchor="middle" font-size="10" fill="#475569">Each constraint on the left is answered by a special OS feature on the right.</text>
+</svg>
+<figcaption><b>Fig 6.1</b> Layers of a mobile OS and the constraints and special features that shape it.</figcaption>
+</figure>
+
+<h3>Components of a mobile OS</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Component</th><th>Role</th></tr>
+<tr><td><b>Kernel</b></td><td>Process / thread scheduling, memory management, file system, device drivers, <b>power management</b>, inter-process communication, security (sandbox).</td></tr>
+<tr><td><b>Libraries and runtime</b></td><td>Graphics (OpenGL ES), media codecs, database (SQLite), web engine, SSL, and a <b>runtime / virtual machine</b> (ART on Android, native runtime on iOS).</td></tr>
+<tr><td><b>Application framework</b></td><td>Services used by apps: activity / app lifecycle manager, window and UI manager, resource manager, notification manager, <b>telephony</b>, location, content providers.</td></tr>
+<tr><td><b>User interface</b></td><td>Touch, gestures, keyboard, voice, notifications, widgets, multi-window.</td></tr>
+<tr><td><b>Connectivity stack</b></td><td>Cellular, Wi-Fi, Bluetooth, NFC, GPS, handover between networks.</td></tr>
+<tr><td><b>Security manager</b></td><td>App sandboxing, permissions, encryption, secure boot, authentication (PIN, fingerprint, face).</td></tr>
+<tr><td><b>Application / SDK layer</b></td><td>Pre-installed apps and the SDK APIs for third-party apps; app store and over-the-air updates.</td></tr>
+</table>
+
+<h3>Special constraints and requirements</h3>
+<div class="cols2">
+<div class="pc bad"><h4>Constraints of a mobile device</h4><ul><li><b>Limited processing power</b> (small, low-power CPU)</li><li><b>Limited memory and storage</b>; usually no swap space</li><li><b>Limited battery</b> and heat dissipation</li><li><b>Small display</b> and limited input (touch, no keyboard)</li><li><b>Unreliable, low-bandwidth, high-latency</b> wireless networks; frequent handover</li><li><b>Security and privacy</b> risk: easily lost, personal data, malware</li><li><b>Hardware variety</b> and fragmentation</li></ul></div>
+<div class="pc good"><h4>Special features a mobile OS must support</h4><ul><li><b>Aggressive power management</b>: sleep states, wake locks, background limits</li><li><b>Memory management without swap</b>: low-memory killer, app suspend and restore</li><li><b>Efficient multitasking</b> (foreground / background model)</li><li><b>Touch, gestures, sensors</b> (accelerometer, GPS, camera)</li><li><b>Telephony with real-time priority</b> and connectivity management</li><li><b>Sandboxed security</b> with permissions, over-the-air updates, app stores</li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>Traditional (desktop) OS</th><th>Mobile OS</th></tr>
+<tr><td><b>Resources</b></td><td>Large CPU, RAM, disk, mains power</td><td>Small CPU / RAM, flash, battery</td></tr>
+<tr><td><b>Memory</b></td><td>Virtual memory with swap</td><td>No swap; apps killed under pressure</td></tr>
+<tr><td><b>Power</b></td><td>Secondary concern</td><td>Primary design goal</td></tr>
+<tr><td><b>Input / display</b></td><td>Keyboard, mouse, large screen</td><td>Touch, gestures, voice, small screen</td></tr>
+<tr><td><b>Network</b></td><td>Stable wired / Wi-Fi</td><td>Cellular, Wi-Fi with handover, intermittent</td></tr>
+<tr><td><b>Multitasking</b></td><td>Many windows, free background tasks</td><td>One foreground app; limited background work</td></tr>
+<tr><td><b>Security</b></td><td>User-level accounts</td><td>Per-app sandbox, permissions, biometrics</td></tr>
+<tr><td><b>Updates / apps</b></td><td>Installers, manual updates</td><td>App store, over-the-air updates</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formulas: battery life</div>
+<div class="eq">Energy (Wh) = capacity (Ah) &times; voltage (V) &nbsp;&nbsp; Average power = &Sigma; (duty cycle &times; power) &nbsp;&nbsp; Battery life = energy / average power</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: why power management matters</div>
+<p>A phone has a 3000 mAh, 3.85 V battery: energy = 3.0 &times; 3.85 = <b>11.55 Wh</b>. If the screen, CPU and radios stay active (2 W) all the time, life = 11.55 / 2 = <b>5.8 h</b>. With power management (active 20% of the time at 2 W, deep sleep 80% of the time at 0.05 W): average power = 0.2 &times; 2 + 0.8 &times; 0.05 = <b>0.44 W</b>, so life = 11.55 / 0.44 = <b>26.3 h</b>, 4.5 times longer.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>When you press the power button, Android or iOS suspends most apps and turns off the screen; when RAM runs short because you opened a heavy game, the OS silently closes the least-used background app (low-memory killer), and when you get a call, the telephony service pre-empts the music player. A desktop OS would simply swap memory to disk and keep everything running.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>7 times</b> in four forms: "Explain Mobile Device Operating Systems with Special Constraints and Requirements" (N22 9M; M23 as Explanation 3M + Constraints and Requirements 6M); "components of Mobile Operating System" (N23 9M); "list of mobile OS and explain its components" (M25 9M); "short note on Mobile OS" (N25 9M); "Justify the constraints under which the OS of a mobile device needs to operate; conclude the special features required, but not present in traditional OS" (N24, M26 10M).</li>
+<li>Always draw <b>Fig 6.1</b>, give the components table, the constraint list with one justification each, the special features and the <b>desktop vs mobile table</b>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile OS: components, constraints and special requirements <span class="mk">9 to 10 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q7 a, M23 Q7 a, N23 Q8 a, N24 Q7 a, M25 Q8 a, N25 Q7 b, M26 Q7 a.</p>
+<p><b>Components / list / short note (9M):</b> definition (1) + list of OS (Android, iOS, HarmonyOS, Symbian, Palm OS, Windows Phone, BlackBerry) (1) + Fig 6.1 (2) + components table (4) + features (1). <b>Constraints and special requirements (9M, M23 3 + 6):</b> definition (3 for M23) + constraints, each with its consequence (3) + special features (3). <b>Justify / conclude (10M):</b> constraints with justification (4) + special features required but absent in a traditional OS (3) + desktop vs mobile table (2) + numerical (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile OS</span><span class="chip">kernel</span><span class="chip">runtime</span><span class="chip">application framework</span><span class="chip">power management</span><span class="chip">low-memory killer</span><span class="chip">sandbox</span><span class="chip">no swap</span><span class="chip">telephony</span><span class="chip">touch UI</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.2 -->
+<!--TOPIC 6.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>Software Development Kit (SDK)</b> is a collection of tools, libraries, APIs, documentation and samples used to <b>build, test and publish applications for a platform</b>. The <b>iOS SDK</b> (Apple, used inside <b>Xcode</b>) builds apps for iPhone and iPad in <b>Swift or Objective-C</b>. The <b>Android SDK</b> (Google, used with <b>Android Studio</b>) builds apps for Android in <b>Kotlin or Java</b> (and C / C++ via the NDK).</p>
+</div>
+
+<h3>Development workflow of the two SDKs</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 215" width="650">
+  <g font-size="11" font-weight="700"><text x="8" y="16" fill="#1d4ed8">iOS SDK (macOS only)</text><text x="8" y="116" fill="#15803d">Android SDK (Windows, macOS, Linux)</text></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="7" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="55" y="48" font-weight="700">Xcode IDE</text><text x="55" y="63">editor, Interface</text><text x="55" y="76">Builder, debugger</text>
+    <rect x="121" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="169" y="48" font-weight="700">Code</text><text x="169" y="63">Swift / Obj-C</text><text x="169" y="76">UIKit, SwiftUI</text>
+    <rect x="235" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="283" y="48" font-weight="700">Build</text><text x="283" y="63">compiler, signing,</text><text x="283" y="76">.app / .ipa</text>
+    <rect x="349" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="397" y="48" font-weight="700">Test</text><text x="397" y="63">iOS Simulator,</text><text x="397" y="76">Instruments, device</text>
+    <rect x="463" y="26" width="96" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="511" y="48" font-weight="700">Beta</text><text x="511" y="63">TestFlight,</text><text x="511" y="76">provisioning</text>
+    <rect x="577" y="26" width="96" height="62" rx="6" fill="#bfdbfe" stroke="#2563eb"/><text x="625" y="48" font-weight="700">Publish</text><text x="625" y="63">App Store</text><text x="625" y="76">review</text>
+    <rect x="7" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="55" y="148" font-weight="700">Android Studio</text><text x="55" y="163">editor, layout</text><text x="55" y="176">editor, debugger</text>
+    <rect x="121" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="169" y="148" font-weight="700">Code</text><text x="169" y="163">Kotlin / Java,</text><text x="169" y="176">XML, Compose</text>
+    <rect x="235" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="283" y="148" font-weight="700">Build</text><text x="283" y="163">Gradle, R8,</text><text x="283" y="176">APK / AAB</text>
+    <rect x="349" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="397" y="148" font-weight="700">Test</text><text x="397" y="163">emulator (AVD),</text><text x="397" y="176">ADB, Logcat</text>
+    <rect x="463" y="126" width="96" height="62" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="511" y="148" font-weight="700">Sign</text><text x="511" y="163">keystore,</text><text x="511" y="176">Play Console</text>
+    <rect x="577" y="126" width="96" height="62" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="625" y="148" font-weight="700">Publish</text><text x="625" y="163">Google Play</text><text x="625" y="176">review</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="103" y1="57" x2="119" y2="57" marker-end="url(#ar)"/><line x1="217" y1="57" x2="233" y2="57" marker-end="url(#ar)"/><line x1="331" y1="57" x2="347" y2="57" marker-end="url(#ar)"/><line x1="445" y1="57" x2="461" y2="57" marker-end="url(#ar)"/><line x1="559" y1="57" x2="575" y2="57" marker-end="url(#ar)"/>
+  <line x1="103" y1="157" x2="119" y2="157" marker-end="url(#ar)"/><line x1="217" y1="157" x2="233" y2="157" marker-end="url(#ar)"/><line x1="331" y1="157" x2="347" y2="157" marker-end="url(#ar)"/><line x1="445" y1="157" x2="461" y2="157" marker-end="url(#ar)"/><line x1="559" y1="157" x2="575" y2="157" marker-end="url(#ar)"/></g>
+</svg>
+<figcaption><b>Fig 6.2</b> Application development workflow with the iOS SDK and the Android SDK.</figcaption>
+</figure>
+
+<div class="cols2">
+<div class="pc use"><h4>iOS SDK contents</h4><ul><li><b>Xcode</b> IDE with <b>Interface Builder</b> / storyboards, debugger, <b>Instruments</b> profiler</li><li><b>iOS Simulator</b> and device testing</li><li>Languages: <b>Swift, Objective-C</b></li><li><b>Cocoa Touch layer</b>: UIKit, SwiftUI, notifications, multitasking, touch</li><li>Media, Core Services (Core Data, Core Location, MapKit, CloudKit), Core OS</li><li>Distribution: <b>App Store</b>, TestFlight; paid developer membership</li><li>Runs on <b>macOS only</b></li></ul></div>
+<div class="pc use"><h4>Android SDK contents</h4><ul><li><b>Android Studio</b> IDE (IntelliJ based), layout editor, Profiler, Lint</li><li><b>SDK Manager</b>, platform APIs, build tools, <b>platform tools (adb)</b></li><li><b>Emulator / AVD Manager</b> with system images</li><li>Languages: <b>Kotlin, Java</b>; C / C++ via <b>NDK</b></li><li><b>Gradle</b> build, R8 / ProGuard; output APK / AAB</li><li>Distribution: <b>Google Play</b>, any store or direct APK</li><li>Runs on <b>Windows, macOS, Linux</b></li></ul></div>
+</div>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>iOS SDK</th><th>Android SDK</th></tr>
+<tr><td><b>Owner</b></td><td>Apple</td><td>Google (Open Handset Alliance)</td></tr>
+<tr><td><b>IDE</b></td><td>Xcode</td><td>Android Studio</td></tr>
+<tr><td><b>Languages</b></td><td>Swift, Objective-C</td><td>Kotlin, Java, C / C++</td></tr>
+<tr><td><b>UI toolkit</b></td><td>UIKit, SwiftUI</td><td>Views (XML), Jetpack Compose</td></tr>
+<tr><td><b>Test device</b></td><td>iOS Simulator (runs native code)</td><td>Emulator (AVD) with system images</td></tr>
+<tr><td><b>Package</b></td><td>.ipa</td><td>.apk / .aab</td></tr>
+<tr><td><b>Dev platform</b></td><td>macOS only</td><td>Windows, macOS, Linux</td></tr>
+<tr><td><b>Store</b></td><td>App Store (strict review)</td><td>Google Play (and others)</td></tr>
+<tr><td><b>Screen units</b></td><td>points (@2x, @3x)</td><td>dp / sp with density buckets</td></tr>
+</table>
+
+<pre class="code">// Android (Kotlin)                          // iOS (Swift, SwiftUI)
+class MainActivity : AppCompatActivity() {   struct ContentView: View {
+  override fun onCreate(b: Bundle?) {          var body: some View {
+    super.onCreate(b)                            Text("Hello, iOS")
+    setContentView(R.layout.activity_main)     }
+  }                                          }
+}</pre>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Ready tools, emulators, samples</li><li>Large API sets, built-in security</li><li>Direct access to store</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>iOS: macOS only, review, fee</li><li>Android: device fragmentation, large APIs</li><li>Two codebases unless cross-platform</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Banking, social, games</li><li>IoT and wearable apps</li><li>Enterprise and e-commerce apps</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formulas: screen units</div>
+<div class="eq">Android: px = dp &times; (dpi / 160) &nbsp;&nbsp; iOS: pixels = points &times; scale (@2x or @3x)</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: one button on several screens</div>
+<p>A 48 dp Android touch target becomes: mdpi (160 dpi) <b>48 px</b>; hdpi (240) <b>72 px</b>; xhdpi (320) <b>96 px</b>; <b>xxhdpi (480) 144 px</b>; xxxhdpi (640) <b>192 px</b>. On iOS a 44 pt button is <b>88 px</b> at @2x and <b>132 px</b> at @3x. The SDKs hide pixel differences, so one layout works on all densities.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A student builds a "Notes" app: on a Windows laptop with Android Studio she writes Kotlin and tests on the emulator, then publishes the APK on Google Play; for iPhone users a teammate with a Mac writes the same app in Swift in Xcode, tests on the iOS Simulator, sends a TestFlight beta and publishes on the App Store.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "Write a note on Software Development Kit - iOS SDK and Android SDK" (N22, N23, M25: 8M; M23 as iOS SDK 4M + Android SDK 4M) and "Describe iOS Software Development Kit (SDK) in details" (M24, N25 9M). For "iOS SDK in detail" expand the iOS column: Xcode, Swift, the four layers (Cocoa Touch, Media, Core Services, Core OS), simulator, app states and App Store.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: iOS SDK and Android SDK <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q7 b, M23 Q7 b, N23 Q8 b, M24 Q8 a, M25 Q8 b, N25 Q8 b.</p>
+<p><b>Both SDKs (8M, 4 + 4):</b> definition (1) + Fig 6.2 (1) + contents list of each SDK (2 each) + comparison table (2). <b>iOS SDK only (9M):</b> definition (1) + iOS half of Fig 6.2 (1) + tools: Xcode, Interface Builder, Simulator, Instruments (2) + languages and frameworks by layer (3) + testing and App Store publishing (1) + advantages and disadvantages (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">SDK</span><span class="chip">Xcode</span><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">Cocoa Touch</span><span class="chip">iOS Simulator</span><span class="chip">Android Studio</span><span class="chip">Kotlin</span><span class="chip">ADB</span><span class="chip">Gradle</span><span class="chip">APK / AAB</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 6.6 -->
+<!--TOPIC 6.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Mobile payment (m-payment)</b> is the <b>payment for goods, services or bills in which a mobile device (phone, tablet, wearable) is used to initiate, authorise and confirm the transaction</b>, instead of cash, cheque or a physical card. A <b>mobile payment system</b> consists of the customer's mobile device and app, the merchant, a payment service provider / gateway, the payment network and the banks (issuer and acquirer), secured by authentication and encryption.</p>
+</div>
+
+<h3>Types of mobile payment</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 220" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="270" y="8" width="140" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="340" y="28" font-weight="700">Mobile payments</text>
+    <rect x="95" y="68" width="160" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="175" y="88" font-weight="700">Remote payments</text>
+    <rect x="425" y="68" width="160" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="505" y="88" font-weight="700">Proximity payments</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4" fill="none"><path d="M340 38 L340 53 L175 53 L175 66"/><path d="M340 53 L505 53 L505 66"/><path d="M175 98 L175 112 L90 112 L90 126"/><path d="M175 112 L260 112 L260 126"/><path d="M175 112 L90 112 L90 164"/><path d="M175 112 L260 112 L260 164"/><path d="M505 98 L505 112 L420 112 L420 126"/><path d="M505 112 L590 112 L590 126"/><path d="M505 112 L420 112 L420 164"/><path d="M505 112 L590 112 L590 164"/></g>
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="15" y="126" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="90" y="139" font-weight="700">SMS / USSD</text><text x="90" y="151">premium SMS, *99#</text>
+    <rect x="185" y="126" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="260" y="139" font-weight="700">Mobile web / app</text><text x="260" y="151">banking, UPI, IMPS</text>
+    <rect x="15" y="164" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="90" y="177" font-weight="700">Mobile wallet</text><text x="90" y="189">stored value, app</text>
+    <rect x="185" y="164" width="150" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="260" y="177" font-weight="700">Carrier billing</text><text x="260" y="189">charged to phone bill</text>
+    <rect x="345" y="126" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="420" y="139" font-weight="700">NFC / contactless</text><text x="420" y="151">tap to pay, tokenised</text>
+    <rect x="515" y="126" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="590" y="139" font-weight="700">QR code</text><text x="590" y="151">scan merchant QR</text>
+    <rect x="345" y="164" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="420" y="177" font-weight="700">Bluetooth (BLE)</text><text x="420" y="189">beacons, local pay</text>
+    <rect x="515" y="164" width="150" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="590" y="177" font-weight="700">mPOS</text><text x="590" y="189">card reader on phone</text>
+  </g>
+</svg>
+<figcaption><b>Fig 6.3</b> Types of mobile payment: remote and proximity.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup>
+<tr><th>Type</th><th>How it works</th><th>Example</th></tr>
+<tr><td><b>SMS / USSD</b></td><td>Customer sends a coded SMS or dials a USSD string; the bank debits the account; confirmation by SMS. Works on basic phones.</td><td>*99# banking, premium SMS</td></tr>
+<tr><td><b>Mobile web / banking app</b></td><td>The user logs in to the bank or UPI app, enters amount and payee, authorises with PIN / OTP.</td><td>UPI, IMPS, net banking apps</td></tr>
+<tr><td><b>Mobile wallet</b></td><td>Money is loaded into a prepaid wallet; payments are debited from the balance.</td><td>Paytm, PhonePe, Google Pay</td></tr>
+<tr><td><b>Direct carrier billing</b></td><td>Purchase is added to the phone bill or prepaid balance.</td><td>App / ring-tone purchases</td></tr>
+<tr><td><b>NFC / contactless</b></td><td>The phone is tapped on the terminal; a tokenised card is sent over near-field radio (secure element or host card emulation).</td><td>Apple Pay, Google Pay</td></tr>
+<tr><td><b>QR code</b></td><td>Customer scans the merchant's QR (or merchant scans customer's) and confirms.</td><td>UPI QR</td></tr>
+<tr><td><b>mPOS</b></td><td>A small card reader on a phone lets merchants accept cards.</td><td>Street vendors, delivery</td></tr>
+</table>
+
+<h3>Payment flow</h3>
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="8" y="55" width="100" height="56" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="58" y="78" font-weight="700">Customer</text><text x="58" y="94" font-size="9.5">mobile + app</text>
+    <rect x="145" y="55" width="105" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="197" y="78" font-weight="700">Payment app /</text><text x="197" y="94" font-size="9.5">gateway (PSP)</text>
+    <rect x="285" y="55" width="105" height="56" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="337" y="78" font-weight="700">Payment network</text><text x="337" y="94" font-size="9.5">UPI / card switch</text>
+    <rect x="425" y="55" width="110" height="56" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="480" y="75" font-weight="700">Banks</text><text x="480" y="91" font-size="9.5">issuer: debit</text><text x="480" y="104" font-size="9.5">acquirer: credit</text>
+    <rect x="572" y="55" width="100" height="56" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="622" y="78" font-weight="700">Merchant</text><text x="622" y="94" font-size="9.5">shop / service</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6"><line x1="108" y1="83" x2="143" y2="83" marker-end="url(#ar)"/><line x1="250" y1="83" x2="283" y2="83" marker-end="url(#ar)"/><line x1="390" y1="83" x2="423" y2="83" marker-end="url(#ar)"/><line x1="535" y1="83" x2="570" y2="83" marker-end="url(#ar)"/></g>
+  <g font-size="9.5" fill="#334155" text-anchor="middle"><text x="126" y="46" font-weight="700">1</text><text x="266" y="46" font-weight="700">2</text><text x="406" y="46" font-weight="700">3</text><text x="552" y="46" font-weight="700">4</text>
+  <text x="126" y="132">pay + PIN /</text><text x="126" y="144">biometric</text><text x="266" y="132">encrypted</text><text x="266" y="144">request (TLS)</text><text x="406" y="132">routed to</text><text x="406" y="144">issuer bank</text><text x="552" y="132">credit and</text><text x="552" y="144">confirm</text></g>
+  <path d="M622 113 L622 170 L58 170 L58 114" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arg)"/><text x="340" y="190" text-anchor="middle" font-size="10" fill="#15803d" font-weight="700">5 confirmation (SMS / notification) to customer and merchant</text>
+</svg>
+<figcaption><b>Fig 6.4</b> Flow of a mobile payment from customer to merchant.</figcaption>
+</figure>
+<ol class="steps">
+<li>The customer selects the merchant or <b>scans / taps</b>, enters the amount and <b>authorises</b> with a PIN, OTP or biometric.</li>
+<li>The app sends an <b>encrypted request</b> to the payment service provider / gateway.</li>
+<li>The request is routed through the <b>payment network</b> (UPI switch or card network) to the customer's <b>issuer bank</b>.</li>
+<li>The issuer <b>debits</b> the customer; the <b>acquirer bank credits</b> the merchant.</li>
+<li><b>Confirmation</b> is sent to both parties; the record is stored for dispute handling.</li>
+</ol>
+
+<h3>Security issues in mobile payment</h3>
+<table>
+<colgroup><col style="width:25%"><col style="width:38%"><col style="width:37%"></colgroup>
+<tr><th>Security issue</th><th>Problem</th><th>Counter-measure</th></tr>
+<tr><td><b>Lost or stolen device</b></td><td>Thief uses open wallet or stored cards</td><td>PIN / biometric lock, remote wipe, device binding</td></tr>
+<tr><td><b>Malware, fake apps</b></td><td>Trojans steal credentials, screen overlay attacks</td><td>Download from official stores, app vetting, OS updates</td></tr>
+<tr><td><b>SIM swap, SMS interception</b></td><td>OTP SMS read or diverted; weak GSM ciphering</td><td>App-based or hardware tokens, SIM-lock checks</td></tr>
+<tr><td><b>Phishing, smishing, fake QR</b></td><td>User tricked into approving a fraudulent request</td><td>User education, payee name check, collect-request limits</td></tr>
+<tr><td><b>Eavesdropping, man-in-the-middle</b></td><td>Interception on public Wi-Fi or rogue access points</td><td>TLS / encryption, certificate pinning, VPN</td></tr>
+<tr><td><b>NFC relay / skimming</b></td><td>Radio data captured or relayed from close range</td><td>Tokenisation, short range, transaction limits</td></tr>
+<tr><td><b>Weak authentication, replay</b></td><td>Single factor, repeated messages re-used</td><td>Two-factor authentication, nonces and timestamps</td></tr>
+<tr><td><b>Data breach, privacy</b></td><td>Customer data stolen from servers</td><td>Encryption at rest, tokenisation, PCI-DSS, secure element / TEE</td></tr>
+</table>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul><li>Fast, contactless, 24 x 7</li><li>No cash or card needed</li><li>Reaches unbanked users</li><li>Offers, records, low cost</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li>Security and fraud risk</li><li>Needs network and battery</li><li>Privacy concerns, tech failures</li><li>Interoperability issues</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Retail, transport tickets</li><li>Bill and recharge payments</li><li>Peer-to-peer transfers</li><li>In-app and online shopping</li></ul></div>
+</div>
+
+<div class="box formula"><div class="bh">Formula: guessing a PIN / OTP</div>
+<div class="eq">Probability of success in k attempts = k / 10<sup>d</sup> for a d-digit code</div>
+</div>
+<div class="box numerical"><div class="bh">Solved numerical: strength of PIN and OTP</div>
+<p>A 6-digit OTP has 10<sup>6</sup> = 1,000,000 possibilities: one random guess succeeds with probability <b>10<sup>-6</sup></b>; with 3 attempts allowed, 3 / 10<sup>6</sup> = <b>0.0003%</b>. A 4-digit PIN has 10<sup>4</sup> = 10,000 possibilities: with 3 attempts, 3 / 10,000 = <b>0.03%</b> (100 times weaker), which is why PIN entry is limited to 3 tries and combined with device binding. For a card-based mobile payment with a 1.5% merchant fee, a Rs 2,000 sale costs the merchant 0.015 &times; 2000 = <b>Rs 30</b> (UPI payments have had zero merchant fee in India at the time of writing).</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>At a tea stall you scan the vendor's UPI QR code with your phone, type the amount, and approve with your UPI PIN; your bank debits your account, the vendor's bank credits his, and both of you get a confirmation message within seconds. If the phone is stolen, the lock screen and the PIN protect your account.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Asked <b>6 times</b>: "Explain Mobile Payment System with security issues involved in it" (N22 9M; M23 as Explanation 4M + Security issues 5M), "What is Mobile Payment? Explain types of Mobile payment in detail" (M24, N25 9M), "Discuss the Mobile Payment System" (M25 8M), and "Discuss the security issues in M Commerce" (N23 8M, combined with 6.7).</li>
+<li>Define, draw <b>Fig 6.3</b> and <b>Fig 6.4</b>, give the types table and the <b>security table</b> with counter-measures.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Mobile payment system, types and security issues <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p class="lead">Fits: N22 Q8 a, M23 Q8 a, M24 Q8 b, M25 Q7 b, N25 Q8 a (and N23 Q7 b with 6.7).</p>
+<p><b>With security issues (9M):</b> definition and need (1) + Fig 6.4 and flow (2) + types (2) + security issues with counter-measures (4). For M23: explanation 4M (definition, flow, types) and security issues 5M. <b>Types in detail (9M):</b> Fig 6.3 (2) + 7 types with working and example (5) + advantages / disadvantages (2). <b>"Discuss" (8M):</b> definition, flow, 5 types, 5 security issues, advantages and disadvantages.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">m-payment</span><span class="chip">mobile wallet</span><span class="chip">UPI</span><span class="chip">NFC</span><span class="chip">QR code</span><span class="chip">SMS / USSD</span><span class="chip">tokenisation</span><span class="chip">two-factor authentication</span><span class="chip">OTP</span><span class="chip">SIM swap</span></div>
+<hr class="topic-end">
+

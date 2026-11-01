@@ -1,0 +1,1046 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs></svg>
+
+<!--COVER-->
+<!--TOC-->
+
+<!-- ===================================================== 5.2 -->
+<!--TOPIC 5.2-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Transfer learning (TL)</b> is a technique in which <b>knowledge (features / weights) learned on a source task</b>, usually with a large dataset such as ImageNet, is <b>reused to improve learning on a different but related target task</b> that has <b>less data</b>. Formally (Pan &amp; Yang, 2010): given a source domain D<sub>S</sub> with task T<sub>S</sub> and a target domain D<sub>T</sub> with task T<sub>T</sub>, TL improves the target function f<sub>T</sub>(·) using knowledge from D<sub>S</sub> and T<sub>S</sub>, where D<sub>S</sub> ≠ D<sub>T</sub> or T<sub>S</sub> ≠ T<sub>T</sub>.</p>
+</div>
+
+<h3>Explanation</h3>
+<p><b>1. Idea.</b> A person who can ride a bicycle learns a motorbike faster. Likewise, a CNN trained on 1.2 million ImageNet images has already learned to detect <b>edges, textures, shapes and object parts</b>, and these features are useful for almost any image task. Instead of starting from random weights, we start from these learned weights.</p>
+<p><b>2. Domain and task.</b> A <b>domain</b> D = {X, P(X)} is a feature space and its data distribution. A <b>task</b> T = {Y, f(·)} is a label space and the function to learn. Transfer is possible when the source and target share useful structure.</p>
+<p><b>3. Types of transfer learning:</b></p>
+<ul>
+<li><b>Inductive TL</b>: the target task is different from the source task, and some target labels exist (e.g., ImageNet → X-ray disease classification).</li>
+<li><b>Transductive TL</b>: the task is the same and the domains are different; target labels are unavailable. This is <b>domain adaptation</b> (Topic 5.3).</li>
+<li><b>Unsupervised TL</b>: no labels in either domain (e.g., clustering).</li>
+</ul>
+<p>By <i>what</i> is transferred: <b>instance-based</b> (re-weight source samples), <b>feature-representation</b> (shared features), <b>parameter-based</b> (shared weights / priors), <b>relational</b> (shared relations).</p>
+
+<h3>Transfer learning in CNN (Nov/Dec 2024 Q5 b)</h3>
+<p>In a CNN, <b>early layers learn generic features</b> (edges, colours, textures) and <b>later layers learn task-specific features</b> (whole objects of the source classes). Therefore:</p>
+<ol class="steps">
+<li>Take a <b>pre-trained CNN</b> (VGG16, ResNet-50, Inception, MobileNet, DenseNet) trained on ImageNet.</li>
+<li><b>Remove the top classifier</b> (the 1000-class FC + softmax layers).</li>
+<li><b>Add a new head</b> for the target classes (e.g., Dense → 5-class softmax).</li>
+<li><b>Feature extraction</b>: freeze all convolutional layers and train only the new head.</li>
+<li><b>Fine-tuning</b> (optional): unfreeze the top few conv blocks and train them with a <b>small learning rate</b> (e.g., 10<sup>−5</sup>) so the pre-trained features adapt without being destroyed.</li>
+<li>Evaluate on target validation data, and use data augmentation if the data are small.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 236" width="650">
+  <text x="10" y="18" font-size="12" font-weight="600">Source task: ImageNet (1.2 M images, 1000 classes)</text>
+  <g font-size="10.5">
+    <rect x="10" y="30" width="62" height="54" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="41" y="55" text-anchor="middle">images</text><text x="41" y="69" text-anchor="middle" font-size="9.5">(cars, dogs…)</text>
+    <rect x="92" y="30" width="80" height="54" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="132" y="53" text-anchor="middle">Conv block 1</text><text x="132" y="67" text-anchor="middle" font-size="9.5" fill="#1d4ed8">edges, colours</text>
+    <rect x="182" y="30" width="80" height="54" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="222" y="53" text-anchor="middle">Conv block 2</text><text x="222" y="67" text-anchor="middle" font-size="9.5" fill="#1d4ed8">textures</text>
+    <rect x="272" y="30" width="80" height="54" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="312" y="53" text-anchor="middle">Conv block 3</text><text x="312" y="67" text-anchor="middle" font-size="9.5" fill="#1d4ed8">parts, shapes</text>
+    <rect x="372" y="30" width="96" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="420" y="53" text-anchor="middle">FC + softmax</text><text x="420" y="67" text-anchor="middle" font-size="9.5">1000 classes</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="72" y1="57" x2="90" y2="57" marker-end="url(#ar)"/><line x1="172" y1="57" x2="180" y2="57" marker-end="url(#ar)"/><line x1="262" y1="57" x2="270" y2="57" marker-end="url(#ar)"/><line x1="352" y1="57" x2="370" y2="57" marker-end="url(#ar)"/></g>
+  <rect x="86" y="96" width="272" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="5 4"/>
+  <text x="222" y="117" text-anchor="middle" font-size="11" fill="#6d28d9" font-weight="600">copy learned weights (knowledge transfer)</text>
+  <line x1="222" y1="130" x2="222" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
+  <text x="420" y="110" text-anchor="middle" font-size="10.5" fill="#b91c1c">discard old head</text>
+  <text x="10" y="168" font-size="12" font-weight="600">Target task: flower types (2 000 images, 5 classes)</text>
+  <g font-size="10.5">
+    <rect x="10" y="176" width="62" height="54" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="41" y="201" text-anchor="middle">flowers</text><text x="41" y="215" text-anchor="middle" font-size="9.5">(small data)</text>
+    <rect x="92" y="176" width="80" height="54" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="132" y="199" text-anchor="middle">Conv block 1</text><text x="132" y="213" text-anchor="middle" font-size="9.5">(frozen)</text>
+    <rect x="182" y="176" width="80" height="54" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="222" y="199" text-anchor="middle">Conv block 2</text><text x="222" y="213" text-anchor="middle" font-size="9.5">(frozen)</text>
+    <rect x="272" y="176" width="80" height="54" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="312" y="199" text-anchor="middle">Conv block 3</text><text x="312" y="213" text-anchor="middle" font-size="9.5" fill="#1d4ed8">fine-tune (low lr)</text>
+    <rect x="372" y="176" width="96" height="54" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="420" y="199" text-anchor="middle">NEW head</text><text x="420" y="213" text-anchor="middle" font-size="9.5">5 classes, trained</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="72" y1="203" x2="90" y2="203" marker-end="url(#ar)"/><line x1="172" y1="203" x2="180" y2="203" marker-end="url(#ar)"/><line x1="262" y1="203" x2="270" y2="203" marker-end="url(#ar)"/><line x1="352" y1="203" x2="370" y2="203" marker-end="url(#ar)"/></g>
+  <g font-size="10.5">
+    <rect x="496" y="30" width="176" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="584" y="50" text-anchor="middle" font-weight="600">Strategy guide</text>
+    <text x="506" y="74">Small + similar data</text><text x="516" y="88" fill="#1d4ed8">→ feature extraction</text>
+    <text x="506" y="112">Large + similar data</text><text x="516" y="126" fill="#1d4ed8">→ fine-tune top blocks</text>
+    <text x="506" y="150">Small + different data</text><text x="516" y="164" fill="#1d4ed8">→ use earlier layers, careful FT</text>
+    <text x="506" y="188">Large + different data</text><text x="516" y="202" fill="#1d4ed8">→ fine-tune all / train from</text><text x="516" y="216" fill="#1d4ed8">scratch with pre-trained init</text>
+  </g>
+</svg>
+<figcaption><b>Fig 5.1</b> Transfer learning in a CNN: generic conv features learned on ImageNet are reused; only the new head (and optionally top blocks) are trained on the small target dataset.</figcaption>
+</figure>
+
+<h3>When and why should one use transfer learning? (May/Jun 2023 Q5 a, May/Jun 2024 Q5 b)</h3>
+<div class="cols2">
+<div class="pc use"><h4>When to use</h4><ul>
+<li>The <b>target dataset is small</b> (hundreds to a few thousand samples).</li>
+<li>The source and target are <b>related</b> (both natural images, both English text).</li>
+<li>A good <b>pre-trained model exists</b> (ImageNet CNNs, BERT, Wav2Vec).</li>
+<li>There is <b>limited compute/time</b> for training from scratch.</li>
+<li>Labelling is <b>expensive</b> (medical, legal, industrial data).</li></ul></div>
+<div class="pc good"><h4>Why use it</h4><ul>
+<li><b>Higher accuracy</b> with little data (better starting point).</li>
+<li><b>Faster training / convergence</b>; fewer epochs.</li>
+<li><b>Less overfitting</b>: generic features act as a strong prior.</li>
+<li>Lower <b>data and compute cost</b>.</li>
+<li><b>Avoid when</b> domains are unrelated: this risks <b>negative transfer</b> (performance worse than training from scratch).</li></ul></div>
+</div>
+
+<h3>General framework of transfer learning (Nov/Dec 2024 Q6 c)</h3>
+<ol class="steps">
+<li><b>Define source and target</b>: identify D<sub>S</sub>, T<sub>S</sub>, D<sub>T</sub>, T<sub>T</sub> and check how related they are.</li>
+<li><b>Pre-train on the source</b> (or download a pre-trained model): learn general knowledge f<sub>S</sub>.</li>
+<li><b>Decide what to transfer</b>: instances, feature representations, parameters or relations.</li>
+<li><b>Decide how to transfer</b>: freeze layers (feature extraction), fine-tune some or all layers, add adaptation layers, or align distributions (domain adaptation).</li>
+<li><b>Adapt the model</b>: replace the output layer to match the target label space Y<sub>T</sub>.</li>
+<li><b>Train / fine-tune on target data</b> with a lower learning rate and regularisation/augmentation.</li>
+<li><b>Evaluate</b> on target test data, and check for negative transfer against a scratch baseline.</li>
+</ol>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">D = {X, P(X)}, &nbsp; T = {Y, f(·)}; &nbsp; TL: learn f<sub>T</sub> using D<sub>S</sub>, T<sub>S</sub> where D<sub>S</sub> ≠ D<sub>T</sub> or T<sub>S</sub> ≠ T<sub>T</sub></div>
+<div class="eq">Fine-tuning: θ<sub>T</sub> ← θ<sub>S</sub> (initialise), then θ<sub>T</sub> ← θ<sub>T</sub> − η<sub>small</sub> ∇L<sub>T</sub>(θ<sub>T</sub>)</div>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: how many parameters are trained?</div>
+<p>VGG16 conv base (frozen) has <b>14 714 688</b> parameters. New head: Flatten (7×7×512 = 25 088) → Dense(256) → Dense(5).</p>
+<p>Dense(256): 25 088 × 256 + 256 = 6 422 784. &nbsp; Dense(5): 256 × 5 + 5 = 1 285. &nbsp; <b>Trainable = 6 424 069</b>.</p>
+<p>So only about 30% of the 21.1 M total weights are trained, and the 14.7 M generic weights are reused, which is why a few thousand images are enough.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p><b>Medical imaging</b>: a hospital has only 3 000 labelled chest X-rays for pneumonia. Training a deep CNN from scratch overfits badly. Starting from an ImageNet-pretrained ResNet/DenseNet and fine-tuning gives much higher accuracy in a few hours. Similarly, <b>BERT</b> pre-trained on Wikipedia is fine-tuned for spam detection with a few thousand emails.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Works with <b>small data</b></li><li>Faster training</li><li>Better generalisation</li><li>Saves compute and energy</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li><b>Negative transfer</b> if domains differ</li><li>Large pre-trained models are heavy to deploy</li><li>Inherits <b>biases</b> of source data</li><li>Input size/format fixed by the source model</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Medical image diagnosis</li><li>Object detection (pretrained backbones)</li><li>NLP: BERT/GPT fine-tuning</li><li>Speech recognition for new languages</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Use the <b>source/target domain–task</b> notation in the definition; examiners value it.</li>
+<li>Always give an <b>example</b> (ImageNet → X-ray / flowers) and draw Fig 5.1 with <b>frozen vs fine-tuned layers</b>.</li>
+<li>Mention <b>feature extraction vs fine-tuning</b> and <b>negative transfer</b>.</li>
+<li>"General framework" (7M): write the 7 steps; "TL in CNN" (7M): generic vs specific layers + steps + diagram.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is transfer learning? When/why use it? Explain with example <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q5 a ("When will you transfer learning?"), May/Jun 2024 Q5 b, May/Jun 2025 Q6 a; May/Jun 2026 Q5 b (7M); May/Jun 2026 Q6 c (7M).</p>
+<p><b>Definition (2).</b> Reuse of knowledge from a source domain/task to improve a related target task with little data; D = {X, P(X)}, T = {Y, f}.</p>
+<p><b>Diagram (2).</b> Fig 5.1.</p>
+<p><b>How (2).</b> Take a pretrained model, remove the head, add a new head, freeze the base (feature extraction), and optionally fine-tune the top layers with a low lr.</p>
+<p><b>When (2).</b> Small target data; related domains; pretrained model available; limited compute; costly labels. Do not use when domains are unrelated (negative transfer).</p>
+<p><b>Example (1).</b> ImageNet ResNet → pneumonia X-rays (3 000 images) with high accuracy; or BERT → sentiment.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is transfer learning in CNN? / General framework of transfer learning <span class="mk">7 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q5 b and Q6 c.</p>
+<p><b>TL in CNN:</b> definition (1); generic early features vs task-specific later features (1); steps: pretrained base → remove head → new head → freeze → fine-tune top with low lr (3); Fig 5.1 (2).</p>
+<p><b>General framework:</b> definition with notation (1); 7 steps: define source/target → pre-train → what to transfer → how to transfer → adapt the output layer → fine-tune → evaluate/check negative transfer (4); a small flow diagram or Fig 5.1 (2).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">source / target domain</span><span class="chip">D = {X, P(X)}</span><span class="chip">T = {Y, f(·)}</span><span class="chip">pre-trained model</span><span class="chip">feature extraction</span><span class="chip">fine-tuning</span><span class="chip">freeze layers</span><span class="chip">low learning rate</span><span class="chip">negative transfer</span><span class="chip">inductive / transductive</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.1 -->
+<!--TOPIC 5.1-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Greedy layer-wise pre-training</b> is a strategy for training deep networks <b>one layer at a time</b>. Each new layer is trained (usually <b>unsupervised</b>, as an <b>RBM or autoencoder</b>) to model the output of the previously trained, <b>frozen</b> layers. After all layers are pre-trained, the whole network is <b>fine-tuned jointly</b> with back-propagation on the labelled task (Hinton et al., 2006; Bengio et al., 2007).</p>
+</div>
+
+<h3>Why is it called a "Greedy Layer-Wise Pre-training" network?</h3>
+<table>
+<colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<tr><th>Word</th><th>Reason</th></tr>
+<tr><td><b>Greedy</b></td><td>Each layer is optimised <b>independently</b> to be as good as possible <b>on its own</b> (locally optimal), without considering how later layers will use it. This is like a greedy algorithm that makes the best local choice at each step instead of optimising the whole network jointly.</td></tr>
+<tr><td><b>Layer-wise</b></td><td>Training proceeds <b>one layer at a time</b>: layer 1, then layer 2 on top of layer 1's outputs, and so on.</td></tr>
+<tr><td><b>Pre-training</b></td><td>This stage happens <b>before</b> the final (supervised) training; its purpose is to give the network a <b>good initialisation</b> of weights, which <b>fine-tuning</b> then improves.</td></tr>
+</table>
+
+<h3>Explanation and step-by-step procedure</h3>
+<p><b>Problem it solved (around 2006):</b> deep networks with sigmoid/tanh units and random initialisation trained badly. Gradients <b>vanished</b> in lower layers (Topic 5.8), training got stuck in poor regions, and labelled data were scarce. Training each layer separately with a shallow (easy) objective avoided these problems.</p>
+<ol class="steps">
+<li><b>Train layer 1</b> as an autoencoder (or RBM) on the raw input x: learn W<sub>1</sub> so that x is reconstructed from h<sub>1</sub> = f(W<sub>1</sub>x).</li>
+<li><b>Freeze</b> W<sub>1</sub>; compute h<sub>1</sub> for all training data.</li>
+<li><b>Train layer 2</b> as an autoencoder on h<sub>1</sub> to get W<sub>2</sub> and h<sub>2</sub>. Repeat for layers 3 … L, each time using the codes of the layer below as "data".</li>
+<li><b>Stack</b> the encoders into a deep network and <b>add an output layer</b> (e.g., softmax).</li>
+<li><b>Fine-tune</b> all layers together with supervised back-propagation on labelled data.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 680 226" width="650">
+  <g font-size="10.5" text-anchor="middle">
+    <text x="85" y="16" font-weight="600" font-size="11.5">Step 1: train layer 1</text>
+    <text x="255" y="16" font-weight="600" font-size="11.5">Step 2: train layer 2</text>
+    <text x="425" y="16" font-weight="600" font-size="11.5">Step 3: train layer 3</text>
+    <text x="590" y="16" font-weight="600" font-size="11.5">Step 4: fine-tune all</text>
+  </g>
+  <!-- step1 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="35" y="170" width="100" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="85" y="187">input x</text>
+    <rect x="45" y="110" width="80" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="127">h<tspan dy="3" font-size="8">1</tspan></text>
+    <rect x="35" y="50" width="100" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="85" y="67">reconstruct x</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="85" y1="170" x2="85" y2="138" marker-end="url(#ar)"/><line x1="85" y1="110" x2="85" y2="78" marker-end="url(#ar)"/></g>
+  <text x="96" y="158" font-size="10" fill="#1d4ed8">W<tspan dy="3" font-size="8">1</tspan></text>
+  <!-- step2 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="205" y="170" width="100" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="255" y="187">input x</text>
+    <rect x="215" y="130" width="80" height="24" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="255" y="146">h<tspan dy="3" font-size="8">1</tspan><tspan dy="-3"> (frozen)</tspan></text>
+    <rect x="215" y="90" width="80" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="255" y="106">h<tspan dy="3" font-size="8">2</tspan></text>
+    <rect x="205" y="50" width="100" height="24" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="255" y="66">reconstruct h<tspan dy="3" font-size="8">1</tspan></text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4"><line x1="255" y1="170" x2="255" y2="156" marker-end="url(#ar)"/><line x1="255" y1="130" x2="255" y2="116" marker-end="url(#ar)"/><line x1="255" y1="90" x2="255" y2="76" marker-end="url(#ar)"/></g>
+  <!-- step3 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="375" y="178" width="100" height="22" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="425" y="193">input x</text>
+    <rect x="385" y="146" width="80" height="22" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="425" y="161">h<tspan dy="3" font-size="8">1</tspan><tspan dy="-3"> (frozen)</tspan></text>
+    <rect x="385" y="114" width="80" height="22" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="425" y="129">h<tspan dy="3" font-size="8">2</tspan><tspan dy="-3"> (frozen)</tspan></text>
+    <rect x="385" y="82" width="80" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="425" y="97">h<tspan dy="3" font-size="8">3</tspan></text>
+    <rect x="375" y="50" width="100" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="425" y="65">reconstruct h<tspan dy="3" font-size="8">2</tspan></text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="425" y1="178" x2="425" y2="170" marker-end="url(#ar)"/><line x1="425" y1="146" x2="425" y2="138" marker-end="url(#ar)"/><line x1="425" y1="114" x2="425" y2="106" marker-end="url(#ar)"/><line x1="425" y1="82" x2="425" y2="74" marker-end="url(#ar)"/></g>
+  <!-- step4 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="540" y="178" width="100" height="22" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="590" y="193">input x</text>
+    <rect x="550" y="146" width="80" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="590" y="161">h<tspan dy="3" font-size="8">1</tspan></text>
+    <rect x="550" y="114" width="80" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="590" y="129">h<tspan dy="3" font-size="8">2</tspan></text>
+    <rect x="550" y="82" width="80" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="590" y="97">h<tspan dy="3" font-size="8">3</tspan></text>
+    <rect x="540" y="50" width="100" height="22" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="590" y="65">softmax (labels)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="590" y1="178" x2="590" y2="170" marker-end="url(#ar)"/><line x1="590" y1="146" x2="590" y2="138" marker-end="url(#ar)"/><line x1="590" y1="114" x2="590" y2="106" marker-end="url(#ar)"/><line x1="590" y1="82" x2="590" y2="74" marker-end="url(#ar)"/></g>
+  <path d="M652,60 C672,100 672,150 652,190" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="660" y="214" text-anchor="end" font-size="10" fill="#b91c1c">backprop through all</text>
+  <g stroke="#94a3b8" stroke-dasharray="4 4"><line x1="170" y1="26" x2="170" y2="208"/><line x1="340" y1="26" x2="340" y2="208"/><line x1="505" y1="26" x2="505" y2="208"/></g>
+  <text x="250" y="222" text-anchor="middle" font-size="10.5" fill="#5b6474">Blue = layer being trained (unsupervised AE/RBM) · Grey = frozen</text>
+</svg>
+<figcaption><b>Fig 5.2</b> Greedy layer-wise pre-training: each layer is trained in turn as an autoencoder on the frozen layers below, then the stacked network is fine-tuned with labels.</figcaption>
+</figure>
+
+<h3>Approaches (May/Jun 2024 Q5 a, Nov/Dec 2023 Q5 a)</h3>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Approach</th><th>How it works</th></tr>
+<tr><td><b>Unsupervised pre-training with RBMs</b></td><td>Stack Restricted Boltzmann Machines, each trained with contrastive divergence → <b>Deep Belief Network (DBN)</b> (Hinton et al., 2006).</td></tr>
+<tr><td><b>Unsupervised pre-training with autoencoders</b></td><td>Stack (denoising / sparse) autoencoders trained layer by layer → <b>stacked autoencoder</b> (Bengio et al., 2007; Vincent et al., 2010).</td></tr>
+<tr><td><b>Supervised greedy pre-training</b></td><td>Add one hidden layer, train it with a temporary output layer on the labels, freeze, add the next layer, repeat.</td></tr>
+<tr><td><b>Fine-tuning (final stage)</b></td><td>After any of the above, train the whole network end-to-end with back-propagation on labelled data.</td></tr>
+</table>
+
+<div class="box note"><div class="bh">Then and now</div>
+<p>Pre-training made very deep networks trainable in 2006–2010. It works mainly as (i) a <b>good initialisation</b> and (ii) a <b>regulariser</b> using unlabelled data. Today, <b>ReLU, careful initialisation (Xavier/He), batch normalisation and residual connections</b> let us train deep nets directly. The idea survives as large-scale <b>self-supervised pre-training</b> (BERT, GPT) followed by fine-tuning.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Building a tall tower block by block: you set and cure each floor before building the next one on top (greedy, layer-wise), and at the end you do a final inspection and adjustment of the whole building (fine-tuning).</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Makes <b>deep nets trainable</b> (avoids vanishing gradients)</li><li>Uses <b>unlabelled data</b></li><li>Better initialisation, regularisation</li><li>Each step is a simple, shallow problem</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li><b>Greedy</b>: layers not jointly optimal</li><li>Slow: L separate training stages</li><li>Extra hyperparameters per layer</li><li>Largely superseded by ReLU/BN/ResNets</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Deep Belief Networks</li><li>Stacked (denoising) autoencoders</li><li>Speech recognition (early DNN–HMM systems)</li><li>Semi-supervised learning with little labelled data</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>For "why called …": explain <b>each of the three words</b> separately (table above). This is the expected answer pattern.</li>
+<li>Write the <b>5-step algorithm</b> and draw Fig 5.2 (stages + freezing + fine-tuning).</li>
+<li>Mention <b>RBM/DBN and stacked autoencoders</b> and the inventors (<b>Hinton 2006, Bengio 2007</b>).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Why is the network called a greedy layer-wise pre-training network? / What is it? <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q5 a, May/Jun 2023 Q6 a, May/Jun 2025 Q6 b, Nov/Dec 2025 Q6 b.</p>
+<p><b>Definition (2).</b> A method that trains a deep network one layer at a time (unsupervised, as AE/RBM) on the outputs of frozen lower layers, then fine-tunes the whole network with labels.</p>
+<p><b>Meaning of the name (3).</b> <b>Greedy</b>: each layer is optimised locally and independently, not jointly. <b>Layer-wise</b>: one layer at a time, bottom-up. <b>Pre-training</b>: done before supervised training to initialise the weights.</p>
+<p><b>Procedure + diagram (3).</b> Steps 1–5 and Fig 5.2.</p>
+<p><b>Why useful (1).</b> Avoids vanishing gradients and poor minima in deep nets, uses unlabelled data, regularises; basis of DBNs and stacked AEs.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is greedy layer-wise pre-training? Explain the approaches / discuss the methods <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q5 a, Nov/Dec 2023 Q5 a.</p>
+<p><b>Definition + need (2).</b> As above; the problem of deep nets around 2006.</p>
+<p><b>Approaches (4):</b></p>
+<ol>
+<li>Unsupervised with RBMs → DBN.</li>
+<li>Unsupervised with autoencoders → stacked (denoising) AE.</li>
+<li>Supervised greedy layer-wise.</li>
+<li>Final supervised fine-tuning.</li>
+</ol>
+<p>Describe each in 2–3 lines.</p>
+<p><b>Diagram (2).</b> Fig 5.2.</p>
+<p><b>Merits/limits (1).</b> Initialisation + regularisation; greedy, slow; replaced by ReLU/BN/ResNet but lives on in BERT-style pre-training.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">greedy (locally optimal)</span><span class="chip">layer-wise</span><span class="chip">pre-training</span><span class="chip">fine-tuning</span><span class="chip">freeze lower layers</span><span class="chip">RBM / DBN</span><span class="chip">stacked autoencoder</span><span class="chip">unlabelled data</span><span class="chip">initialisation</span><span class="chip">Hinton 2006</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.3 -->
+<!--TOPIC 5.3-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Domain adaptation (DA)</b> is a special case of transfer learning (<b>transductive TL</b>) in which the <b>task is the same</b> (same label space) but the <b>source and target data distributions differ</b> (<b>domain shift</b>: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)). The goal is to use <b>labelled source data</b> to build a model that performs well on a <b>target domain with few or no labels</b>, usually by learning <b>domain-invariant features</b>.</p>
+</div>
+
+<h3>Explanation</h3>
+<p>A model trained on one data distribution often fails when the input "looks different", even though the task is identical. Examples: a digit classifier trained on clean MNIST tested on street-view house numbers (SVHN); a pedestrian detector trained in sunny California tested in snowy Europe. Domain adaptation reduces this gap.</p>
+<ul>
+<li><b>Covariate shift</b>: P(X) changes, P(Y|X) stays the same (most common).</li>
+<li><b>Label (prior) shift</b>: P(Y) changes (e.g., disease prevalence differs between hospitals).</li>
+<li><b>Concept shift</b>: P(Y|X) itself changes (hardest).</li>
+</ul>
+
+<h3>Categories of domain adaptation methods (Nov/Dec 2024 Q5 c)</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>Category</th><th>Meaning / example</th></tr>
+<tr><td><b>Homogeneous DA</b></td><td>Source and target have the <b>same feature space and dimension</b> (X<sub>S</sub> = X<sub>T</sub>) but different distributions. <i>Ex.:</i> RGB product photos (Amazon) → RGB webcam photos; book reviews → electronics reviews (same bag-of-words).</td></tr>
+<tr><td><b>Heterogeneous DA</b></td><td>Source and target have <b>different feature spaces / dimensions</b> (X<sub>S</sub> ≠ X<sub>T</sub>), sometimes different modalities. <i>Ex.:</i> English text → Hindi text; RGB images → depth/infrared images; text features → image features. Needs mapping to a <b>common space</b>.</td></tr>
+<tr><td>By target labels</td><td><b>Supervised</b> (some labelled target), <b>semi-supervised</b> (few labelled + many unlabelled), <b>unsupervised</b> (no target labels; most common).</td></tr>
+<tr><td>By steps</td><td><b>One-step</b> (source → target directly) vs <b>multi-step</b> (through intermediate domains when the gap is large).</td></tr>
+</table>
+<h4>Main techniques</h4>
+<ul>
+<li><b>Discrepancy-based</b>: minimise a distance between source and target feature distributions, e.g. <b>MMD</b> (maximum mean discrepancy), <b>CORAL</b> (align covariances).</li>
+<li><b>Adversarial-based</b>: <b>DANN</b> (Ganin et al., 2015). A <b>domain classifier</b> tries to tell source from target features, and a <b>gradient reversal layer</b> trains the feature extractor to <b>fool</b> it, giving domain-invariant features (Fig 5.3).</li>
+<li><b>Reconstruction-based</b>: shared autoencoders or image-to-image translation (CycleGAN) to make target data look like source data.</li>
+<li><b>Instance re-weighting</b>: give more weight to source samples that resemble the target.</li>
+<li><b>Self-training / pseudo-labelling</b>: label confident target predictions and retrain.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 232" width="650">
+  <g font-size="10.5">
+    <rect x="10" y="40" width="96" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="58" y="57" text-anchor="middle">Source images</text><text x="58" y="71" text-anchor="middle" font-size="9.5">(labelled)</text>
+    <rect x="10" y="130" width="96" height="40" rx="6" fill="#fff7ed" stroke="#ea580c"/><text x="58" y="147" text-anchor="middle">Target images</text><text x="58" y="161" text-anchor="middle" font-size="9.5">(unlabelled)</text>
+    <polygon points="140,60 250,82 250,128 140,150" fill="#dbeafe" stroke="#2563eb"/><text x="195" y="101" text-anchor="middle">Feature</text><text x="195" y="115" text-anchor="middle">extractor G<tspan dy="3" font-size="8">f</tspan></text>
+    <rect x="270" y="88" width="64" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="302" y="102" text-anchor="middle">features</text><text x="302" y="115" text-anchor="middle" font-size="9.5">f</text>
+    <rect x="380" y="26" width="130" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="445" y="45" text-anchor="middle">Label predictor G<tspan dy="3" font-size="8">y</tspan></text><text x="445" y="60" text-anchor="middle" font-size="9.5">class loss (source only)</text>
+    <rect x="360" y="140" width="76" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="398" y="157" text-anchor="middle">Gradient</text><text x="398" y="171" text-anchor="middle">reversal (−λ)</text>
+    <rect x="460" y="140" width="130" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="525" y="157" text-anchor="middle">Domain classifier G<tspan dy="3" font-size="8">d</tspan></text><text x="525" y="171" text-anchor="middle" font-size="9.5">source or target?</text>
+    <rect x="540" y="26" width="130" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="605" y="45" text-anchor="middle">cat / dog / car …</text><text x="605" y="60" text-anchor="middle" font-size="9.5">works on target too</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="106" y1="60" x2="152" y2="80" marker-end="url(#ar)"/><line x1="106" y1="150" x2="152" y2="130" marker-end="url(#ar)"/>
+    <line x1="250" y1="105" x2="268" y2="105" marker-end="url(#ar)"/>
+    <polyline points="334,100 356,100 356,48 378,48" fill="none" marker-end="url(#ar)"/>
+    <polyline points="334,110 346,110 346,160 358,160" fill="none" marker-end="url(#ar)"/>
+    <line x1="436" y1="160" x2="458" y2="160" marker-end="url(#ar)"/>
+    <line x1="510" y1="48" x2="538" y2="48" marker-end="url(#ar)"/>
+  </g>
+  <path d="M525,182 C525,212 195,212 195,152" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="360" y="226" text-anchor="middle" font-size="10" fill="#b91c1c">reversed gradient pushes G<tspan dy="3" font-size="8">f</tspan><tspan dy="-3"> to make features domain-invariant</tspan></text>
+</svg>
+<figcaption><b>Fig 5.3</b> Adversarial domain adaptation (DANN): the feature extractor learns features that classify well on the source yet cannot be told apart by domain.</figcaption>
+</figure>
+
+<h3>When to use domain adaptation and when to use transfer learning (Nov/Dec 2022 Q6 b)</h3>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Situation</th><th>Use domain adaptation</th><th>Use transfer learning (fine-tuning)</th></tr>
+<tr><td>Task / labels</td><td><b>Same task</b>, same classes</td><td><b>Different task</b> or different classes</td></tr>
+<tr><td>Data distribution</td><td>Shifted (new style, sensor, place)</td><td>May be similar or different</td></tr>
+<tr><td>Target labels</td><td><b>None or very few</b></td><td><b>Some labelled target data</b> available</td></tr>
+<tr><td>Goal</td><td>Make features domain-invariant</td><td>Reuse general features; adapt the head</td></tr>
+<tr><td>Example</td><td>Synthetic (game) road scenes → real road scenes, same object classes</td><td>ImageNet classifier → plant-disease classifier</td></tr>
+<tr><td>Relation</td><td colspan="2">DA ⊂ TL: DA is <b>transductive</b> transfer learning; general TL also covers <b>inductive</b> settings.</td></tr>
+</table>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">Domain shift: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X), Y<sub>S</sub> = Y<sub>T</sub> &nbsp;&nbsp;&nbsp; MMD<sup>2</sup> (linear kernel) = ‖ μ<sub>S</sub> − μ<sub>T</sub> ‖<sup>2</sup></div>
+<div class="eq">DANN: min<sub>G<sub>f</sub>, G<sub>y</sub></sub> max<sub>G<sub>d</sub></sub> &nbsp; L<sub>y</sub>(source) − λ L<sub>d</sub>(source + target)</div>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: measuring domain gap (MMD, linear kernel)</div>
+<p>A 1-D feature has mean 2.0 on source images and 3.5 on target images. MMD<sup>2</sup> = (2.0 − 3.5)<sup>2</sup> = <b>2.25</b>. After adaptation the target mean becomes 2.2: MMD<sup>2</sup> = (2.0 − 2.2)<sup>2</sup> = <b>0.04</b>, a much smaller domain gap, so the source classifier now transfers well.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>A <b>self-driving car</b> company trains on millions of automatically labelled frames from a driving <b>video game</b> (source). Real camera images (target) have different textures and lighting but the <b>same classes</b> (car, pedestrian, road). Unsupervised DA aligns the two, so the detector works on real roads without hand-labelling them.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Uses <b>unlabelled target</b> data</li><li>Saves labelling cost</li><li>Robust deployment in new environments</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Fails if the domain gap is too large</li><li>Adversarial training is unstable</li><li>Hard to validate without target labels</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Sim-to-real (robotics, autonomous driving)</li><li>Cross-hospital medical imaging</li><li>Cross-domain sentiment analysis</li><li>Speech across accents/devices</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Key line: "<b>same task, different data distribution</b>" (P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)).</li>
+<li>Homogeneous = <b>same feature space</b>; heterogeneous = <b>different feature spaces</b>. Give one example each.</li>
+<li>Draw DANN (Fig 5.3) or a simple "two shifted distributions aligned" sketch.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: What is domain adaptation? Explain with suitable example(s) <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2025 Q5 b, Nov/Dec 2025 Q5 b; May/Jun 2026 Q5 c (5M).</p>
+<p><b>Definition (2).</b> Transductive TL: same task, P<sub>S</sub>(X) ≠ P<sub>T</sub>(X); labelled source, unlabelled/few-labelled target; learn domain-invariant features.</p>
+<p><b>Types of shift (1).</b> Covariate, label, concept.</p>
+<p><b>Categories (2).</b> Homogeneous vs heterogeneous; supervised / semi-supervised / unsupervised.</p>
+<p><b>Methods + diagram (3).</b> MMD/CORAL, adversarial DANN with gradient reversal (Fig 5.3), reconstruction/CycleGAN, pseudo-labelling.</p>
+<p><b>Examples (1).</b> Game → real driving images; MNIST → SVHN digits; book → electronics reviews.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: When to use domain adaptation and when transfer learning / explain TL and domain adaptation <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q6 b, Nov/Dec 2023 Q6 b.</p>
+<p><b>Transfer learning (3).</b> Definition with D, T notation; feature extraction / fine-tuning; Fig 5.1 (small).</p>
+<p><b>Domain adaptation (3).</b> Definition; domain shift; DANN idea (Fig 5.3).</p>
+<p><b>When to use which (3).</b> Comparison table: same vs different task; target labels none vs some; goal invariant features vs reuse; examples. State DA ⊂ TL.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Categorise domain adaptation methods: homogeneous DA, heterogeneous DA <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q5 c.</p>
+<p>Definition of DA (1).</p>
+<p><b>Homogeneous DA</b> (1½): same feature space and dimension, different distributions. Methods: MMD, CORAL, DANN, instance re-weighting. Example: Amazon → webcam photos.</p>
+<p><b>Heterogeneous DA</b> (1½): different feature spaces or dimensions. Methods: learn projections into a common latent space, or feature mapping/translation. Example: English → Hindi text, RGB → infrared.</p>
+<p>Also mention supervised / semi-supervised / unsupervised and one-step / multi-step (1).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">domain shift</span><span class="chip">P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)</span><span class="chip">same task</span><span class="chip">transductive TL</span><span class="chip">homogeneous / heterogeneous</span><span class="chip">unsupervised DA</span><span class="chip">MMD / CORAL</span><span class="chip">DANN</span><span class="chip">gradient reversal</span><span class="chip">domain-invariant features</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.4 -->
+<!--TOPIC 5.4-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>DenseNet (Densely Connected Convolutional Network)</b>, proposed by Huang et al. (CVPR 2017), is a CNN in which, inside each <b>dense block</b>, <b>every layer receives the feature maps of all preceding layers as input</b> (by <b>concatenation</b>) and passes its own feature maps to all subsequent layers:</p>
+<div class="eq">x<sub>ℓ</sub> = H<sub>ℓ</sub>( [x<sub>0</sub>, x<sub>1</sub>, …, x<sub>ℓ−1</sub>] )</div>
+<p>A block with L layers therefore has <b>L(L+1)/2 direct connections</b> instead of L. This gives strong <b>feature reuse</b>, better <b>gradient flow</b> and <b>fewer parameters</b>.</p>
+</div>
+
+<h3>Architecture of DenseNet</h3>
+<ul>
+<li><b>Dense block</b>: a sequence of layers, each with the composite function <b>H<sub>ℓ</sub> = BN → ReLU → 3×3 Conv</b>. The inputs are concatenated, not added.</li>
+<li><b>Growth rate k</b>: each layer adds only <b>k new feature maps</b> (e.g., k = 32 in DenseNet-121). Layer ℓ has k<sub>0</sub> + k(ℓ − 1) input channels; layers stay <b>narrow</b>.</li>
+<li><b>Bottleneck layers (DenseNet-B)</b>: BN → ReLU → <b>1×1 Conv</b> (4k maps) before the 3×3 conv, to reduce input channels and computation.</li>
+<li><b>Transition layers</b> (between blocks): <b>BN → 1×1 Conv → 2×2 average pooling</b>. They change the feature-map size, because concatenation needs equal spatial sizes inside a block.</li>
+<li><b>Compression θ (DenseNet-C)</b>: the transition layer outputs ⌊θm⌋ maps (θ = 0.5 halves the channels). <b>DenseNet-BC</b> = bottleneck + compression.</li>
+<li><b>DenseNet-121 layout</b>: 7×7 conv (stride 2) → 3×3 max-pool → <b>Dense Block 1 (6 layers)</b> → Transition → <b>DB2 (12)</b> → Transition → <b>DB3 (24)</b> → Transition → <b>DB4 (16)</b> → global average pool → FC-1000 softmax. (58 dense layers × 2 convs + 1 + 3 + 1 = 121 weight layers.) Other versions: DenseNet-169, -201, -264.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 222" width="650">
+  <g font-size="11" text-anchor="middle">
+    <rect x="30" y="80" width="64" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="62" y="99" class="m">x<tspan dy="3" font-size="8">0</tspan></text><text x="62" y="115" font-size="9.5">input maps</text>
+    <rect x="150" y="80" width="64" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="182" y="99">H<tspan dy="3" font-size="8">1</tspan></text><text x="182" y="115" font-size="9.5" class="m">x<tspan dy="3" font-size="7">1</tspan></text>
+    <rect x="270" y="80" width="64" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="302" y="99">H<tspan dy="3" font-size="8">2</tspan></text><text x="302" y="115" font-size="9.5" class="m">x<tspan dy="3" font-size="7">2</tspan></text>
+    <rect x="390" y="80" width="64" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="422" y="99">H<tspan dy="3" font-size="8">3</tspan></text><text x="422" y="115" font-size="9.5" class="m">x<tspan dy="3" font-size="7">3</tspan></text>
+    <rect x="510" y="80" width="64" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="542" y="99">H<tspan dy="3" font-size="8">4</tspan></text><text x="542" y="115" font-size="9.5" class="m">x<tspan dy="3" font-size="7">4</tspan></text>
+    <rect x="600" y="76" width="74" height="52" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="637" y="97">Transition</text><text x="637" y="112" font-size="9">1×1 conv +</text><text x="637" y="123" font-size="9">avg pool</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="94" y1="102" x2="148" y2="102" marker-end="url(#ar)"/><line x1="214" y1="102" x2="268" y2="102" marker-end="url(#ar)"/><line x1="334" y1="102" x2="388" y2="102" marker-end="url(#ar)"/><line x1="454" y1="102" x2="508" y2="102" marker-end="url(#ar)"/><line x1="574" y1="102" x2="598" y2="102" marker-end="url(#ar)"/>
+  </g>
+  <g fill="none" stroke-width="1.4">
+    <path d="M62,80 C62,40 302,40 302,78" stroke="#7c3aed" marker-end="url(#arp)"/>
+    <path d="M62,80 C62,22 422,22 422,78" stroke="#7c3aed" marker-end="url(#arp)"/>
+    <path d="M62,80 C62,8 542,8 542,78" stroke="#7c3aed" marker-end="url(#arp)"/>
+    <path d="M182,124 C182,164 422,164 422,126" stroke="#16a34a" marker-end="url(#arg)"/>
+    <path d="M182,124 C182,180 542,180 542,126" stroke="#16a34a" marker-end="url(#arg)"/>
+    <path d="M302,124 C302,154 542,154 542,126" stroke="#ea580c" marker-end="url(#ar)"/>
+  </g>
+  <text x="340" y="198" text-anchor="middle" font-size="10.5" fill="#5b6474">each layer H: BN → ReLU → (1×1) → 3×3 Conv, adds k new maps</text>
+  <text x="340" y="216" text-anchor="middle" font-size="10.5" fill="#5b6474">input of H<tspan dy="3" font-size="8">ℓ</tspan><tspan dy="-3"> = concatenation [x</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="8">1</tspan><tspan dy="-3">, …, x</tspan><tspan dy="3" font-size="8">ℓ−1</tspan><tspan dy="-3">] → 4 layers have 4·5/2 = 10 connections</tspan></text>
+</svg>
+<figcaption><b>Fig 5.4</b> A 4-layer dense block: every layer receives the concatenated outputs of all earlier layers (coloured arcs); a transition layer follows the block.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 680 92" width="650">
+  <g font-size="10" text-anchor="middle">
+    <rect x="4" y="24" width="56" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="32" y="41">Input</text><text x="32" y="54">224×224</text>
+    <rect x="68" y="24" width="62" height="40" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="99" y="41">7×7 conv</text><text x="99" y="54">+ max pool</text>
+    <rect x="138" y="20" width="62" height="48" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="169" y="41">Dense</text><text x="169" y="54">Block 1 (6)</text>
+    <rect x="206" y="28" width="36" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="224" y="48">T</text>
+    <rect x="248" y="20" width="66" height="48" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="281" y="41">Dense</text><text x="281" y="54">Block 2 (12)</text>
+    <rect x="320" y="28" width="36" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="338" y="48">T</text>
+    <rect x="362" y="20" width="66" height="48" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="395" y="41">Dense</text><text x="395" y="54">Block 3 (24)</text>
+    <rect x="434" y="28" width="36" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="452" y="48">T</text>
+    <rect x="476" y="20" width="66" height="48" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="509" y="41">Dense</text><text x="509" y="54">Block 4 (16)</text>
+    <rect x="548" y="24" width="62" height="40" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="579" y="41">Global</text><text x="579" y="54">avg pool</text>
+    <rect x="616" y="24" width="60" height="40" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="646" y="41">FC 1000</text><text x="646" y="54">softmax</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.2"><line x1="60" y1="44" x2="66" y2="44"/><line x1="130" y1="44" x2="136" y2="44"/><line x1="200" y1="44" x2="204" y2="44"/><line x1="242" y1="44" x2="246" y2="44"/><line x1="314" y1="44" x2="318" y2="44"/><line x1="356" y1="44" x2="360" y2="44"/><line x1="428" y1="44" x2="432" y2="44"/><line x1="470" y1="44" x2="474" y2="44"/><line x1="542" y1="44" x2="546" y2="44"/><line x1="610" y1="44" x2="614" y2="44"/></g>
+  <text x="340" y="86" text-anchor="middle" font-size="10" fill="#5b6474">T = transition layer (BN → 1×1 conv → 2×2 avg pool, compression θ = 0.5) · growth rate k = 32</text>
+</svg>
+<figcaption><b>Fig 5.5</b> DenseNet-121 overall architecture: four dense blocks separated by transition layers.</figcaption>
+</figure>
+
+<h3>Why do we need DenseNet?</h3>
+<ol>
+<li><b>Vanishing gradient</b>: every layer has a short, direct path to the loss and to the input, so gradients flow easily (implicit <b>deep supervision</b>).</li>
+<li><b>Feature reuse</b>: later layers directly use low-level features from early layers, so nothing has to be re-learned.</li>
+<li><b>Parameter efficiency</b>: layers are narrow (only k maps each), so fewer parameters are needed than in ResNets of similar accuracy.</li>
+<li><b>Regularisation</b>: dense connections reduce overfitting on smaller datasets.</li>
+</ol>
+
+<table>
+<caption>ResNet vs DenseNet</caption>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>ResNet</th><th>DenseNet</th></tr>
+<tr><td>Combination</td><td><b>Addition</b>: x<sub>ℓ</sub> = H<sub>ℓ</sub>(x<sub>ℓ−1</sub>) + x<sub>ℓ−1</sub></td><td><b>Concatenation</b>: x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>, …, x<sub>ℓ−1</sub>])</td></tr>
+<tr><td>Connections</td><td>Skip connection from the previous block</td><td>All preceding layers in the block: L(L+1)/2</td></tr>
+<tr><td>Layer width</td><td>Wide (64–2048 channels)</td><td>Narrow (growth rate k, e.g., 32)</td></tr>
+<tr><td>Parameters</td><td>More for the same accuracy</td><td>Fewer for the same accuracy</td></tr>
+<tr><td>Feature reuse</td><td>Limited (summation mixes features)</td><td>Explicit (features preserved)</td></tr>
+<tr><td>Memory use</td><td>Lower</td><td>Higher (concatenated maps)</td></tr>
+</table>
+
+<h3>"Is DenseNet good for image classification?" (Nov/Dec 2024 Q6 b)</h3>
+<p><b>Yes.</b> When published, DenseNet achieved <b>state-of-the-art accuracy</b> on CIFAR-10, CIFAR-100 and SVHN. On <b>ImageNet</b> it matched the accuracy of ResNets while using about <b>half the parameters</b> and less computation. Reasons: feature reuse combines low-level details (texture, edges) with high-level semantics, which is good for <b>fine-grained</b> classes; strong gradient flow makes deep models train well; and it is less prone to overfitting on small datasets, which is why it is popular in <b>medical image classification</b> (e.g., <b>CheXNet</b> uses DenseNet-121 for chest X-rays). <b>Limitations</b>: high GPU memory use during training and slower inference than lightweight models (MobileNet, EfficientNet), so for mobile deployment other CNNs may be preferred.</p>
+
+<div class="box numerical"><div class="bh">Solved numerical: channel growth in a dense block</div>
+<p>Dense block with input channels k<sub>0</sub> = 64, growth rate k = 32, L = 6 layers.</p>
+<p>Input channels of layer 6 = k<sub>0</sub> + k(ℓ − 1) = 64 + 32×5 = <b>224</b>. &nbsp; Output channels of the block = 64 + 6×32 = <b>256</b>.</p>
+<p>Direct connections = L(L+1)/2 = 6×7/2 = <b>21</b>. &nbsp; After a transition with θ = 0.5: 256 × 0.5 = <b>128</b> channels go to the next block.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>In a <b>group study</b>, every new student gets the notes of <b>all</b> earlier students, not just the last one. Nobody repeats work, and each student adds a few new points (growth rate). This is DenseNet's feature reuse.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li>Alleviates <b>vanishing gradient</b></li><li>Strong <b>feature reuse</b></li><li><b>Fewer parameters</b></li><li>Less overfitting; implicit deep supervision</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>High <b>memory</b> (many concatenated maps)</li><li>Slower training/inference than ResNet of the same FLOPs</li><li>Complex to implement efficiently</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Image classification</li><li>Medical imaging (CheXNet)</li><li>Segmentation (FC-DenseNet / Tiramisu)</li><li>Object detection backbones</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Write the <b>concatenation equation</b> and <b>L(L+1)/2</b>; draw the <b>dense block</b> (Fig 5.4) and the <b>block–transition</b> chain (Fig 5.5).</li>
+<li>Define <b>growth rate, bottleneck, transition layer, compression</b>; these are the architecture marks.</li>
+<li>Mistake to avoid: saying DenseNet <b>adds</b> features like ResNet. It <b>concatenates</b> them.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Explain the architecture of DenseNet / DenseNet in detail / short note <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q5 b, Nov/Dec 2023 Q5 b, May/Jun 2025 Q5 a; May/Jun 2026 Q5 a (5M); May/Jun 2026 Q6 b (5M).</p>
+<p><b>Introduction (1).</b> Huang et al. 2017; each layer connected to every other layer in a block (by concatenation).</p>
+<p><b>Dense connectivity (2).</b> x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>,…,x<sub>ℓ−1</sub>]); L(L+1)/2 connections; Fig 5.4.</p>
+<p><b>Components (3).</b> Dense block with H = BN-ReLU-Conv; growth rate k; bottleneck 1×1; transition layer (BN, 1×1 conv, 2×2 avg pool); compression θ; DenseNet-121 layout (Fig 5.5).</p>
+<p><b>Advantages (2).</b> Gradient flow, feature reuse, fewer parameters, regularisation.</p>
+<p><b>Comparison/applications (1).</b> Concatenation vs ResNet's addition; used in classification, CheXNet, segmentation.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What is DenseNet? Why do we need it? List its advantages / Is DenseNet good for image classification? <span class="mk">5 marks each</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q5 a, Nov/Dec 2024 Q6 b.</p>
+<p><b>Q5 a:</b> definition + equation (1½); need: vanishing gradient, feature reuse, parameter efficiency (1½); advantages list of 4–5 (2).</p>
+<p><b>Q6 b:</b> "Yes" + reasons: SOTA on CIFAR/SVHN, ResNet-level ImageNet accuracy with about half the parameters, feature reuse for fine-grained classes, less overfitting on small data, CheXNet (3½); limitation: memory/speed (1½).</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">dense connectivity</span><span class="chip">concatenation</span><span class="chip">L(L+1)/2</span><span class="chip">dense block</span><span class="chip">growth rate k</span><span class="chip">BN-ReLU-Conv</span><span class="chip">bottleneck 1×1</span><span class="chip">transition layer</span><span class="chip">compression θ</span><span class="chip">feature reuse</span><span class="chip">DenseNet-121</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.6 -->
+<!--TOPIC 5.6-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>A <b>distributed representation</b> represents each concept by a <b>pattern of activity across many features (neurons)</b>, and each feature takes part in representing <b>many concepts</b>, a <b>many-to-many</b> relationship. It is the opposite of a <b>local (one-hot / symbolic) representation</b>, where one dedicated unit stands for one concept. Distributed representations are <b>exponentially more expressive</b> and let models <b>generalise through shared features</b>.</p>
+</div>
+
+<h3>Explanation</h3>
+<ul>
+<li><b>Local (one-hot)</b>: with n units you can represent only <b>n</b> concepts; "cat" = [1,0,0], "dog" = [0,1,0]. All concepts are equally different (cosine similarity 0), so nothing learned about "cat" helps with "dog".</li>
+<li><b>Distributed</b>: concepts are described by <b>features</b> (furry, pet, has-wheels …). With n binary features you can represent up to <b>2<sup>n</sup></b> combinations. Similar concepts get <b>similar vectors</b>, so knowledge transfers between them.</li>
+<li><b>Deep learning</b> learns these features automatically. Hidden-layer activations of a neural network, <b>word embeddings</b> (word2vec, GloVe) and CNN feature maps are all distributed representations.</li>
+<li><b>Why it generalises</b>: a feature such as "is a pet", learned from cats, is reused for a hamster never seen before. Meaningful directions can appear, e.g. vector("king") − vector("man") + vector("woman") ≈ vector("queen").</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 214" width="640">
+  <text x="160" y="16" text-anchor="middle" font-size="12" font-weight="600">(a) Local / one-hot representation</text>
+  <g font-size="11">
+    <text x="20" y="54">cat</text><text x="20" y="90">dog</text><text x="20" y="126">car</text>
+    <g transform="translate(70,38)">
+      <rect width="34" height="24" fill="#2563eb"/><rect x="38" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="76" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="152" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <rect y="36" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="38" y="36" width="34" height="24" fill="#2563eb"/><rect x="76" y="36" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="36" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="152" y="36" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <rect y="72" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="38" y="72" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="76" y="72" width="34" height="24" fill="#2563eb"/><rect x="114" y="72" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="152" y="72" width="34" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+    </g>
+    <text x="160" y="158" text-anchor="middle" font-size="10.5" fill="#5b6474">one unit per concept · n units → n concepts</text>
+    <text x="160" y="174" text-anchor="middle" font-size="10.5" fill="#b91c1c">similarity(cat, dog) = 0 = similarity(cat, car)</text>
+  </g>
+  <line x1="330" y1="22" x2="330" y2="200" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="505" y="16" text-anchor="middle" font-size="12" font-weight="600">(b) Distributed representation</text>
+  <g font-size="10.5" text-anchor="middle"><text x="437" y="32">furry</text><text x="497" y="32">pet</text><text x="557" y="32">wheels</text></g>
+  <g font-size="11">
+    <text x="360" y="54">cat</text><text x="360" y="90">dog</text><text x="360" y="126">car</text>
+    <g transform="translate(410,38)">
+      <rect width="54" height="24" fill="#2563eb" opacity="0.8"/><rect x="60" width="54" height="24" fill="#2563eb" opacity="0.9"/><rect x="120" width="54" height="24" fill="#2563eb" opacity="0.1"/>
+      <rect y="36" width="54" height="24" fill="#2563eb" opacity="0.7"/><rect x="60" y="36" width="54" height="24" fill="#2563eb" opacity="0.9"/><rect x="120" y="36" width="54" height="24" fill="#2563eb" opacity="0.2"/>
+      <rect y="72" width="54" height="24" fill="#2563eb" opacity="0.1"/><rect x="60" y="72" width="54" height="24" fill="#2563eb" opacity="0.2"/><rect x="120" y="72" width="54" height="24" fill="#2563eb" opacity="0.9"/>
+      <g font-size="10" text-anchor="middle" fill="#0f172a"><text x="27" y="16">0.8</text><text x="87" y="16" fill="#fff">0.9</text><text x="147" y="16">0.1</text><text x="27" y="52">0.7</text><text x="87" y="52" fill="#fff">0.9</text><text x="147" y="52">0.2</text><text x="27" y="88">0.1</text><text x="87" y="88">0.2</text><text x="147" y="88" fill="#fff">0.9</text></g>
+    </g>
+    <text x="505" y="158" text-anchor="middle" font-size="10.5" fill="#5b6474">each concept = pattern over shared features</text>
+    <text x="505" y="174" text-anchor="middle" font-size="10.5" fill="#15803d">cos(cat, dog) = 0.99 &gt; cos(cat, car) = 0.31</text>
+  </g>
+  <text x="340" y="204" text-anchor="middle" font-size="10.5" fill="#5b6474">n binary features can encode up to 2<tspan dy="-5" font-size="8">n</tspan><tspan dy="5"> concepts (vs n for one-hot)</tspan></text>
+</svg>
+<figcaption><b>Fig 5.6</b> Local (one-hot) vs distributed representation: in a distributed code, similar concepts share features and have similar vectors.</figcaption>
+</figure>
+
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Basis</th><th>Local (one-hot / symbolic)</th><th>Distributed</th></tr>
+<tr><td>Mapping</td><td>One unit ↔ one concept</td><td>Many units ↔ many concepts</td></tr>
+<tr><td>Capacity with n units</td><td>n concepts</td><td>Up to 2<sup>n</sup> (binary) / infinite (real)</td></tr>
+<tr><td>Similarity</td><td>All concepts equally distant</td><td>Similar concepts have similar vectors</td></tr>
+<tr><td>Generalisation</td><td>None to unseen combinations</td><td>Shares features → generalises</td></tr>
+<tr><td>Robustness</td><td>Losing a unit loses a concept</td><td>Graceful degradation</td></tr>
+<tr><td>Dimensionality</td><td>Very high, sparse (vocabulary size)</td><td>Low, dense (e.g., 300-d)</td></tr>
+<tr><td>Examples</td><td>One-hot words, bag-of-words, k-means cluster ID</td><td>word2vec/GloVe embeddings, hidden layers, CNN features</td></tr>
+</table>
+
+<div class="box numerical"><div class="bh">Solved numerical: similarity in a distributed representation</div>
+<p>Features [furry, pet, wheels]: cat = [0.8, 0.9, 0.1], dog = [0.7, 0.9, 0.2], car = [0.1, 0.2, 0.9].</p>
+<p>cos(cat, dog) = (0.56 + 0.81 + 0.02) / (√1.46 × √1.34) = 1.39 / (1.2083 × 1.1576) = <b>0.9938</b></p>
+<p>cos(cat, car) = (0.08 + 0.18 + 0.09) / (1.2083 × √0.86) = 0.35 / (1.2083 × 0.9274) = <b>0.3124</b></p>
+<p>One-hot vectors give cos = 0 for every pair. Capacity: 10 binary features → 2<sup>10</sup> = <b>1024</b> patterns vs 10 for one-hot.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Describing people: instead of a unique ID for each person (one-hot), we use features such as height, age, hair colour and city. These few features describe millions of people, and two people with similar features are "similar". Google Search and recommendation systems use word and item <b>embeddings</b> in exactly this way.</p>
+</div>
+
+<div class="cols3">
+<div class="pc good"><h4>Advantages</h4><ul>
+<li><b>Exponential</b> representational power</li><li>Captures <b>similarity</b></li><li><b>Generalises</b> to new combinations</li><li>Compact, dense, robust</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul>
+<li>Features are hard to <b>interpret</b></li><li>Must be <b>learned</b> (data, compute)</li><li>Can encode data <b>biases</b></li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul>
+<li>Word embeddings in NLP</li><li>Image features in CNNs</li><li>Recommendation embeddings</li><li>Knowledge-graph embeddings</li></ul></div>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Contrast with <b>one-hot</b> and state <b>n vs 2<sup>n</sup></b> capacity; draw Fig 5.6.</li>
+<li>Give the <b>word-embedding example</b> and the king − man + woman ≈ queen analogy.</li>
+<li>Note: Nov/Dec 2025 prints "distributed presentation"; answer it as distributed <i>representation</i>.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Explain distributed representation with (suitable) example(s) <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q6 a, May/Jun 2024 Q6 b, Nov/Dec 2025 Q6 a; part (ii) of May/Jun 2023 Q6 b.</p>
+<p><b>Definition (2).</b> Each concept is a pattern over many features, and each feature is shared by many concepts.</p>
+<p><b>Local vs distributed (2).</b> One-hot: n units → n concepts, no similarity. Distributed: up to 2<sup>n</sup>, similarity-aware. Fig 5.6.</p>
+<p><b>Example (2).</b> cat/dog/car features with the cosine computation; word embeddings (word2vec), king − man + woman ≈ queen.</p>
+<p><b>Why it matters in deep learning (2).</b> Hidden layers learn distributed features; generalisation through shared features; robustness; compact.</p>
+<p><b>Table (1).</b> 4–5 rows comparing local and distributed.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">pattern of activity</span><span class="chip">many-to-many</span><span class="chip">one-hot / local</span><span class="chip">2<sup>n</sup> capacity</span><span class="chip">similarity</span><span class="chip">generalisation</span><span class="chip">word embeddings</span><span class="chip">word2vec</span><span class="chip">cosine similarity</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.7 -->
+<!--TOPIC 5.7-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Representation learning (feature learning)</b> is a set of techniques that allow a machine to <b>automatically discover, from raw data, the representations (features)</b> needed for detection, classification or prediction. It replaces <b>manual feature engineering</b>. Deep learning is representation learning with <b>multiple levels of abstraction</b>, where simple features are composed into more abstract ones (pixels → edges → parts → objects).</p>
+</div>
+
+<h3>Explanation</h3>
+<p>The performance of ML depends heavily on the <b>representation</b> of the data. Earlier, experts hand-designed features (SIFT, HOG for images; MFCC for speech; TF-IDF for text). This is slow, needs domain knowledge and misses unknown patterns. Representation learning <b>learns the features and the classifier together</b> from data.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 172" width="640">
+  <text x="10" y="18" font-size="11.5" font-weight="600">Traditional ML</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="130" y="4" width="90" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="175" y="22">raw input</text>
+    <rect x="250" y="4" width="160" height="28" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="330" y="22">hand-crafted features (HOG, MFCC)</text>
+    <rect x="440" y="4" width="100" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="490" y="22">classifier</text>
+    <rect x="570" y="4" width="90" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="615" y="22">output</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="220" y1="18" x2="248" y2="18" marker-end="url(#ar)"/><line x1="410" y1="18" x2="438" y2="18" marker-end="url(#ar)"/><line x1="540" y1="18" x2="568" y2="18" marker-end="url(#ar)"/></g>
+  <text x="10" y="70" font-size="11.5" font-weight="600">Representation</text><text x="10" y="84" font-size="11.5" font-weight="600">learning (DL)</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="130" y="58" width="90" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="175" y="76">raw pixels</text>
+    <rect x="250" y="52" width="70" height="40" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="285" y="69">layer 1</text><text x="285" y="83" font-size="9.5" fill="#1d4ed8">edges</text>
+    <rect x="330" y="52" width="70" height="40" rx="5" fill="#bfdbfe" stroke="#2563eb"/><text x="365" y="69">layer 2</text><text x="365" y="83" font-size="9.5" fill="#1d4ed8">textures, parts</text>
+    <rect x="410" y="52" width="70" height="40" rx="5" fill="#93c5fd" stroke="#1d4ed8"/><text x="445" y="69">layer 3</text><text x="445" y="83" font-size="9.5" fill="#1e3a8a">objects</text>
+    <rect x="490" y="58" width="60" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="520" y="76">classifier</text>
+    <rect x="570" y="58" width="90" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="615" y="76">output "cat"</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.3"><line x1="220" y1="72" x2="248" y2="72" marker-end="url(#ar)"/><line x1="320" y1="72" x2="328" y2="72" marker-end="url(#ar)"/><line x1="400" y1="72" x2="408" y2="72" marker-end="url(#ar)"/><line x1="480" y1="72" x2="488" y2="72" marker-end="url(#ar)"/><line x1="550" y1="72" x2="568" y2="72" marker-end="url(#ar)"/></g>
+  <rect x="244" y="98" width="242" height="22" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="4 3"/>
+  <text x="365" y="113" text-anchor="middle" font-size="10.5" fill="#6d28d9">features LEARNED from data (end-to-end)</text>
+  <text x="340" y="150" text-anchor="middle" font-size="10.5" fill="#5b6474">Learning types: supervised (CNN features) · unsupervised (autoencoders, PCA, clustering) · self-supervised (contrastive, masked prediction)</text>
+</svg>
+<figcaption><b>Fig 5.7</b> Hand-crafted features vs representation learning: a deep network learns a hierarchy of increasingly abstract features.</figcaption>
+</figure>
+
+<h3>Role of representation learning: stated and justified (Nov/Dec 2022 Q5 b)</h3>
+<table>
+<colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>Role</th><th>Justification</th></tr>
+<tr><td><b>Automatic feature extraction</b></td><td>Removes costly manual feature engineering; finds patterns humans miss.</td></tr>
+<tr><td><b>Hierarchical abstraction</b></td><td>Composes simple features into complex ones, matching how real data are structured.</td></tr>
+<tr><td><b>Disentangling factors of variation</b></td><td>Separates causes (pose, lighting, identity) so that the task-relevant ones are easy to use.</td></tr>
+<tr><td><b>Better generalisation</b></td><td>Good features make the final classifier simple and accurate on new data.</td></tr>
+<tr><td><b>Use of unlabelled data</b></td><td>Unsupervised/self-supervised pre-training (AEs, greedy layer-wise, BERT) exploits cheap unlabelled data.</td></tr>
+<tr><td><b>Transfer learning</b></td><td>Features learned once are reused across tasks (Topic 5.2).</td></tr>
+<tr><td><b>Dimensionality reduction</b></td><td>Maps high-dimensional raw data to compact, informative codes.</td></tr>
+<tr><td><b>Multimodal learning</b></td><td>Text, image and audio are mapped to a shared embedding space (e.g., image–text search).</td></tr>
+</table>
+<p><b>What makes a good representation</b> (Bengio et al., 2013 priors): smoothness, multiple explanatory factors, hierarchical organisation, shared factors across tasks, low-dimensional manifolds, natural clustering, temporal/spatial coherence and sparsity.</p>
+
+<h3>Representation learning challenges (Nov/Dec 2024 Q6 a)</h3>
+<ol>
+<li><b>Large data and compute</b> are needed to learn good features.</li>
+<li><b>Interpretability</b>: learned features are a black box.</li>
+<li><b>Disentanglement</b>: separating the true factors of variation without supervision is hard.</li>
+<li><b>Choosing the objective</b>: without labels, it is unclear which pre-training task gives useful features.</li>
+<li><b>Domain shift / transferability</b>: features may not transfer to new domains (Topic 5.3).</li>
+<li><b>Overfitting and spurious correlations</b>: the model may learn shortcuts such as background or watermarks.</li>
+<li><b>Evaluation</b>: there is no direct measure of representation quality; it is judged indirectly through downstream tasks.</li>
+<li><b>Bias and fairness</b>: representations inherit biases from the data.</li>
+<li><b>Robustness</b>: representations are vulnerable to adversarial perturbations and noise.</li>
+</ol>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Face unlock on a phone: older systems used hand-designed measurements (distance between eyes, etc.) and failed with glasses or poor light. Modern systems learn a <b>128-d face embedding</b> from millions of faces. The same person maps to nearby vectors despite glasses, beard or lighting changes. That is representation learning in action.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>"State and justify role": write the <b>role → justification</b> table (6–8 rows) and draw Fig 5.7.</li>
+<li>Short note (with distributed representation): about half a page each; link them: "deep networks learn <b>distributed</b> representations".</li>
+<li>Challenges (5M): 5–6 crisp points.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: State and justify the role of representation learning <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2022 Q5 b; May/Jun 2026 Q6 a (5M).</p>
+<p><b>Definition (2).</b> Automatic learning of features from raw data; deep learning = hierarchical representation learning.</p>
+<p><b>Diagram (2).</b> Fig 5.7 (hand-crafted vs learned hierarchy).</p>
+<p><b>Roles with justification (4).</b> Automatic feature extraction, hierarchical abstraction, disentangling factors, generalisation, use of unlabelled data, transfer learning, dimensionality reduction, multimodal embedding.</p>
+<p><b>Example (1).</b> Face embeddings; word embeddings; ImageNet features reused for X-rays.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: Short note on (i) representation learning (ii) distributed representation <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2023 Q6 b.</p>
+<p><b>(i) Representation learning (4½).</b> Definition; traditional vs learned features (Fig 5.7); types: supervised, unsupervised (AE), self-supervised; roles: automatic, hierarchical, transferable; one example.</p>
+<p><b>(ii) Distributed representation (4½).</b> Definition; one-hot vs distributed (Fig 5.6); 2<sup>n</sup> capacity; similarity/generalisation; word-embedding example.</p>
+</div></div>
+
+<div class="answer"><div class="ah">Model answer: What are the representation learning challenges? <span class="mk">5 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2024 Q6 a.</p>
+<p>One-line definition (½). Then any 6 challenges with a line each (4½): large data/compute, interpretability, disentanglement, choosing the objective without labels, domain shift, shortcut learning/overfitting, evaluation difficulty, bias, adversarial robustness.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">feature learning</span><span class="chip">automatic features</span><span class="chip">hand-crafted vs learned</span><span class="chip">hierarchy of abstraction</span><span class="chip">factors of variation</span><span class="chip">disentangling</span><span class="chip">self-supervised</span><span class="chip">embeddings</span><span class="chip">interpretability</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.5 -->
+<!--TOPIC 5.5-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p><b>Variants of CNN</b> are the successive convolutional architectures that improved on the basic conv–pool–FC design by changing <b>depth, filter sizes, connectivity and efficiency</b>. Major variants: <b>LeNet-5, AlexNet, VGGNet, GoogLeNet (Inception), ResNet, DenseNet, MobileNet, EfficientNet</b>, and pixel-level variants such as <b>PixelNet</b>. Each introduced a key idea (ReLU/dropout, small 3×3 filters, inception modules, residual connections, dense connections, depthwise-separable convolutions).</p>
+</div>
+
+<h3>Overview of variants</h3>
+<table class="long">
+<colgroup><col style="width:16%"><col style="width:8%"><col style="width:16%"><col style="width:60%"></colgroup>
+<tr><th>Variant</th><th>Year</th><th>Depth / size</th><th>Key idea</th></tr>
+<tr><td><b>LeNet-5</b></td><td>1998</td><td>7 layers, ≈60 K params</td><td>First successful CNN (LeCun) for handwritten digits: conv → pool → conv → pool → FC.</td></tr>
+<tr><td><b>AlexNet</b></td><td>2012</td><td>8 layers, ≈60 M</td><td>Won ILSVRC-2012 (top-5 error 15.3%); <b>ReLU</b>, <b>dropout</b>, data augmentation, GPU training.</td></tr>
+<tr><td><b>VGGNet</b></td><td>2014</td><td>16/19 layers, ≈138 M (VGG16)</td><td>Only <b>3×3 convolutions</b> stacked deep; simple uniform design; heavy parameters.</td></tr>
+<tr><td><b>GoogLeNet / Inception</b></td><td>2014</td><td>22 layers, ≈7 M</td><td><b>Inception module</b>: parallel 1×1, 3×3, 5×5 convs + pooling concatenated; 1×1 convs reduce channels.</td></tr>
+<tr><td><b>ResNet</b></td><td>2015</td><td>50/101/152 layers</td><td><b>Residual (skip) connections</b> y = F(x) + x; solves degradation; ILSVRC-2015 winner (3.57% top-5).</td></tr>
+<tr><td><b>DenseNet</b></td><td>2017</td><td>121–264 layers, ≈8 M (121)</td><td>Each layer connected to all previous ones by <b>concatenation</b> (Topic 5.4).</td></tr>
+<tr><td><b>MobileNet</b></td><td>2017</td><td>≈4 M</td><td><b>Depthwise-separable convolutions</b> for phones and embedded devices.</td></tr>
+<tr><td><b>EfficientNet</b></td><td>2019</td><td>B0–B7</td><td><b>Compound scaling</b> of depth, width and resolution together.</td></tr>
+<tr><td><b>PixelNet</b></td><td>2017</td><td>VGG-based</td><td>Pixel-level prediction (segmentation, surface normals, edges) using <b>hypercolumn</b> features from several layers per pixel, trained on a <b>sparse sample of pixels</b> for efficiency.</td></tr>
+</table>
+
+<h3>One variant in detail: ResNet (Residual Network)</h3>
+<p><b>Problem.</b> Simply stacking more layers made accuracy <b>worse</b>, even on training data. This <b>degradation problem</b> came from optimisation difficulty, partly due to vanishing gradients. <b>Solution</b> (He et al., 2015): instead of learning the mapping H(x) directly, each block learns the <b>residual</b> F(x) = H(x) − x and outputs:</p>
+<div class="eq">y = F(x, {W<sub>i</sub>}) + x</div>
+<ul>
+<li>The <b>identity shortcut</b> adds the input to the block output; if extra layers are not useful, the block can learn F(x) ≈ 0 and pass x through unchanged.</li>
+<li>Gradients flow back directly through the shortcuts, so very deep networks (152 layers, even 1000+) train well.</li>
+<li><b>Basic block</b>: two 3×3 convs (ResNet-18/34). <b>Bottleneck block</b>: 1×1 (reduce) → 3×3 → 1×1 (restore) (ResNet-50/101/152).</li>
+<li>When dimensions change, a 1×1 conv (projection shortcut) matches the shapes.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 680 238" width="620">
+  <text x="170" y="16" text-anchor="middle" font-size="12" font-weight="600">(a) Residual block (ResNet)</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="120" y="190" width="100" height="24" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="170" y="206" class="m">x</text>
+    <rect x="110" y="140" width="120" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="170" y="158">3×3 conv, BN, ReLU</text>
+    <rect x="110" y="96" width="120" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="170" y="114">3×3 conv, BN</text>
+    <circle cx="170" cy="62" r="13" fill="#fff" stroke="#16a34a" stroke-width="1.6"/><text x="170" y="67" font-size="15" font-weight="700">+</text>
+    <rect x="130" y="24" width="80" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="170" y="39">ReLU → y</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="170" y1="190" x2="170" y2="170" marker-end="url(#ar)"/><line x1="170" y1="140" x2="170" y2="126" marker-end="url(#ar)"/><line x1="170" y1="96" x2="170" y2="77" marker-end="url(#ar)"/><line x1="170" y1="49" x2="170" y2="48" marker-end="url(#ar)"/>
+  </g>
+  <path d="M220,202 L280,202 L280,62 L185,62" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arg)"/>
+  <text x="288" y="134" font-size="11" fill="#15803d">identity</text><text x="288" y="148" font-size="11" fill="#15803d">shortcut x</text>
+  <text x="60" y="122" font-size="11" class="m" fill="#1d4ed8">F(x)</text>
+  <text x="170" y="232" text-anchor="middle" font-size="10.5" fill="#5b6474">y = F(x) + x</text>
+  <line x1="350" y1="22" x2="350" y2="214" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="515" y="16" text-anchor="middle" font-size="12" font-weight="600">(b) Inception module (GoogLeNet)</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="465" y="190" width="100" height="24" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="515" y="206">previous layer</text>
+    <rect x="370" y="130" width="62" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="401" y="146">1×1 conv</text>
+    <rect x="440" y="150" width="62" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="471" y="165">1×1</text>
+    <rect x="440" y="116" width="62" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="471" y="132">3×3 conv</text>
+    <rect x="510" y="150" width="62" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="541" y="165">1×1</text>
+    <rect x="510" y="116" width="62" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="541" y="132">5×5 conv</text>
+    <rect x="580" y="150" width="70" height="22" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="615" y="165">3×3 max pool</text>
+    <rect x="580" y="116" width="70" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="615" y="132">1×1 conv</text>
+    <rect x="445" y="50" width="140" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="515" y="68">filter concatenation</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.2" fill="none">
+    <path d="M515,190 L515,182 L401,182 L401,156" marker-end="url(#ar)"/><path d="M515,182 L471,182 L471,174" marker-end="url(#ar)"/><path d="M515,182 L541,182 L541,174" marker-end="url(#ar)"/><path d="M515,182 L615,182 L615,174" marker-end="url(#ar)"/>
+    <line x1="471" y1="150" x2="471" y2="142" marker-end="url(#ar)"/><line x1="541" y1="150" x2="541" y2="142" marker-end="url(#ar)"/><line x1="615" y1="150" x2="615" y2="142" marker-end="url(#ar)"/>
+    <path d="M401,130 L401,96 L480,96 L480,80" marker-end="url(#ar)"/><line x1="471" y1="116" x2="500" y2="80" marker-end="url(#ar)"/><line x1="541" y1="116" x2="530" y2="80" marker-end="url(#ar)"/><path d="M615,116 L615,96 L560,96 L560,80" marker-end="url(#ar)"/>
+  </g>
+</svg>
+<figcaption><b>Fig 5.8</b> Two key CNN variant building blocks: (a) ResNet residual block with identity shortcut; (b) GoogLeNet inception module with parallel filters.</figcaption>
+</figure>
+
+<div class="box formula"><div class="bh">Formulas</div>
+<div class="eq">Conv output size = ⌊(W − F + 2P)/S⌋ + 1 &nbsp;&nbsp;&nbsp; Conv params = (F × F × C<sub>in</sub> + 1) × C<sub>out</sub></div>
+<div class="eq">ResNet: y = F(x) + x &nbsp;&nbsp;&nbsp; DenseNet: x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>, …, x<sub>ℓ−1</sub>])</div>
+</div>
+
+<div class="box numerical"><div class="bh">Solved numerical: output size and parameters</div>
+<p>ResNet's first layer: input 224×224×3, 7×7 conv, 64 filters, stride 2, padding 3. Output size = ⌊(224 − 7 + 6)/2⌋ + 1 = ⌊111.5⌋ + 1 = <b>112</b> → 112×112×64.</p>
+<p>A 3×3 conv with 64 input and 64 output channels has (3×3×64 + 1) × 64 = <b>36 928</b> parameters. Two such layers form one basic residual block (73 856 params); the shortcut itself adds <b>0</b> parameters.</p>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Phone camera apps use <b>MobileNet</b> (light) for live scene detection, cloud photo services use <b>ResNet/EfficientNet</b> (accurate) for tagging, and hospitals use <b>DenseNet</b> for X-ray analysis. The variant is chosen by the accuracy–speed–memory trade-off.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>"Elaborate variants": a <b>table</b> (name, year, depth, key idea) + 2 diagrams (residual block, inception module).</li>
+<li>"Explain any one in detail": pick <b>ResNet</b> (or DenseNet, Topic 5.4) and give the problem, the idea, the equation, the block diagram and the benefits.</li>
+<li>The syllabus lists <b>DenseNet and PixelNet</b> as variants; mention PixelNet's hypercolumn + pixel sampling idea in 2–3 lines.</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: Elaborate variants of CNN / What are the variants of CNN? Explain any one in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: Nov/Dec 2023 Q6 a, Nov/Dec 2025 Q5 a.</p>
+<p><b>Introduction (1).</b> CNN = conv + pooling + FC; variants improve depth, accuracy and efficiency.</p>
+<p><b>Variants (4).</b> Table: LeNet-5, AlexNet, VGG, GoogLeNet, ResNet, DenseNet, MobileNet, EfficientNet, PixelNet, with the key idea of each.</p>
+<p><b>One in detail: ResNet (4).</b> Degradation problem; residual learning y = F(x) + x; identity/projection shortcuts; basic and bottleneck blocks; Fig 5.8(a); benefits: 152-layer training, better gradient flow, ILSVRC-2015 winner. (Alternative: DenseNet from Topic 5.4.)</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">LeNet-5</span><span class="chip">AlexNet: ReLU, dropout</span><span class="chip">VGG: 3×3 stacks</span><span class="chip">Inception module</span><span class="chip">1×1 conv</span><span class="chip">ResNet: y = F(x) + x</span><span class="chip">degradation problem</span><span class="chip">DenseNet</span><span class="chip">MobileNet: depthwise separable</span><span class="chip">PixelNet: hypercolumns</span></div>
+<hr class="topic-end">
+
+<!-- ===================================================== 5.8 -->
+<!--TOPIC 5.8-->
+
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>vanishing gradient problem</b> occurs when, during back-propagation in a <b>deep network</b>, the gradients become <b>exponentially small</b> as they move toward the earlier layers, because they are a <b>product of many factors smaller than 1</b> (activation derivatives × weights). The early layers then learn <b>extremely slowly or not at all</b>, and training stalls.</p>
+</div>
+
+<h3>When does the vanishing gradient problem occur? (May/Jun 2024 Q6 a)</h3>
+<ol>
+<li><b>Very deep networks</b>: many layers (or many time steps in an RNN; see Unit 3, Topic 3.4) mean a long chain of multiplications.</li>
+<li><b>Saturating activations</b>: sigmoid has σ′(z) ≤ <b>0.25</b>; tanh has tanh′(z) ≤ 1 and is ≈ 0 for large |z|. When neurons saturate, the derivatives are almost zero.</li>
+<li><b>Poor weight initialisation</b>: weights that are too small shrink the signal at every layer; weights that are too large saturate the units.</li>
+<li><b>No skip connections or normalisation</b>: there is no shortcut path for the gradient.</li>
+<li><b>Recurrent networks over long sequences</b>: the same W<sub>hh</sub> is multiplied at each time step (BPTT).</li>
+</ol>
+
+<h3>Explanation in detail</h3>
+<p>For an L-layer network with a<sub>l</sub> = σ(z<sub>l</sub>) and z<sub>l</sub> = W<sub>l</sub>a<sub>l−1</sub> + b<sub>l</sub>, the chain rule gives the gradient for the first layer as:</p>
+<div class="box formula"><div class="bh">Formula</div>
+<div class="eq">∂L/∂W<sub>1</sub> = ∂L/∂a<sub>L</sub> · Π<sub>l=2</sub><sup>L</sup> [ σ′(z<sub>l</sub>) W<sub>l</sub> ] · σ′(z<sub>1</sub>) · x</div>
+<p style="font-size:9pt">σ(z) = 1/(1 + e<sup>−z</sup>), σ′(z) = σ(z)(1 − σ(z)) ≤ 0.25 (maximum at z = 0). If |σ′ W| &lt; 1 per layer, the product shrinks exponentially with depth; if &gt; 1, it explodes.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 680 210" width="640">
+  <text x="160" y="16" text-anchor="middle" font-size="12" font-weight="600">(a) Sigmoid and its derivative</text>
+  <line x1="30" y1="170" x2="300" y2="170" stroke="#94a3b8" marker-end="url(#ar)"/><line x1="165" y1="185" x2="165" y2="30" stroke="#94a3b8" marker-end="url(#ar)"/>
+  <path d="M30,168 C110,166 130,150 165,110 S220,52 300,50" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M30,169 C110,168 135,140 165,140 S220,168 300,169" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="160" y1="140" x2="170" y2="140" stroke="#dc2626"/><text x="174" y="136" font-size="10.5" fill="#b91c1c">max 0.25</text>
+  <text x="248" y="44" font-size="11" fill="#1d4ed8">σ(z)</text><text x="230" y="160" font-size="11" fill="#b91c1c">σ′(z)</text>
+  <text x="290" y="184" font-size="10.5">z</text>
+  <text x="165" y="202" text-anchor="middle" font-size="10.5" fill="#5b6474">saturated regions: σ′ ≈ 0 → gradient dies</text>
+  <line x1="340" y1="22" x2="340" y2="200" stroke="#d7dee8" stroke-dasharray="4 4"/>
+  <text x="510" y="16" text-anchor="middle" font-size="12" font-weight="600">(b) Gradient size per layer (sigmoid, 5 layers)</text>
+  <line x1="370" y1="170" x2="660" y2="170" stroke="#94a3b8"/>
+  <g>
+    <rect x="390" y="167" width="36" height="3" fill="#dc2626"/><rect x="440" y="163" width="36" height="7" fill="#dc2626"/>
+    <rect x="490" y="150" width="36" height="20" fill="#dc2626"/><rect x="540" y="110" width="36" height="60" fill="#dc2626"/>
+    <rect x="590" y="40" width="36" height="130" fill="#dc2626"/>
+  </g>
+  <g font-size="10.5" text-anchor="middle"><text x="408" y="186">layer 1</text><text x="458" y="186">layer 2</text><text x="508" y="186">layer 3</text><text x="558" y="186">layer 4</text><text x="608" y="186">layer 5</text></g>
+  <line x1="640" y1="60" x2="400" y2="60" stroke="#475569" stroke-width="1.3" marker-end="url(#ar)"/>
+  <text x="520" y="54" text-anchor="middle" font-size="10.5" fill="#5b6474">back-propagation direction</text>
+  <text x="510" y="202" text-anchor="middle" font-size="10.5" fill="#5b6474">early layers receive the smallest gradients</text>
+</svg>
+<figcaption><b>Fig 5.9</b> (a) The sigmoid derivative is at most 0.25 and near zero when saturated; (b) gradients shrink layer by layer toward the input.</figcaption>
+</figure>
+
+<div class="box numerical"><div class="bh">Solved numerical</div>
+<p>With sigmoid activations at their best case σ′ = 0.25 and weights ≈ 1, the gradient factor after 10 layers is 0.25<sup>10</sup> = <b>9.54 × 10<sup>−7</sup></b>. Layer 1 learns about a million times slower than layer 10. With ReLU (derivative 1 for z &gt; 0) the factor is 1<sup>10</sup> = <b>1</b> (no shrinking from the activation).</p>
+</div>
+
+<h4>Effects and remedies</h4>
+<div class="cols2">
+<div class="pc bad"><h4>Effects / symptoms</h4><ul>
+<li>Early layers hardly change; loss plateaus</li><li>Deep nets perform worse than shallow ones</li><li>RNNs cannot learn long-term dependencies</li><li>Very slow convergence</li></ul></div>
+<div class="pc good"><h4>Remedies</h4><ul>
+<li><b>ReLU</b> / Leaky ReLU activations</li><li><b>Xavier/He initialisation</b></li><li><b>Batch normalisation</b></li><li><b>Residual / dense connections</b> (ResNet, DenseNet)</li><li><b>LSTM/GRU</b> for sequences</li><li><b>Greedy layer-wise pre-training</b> (historical, Topic 5.1)</li><li>Gradient clipping (for <i>exploding</i> gradients)</li></ul></div>
+</div>
+
+<div class="box example"><div class="bh">Real-life example</div>
+<p>Like a whisper passed down a line of 20 people where each passes on only a quarter of what they heard: the first person in the line receives almost nothing. Skip connections are like a loudspeaker that lets the message reach everyone directly.</p>
+</div>
+
+<div class="box exam"><div class="bh">Important for exam</div>
+<ul>
+<li>Answer "<b>when</b>" as a numbered list of <b>conditions</b> (deep, sigmoid/tanh, bad initialisation, RNN, no shortcuts), then explain "<b>why</b>" with the chain-rule product.</li>
+<li>Give the numbers <b>σ′ ≤ 0.25</b> and <b>0.25<sup>10</sup> ≈ 10<sup>−6</sup></b>; draw Fig 5.9.</li>
+<li>End with the remedies list, linking to <b>ResNet/DenseNet</b> and <b>greedy pre-training</b> (this unit).</li>
+</ul>
+</div>
+
+<div class="answer"><div class="ah">Model answer: When does the vanishing gradient problem occur? Explain in detail <span class="mk">9 marks</span></div><div class="ab">
+<p class="lead">Fits: May/Jun 2024 Q6 a. The RNN-specific version (Nov/Dec 2024 Q2 a) is in Unit 3, Topic 3.4; part of May/Jun 2026 Q2 a.</p>
+<p><b>Definition (1).</b> Gradients shrink exponentially toward the early layers during backprop, so those layers stop learning.</p>
+<p><b>When it occurs (3).</b> Deep networks; sigmoid/tanh saturation (σ′ ≤ 0.25); small/poor initialisation; long RNN sequences (BPTT); no skip connections/normalisation.</p>
+<p><b>Why: chain rule (2).</b> ∂L/∂W<sub>1</sub> = product of σ′(z<sub>l</sub>)W<sub>l</sub> terms; numerical 0.25<sup>10</sup> ≈ 10<sup>−6</sup>; Fig 5.9.</p>
+<p><b>Effects (1).</b> Slow/stalled training, poor deep models, no long-term memory in RNNs.</p>
+<p><b>Remedies (2).</b> ReLU, Xavier/He initialisation, batch norm, residual/dense connections, LSTM/GRU, layer-wise pre-training; clipping for exploding gradients.</p>
+</div></div>
+
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">chain rule product</span><span class="chip">σ′ ≤ 0.25</span><span class="chip">saturation</span><span class="chip">deep network</span><span class="chip">early layers</span><span class="chip">exploding gradient</span><span class="chip">ReLU</span><span class="chip">He / Xavier init</span><span class="chip">batch norm</span><span class="chip">skip connections</span></div>
+
+<!-- ===================================================== FAQ / summary / revision -->
+<!--FAQ-->
+
+<h2 class="topic" id="summary"><span class="tno">✓</span>Chapter summary</h2>
+<div class="summary-grid">
+<div class="pc"><h4>Transfer learning and domain adaptation</h4><ul>
+<li>TL: reuse source knowledge for a related target task; D = {X, P(X)}, T = {Y, f}.</li>
+<li>CNN TL: freeze generic early layers, new head, fine-tune top with low lr; beware negative transfer.</li>
+<li>DA: same task, P<sub>S</sub>(X) ≠ P<sub>T</sub>(X); homogeneous vs heterogeneous; MMD, CORAL, DANN.</li></ul></div>
+<div class="pc"><h4>Pre-training and representations</h4><ul>
+<li>Greedy layer-wise: train one layer at a time (AE/RBM), freeze, stack, fine-tune.</li>
+<li>Representation learning: automatic, hierarchical features; challenges: data, interpretability, shift.</li>
+<li>Distributed representation: pattern over shared features; 2<sup>n</sup> capacity; similarity.</li></ul></div>
+<div class="pc"><h4>CNN variants</h4><ul>
+<li>LeNet → AlexNet (ReLU, dropout) → VGG (3×3) → Inception → ResNet (F(x)+x) → DenseNet → MobileNet/EfficientNet; PixelNet.</li>
+<li>DenseNet: concatenation, L(L+1)/2 links, growth rate k, transition layers, fewer params.</li></ul></div>
+<div class="pc"><h4>Vanishing gradient</h4><ul>
+<li>Product of factors &lt; 1 in backprop; σ′ ≤ 0.25.</li>
+<li>Occurs with depth, saturation, poor initialisation, RNNs.</li>
+<li>Fixes: ReLU, He init, BN, ResNet/DenseNet, LSTM, pre-training.</li></ul></div>
+</div>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 5</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Transfer learning (9×)</h4><ul><li>Source → target; D = {X, P(X)}, T = {Y, f}</li><li>Feature extraction vs fine-tuning (low lr)</li><li>Use: small data, related domains, pretrained model</li><li>Negative transfer if unrelated</li></ul></div>
+<div class="rv"><h4>Greedy layer-wise pre-training (6×)</h4><ul><li>Greedy = local, layer-wise = one at a time, pre = before fine-tune</li><li>AE/RBM per layer → freeze → stack</li><li>DBN (Hinton 2006), stacked AE (Bengio 2007)</li><li>Then supervised fine-tuning</li></ul></div>
+<div class="rv"><h4>Domain adaptation (6×)</h4><ul><li>Same task, P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)</li><li>Homogeneous (same features) vs heterogeneous</li><li>MMD, CORAL, DANN (gradient reversal)</li><li>DA = transductive TL</li></ul></div>
+<div class="rv"><h4>DenseNet (7×)</h4><ul><li>x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>…x<sub>ℓ−1</sub>]); L(L+1)/2 links</li><li>Growth rate k; BN-ReLU-Conv; 1×1 bottleneck</li><li>Transition: 1×1 conv + avg pool, θ = 0.5</li><li>121 = 6/12/24/16 blocks; CheXNet</li></ul></div>
+<div class="rv"><h4>Distributed representation (4×)</h4><ul><li>Concept = pattern over many features</li><li>n units → 2<sup>n</sup> vs n (one-hot)</li><li>Similar concepts → similar vectors</li><li>word2vec; king − man + woman ≈ queen</li></ul></div>
+<div class="rv"><h4>Representation learning (4×)</h4><ul><li>Automatic features, hierarchy, disentangling</li><li>Uses unlabelled data, enables transfer</li><li>Challenges: data, interpretability, shift, evaluation</li></ul></div>
+<div class="rv"><h4>Variants of CNN (2×)</h4><ul><li>LeNet, AlexNet, VGG, Inception, ResNet, DenseNet, MobileNet, EfficientNet, PixelNet</li><li>ResNet: y = F(x) + x, degradation problem</li><li>Out = ⌊(W−F+2P)/S⌋+1</li></ul></div>
+<div class="rv"><h4>Vanishing gradient (3×)</h4><ul><li>Π σ′W → 0; σ′ ≤ 0.25; 0.25<sup>10</sup> ≈ 10<sup>−6</sup></li><li>Deep, sigmoid, bad init, RNN</li><li>ReLU, He, BN, skip, LSTM, pre-training</li></ul></div>
+<div class="rv"><h4>TL vs DA in one look</h4><ul><li>TL: task may change; some target labels</li><li>DA: same task; target labels none/few</li><li>DA ⊂ TL (transductive)</li><li>TL ex: ImageNet → X-ray · DA ex: game → real roads</li></ul></div>
+<div class="rv"><h4>ResNet vs DenseNet</h4><ul><li>Add (F(x)+x) vs concatenate [x<sub>0</sub>…x<sub>ℓ−1</sub>]</li><li>Wide layers vs narrow (growth rate k)</li><li>More params vs fewer for same accuracy</li><li>Low memory vs high memory</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Key formulas and numbers</h4><ul>
+<li>D = {X, P(X)}, T = {Y, f(·)}; TL when D<sub>S</sub> ≠ D<sub>T</sub> or T<sub>S</sub> ≠ T<sub>T</sub> &nbsp;·&nbsp; DA: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X), MMD<sup>2</sup> = ‖μ<sub>S</sub> − μ<sub>T</sub>‖<sup>2</sup></li>
+<li>DenseNet: channels into layer ℓ = k<sub>0</sub> + k(ℓ−1); block output = k<sub>0</sub> + Lk; links = L(L+1)/2; (64, k = 32, L = 6 → 256)</li>
+<li>Conv out = ⌊(W − F + 2P)/S⌋ + 1; conv params = (F·F·C<sub>in</sub> + 1)·C<sub>out</sub>; ResNet y = F(x) + x</li>
+<li>Vanishing: ∂L/∂W<sub>1</sub> ∝ Π σ′(z<sub>l</sub>)W<sub>l</sub>, σ′ ≤ 0.25 → 0.25<sup>10</sup> ≈ 9.5×10<sup>−7</sup> &nbsp;·&nbsp; Distributed: n binary units → 2<sup>n</sup> patterns</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 5.1 TL with frozen/fine-tuned layers · Fig 5.2 greedy layer-wise stages · Fig 5.3 DANN · Fig 5.4 dense block · Fig 5.5 DenseNet-121 · Fig 5.6 one-hot vs distributed · Fig 5.7 representation hierarchy · Fig 5.8 residual block + inception · Fig 5.9 sigmoid derivative</li></ul></div>
+</div>
+</section>
+
+<section class="section-break" id="keywords">
+<h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
+<div class="kw-list">
+<div><b>Transfer learning</b>: reuse source knowledge</div>
+<div><b>Source / target</b>: D<sub>S</sub>, T<sub>S</sub> → D<sub>T</sub>, T<sub>T</sub></div>
+<div><b>Feature extraction</b>: freeze base</div>
+<div><b>Fine-tuning</b>: low lr on top layers</div>
+<div><b>Negative transfer</b>: hurts performance</div>
+<div><b>Inductive / transductive</b>: TL types</div>
+<div><b>Domain shift</b>: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)</div>
+<div><b>Homogeneous DA</b>: same feature space</div>
+<div><b>Heterogeneous DA</b>: different spaces</div>
+<div><b>DANN</b>: gradient reversal layer</div>
+<div><b>MMD / CORAL</b>: distribution alignment</div>
+<div><b>Greedy</b>: locally optimal per layer</div>
+<div><b>DBN</b>: stacked RBMs</div>
+<div><b>Stacked AE</b>: layer-wise AEs</div>
+<div><b>DenseNet</b>: concatenate all previous</div>
+<div><b>Growth rate k</b>: maps added per layer</div>
+<div><b>Transition layer</b>: 1×1 conv + avg pool</div>
+<div><b>Compression θ</b>: channel reduction</div>
+<div><b>ResNet</b>: y = F(x) + x</div>
+<div><b>Inception</b>: parallel 1×1/3×3/5×5</div>
+<div><b>PixelNet</b>: hypercolumns, pixel sampling</div>
+<div><b>Distributed rep.</b>: many-to-many</div>
+<div><b>One-hot</b>: local representation</div>
+<div><b>Embedding</b>: dense learned vector</div>
+<div><b>Representation learning</b>: learned features</div>
+<div><b>Disentangling</b>: separate factors</div>
+<div><b>Vanishing gradient</b>: product → 0</div>
+<div><b>σ′ ≤ 0.25</b>: sigmoid derivative bound</div>
+<div><b>He / Xavier</b>: initialisation</div>
+<div><b>Batch norm</b>: stable activations</div>
+</div>
+
+<h3>Most likely questions (from 8 papers)</h3>
+<table>
+<colgroup><col style="width:56%"><col style="width:12%"><col style="width:32%"></colgroup>
+<tr><th>Prepare this answer</th><th class="c">Asked</th><th>Covers</th></tr>
+<tr><td>Transfer learning: what, when/why, example, in CNN, framework</td><td class="c">9×</td><td>5.2</td></tr>
+<tr><td>Greedy layer-wise pre-training: why the name, approaches</td><td class="c">6×</td><td>5.1</td></tr>
+<tr><td>Domain adaptation with examples; DA vs TL; homo/hetero</td><td class="c">6×</td><td>5.3</td></tr>
+<tr><td>DenseNet architecture; need; good for classification?</td><td class="c">7×</td><td>5.4</td></tr>
+<tr><td>Distributed representation with example</td><td class="c">4×</td><td>5.6</td></tr>
+<tr><td>Representation learning role / challenges</td><td class="c">4×</td><td>5.7</td></tr>
+</table>
+
+<h3>Exam-writing tips for Unit 5</h3>
+<div class="cols2">
+<div class="pc use"><h4>Structure every answer</h4><ol>
+<li>Definition (use D, T notation for TL/DA)</li>
+<li>Labelled diagram (Figs 5.1–5.9)</li>
+<li>Steps / components as numbered points</li>
+<li>Comparison table where two things are asked</li>
+<li>Example + advantages, one-line conclusion</li></ol></div>
+<div class="pc bad"><h4>Avoid losing marks</h4><ul>
+<li>DenseNet <b>concatenates</b>; ResNet <b>adds</b>.</li>
+<li>DA = <b>same task</b>; TL can change the task.</li>
+<li>"Greedy" = layer optimised independently, not "fast".</li>
+<li>Distributed ≠ distributed computing; it is about <b>representations</b>.</li>
+<li>5–7-mark parts: 7–10 minutes; keep to the point.</li></ul></div>
+</div>
+</section>
