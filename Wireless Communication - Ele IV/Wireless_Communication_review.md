@@ -15,6 +15,7 @@ Papers: 8 after adding May/Jun 2026 (it was missing). 128 sub-questions, 32 per 
 | Unit 3 TDMA "Important for exam" | "principle" form asked (5x), "useful" form (2x) | 4x and 3x after counting the papers (4 + 2 = 6 before; with May/Jun 2026: 4 + 3 = 7) | Factual (count) |
 | Unit 6 5G "Important for exam" | "How 5G network works" asked (4x) | 3x (N22, M23, N25); "5G NR" form is the rest (now 5x with May/Jun 2026) | Factual (count) |
 | Unit 6 HMIMOS numerical | 54,000 elements | 54,600 (rounded) | Minor |
+| Unit 4 supplement, RTCP numerical | Receiver report interval 2.1 s (800 bits / 379 b/s) | The computed 2.1 s is below the RFC 3550 section 6.2 minimum interval of 5 s, so the final interval is 5 s (reduced minimum 360 / session bandwidth in kb/s only for active multicast senders; first report after 2.5 s). Checked against RFC 3550 sections 6.2, 6.3.1 and A.7 | Factual (numerical) |
 | Unit 4 Li-Fi | Only IEEE 802.15.7 given | Added IEEE 802.11bb (2023) | Out of date |
 
 ## Syllabus topics with no dedicated section
