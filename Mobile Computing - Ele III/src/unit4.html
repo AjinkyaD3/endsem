@@ -304,7 +304,7 @@
 
 <div class="box exam"><div class="bh">Important for exam</div>
 <ul>
-<li>Asked <b>5 times</b>: "How the agent can be discovered using Mobile IP? Give the overlay of agent advertisement packet which includes mobility extension" (N22 9M, N23 8M), "Discuss / Show the process of agent advertisement and discovery" (N24, M26 7M); M23 Q3 b prints only "Diagram [3] + Explanation [6]" (filed here).</li>
+<li>Asked <b>5 times</b> (includes 1 inferred): "How the agent can be discovered using Mobile IP? Give the overlay of agent advertisement packet which includes mobility extension" (N22 9M, N23 8M), "Discuss / Show the process of agent advertisement and discovery" (N24, M26 7M); M23 Q3 b prints only "Diagram [3] + Explanation [6]" (filed here).</li>
 <li>The <b>overlay figure (Fig 4.5)</b> is the key mark: reproduce the ICMP fields and the extension fields with the flag letters R B H F M G r T.</li>
 </ul>
 </div>
@@ -899,23 +899,6 @@
 <div class="pc use"><h4>Marks boosters</h4><ul><li>Number the steps in the figure.</li><li>Write protocol numbers 4, 55, 47.</li><li>Draw the advert packet with flags.</li><li>End with a comparison table.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Tunnelling (8x)</h4><ul><li>HA intercepts, encapsulates to COA</li><li>IP-in-IP 4 / minimal 55 / GRE 47</li><li>+20 / +8 or 12 / +24 bytes</li><li>Reverse tunnel: ingress filtering, TTL</li></ul></div>
-<div class="rv"><h4>Mobile IP (8x)</h4><ul><li>MN, HA, FA, CN, COA, binding</li><li>Discovery, registration, tunnel</li><li>FA-COA vs co-located COA</li><li>Home address fixed; TCP survives</li></ul></div>
-<div class="rv"><h4>Agent advert (5x)</h4><ul><li>ICMP type 9 + extension type 16</li><li>Flags R B H F M G r T</li><li>Length = 6 + 4N; seq no.</li><li>Solicitation type 10; 224.0.0.1</li></ul></div>
-<div class="rv"><h4>DSDV / DSR (4x)</h4><ul><li>DSDV: table, seq no. even / odd, settling time</li><li>DSR: RREQ route record, RREP, RERR, cache</li><li>Proactive vs reactive; header vs table overhead</li></ul></div>
-<div class="rv"><h4>DHCP (2x)</h4><ul><li>Discover, Offer, Request, Ack</li><li>UDP 67 server, 68 client</li><li>T1 50%, T2 87.5%; relay agent</li></ul></div>
-<div class="rv"><h4>Triangular routing (2x)</h4><ul><li>CN-HA-MN long, MN-CN direct</li><li>Route optimisation: binding update and cache</li><li>95 ms to 15 ms example</li></ul></div>
-<div class="rv"><h4>VANET (2x)</h4><ul><li>OBU, AU, RSU, TA</li><li>V2V, V2I; 802.11p, 5.9 GHz</li><li>Contact time = 2R / vrel = 10.8 s</li></ul></div>
-<div class="rv"><h4>ZRP (2x)</h4><ul><li>IARP, IERP, BRP, NDP</li><li>Zone radius rho; peripheral nodes</li><li>Bordercast; rho = 1 reactive</li></ul></div>
-<div class="rv"><h4>Ad hoc issues (2x)</h4><ul><li>Hidden: collision at receiver</li><li>Exposed: needless deferral</li><li>RTS 20 B, CTS 14 B: 75x cheaper collision</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Key formulas and numbers</h4><ul><li>Overhead % = extra header / (packet + extra header): 100-byte packet gives 16.7% (IP-in-IP), 7.4% (minimal 8 B), 19.4% (GRE) · Advert extension length = 6 + 4N bytes</li><li>Delay: triangular = d(CN,HA) + d(HA,COA) + d(COA,MN) = 40 + 50 + 5 = 95 ms; optimised = 10 + 5 = 15 ms (6.3 times faster) · DHCP lease 8 h: T1 = 4 h, T2 = 7 h</li><li>VANET contact time = 2R / vrel = 2 x 300 / 55.6 = 10.8 s · 10 Hz beacon = 2.78 m at 100 km/h · RTS 80 us, CTS 56 us vs 6 ms data frame (75 times cheaper collision)</li><li>DSR discovery in Fig 4.7: 4 RREQ + 3 RREP = 7 packets; header 4 + 2 x 4 = 12 bytes · ZRP rho = 2: zone {A,B,C,D}, peripheral C, D, route S-A-C-E</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>4.1 tunnel and reverse tunnel · 4.2 encapsulation formats · 4.3 Mobile IP data transfer · 4.4 registration · 4.5 advertisement packet · 4.6 DSDV · 4.7 DSR · 4.8 DHCP · 4.9 triangular routing · 4.10 VANET · 4.11 ZRP zone · 4.12 ZRP components · 4.13 hidden / exposed terminal</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -950,6 +933,23 @@
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Definition with full forms (HA, FA, COA)</li><li>Neat numbered figure</li><li>Steps matching the numbers in the figure</li><li>Table (techniques, protocols)</li><li>Advantages, disadvantages, example</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Label the tunnel entry (HA) and exit (FA/MN).</li><li>For DSDV + DSR give equal space to both.</li><li>Show the packet fields (src, dst, protocol).</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Tunnelling (8x)</h4><ul><li>HA intercepts, encapsulates to COA</li><li>IP-in-IP 4 / minimal 55 / GRE 47</li><li>+20 / +8 or 12 / +24 bytes</li><li>Reverse tunnel: ingress filtering, TTL</li></ul></div>
+<div class="rv"><h4>Mobile IP (8x)</h4><ul><li>MN, HA, FA, CN, COA, binding</li><li>Discovery, registration, tunnel</li><li>FA-COA vs co-located COA</li><li>Home address fixed; TCP survives</li></ul></div>
+<div class="rv"><h4>Agent advert (5x)</h4><ul><li>ICMP type 9 + extension type 16</li><li>Flags R B H F M G r T</li><li>Length = 6 + 4N; seq no.</li><li>Solicitation type 10; 224.0.0.1</li></ul></div>
+<div class="rv"><h4>DSDV / DSR (4x)</h4><ul><li>DSDV: table, seq no. even / odd, settling time</li><li>DSR: RREQ route record, RREP, RERR, cache</li><li>Proactive vs reactive; header vs table overhead</li></ul></div>
+<div class="rv"><h4>DHCP (2x)</h4><ul><li>Discover, Offer, Request, Ack</li><li>UDP 67 server, 68 client</li><li>T1 50%, T2 87.5%; relay agent</li></ul></div>
+<div class="rv"><h4>Triangular routing (2x)</h4><ul><li>CN-HA-MN long, MN-CN direct</li><li>Route optimisation: binding update and cache</li><li>95 ms to 15 ms example</li></ul></div>
+<div class="rv"><h4>VANET (2x)</h4><ul><li>OBU, AU, RSU, TA</li><li>V2V, V2I; 802.11p, 5.9 GHz</li><li>Contact time = 2R / vrel = 10.8 s</li></ul></div>
+<div class="rv"><h4>ZRP (2x)</h4><ul><li>IARP, IERP, BRP, NDP</li><li>Zone radius rho; peripheral nodes</li><li>Bordercast; rho = 1 reactive</li></ul></div>
+<div class="rv"><h4>Ad hoc issues (2x)</h4><ul><li>Hidden: collision at receiver</li><li>Exposed: needless deferral</li><li>RTS 20 B, CTS 14 B: 75x cheaper collision</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key formulas and numbers</h4><ul><li>Overhead % = extra header / (packet + extra header): 100-byte packet gives 16.7% (IP-in-IP), 7.4% (minimal 8 B), 19.4% (GRE) · Advert extension length = 6 + 4N bytes</li><li>Delay: triangular = d(CN,HA) + d(HA,COA) + d(COA,MN) = 40 + 50 + 5 = 95 ms; optimised = 10 + 5 = 15 ms (6.3 times faster) · DHCP lease 8 h: T1 = 4 h, T2 = 7 h</li><li>VANET contact time = 2R / vrel = 2 x 300 / 55.6 = 10.8 s · 10 Hz beacon = 2.78 m at 100 km/h · RTS 80 us, CTS 56 us vs 6 ms data frame (75 times cheaper collision)</li><li>DSR discovery in Fig 4.7: 4 RREQ + 3 RREP = 7 packets; header 4 + 2 x 4 = 12 bytes · ZRP rho = 2: zone {A,B,C,D}, peripheral C, D, route S-A-C-E</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>4.1 tunnel and reverse tunnel · 4.2 encapsulation formats · 4.3 Mobile IP data transfer · 4.4 registration · 4.5 advertisement packet · 4.6 DSDV · 4.7 DSR · 4.8 DHCP · 4.9 triangular routing · 4.10 VANET · 4.11 ZRP zone · 4.12 ZRP components · 4.13 hidden / exposed terminal</li></ul></div>
 </div>
 </section>
 

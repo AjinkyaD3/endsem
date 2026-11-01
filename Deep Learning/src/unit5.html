@@ -968,28 +968,6 @@
 <li>Fixes: ReLU, He init, BN, ResNet/DenseNet, LSTM, pre-training.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 5</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Transfer learning (9×)</h4><ul><li>Source → target; D = {X, P(X)}, T = {Y, f}</li><li>Feature extraction vs fine-tuning (low lr)</li><li>Use: small data, related domains, pretrained model</li><li>Negative transfer if unrelated</li></ul></div>
-<div class="rv"><h4>Greedy layer-wise pre-training (6×)</h4><ul><li>Greedy = local, layer-wise = one at a time, pre = before fine-tune</li><li>AE/RBM per layer → freeze → stack</li><li>DBN (Hinton 2006), stacked AE (Bengio 2007)</li><li>Then supervised fine-tuning</li></ul></div>
-<div class="rv"><h4>Domain adaptation (6×)</h4><ul><li>Same task, P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)</li><li>Homogeneous (same features) vs heterogeneous</li><li>MMD, CORAL, DANN (gradient reversal)</li><li>DA = transductive TL</li></ul></div>
-<div class="rv"><h4>DenseNet (7×)</h4><ul><li>x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>…x<sub>ℓ−1</sub>]); L(L+1)/2 links</li><li>Growth rate k; BN-ReLU-Conv; 1×1 bottleneck</li><li>Transition: 1×1 conv + avg pool, θ = 0.5</li><li>121 = 6/12/24/16 blocks; CheXNet</li></ul></div>
-<div class="rv"><h4>Distributed representation (4×)</h4><ul><li>Concept = pattern over many features</li><li>n units → 2<sup>n</sup> vs n (one-hot)</li><li>Similar concepts → similar vectors</li><li>word2vec; king − man + woman ≈ queen</li></ul></div>
-<div class="rv"><h4>Representation learning (4×)</h4><ul><li>Automatic features, hierarchy, disentangling</li><li>Uses unlabelled data, enables transfer</li><li>Challenges: data, interpretability, shift, evaluation</li></ul></div>
-<div class="rv"><h4>Variants of CNN (2×)</h4><ul><li>LeNet, AlexNet, VGG, Inception, ResNet, DenseNet, MobileNet, EfficientNet, PixelNet</li><li>ResNet: y = F(x) + x, degradation problem</li><li>Out = ⌊(W−F+2P)/S⌋+1</li></ul></div>
-<div class="rv"><h4>Vanishing gradient (3×)</h4><ul><li>Π σ′W → 0; σ′ ≤ 0.25; 0.25<sup>10</sup> ≈ 10<sup>−6</sup></li><li>Deep, sigmoid, bad init, RNN</li><li>ReLU, He, BN, skip, LSTM, pre-training</li></ul></div>
-<div class="rv"><h4>TL vs DA in one look</h4><ul><li>TL: task may change; some target labels</li><li>DA: same task; target labels none/few</li><li>DA ⊂ TL (transductive)</li><li>TL ex: ImageNet → X-ray · DA ex: game → real roads</li></ul></div>
-<div class="rv"><h4>ResNet vs DenseNet</h4><ul><li>Add (F(x)+x) vs concatenate [x<sub>0</sub>…x<sub>ℓ−1</sub>]</li><li>Wide layers vs narrow (growth rate k)</li><li>More params vs fewer for same accuracy</li><li>Low memory vs high memory</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>Key formulas and numbers</h4><ul>
-<li>D = {X, P(X)}, T = {Y, f(·)}; TL when D<sub>S</sub> ≠ D<sub>T</sub> or T<sub>S</sub> ≠ T<sub>T</sub> &nbsp;·&nbsp; DA: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X), MMD<sup>2</sup> = ‖μ<sub>S</sub> − μ<sub>T</sub>‖<sup>2</sup></li>
-<li>DenseNet: channels into layer ℓ = k<sub>0</sub> + k(ℓ−1); block output = k<sub>0</sub> + Lk; links = L(L+1)/2; (64, k = 32, L = 6 → 256)</li>
-<li>Conv out = ⌊(W − F + 2P)/S⌋ + 1; conv params = (F·F·C<sub>in</sub> + 1)·C<sub>out</sub>; ResNet y = F(x) + x</li>
-<li>Vanishing: ∂L/∂W<sub>1</sub> ∝ Π σ′(z<sub>l</sub>)W<sub>l</sub>, σ′ ≤ 0.25 → 0.25<sup>10</sup> ≈ 9.5×10<sup>−7</sup> &nbsp;·&nbsp; Distributed: n binary units → 2<sup>n</sup> patterns</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 5.1 TL with frozen/fine-tuned layers · Fig 5.4 greedy layer-wise stages · Fig 5.5 DANN · Fig 5.2 dense block · Fig 5.3 DenseNet-121 · Fig 5.6 one-hot vs distributed · Fig 5.7 representation hierarchy · Fig 5.9 residual block + inception · Fig 5.8 sigmoid derivative</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -1051,6 +1029,28 @@
 <li>"Greedy" = layer optimised independently, not "fast".</li>
 <li>Distributed ≠ distributed computing; it is about <b>representations</b>.</li>
 <li>5–7-mark parts: 9–12 minutes (1.7 minutes per mark); keep to the point.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 5</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Transfer learning (9×)</h4><ul><li>Source → target; D = {X, P(X)}, T = {Y, f}</li><li>Feature extraction vs fine-tuning (low lr)</li><li>Use: small data, related domains, pretrained model</li><li>Negative transfer if unrelated</li></ul></div>
+<div class="rv"><h4>Greedy layer-wise pre-training (6×)</h4><ul><li>Greedy = local, layer-wise = one at a time, pre = before fine-tune</li><li>AE/RBM per layer → freeze → stack</li><li>DBN (Hinton 2006), stacked AE (Bengio 2007)</li><li>Then supervised fine-tuning</li></ul></div>
+<div class="rv"><h4>Domain adaptation (6×)</h4><ul><li>Same task, P<sub>S</sub>(X) ≠ P<sub>T</sub>(X)</li><li>Homogeneous (same features) vs heterogeneous</li><li>MMD, CORAL, DANN (gradient reversal)</li><li>DA = transductive TL</li></ul></div>
+<div class="rv"><h4>DenseNet (7×)</h4><ul><li>x<sub>ℓ</sub> = H<sub>ℓ</sub>([x<sub>0</sub>…x<sub>ℓ−1</sub>]); L(L+1)/2 links</li><li>Growth rate k; BN-ReLU-Conv; 1×1 bottleneck</li><li>Transition: 1×1 conv + avg pool, θ = 0.5</li><li>121 = 6/12/24/16 blocks; CheXNet</li></ul></div>
+<div class="rv"><h4>Distributed representation (4×)</h4><ul><li>Concept = pattern over many features</li><li>n units → 2<sup>n</sup> vs n (one-hot)</li><li>Similar concepts → similar vectors</li><li>word2vec; king − man + woman ≈ queen</li></ul></div>
+<div class="rv"><h4>Representation learning (4×)</h4><ul><li>Automatic features, hierarchy, disentangling</li><li>Uses unlabelled data, enables transfer</li><li>Challenges: data, interpretability, shift, evaluation</li></ul></div>
+<div class="rv"><h4>Variants of CNN (2×)</h4><ul><li>LeNet, AlexNet, VGG, Inception, ResNet, DenseNet, MobileNet, EfficientNet, PixelNet</li><li>ResNet: y = F(x) + x, degradation problem</li><li>Out = ⌊(W−F+2P)/S⌋+1</li></ul></div>
+<div class="rv"><h4>Vanishing gradient (3×)</h4><ul><li>Π σ′W → 0; σ′ ≤ 0.25; 0.25<sup>10</sup> ≈ 10<sup>−6</sup></li><li>Deep, sigmoid, bad init, RNN</li><li>ReLU, He, BN, skip, LSTM, pre-training</li></ul></div>
+<div class="rv"><h4>TL vs DA in one look</h4><ul><li>TL: task may change; some target labels</li><li>DA: same task; target labels none/few</li><li>DA ⊂ TL (transductive)</li><li>TL ex: ImageNet → X-ray · DA ex: game → real roads</li></ul></div>
+<div class="rv"><h4>ResNet vs DenseNet</h4><ul><li>Add (F(x)+x) vs concatenate [x<sub>0</sub>…x<sub>ℓ−1</sub>]</li><li>Wide layers vs narrow (growth rate k)</li><li>More params vs fewer for same accuracy</li><li>Low memory vs high memory</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Key formulas and numbers</h4><ul>
+<li>D = {X, P(X)}, T = {Y, f(·)}; TL when D<sub>S</sub> ≠ D<sub>T</sub> or T<sub>S</sub> ≠ T<sub>T</sub> &nbsp;·&nbsp; DA: P<sub>S</sub>(X) ≠ P<sub>T</sub>(X), MMD<sup>2</sup> = ‖μ<sub>S</sub> − μ<sub>T</sub>‖<sup>2</sup></li>
+<li>DenseNet: channels into layer ℓ = k<sub>0</sub> + k(ℓ−1); block output = k<sub>0</sub> + Lk; links = L(L+1)/2; (64, k = 32, L = 6 → 256)</li>
+<li>Conv out = ⌊(W − F + 2P)/S⌋ + 1; conv params = (F·F·C<sub>in</sub> + 1)·C<sub>out</sub>; ResNet y = F(x) + x</li>
+<li>Vanishing: ∂L/∂W<sub>1</sub> ∝ Π σ′(z<sub>l</sub>)W<sub>l</sub>, σ′ ≤ 0.25 → 0.25<sup>10</sup> ≈ 9.5×10<sup>−7</sup> &nbsp;·&nbsp; Distributed: n binary units → 2<sup>n</sup> patterns</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 5.1 TL with frozen/fine-tuned layers · Fig 5.4 greedy layer-wise stages · Fig 5.5 DANN · Fig 5.2 dense block · Fig 5.3 DenseNet-121 · Fig 5.6 one-hot vs distributed · Fig 5.7 representation hierarchy · Fig 5.9 residual block + inception · Fig 5.8 sigmoid derivative</li></ul></div>
 </div>
 </section>
 

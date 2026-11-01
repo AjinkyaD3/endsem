@@ -317,7 +317,7 @@
 
 <div class="box exam"><div class="bh">Important for exam</div>
 <ul>
-<li>Asked <b>4 times</b>: "Explain briefly WAP model architecture" (N22, M25 9M), "Explain in detail the WAP model architecture" (N23 9M), M23 as "Architecture Diagram 3M + Explanation 6M" (filed here on inference). Draw <b>Fig 5.5</b>, label the three parts, explain the 5-step request / response flow and the gateway's role; add the protocol stack (5.3) for "in detail".</li>
+<li>Asked <b>4 times</b> (includes 1 inferred): "Explain briefly WAP model architecture" (N22, M25 9M), "Explain in detail the WAP model architecture" (N23 9M), M23 as "Architecture Diagram 3M + Explanation 6M" (filed here on inference). Draw <b>Fig 5.5</b>, label the three parts, explain the 5-step request / response flow and the gateway's role; add the protocol stack (5.3) for "in detail".</li>
 </ul>
 </div>
 
@@ -745,7 +745,7 @@
 
 <div class="box exam"><div class="bh">Important for exam</div>
 <ul>
-<li>Asked <b>2 times</b>: "Explain in detail WML and explain its features" (N22 9M) and M23 "Explanation 3M + Features 6M" (filed here on inference). Draw <b>Fig 5.12</b>, write the sample deck and list at least 8 features.</li>
+<li>Asked <b>2 times</b> (includes 1 inferred): "Explain in detail WML and explain its features" (N22 9M) and M23 "Explanation 3M + Features 6M" (filed here on inference). Draw <b>Fig 5.12</b>, write the sample deck and list at least 8 features.</li>
 </ul>
 </div>
 
@@ -1028,24 +1028,6 @@
 <div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the figure with all elements named.</li><li>Always give a comparison table.</li><li>Use numbers: 3 dup ACKs, 1-2-4-8 s, 3 vs 9 packets.</li><li>State both advantages and disadvantages.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 5</h2>
-<div class="rv-grid">
-<div class="rv"><h4>I-TCP / Snooping (7x)</h4><ul><li>I-TCP: split, AP proxy, semantics lost</li><li>Snooping: 1 connection, cache, local retx, dup-ACK drop</li><li>Snooping is transparent (not with IPsec)</li></ul></div>
-<div class="rv"><h4>M-TCP (6x)</h4><ul><li>SH-TCP + M-TCP, supervisory host</li><li>Withhold last ACK, window = 0</li><li>Persist mode, resume at full speed</li><li>Weak: loss retransmitted by sender</li></ul></div>
-<div class="rv"><h4>Slow start etc. (4x)</h4><ul><li>cwnd 1, 2, 4, 8 ... to ssthresh</li><li>3 dup ACKs: retransmit, ssthresh = cwnd / 2</li><li>Timeout: cwnd = 1</li></ul></div>
-<div class="rv"><h4>WAP model (4x)</h4><ul><li>Client, gateway, origin server</li><li>Gateway encodes WML to binary</li><li>WSP / WTP to HTTP / TCP</li></ul></div>
-<div class="rv"><h4>Compare TCPs (4x)</h4><ul><li>Connections, semantics, loss, disconnection</li><li>I-TCP latency; snooping not isolated; M-TCP low BER</li></ul></div>
-<div class="rv"><h4>WAP stack, WTP (3x)</h4><ul><li>WAE, WSP, WTP, WTLS, WDP, bearers</li><li>WTP class 0 / 1 / 2: Invoke, Result, Ack</li><li>3 packets vs 9 for TCP</li></ul></div>
-<div class="rv"><h4>Traditional TCP (3x)</h4><ul><li>3-way handshake, seq / ack, window</li><li>RTO = SRTT + 4 RTTVAR</li><li>Loss = congestion assumption fails on wireless</li></ul></div>
-<div class="rv"><h4>WAP vs web (3x)</h4><ul><li>Micro-browser vs browser, WML vs HTML</li><li>WAP gateway vs direct HTTP</li><li>Deck of cards vs page</li></ul></div>
-<div class="rv"><h4>WML (2x)</h4><ul><li>Deck, card, WMLScript, WBXML</li><li>Input, select, do / go, variables</li></ul></div>
-<div class="rv"><h4>Fast retx + freezing (2x)</h4><ul><li>Forced fast retransmit: 3 dup ACKs after handover</li><li>Freezing: MAC informs TCP, keep cwnd</li><li>20 s outage: 11 s idle + 2 s ramp</li></ul></div>
-<div class="rv"><h4>Mobile agent (2x) / Req. (1x)</h4><ul><li>Agent: mobility, autonomy, asynchronous, low traffic</li><li>Mobile IP: compatibility, transparency, scalability, security</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>I-TCP: 1.30 Mb/s end-to-end vs 14.2 Mb/s on the 10 ms wireless hop (1% loss) · M-TCP: 1, 3, 7, 15, 31 s back-off · cwnd 1, 2, 4, 8, 16, then 17 to 20 · RTO 180 ms, then 205 ms · CSD 9.6 kb/s: 1500 B HTML 1.33 s vs 400 B WML 0.42 s · agent 200 KB vs 15 KB</li><li>Figures: 5.1 I-TCP · 5.2 Snooping · 5.3 M-TCP · 5.4 cwnd graph · 5.5 WAP model · 5.6 compare · 5.7 WAP stack · 5.8 WTP · 5.9 TCP header · 5.10 TCP handshake · 5.11 WAP vs web · 5.12 WML deck · 5.13 freezing · 5.14 mobile agent · 5.15 requirements</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -1083,6 +1065,24 @@
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Problem: TCP assumes loss = congestion</li><li>Neat figure of the scheme</li><li>Working in numbered steps</li><li>Comparison table</li><li>Advantages and disadvantages</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Name the three nodes: FH, AP / SH / agent, MH.</li><li>For compare questions write 8 or more rows.</li><li>For WAP, show gateway and protocol layers.</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 5</h2>
+<div class="rv-grid">
+<div class="rv"><h4>I-TCP / Snooping (7x)</h4><ul><li>I-TCP: split, AP proxy, semantics lost</li><li>Snooping: 1 connection, cache, local retx, dup-ACK drop</li><li>Snooping is transparent (not with IPsec)</li></ul></div>
+<div class="rv"><h4>M-TCP (6x)</h4><ul><li>SH-TCP + M-TCP, supervisory host</li><li>Withhold last ACK, window = 0</li><li>Persist mode, resume at full speed</li><li>Weak: loss retransmitted by sender</li></ul></div>
+<div class="rv"><h4>Slow start etc. (4x)</h4><ul><li>cwnd 1, 2, 4, 8 ... to ssthresh</li><li>3 dup ACKs: retransmit, ssthresh = cwnd / 2</li><li>Timeout: cwnd = 1</li></ul></div>
+<div class="rv"><h4>WAP model (4x)</h4><ul><li>Client, gateway, origin server</li><li>Gateway encodes WML to binary</li><li>WSP / WTP to HTTP / TCP</li></ul></div>
+<div class="rv"><h4>Compare TCPs (4x)</h4><ul><li>Connections, semantics, loss, disconnection</li><li>I-TCP latency; snooping not isolated; M-TCP low BER</li></ul></div>
+<div class="rv"><h4>WAP stack, WTP (3x)</h4><ul><li>WAE, WSP, WTP, WTLS, WDP, bearers</li><li>WTP class 0 / 1 / 2: Invoke, Result, Ack</li><li>3 packets vs 9 for TCP</li></ul></div>
+<div class="rv"><h4>Traditional TCP (3x)</h4><ul><li>3-way handshake, seq / ack, window</li><li>RTO = SRTT + 4 RTTVAR</li><li>Loss = congestion assumption fails on wireless</li></ul></div>
+<div class="rv"><h4>WAP vs web (3x)</h4><ul><li>Micro-browser vs browser, WML vs HTML</li><li>WAP gateway vs direct HTTP</li><li>Deck of cards vs page</li></ul></div>
+<div class="rv"><h4>WML (2x)</h4><ul><li>Deck, card, WMLScript, WBXML</li><li>Input, select, do / go, variables</li></ul></div>
+<div class="rv"><h4>Fast retx + freezing (2x)</h4><ul><li>Forced fast retransmit: 3 dup ACKs after handover</li><li>Freezing: MAC informs TCP, keep cwnd</li><li>20 s outage: 11 s idle + 2 s ramp</li></ul></div>
+<div class="rv"><h4>Mobile agent (2x) / Req. (1x)</h4><ul><li>Agent: mobility, autonomy, asynchronous, low traffic</li><li>Mobile IP: compatibility, transparency, scalability, security</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>I-TCP: 1.30 Mb/s end-to-end vs 14.2 Mb/s on the 10 ms wireless hop (1% loss) · M-TCP: 1, 3, 7, 15, 31 s back-off · cwnd 1, 2, 4, 8, 16, then 17 to 20 · RTO 180 ms, then 205 ms · CSD 9.6 kb/s: 1500 B HTML 1.33 s vs 400 B WML 0.42 s · agent 200 KB vs 15 KB</li><li>Figures: 5.1 I-TCP · 5.2 Snooping · 5.3 M-TCP · 5.4 cwnd graph · 5.5 WAP model · 5.6 compare · 5.7 WAP stack · 5.8 WTP · 5.9 TCP header · 5.10 TCP handshake · 5.11 WAP vs web · 5.12 WML deck · 5.13 freezing · 5.14 mobile agent · 5.15 requirements</li></ul></div>
 </div>
 </section>
 

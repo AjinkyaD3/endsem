@@ -293,7 +293,7 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 <div class="eq">Probability of success in k attempts = k / 10<sup>d</sup> for a d-digit code</div>
 </div>
 <div class="box numerical"><div class="bh">Solved numerical: strength of PIN and OTP</div>
-<p>A 6-digit OTP has 10<sup>6</sup> = 1,000,000 possibilities: one random guess succeeds with probability <b>10<sup>-6</sup></b>; with 3 attempts allowed, 3 / 10<sup>6</sup> = <b>0.0003%</b>. A 4-digit PIN has 10<sup>4</sup> = 10,000 possibilities: with 3 attempts, 3 / 10,000 = <b>0.03%</b> (100 times weaker), which is why PIN entry is limited to 3 tries and combined with device binding. For a card-based mobile payment with a 1.5% merchant fee, a Rs 2,000 sale costs the merchant 0.015 &times; 2000 = <b>Rs 30</b> (UPI merchant payments up to Rs 2,000 have carried no merchant fee since 2020; from 15 October 2026 a 0.4% fee has been reported for larger merchant payments, so state your assumption in the exam).</p>
+<p>A 6-digit OTP has 10<sup>6</sup> = 1,000,000 possibilities: one random guess succeeds with probability <b>10<sup>-6</sup></b>; with 3 attempts allowed, 3 / 10<sup>6</sup> = <b>0.0003%</b>. A 4-digit PIN has 10<sup>4</sup> = 10,000 possibilities: with 3 attempts, 3 / 10,000 = <b>0.03%</b> (100 times weaker), which is why PIN entry is limited to 3 tries and combined with device binding. For a card-based mobile payment with a 1.5% merchant fee, a Rs 2,000 sale costs the merchant 0.015 &times; 2000 = <b>Rs 30</b> (UPI payments up to Rs 2,000 and person-to-person transfers are free. NPCI has announced a 0.4% fee on specified person-to-merchant payments above Rs 2,000, capped at Rs 300 for payments of Rs 75,000 and above, with a flat Rs 5 for some sectors such as railways, telecom, insurance and fuel. It was due from 15 October 2026 but was reported postponed until after Diwali, so the start date may have changed; state your assumption in the exam).</p>
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
@@ -750,22 +750,6 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 <div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the figure first.</li><li>Tabulate comparisons (8 to 10 rows).</li><li>Give year, kernel, language per OS.</li><li>Pair each threat with a fix.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Mobile OS (7x)</h4><ul><li>Kernel, runtime, framework, apps</li><li>Constraints: CPU, RAM, battery, screen, network, security</li><li>Features: power mgmt, low-memory killer, sandbox</li></ul></div>
-<div class="rv"><h4>iOS / Android SDK (6x)</h4><ul><li>Xcode, Swift, Cocoa Touch, Simulator</li><li>Android Studio, Kotlin, Gradle, ADB</li><li>px = dp x dpi / 160</li></ul></div>
-<div class="rv"><h4>Mobile payment (6x)</h4><ul><li>SMS, app / UPI, wallet, NFC, QR, mPOS</li><li>Flow: customer, PSP, network, banks</li><li>Threats and 2FA, OTP, tokenisation</li></ul></div>
-<div class="rv"><h4>Palm, Symbian, iOS, Android (4x)</h4><ul><li>1996, 1998 / 2000, 2007, 2008</li><li>Palm HotSync; Symbian microkernel</li><li>iOS XNU; Android Linux, AOSP</li></ul></div>
-<div class="rv"><h4>Compare 3 OS (3x)</h4><ul><li>Android open, iOS closed, HarmonyOS distributed</li><li>Languages, kernel, store, updates</li></ul></div>
-<div class="rv"><h4>M-commerce (3x)</h4><ul><li>6 components: apps to host computers</li><li>Pros: ubiquity, personalisation, LBS</li><li>Security: WAP gap, PKI, authentication</li></ul></div>
-<div class="rv"><h4>Android framework (2x)</h4><ul><li>Managers: activity, window, content, resource</li><li>4 components, intent, manifest</li><li>Life cycle: onCreate to onDestroy</li></ul></div>
-<div class="rv"><h4>Monolithic vs microkernel (2x)</h4><ul><li>Kernel space vs user-space servers</li><li>Speed vs stability</li><li>1 us vs 12 us per call</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Quick comparisons</h4><ul><li><b>Desktop vs mobile OS</b>: swap vs no swap; mains vs battery; mouse vs touch; stable vs changing network; installers vs app store</li><li><b>iOS vs Android</b>: closed vs open source; Swift vs Kotlin; Xcode (macOS only) vs Android Studio (any PC); XNU hybrid vs Linux monolithic; App Store vs Google Play</li><li><b>Remote vs proximity payments</b>: SMS, app / UPI, wallet, carrier billing vs NFC, QR, Bluetooth, mPOS · <b>Monolithic vs microkernel</b>: fast, large, less safe vs small, safe, slower</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>Battery 11.55 Wh: 5.8 h always on vs 26.3 h with sleep · 48 dp = 144 px at 480 dpi · OTP 6 digits: 3 tries = 0.0003% · PPI 75 vs 405 · frame 16.7 ms at 60 Hz · ANR 5 s</li><li>Figures: 6.1 mobile OS layers · 6.2 SDK workflow · 6.3 payment types · 6.4 payment flow · 6.5 OS timeline · 6.6 three OS stacks · 6.7 m-commerce framework · 6.8 Android stack · 6.9 activity life cycle · 6.10 monolithic vs microkernel</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">&#9889;</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -799,6 +783,22 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Definition and context</li><li>Neat labelled figure (stack, flow, framework)</li><li>Components with one line each</li><li>Comparison table</li><li>Advantages, disadvantages, example</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Match the answer to the marks split (3 + 6, 4 + 5, 2 + 2 + 2 + 2).</li><li>Name versions and years where asked.</li><li>For "any three OS" state which three.</li><li>9 marks is about 13 minutes.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 6</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Mobile OS (7x)</h4><ul><li>Kernel, runtime, framework, apps</li><li>Constraints: CPU, RAM, battery, screen, network, security</li><li>Features: power mgmt, low-memory killer, sandbox</li></ul></div>
+<div class="rv"><h4>iOS / Android SDK (6x)</h4><ul><li>Xcode, Swift, Cocoa Touch, Simulator</li><li>Android Studio, Kotlin, Gradle, ADB</li><li>px = dp x dpi / 160</li></ul></div>
+<div class="rv"><h4>Mobile payment (6x)</h4><ul><li>SMS, app / UPI, wallet, NFC, QR, mPOS</li><li>Flow: customer, PSP, network, banks</li><li>Threats and 2FA, OTP, tokenisation</li></ul></div>
+<div class="rv"><h4>Palm, Symbian, iOS, Android (4x)</h4><ul><li>1996, 1998 / 2000, 2007, 2008</li><li>Palm HotSync; Symbian microkernel</li><li>iOS XNU; Android Linux, AOSP</li></ul></div>
+<div class="rv"><h4>Compare 3 OS (3x)</h4><ul><li>Android open, iOS closed, HarmonyOS distributed</li><li>Languages, kernel, store, updates</li></ul></div>
+<div class="rv"><h4>M-commerce (3x)</h4><ul><li>6 components: apps to host computers</li><li>Pros: ubiquity, personalisation, LBS</li><li>Security: WAP gap, PKI, authentication</li></ul></div>
+<div class="rv"><h4>Android framework (2x)</h4><ul><li>Managers: activity, window, content, resource</li><li>4 components, intent, manifest</li><li>Life cycle: onCreate to onDestroy</li></ul></div>
+<div class="rv"><h4>Monolithic vs microkernel (2x)</h4><ul><li>Kernel space vs user-space servers</li><li>Speed vs stability</li><li>1 us vs 12 us per call</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Quick comparisons</h4><ul><li><b>Desktop vs mobile OS</b>: swap vs no swap; mains vs battery; mouse vs touch; stable vs changing network; installers vs app store</li><li><b>iOS vs Android</b>: closed vs open source; Swift vs Kotlin; Xcode (macOS only) vs Android Studio (any PC); XNU hybrid vs Linux monolithic; App Store vs Google Play</li><li><b>Remote vs proximity payments</b>: SMS, app / UPI, wallet, carrier billing vs NFC, QR, Bluetooth, mPOS · <b>Monolithic vs microkernel</b>: fast, large, less safe vs small, safe, slower</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Key numbers and figures</h4><ul><li>Battery 11.55 Wh: 5.8 h always on vs 26.3 h with sleep · 48 dp = 144 px at 480 dpi · OTP 6 digits: 3 tries = 0.0003% · PPI 75 vs 405 · frame 16.7 ms at 60 Hz · ANR 5 s</li><li>Figures: 6.1 mobile OS layers · 6.2 SDK workflow · 6.3 payment types · 6.4 payment flow · 6.5 OS timeline · 6.6 three OS stacks · 6.7 m-commerce framework · 6.8 Android stack · 6.9 activity life cycle · 6.10 monolithic vs microkernel</li></ul></div>
 </div>
 </section>
 

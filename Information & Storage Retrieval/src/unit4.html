@@ -912,21 +912,6 @@
 <li>Query languages: attribute/structure/content conditions, uncertainty, proximity, weights.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Multimedia IR architecture (7×)</h4><ul><li>Content-based, similarity-ranked</li><li>Offline: extract features → index</li><li>Online: query (QBE) → features → search → rank</li><li>Feedback; semantic gap</li></ul></div>
-<div class="rv"><h4>Distributed IR architecture (6×)</h4><ul><li>Broker + servers with local indexes</li><li>Analyse → select → dispatch → merge</li><li>Issues: partitioning, selection, merging</li></ul></div>
-<div class="rv"><h4>MULTOS (5×)</h4><ul><li>MULTimedia Office Server (ESPRIT)</li><li>Logical / layout / conceptual structures</li><li>Conceptual types, is-a hierarchy, inheritance</li><li>FIND DOCUMENTS … CONTAINS … WITH</li></ul></div>
-<div class="rv"><h4>Collection partitioning (5×)</h4><ul><li>Random vs semantic vs replication</li><li>Document partition (local idx) vs term partition (global idx)</li><li>Affects selection, load, merging</li></ul></div>
-<div class="rv"><h4>Data modelling (4×)</h4><ul><li>Types, structure, attributes, features</li><li>Spatial and temporal relations; uncertainty</li><li>Levels: physical, logical, conceptual</li><li>Relational+BLOB, OO, OR (SQL3)</li></ul></div>
-<div class="rv"><h4>GEMINI (4×)</h4><ul><li>Distance D → feature F → lower bound</li><li>D<sub>f</sub>(F(a),F(b)) ≤ D(a,b): no false dismissals</li><li>R*-tree range search → clean-up false alarms</li><li>DFT for series; average colour for images</li></ul></div>
-<div class="rv"><h4>Commercial DBMS (4×)</h4><ul><li>BLOB/CLOB; ORDBMS UDT/UDF</li><li>Oracle interMedia, DB2 Extenders, Informix DataBlades</li><li>Extensible indexing; SQL/MM</li></ul></div>
-<div class="rv"><h4>Source selection + query processing (2× + 2×)</h4><ul><li>Resource descriptions; GlOSS, CORI (0.4 + 0.6·T·I)</li><li>Parse → select → translate → dispatch → local top-k → merge</li><li>Min-max normalisation before merging</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>One-timers and diagrams</h4><ul><li>Query languages: attribute/structure/content conditions, uncertainty, proximity, weights; SQL3, MULTOS, QBIC</li><li>Feature extraction: colour histogram, Tamura texture, shape, MFCC, key-frames, DFT</li><li>Figs: 4.1 MMIR · 4.2 distributed IR · 4.3 MULTOS · 4.4 partitioning · 4.6 GEMINI · 4.7 ORDBMS · 4.8 source selection · 4.9 query processing</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -958,6 +943,21 @@
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Definition (expand abbreviations: MULTOS, GEMINI)</li><li>Architecture/flow diagram first</li><li>Numbered steps / components</li><li>Example (query, SQL, numerical)</li><li>Pros/cons or issues</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Distributed IR ≠ multimedia IR; read the question carefully.</li><li>GEMINI without the lower-bounding lemma loses most marks.</li><li>MULTOS: name all three structures.</li><li>8–9 marks ≈ 12–14 minutes each.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Multimedia IR architecture (7×)</h4><ul><li>Content-based, similarity-ranked</li><li>Offline: extract features → index</li><li>Online: query (QBE) → features → search → rank</li><li>Feedback; semantic gap</li></ul></div>
+<div class="rv"><h4>Distributed IR architecture (6×)</h4><ul><li>Broker + servers with local indexes</li><li>Analyse → select → dispatch → merge</li><li>Issues: partitioning, selection, merging</li></ul></div>
+<div class="rv"><h4>MULTOS (5×)</h4><ul><li>MULTimedia Office Server (ESPRIT)</li><li>Logical / layout / conceptual structures</li><li>Conceptual types, is-a hierarchy, inheritance</li><li>FIND DOCUMENTS … CONTAINS … WITH</li></ul></div>
+<div class="rv"><h4>Collection partitioning (5×)</h4><ul><li>Random vs semantic vs replication</li><li>Document partition (local idx) vs term partition (global idx)</li><li>Affects selection, load, merging</li></ul></div>
+<div class="rv"><h4>Data modelling (4×)</h4><ul><li>Types, structure, attributes, features</li><li>Spatial and temporal relations; uncertainty</li><li>Levels: physical, logical, conceptual</li><li>Relational+BLOB, OO, OR (SQL3)</li></ul></div>
+<div class="rv"><h4>GEMINI (4×)</h4><ul><li>Distance D → feature F → lower bound</li><li>D<sub>f</sub>(F(a),F(b)) ≤ D(a,b): no false dismissals</li><li>R*-tree range search → clean-up false alarms</li><li>DFT for series; average colour for images</li></ul></div>
+<div class="rv"><h4>Commercial DBMS (4×)</h4><ul><li>BLOB/CLOB; ORDBMS UDT/UDF</li><li>Oracle interMedia, DB2 Extenders, Informix DataBlades</li><li>Extensible indexing; SQL/MM</li></ul></div>
+<div class="rv"><h4>Source selection + query processing (2× + 2×)</h4><ul><li>Resource descriptions; GlOSS, CORI (0.4 + 0.6·T·I)</li><li>Parse → select → translate → dispatch → local top-k → merge</li><li>Min-max normalisation before merging</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>One-timers and diagrams</h4><ul><li>Query languages: attribute/structure/content conditions, uncertainty, proximity, weights; SQL3, MULTOS, QBIC</li><li>Feature extraction: colour histogram, Tamura texture, shape, MFCC, key-frames, DFT</li><li>Figs: 4.1 MMIR · 4.2 distributed IR · 4.3 MULTOS · 4.4 partitioning · 4.6 GEMINI · 4.7 ORDBMS · 4.8 source selection · 4.9 query processing</li></ul></div>
 </div>
 </section>
 

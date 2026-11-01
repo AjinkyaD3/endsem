@@ -811,21 +811,6 @@
 <li>Interface support: starting points, query aids, results in context (KWIC, TileBars), feedback, history.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
-<div class="rv-grid">
-<div class="rv"><h4>MRR, F, E (9×)</h4><ul><li>MRR = (1/|Q|)Σ 1/rank<sub>q</sub>; ex 0.611</li><li>F = 2PR/(P+R); F<sub>β</sub> = (1+β<sup>2</sup>)PR/(β<sup>2</sup>P+R)</li><li>E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P); lower better</li><li>Harmonic mean punishes imbalance</li></ul></div>
-<div class="rv"><h4>User-oriented (8×, every paper!)</h4><ul><li>Coverage = |R<sub>k</sub>|/|U|</li><li>Novelty = |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|)</li><li>Relative recall = found / expected</li><li>Recall effort = expected / examined</li></ul></div>
-<div class="rv"><h4>DCG / NDCG (7×)</h4><ul><li>Graded rel, discount log<sub>2</sub>(i+1)</li><li>NDCG = DCG/IDCG ∈ [0,1]</li><li>[3,2,3,0,1,2] → 6.861/7.141 = 0.961</li></ul></div>
-<div class="rv"><h4>Precision &amp; recall (7×)</h4><ul><li>P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|</li><li>Trade-off: broad ↑R ↓P; narrow ↑P ↓R</li><li>Web → P; legal/medical → R</li><li>PR curve, 11-point interpolation</li></ul></div>
-<div class="rv"><h4>Numericals (5×)</h4><ul><li>90/120 = 75%, 90/160 = 56.25%</li><li>45/60 = 75%, 45/80 = 56.25%</li><li>5/11 = 45.45%, 5/8 = 62.5%</li><li>Ranked: 100, 66.7, 50, 40, 33.3% at 10–50% R</li></ul></div>
-<div class="rv"><h4>Query specification (6×)</h4><ul><li>Boolean command line; forms &amp; menus; NL</li><li>Venn; filter-flow; InfoCrystal; magic lens</li><li>Dynamic queries (sliders), facets</li></ul></div>
-<div class="rv"><h4>Alternative measures (3×)</h4><ul><li>F, E, user-oriented (BY)</li><li>P@k, R-precision, MAP, MRR, NDCG</li><li>Fallout, precision histogram, efficiency</li></ul></div>
-<div class="rv"><h4>Relevance judgements (3×)</h4><ul><li>Human ground truth; pooling</li><li>Group: majority; κ = (P(A)−P(E))/(1−P(E))</li><li>Pseudo RF: top-k assumed relevant → expand (Rocchio)</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>Interface support (2×) and must-draw diagrams</h4><ul><li>Starting points → query aids → results in context (KWIC, TileBars) → feedback → history/session</li><li>Figs: 3.1 MRR · 3.2 user-oriented sets · 3.3 DCG · 3.4 P/R Venn + trade-off · 3.5 PR curve · 3.6 visual queries · 3.8 pseudo RF · 3.9 search UI</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -857,6 +842,21 @@
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Definition with formula</li><li>Symbols defined (R, A, R<sub>a</sub>, U, R<sub>k</sub>, R<sub>u</sub>)</li><li>Worked number example</li><li>Diagram (Venn / curve / bar)</li><li>Use / limitation line</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>Do not swap the denominators of P and R.</li><li>Show every substitution step in numericals.</li><li>NDCG: say which DCG formula you use.</li><li>6-mark parts: about 8 minutes each; do not overrun.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 3</h2>
+<div class="rv-grid">
+<div class="rv"><h4>MRR, F, E (9×)</h4><ul><li>MRR = (1/|Q|)Σ 1/rank<sub>q</sub>; ex 0.611</li><li>F = 2PR/(P+R); F<sub>β</sub> = (1+β<sup>2</sup>)PR/(β<sup>2</sup>P+R)</li><li>E = 1 − (1+b<sup>2</sup>)/(b<sup>2</sup>/R + 1/P); lower better</li><li>Harmonic mean punishes imbalance</li></ul></div>
+<div class="rv"><h4>User-oriented (8×, every paper!)</h4><ul><li>Coverage = |R<sub>k</sub>|/|U|</li><li>Novelty = |R<sub>u</sub>|/(|R<sub>u</sub>|+|R<sub>k</sub>|)</li><li>Relative recall = found / expected</li><li>Recall effort = expected / examined</li></ul></div>
+<div class="rv"><h4>DCG / NDCG (7×)</h4><ul><li>Graded rel, discount log<sub>2</sub>(i+1)</li><li>NDCG = DCG/IDCG ∈ [0,1]</li><li>[3,2,3,0,1,2] → 6.861/7.141 = 0.961</li></ul></div>
+<div class="rv"><h4>Precision &amp; recall (7×)</h4><ul><li>P = |R<sub>a</sub>|/|A|, R = |R<sub>a</sub>|/|R|</li><li>Trade-off: broad ↑R ↓P; narrow ↑P ↓R</li><li>Web → P; legal/medical → R</li><li>PR curve, 11-point interpolation</li></ul></div>
+<div class="rv"><h4>Numericals (5×)</h4><ul><li>90/120 = 75%, 90/160 = 56.25%</li><li>45/60 = 75%, 45/80 = 56.25%</li><li>5/11 = 45.45%, 5/8 = 62.5%</li><li>Ranked: 100, 66.7, 50, 40, 33.3% at 10–50% R</li></ul></div>
+<div class="rv"><h4>Query specification (6×)</h4><ul><li>Boolean command line; forms &amp; menus; NL</li><li>Venn; filter-flow; InfoCrystal; magic lens</li><li>Dynamic queries (sliders), facets</li></ul></div>
+<div class="rv"><h4>Alternative measures (3×)</h4><ul><li>F, E, user-oriented (BY)</li><li>P@k, R-precision, MAP, MRR, NDCG</li><li>Fallout, precision histogram, efficiency</li></ul></div>
+<div class="rv"><h4>Relevance judgements (3×)</h4><ul><li>Human ground truth; pooling</li><li>Group: majority; κ = (P(A)−P(E))/(1−P(E))</li><li>Pseudo RF: top-k assumed relevant → expand (Rocchio)</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Interface support (2×) and must-draw diagrams</h4><ul><li>Starting points → query aids → results in context (KWIC, TileBars) → feedback → history/session</li><li>Figs: 3.1 MRR · 3.2 user-oriented sets · 3.3 DCG · 3.4 P/R Venn + trade-off · 3.5 PR curve · 3.6 visual queries · 3.8 pseudo RF · 3.9 search UI</li></ul></div>
 </div>
 </section>
 

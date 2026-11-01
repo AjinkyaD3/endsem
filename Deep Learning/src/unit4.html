@@ -1164,23 +1164,6 @@ So the usual AE losses are special cases.</li>
 <li>Xavier (sigmoid/tanh), He (ReLU) initialisation.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 4</h2>
-<div class="rv-grid">
-<div class="rv"><h4>AE basics + bottleneck (7×)</h4><ul><li>h = σ(W<sub>e</sub>x+b<sub>e</sub>), x̂ = σ(W<sub>d</sub>h+b<sub>d</sub>)</li><li>Loss MSE / BCE; unsupervised</li><li>Bottleneck: no identity, salient features</li><li>Too big → copy; too small → info loss</li></ul></div>
-<div class="rv"><h4>Applications (5×)</h4><ul><li>Dim. reduction, features, denoising</li><li>Anomaly detection (error &gt; τ)</li><li>Compression, pretraining, VAE</li><li>IR: semantic hashing, Hamming search</li></ul></div>
-<div class="rv"><h4>Denoising AE (6×)</h4><ul><li>x → x̃ (Gaussian / mask / salt-pepper)</li><li>Loss L(x, g(f(x̃))) with CLEAN x</li><li>Robust features; manifold; Vincent 2008</li><li>Implicit regularisation via noise</li></ul></div>
-<div class="rv"><h4>Contractive AE (6×)</h4><ul><li>L + λ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup>, J = ∂h/∂x</li><li>Sigmoid: Σ[h(1−h)]<sup>2</sup>ΣW<sup>2</sup></li><li>Insensitive to small changes; Rifai 2011</li><li>Explicit, deterministic; costly Jacobian</li></ul></div>
-<div class="rv"><h4>Sparse AE (6×)</h4><ul><li>Few neurons active; can be overcomplete</li><li>βΣKL(ρ‖ρ̂<sub>j</sub>), ρ ≈ 0.05; or L1</li><li>Specialised, interpretable features</li><li>KL(0.05‖0.2) = 0.094</li></ul></div>
-<div class="rv"><h4>Undercomplete (5×)</h4><ul><li>k &lt; n; capacity by architecture</li><li>Linear + MSE = PCA</li><li>Too powerful → memorises</li><li>784→32→784: 50 992 params</li></ul></div>
-<div class="rv"><h4>Regularised AE (4×)</h4><ul><li>J = L(x, g(f(x))) + Ω(h, x)</li><li>Sparse · Denoising · Contractive (+ L2, VAE)</li><li>Overcomplete allowed</li><li>Used: features, pretraining, denoising</li></ul></div>
-<div class="rv"><h4>Stochastic AE (2×)</h4><ul><li>p<sub>enc</sub>(h|x), p<sub>dec</sub>(x|h); −log p loss</li><li>VAE: z = μ + σε; KL to N(0, I)</li><li>Gaussian → MSE, Bernoulli → BCE</li><li>Generative, smooth latent space</li></ul></div>
-<div class="rv"><h4>Hyperparameters (3×)</h4><ul><li>Code size, layers, nodes/layer, loss</li><li>Activation, lr, batch, early stopping, init</li><li>Xavier 2/(n<sub>in</sub>+n<sub>out</sub>), He 2/n<sub>in</sub></li></ul></div>
-<div class="rv"><h4>Unsupervised; vs PCA, clustering (3×)</h4><ul><li>Target = input, no labels</li><li>AE non-linear, PCA linear (eigen/SVD)</li><li>Clustering → discrete labels</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 4.1 hourglass AE · Fig 4.2 DAE with clean-target loss · Fig 4.3 CAE contraction · Fig 4.4 sparse hidden layer · Fig 4.7 AE family tree · Fig 4.10 VAE · Fig 4.5 IR pipeline · Fig 4.8 early stopping</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -1240,6 +1223,23 @@ So the usual AE losses are special cases.</li>
 <li>Sparse AE limits <b>activations</b>, not the number of neurons.</li>
 <li>AE is <b>unsupervised</b>, not supervised.</li>
 <li>5-mark parts: about 9 minutes (1.7 minutes per mark); do not over-write.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 4</h2>
+<div class="rv-grid">
+<div class="rv"><h4>AE basics + bottleneck (7×)</h4><ul><li>h = σ(W<sub>e</sub>x+b<sub>e</sub>), x̂ = σ(W<sub>d</sub>h+b<sub>d</sub>)</li><li>Loss MSE / BCE; unsupervised</li><li>Bottleneck: no identity, salient features</li><li>Too big → copy; too small → info loss</li></ul></div>
+<div class="rv"><h4>Applications (5×)</h4><ul><li>Dim. reduction, features, denoising</li><li>Anomaly detection (error &gt; τ)</li><li>Compression, pretraining, VAE</li><li>IR: semantic hashing, Hamming search</li></ul></div>
+<div class="rv"><h4>Denoising AE (6×)</h4><ul><li>x → x̃ (Gaussian / mask / salt-pepper)</li><li>Loss L(x, g(f(x̃))) with CLEAN x</li><li>Robust features; manifold; Vincent 2008</li><li>Implicit regularisation via noise</li></ul></div>
+<div class="rv"><h4>Contractive AE (6×)</h4><ul><li>L + λ‖J<sub>f</sub>(x)‖<sub>F</sub><sup>2</sup>, J = ∂h/∂x</li><li>Sigmoid: Σ[h(1−h)]<sup>2</sup>ΣW<sup>2</sup></li><li>Insensitive to small changes; Rifai 2011</li><li>Explicit, deterministic; costly Jacobian</li></ul></div>
+<div class="rv"><h4>Sparse AE (6×)</h4><ul><li>Few neurons active; can be overcomplete</li><li>βΣKL(ρ‖ρ̂<sub>j</sub>), ρ ≈ 0.05; or L1</li><li>Specialised, interpretable features</li><li>KL(0.05‖0.2) = 0.094</li></ul></div>
+<div class="rv"><h4>Undercomplete (5×)</h4><ul><li>k &lt; n; capacity by architecture</li><li>Linear + MSE = PCA</li><li>Too powerful → memorises</li><li>784→32→784: 50 992 params</li></ul></div>
+<div class="rv"><h4>Regularised AE (4×)</h4><ul><li>J = L(x, g(f(x))) + Ω(h, x)</li><li>Sparse · Denoising · Contractive (+ L2, VAE)</li><li>Overcomplete allowed</li><li>Used: features, pretraining, denoising</li></ul></div>
+<div class="rv"><h4>Stochastic AE (2×)</h4><ul><li>p<sub>enc</sub>(h|x), p<sub>dec</sub>(x|h); −log p loss</li><li>VAE: z = μ + σε; KL to N(0, I)</li><li>Gaussian → MSE, Bernoulli → BCE</li><li>Generative, smooth latent space</li></ul></div>
+<div class="rv"><h4>Hyperparameters (3×)</h4><ul><li>Code size, layers, nodes/layer, loss</li><li>Activation, lr, batch, early stopping, init</li><li>Xavier 2/(n<sub>in</sub>+n<sub>out</sub>), He 2/n<sub>in</sub></li></ul></div>
+<div class="rv"><h4>Unsupervised; vs PCA, clustering (3×)</h4><ul><li>Target = input, no labels</li><li>AE non-linear, PCA linear (eigen/SVD)</li><li>Clustering → discrete labels</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 4.1 hourglass AE · Fig 4.2 DAE with clean-target loss · Fig 4.3 CAE contraction · Fig 4.4 sparse hidden layer · Fig 4.7 AE family tree · Fig 4.10 VAE · Fig 4.5 IR pipeline · Fig 4.8 early stopping</li></ul></div>
 </div>
 </section>
 

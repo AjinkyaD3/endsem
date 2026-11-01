@@ -593,22 +593,6 @@ ex:Pune   ex:locatedIn   ex:Maharashtra .
 <div class="pc use"><h4>Marks boosters</h4><ul><li>Draw the figure even for "in brief".</li><li>Show one small numerical (cosine, Pearson).</li><li>Give a real example: Netflix, Amazon, Wikipedia XML, Wikidata.</li><li>Close with advantages and disadvantages.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Content-based recommendation (9×)</h4><ul><li>Items → tf-idf vectors</li><li>Profile = average of liked items (Rocchio)</li><li>Cosine(profile, item) → top-N</li><li>Pros: no other users, new items OK</li><li>Cons: over-specialisation, new-user cold start</li></ul></div>
-<div class="rv"><h4>Collaborative vs content-based (6×)</h4><ul><li>CF: similar users' ratings</li><li>CBF: item features + own history</li><li>Cold start, serendipity, sparsity, privacy</li><li>Hybrid = both</li></ul></div>
-<div class="rv"><h4>Text-centric vs data-centric (6×)</h4><ul><li>Text: narrative, keywords, ranked</li><li>Data: records, XQuery, exact</li><li>Fig: article tree vs order record</li></ul></div>
-<div class="rv"><h4>VSM for XML (5×)</h4><ul><li>Dimension = (path, term)</li><li>tf-idf per structural term</li><li>Cosine + context resemblance</li><li>Plain VSM ignores where a word appears</li></ul></div>
-<div class="rv"><h4>Recommender + CF (4×)</h4><ul><li>Matrix → neighbours → weighted average</li><li>Pearson similarity</li><li>User-based, item-based, model-based</li></ul></div>
-<div class="rv"><h4>XML challenges (1×)</h4><ul><li>Retrieval unit, nesting/overlap</li><li>Indexing statistics per context</li><li>Vague structure, schemas, ranking, evaluation</li></ul></div>
-<div class="rv"><h4>Semantic Web (1×)</h4><ul><li>Layers: URI, XML, RDF, RDFS, OWL, logic, proof, trust</li><li>Triple: subject-predicate-object</li><li>Ontology, SPARQL, knowledge graph</li></ul></div>
-<div class="rv"><h4>Formulas</h4><ul><li>w = tf × log(N/df)</li><li>cos(u, d) = u·d / (|u||d|)</li><li>pred = Σ sim·r / Σ |sim|</li><li>Pearson = Σ(ra − r̄a)(rb − r̄b) / (σa σb)</li></ul></div>
-<div class="rv"><h4>Solved numbers</h4><ul><li>Profile [1, 0, 1, 0.5]: D5 0.667, D4 0.471, D2 0.236</li><li>CF: Bob 0.98, Dave 0.50, Carol −0.96 → predicted 4.66</li><li>XML: d1 0.707, d2 0.5, d3 0.5 (plain VSM wrongly gives d2 = 1.0)</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>6.1 content-based architecture · 6.2 CF vs CBF · 6.3 text-centric vs data-centric trees · 6.4 VSM for XML · 6.5 rating matrix · 6.6 nested elements · 6.7 Semantic Web layer cake</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -640,6 +624,22 @@ ex:Pune   ex:locatedIn   ex:Maharashtra .
 <div class="cols2">
 <div class="pc use"><h4>Structure</h4><ol><li>Definition (expand: CF, VSM, RDF, XML)</li><li>Diagram or matrix first</li><li>Numbered steps</li><li>Formula + small numerical</li><li>Advantages, disadvantages, example</li></ol></div>
 <div class="pc bad"><h4>Avoid losing marks</h4><ul><li>"Define recommender system" is a separate part; do not skip it.</li><li>Comparison questions need a table with 8+ rows.</li><li>VSM for XML: say "structural terms (context, term)".</li><li>8–9 marks ≈ 12–14 minutes.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 6</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Content-based recommendation (9×)</h4><ul><li>Items → tf-idf vectors</li><li>Profile = average of liked items (Rocchio)</li><li>Cosine(profile, item) → top-N</li><li>Pros: no other users, new items OK</li><li>Cons: over-specialisation, new-user cold start</li></ul></div>
+<div class="rv"><h4>Collaborative vs content-based (6×)</h4><ul><li>CF: similar users' ratings</li><li>CBF: item features + own history</li><li>Cold start, serendipity, sparsity, privacy</li><li>Hybrid = both</li></ul></div>
+<div class="rv"><h4>Text-centric vs data-centric (6×)</h4><ul><li>Text: narrative, keywords, ranked</li><li>Data: records, XQuery, exact</li><li>Fig: article tree vs order record</li></ul></div>
+<div class="rv"><h4>VSM for XML (5×)</h4><ul><li>Dimension = (path, term)</li><li>tf-idf per structural term</li><li>Cosine + context resemblance</li><li>Plain VSM ignores where a word appears</li></ul></div>
+<div class="rv"><h4>Recommender + CF (4×)</h4><ul><li>Matrix → neighbours → weighted average</li><li>Pearson similarity</li><li>User-based, item-based, model-based</li></ul></div>
+<div class="rv"><h4>XML challenges (1×)</h4><ul><li>Retrieval unit, nesting/overlap</li><li>Indexing statistics per context</li><li>Vague structure, schemas, ranking, evaluation</li></ul></div>
+<div class="rv"><h4>Semantic Web (1×)</h4><ul><li>Layers: URI, XML, RDF, RDFS, OWL, logic, proof, trust</li><li>Triple: subject-predicate-object</li><li>Ontology, SPARQL, knowledge graph</li></ul></div>
+<div class="rv"><h4>Formulas</h4><ul><li>w = tf × log(N/df)</li><li>cos(u, d) = u·d / (|u||d|)</li><li>pred = Σ sim·r / Σ |sim|</li><li>Pearson = Σ(ra − r̄a)(rb − r̄b) / (σa σb)</li></ul></div>
+<div class="rv"><h4>Solved numbers</h4><ul><li>Profile [1, 0, 1, 0.5]: D5 0.667, D4 0.471, D2 0.236</li><li>CF: Bob 0.98, Dave 0.50, Carol −0.96 → predicted 4.66</li><li>XML: d1 0.707, d2 0.5, d3 0.5 (plain VSM wrongly gives d2 = 1.0)</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Figures to practise</h4><ul><li>6.1 content-based architecture · 6.2 CF vs CBF · 6.3 text-centric vs data-centric trees · 6.4 VSM for XML · 6.5 rating matrix · 6.6 nested elements · 6.7 Semantic Web layer cake</li></ul></div>
 </div>
 </section>
 

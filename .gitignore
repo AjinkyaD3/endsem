@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# scratch and rendered-page output (verify / fill / contact sheets)
+png/
+*_png/
+scratch/
+scratchpad/
+*.png
+
+# working backups made while editing
+*.before_m26
+*.before_dedupe
+questions.before_m26.json
