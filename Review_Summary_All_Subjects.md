@@ -39,7 +39,7 @@ No question is listed in two units. Unit totals printed in the notes match.
 ## 5. Source checks (what was and was not verified)
 Verified against sources: AMPS 832 channels / 416 per operator / 21 control channels; SigFox 12-byte uplink, 140 messages per day, 8-byte downlink, 4 per day; LoRaWAN elements and classes A/B/C; NFC 13.56 MHz and 106/212/424 kbit/s; Hackman-Oldham motivating potential score formula; TFS renamed Azure DevOps Server in 2019 and VSTS renamed Azure DevOps Services in 2018; five Azure DevOps services; SCM tasks and MANET protocol descriptions (GeeksforGeeks); Windows 10 Mobile support ended 10 Dec 2019; BlackBerry 10 end of life 4 Jan 2022.
 
-Found out of date and fixed: UPI "zero merchant fee at the time of writing" (a 0.4% fee on merchant payments above Rs 2,000 is reported from 15 Oct 2026; I could not confirm the roll-out happened). Li-Fi notes gave only IEEE 802.15.7; IEEE 802.11bb (2023) added.
+Found out of date and fixed: UPI "zero merchant fee at the time of writing" (NPCI announced a 0.4% fee on specified merchant payments above Rs 2,000, due 15 Oct 2026 but reported postponed to after Diwali; the new date and the circular text were not confirmed). Li-Fi notes gave only IEEE 802.15.7; IEEE 802.11bb (2023) added.
 
 Not verified: textbook-specific content (Hughes and Cotterell chapters, Yi-Bin Lin, Singal, Walker Royce); most GeeksforGeeks pages were seen only as search snippets, not read in full; 6G material (overview level); the exact wording of "four steps of project cost management" used by the examiner (sources differ, both versions are in the notes); whether the Wireless May/Jun 2026 Q6 questions match the printed wording exactly beyond the OCR text (they match the PDF text layer).
 

@@ -12,7 +12,7 @@ Papers: 8 (Nov/Dec 2022 - May/Jun 2026), all present. 128 sub-questions; 32 per 
 | Where | Notes said | Correct | Type |
 |---|---|---|---|
 | Unit 3, 5G numerical (b) | Free-space loss at 100 m: 23.3 dB at 3.5 GHz, 41.4 dB at 28 GHz | **83.3 dB and 101.4 dB** (20 log10(4*pi*d/lambda)); the 18.1 dB difference was right | Factual error (exam risk if copied) |
-| Unit 6, mobile payment numerical | "UPI payments have had zero merchant fee at the time of writing" | Zero fee up to Rs 2,000 since 2020; a 0.4% fee on larger merchant payments is reported from 15 Oct 2026 (not confirmed that it started) | Out of date |
+| Unit 6, mobile payment numerical | "UPI payments have had zero merchant fee at the time of writing" | Zero fee up to Rs 2,000 and for person-to-person; NPCI announced (circular of 15 Sep 2026) 0.4% on specified person-to-merchant payments above Rs 2,000, capped at Rs 300 from Rs 75,000, flat Rs 5 for some sectors; due 15 Oct 2026 but reported postponed to after Diwali (new date not confirmed; circular text not seen) | Out of date; reworded |
 | Unit 3, W-CDMA numerical | "G_p = 314.8 (spreading factor 256 ...) = 25.0 dB" | 25.0 dB belongs to 314.8; SF 256 would be 24.1 dB. Wording is confusing | Minor (not changed) |
 
 ## Syllabus topics without a dedicated section
