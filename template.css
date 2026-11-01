@@ -200,3 +200,7 @@ table.faq td.n { text-align: center; font-weight: 700; color: var(--navy); }
 .kw-list { columns: 3; column-gap: 14px; font-size: 9.3pt; }
 .kw-list div { break-inside: avoid; margin-bottom: 2px; }
 .kw-list b { color: var(--navy); }
+
+/* ---------- layout (2026-11-01): let the tail sections flow so that no page is left half empty ---------- */
+#supplement, #keywords, #writeready { break-before: auto; margin-top: 16px; }
+.revision { break-before: auto; margin-top: 16px; }

@@ -239,8 +239,9 @@ def toc(data, unit, pages=None):
                     f'<td class="pg"><a href="#{anchor}">{pg}</a></td></tr>')
     extra_rows = ((("supplement", "Syllabus supplement: topics in the syllabus not yet asked in past papers"),) if HAS_SUPP else ()) + (("faq", "FAQ: every PYQ of this unit"),)
     for anchor, label in extra_rows + (("summary", "Chapter summary"),
-                          ("revision", "One-page revision sheet"),
-                          ("keywords", "Last-minute keywords, likely questions, exam-writing tips, memory aids and write-ready answers")):
+                          ("keywords", "Last-minute keywords, likely questions and exam-writing tips"),
+                          ("revision", "Revision sheet"),
+                          ("writeready", "Memory aids, 30-second sketches and write-ready answers")):
         pg = pages.get(anchor, "") if pages else "00"
         rows.append(f'<tr class="extra"><td class="c">–</td><td><a href="#{anchor}">{label}</a></td><td></td><td></td>'
                     f'<td class="pg"><a href="#{anchor}">{pg}</a></td></tr>')
@@ -354,7 +355,7 @@ def build_unit(subject_dir, unit):
     # pass 1: TOC with placeholder page numbers, then read real pages from TOC links
     print_pdf(expand(data, unit, src), out_pdf, title)
     pages = heading_pages(out_pdf)
-    anchors = [("t" + t.replace(".", "-")) for t, *_ in ordered_topics(data, unit)] +               (["supplement"] if HAS_SUPP else []) + ["faq", "summary", "revision", "keywords"]
+    anchors = [("t" + t.replace(".", "-")) for t, *_ in ordered_topics(data, unit)] +               (["supplement"] if HAS_SUPP else []) + ["faq", "summary", "keywords", "revision", "writeready"]
     lost = [a for a in anchors if a not in pages]
     if lost:
         print("warning: no page found for", lost)

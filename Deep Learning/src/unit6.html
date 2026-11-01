@@ -804,21 +804,6 @@
 <li>DL: DeepWalk/node2vec, GCN (message passing), GraphSAGE, GAT; link prediction, communities, fake news.</li></ul></div>
 </div>
 
-<section class="revision" id="revision">
-<h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
-<div class="rv-grid">
-<div class="rv"><h4>Image classification / CNN (8×)</h4><ul><li>conv → ReLU → pool → FC → softmax</li><li>7 steps: data, pre-process, features, classify, train, evaluate, infer</li><li>Techniques: HOG/SIFT+SVM, CNN, TL, ViT</li><li>4 adv: auto features, accuracy, scale, robust/transfer</li></ul></div>
-<div class="rv"><h4>Recommender systems (8×)</h4><ul><li>Content: item features; pro new items, con filter bubble</li><li>CF: user–item matrix; pro serendipity, con cold start/sparsity</li><li>Hybrid: weighted/switching; accurate but complex</li><li>DL: NCF embeddings + MLP; YouTube 2-stage</li></ul></div>
-<div class="rv"><h4>NLP (7×)</h4><ul><li>Tokens → embeddings → CNN/RNN/Transformer → softmax/CRF</li><li>CNN: n-gram filters + max-over-time pool</li><li>RNN: order, long context, generation</li><li>Apps: MT, sentiment, chatbots, spam, NER, QA</li></ul></div>
-<div class="rv"><h4>SNA with DL (4×)</h4><ul><li>Graph → embeddings → task head</li><li>GCN: σ(D̃<sup>−½</sup>ÃD̃<sup>−½</sup>HW), Ã = A + I</li><li>DeepWalk, node2vec, GraphSAGE, GAT, GAE</li><li>Link prediction, communities, bots, fake news</li></ul></div>
-<div class="rv"><h4>ASR (3×)</h4><ul><li>MFCC (39/frame, 25 ms / 10 ms)</li><li>Acoustic model + lexicon + LM + decoder</li><li>HMM–GMM → DNN–HMM → CTC / attention / Whisper</li><li>BRNN: past + future context; WER = (S+D+I)/N</li></ul></div>
-<div class="rv"><h4>SNA terms and centrality (3×)</h4><ul><li>Degree deg/(n−1); closeness (n−1)/Σd</li><li>Betweenness Σσ<sub>st</sub>(v)/σ<sub>st</sub>; eigenvector; PageRank</li><li>Density 2m/[n(n−1)]; diameter; clustering 2e/[k(k−1)]</li></ul></div>
-<div class="rv"><h4>Key numbers</h4><ul><li>Conv out ⌊(W−F+2P)/S⌋+1; 32→28 with 5×5</li><li>Softmax [2,1,0.1] → [0.66, 0.24, 0.10]</li><li>MF r̂ = p·q = 2.4; frames(1 s) = 98</li><li>Fig 6.6: C<sub>D</sub>(A) = 0.75, C<sub>B</sub>(A) = 4</li></ul></div>
-<div class="rv"><h4>Real-world anchors</h4><ul><li>Google Photos / Plantix: image classification</li><li>YouTube, Amazon, Netflix, Spotify: recommenders</li><li>Gmail Smart Compose; Google Translate: NLP</li><li>"People you may know": SNA; Siri / Whisper: ASR</li></ul></div>
-<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 6.1 CNN classifier pipeline · Fig 6.2 three recommender types · Fig 6.3 NCF · Fig 6.4 CNN and BiLSTM NLP frameworks · Fig 6.5 GCN message passing · Fig 6.7 ASR pipeline · Fig 6.6 centrality example</li></ul></div>
-</div>
-</section>
-
 <section class="section-break" id="keywords">
 <h2 class="topic"><span class="tno">⚡</span>Last-minute keywords</h2>
 <div class="kw-list">
@@ -879,6 +864,21 @@
 <li>Name real DL models (NCF, BiLSTM-CRF, GCN, CTC); generic answers lose marks.</li>
 <li>"Nodes &amp; Ages" = nodes &amp; edges.</li>
 <li>Combined questions: split time by the number of parts.</li></ul></div>
+</div>
+</section>
+
+<section class="revision" id="revision">
+<h2 class="topic"><span class="tno">Quick</span>Revision sheet: Unit 6</h2>
+<div class="rv-grid">
+<div class="rv"><h4>Image classification / CNN (8×)</h4><ul><li>conv → ReLU → pool → FC → softmax</li><li>7 steps: data, pre-process, features, classify, train, evaluate, infer</li><li>Techniques: HOG/SIFT+SVM, CNN, TL, ViT</li><li>4 adv: auto features, accuracy, scale, robust/transfer</li></ul></div>
+<div class="rv"><h4>Recommender systems (8×)</h4><ul><li>Content: item features; pro new items, con filter bubble</li><li>CF: user–item matrix; pro serendipity, con cold start/sparsity</li><li>Hybrid: weighted/switching; accurate but complex</li><li>DL: NCF embeddings + MLP; YouTube 2-stage</li></ul></div>
+<div class="rv"><h4>NLP (7×)</h4><ul><li>Tokens → embeddings → CNN/RNN/Transformer → softmax/CRF</li><li>CNN: n-gram filters + max-over-time pool</li><li>RNN: order, long context, generation</li><li>Apps: MT, sentiment, chatbots, spam, NER, QA</li></ul></div>
+<div class="rv"><h4>SNA with DL (4×)</h4><ul><li>Graph → embeddings → task head</li><li>GCN: σ(D̃<sup>−½</sup>ÃD̃<sup>−½</sup>HW), Ã = A + I</li><li>DeepWalk, node2vec, GraphSAGE, GAT, GAE</li><li>Link prediction, communities, bots, fake news</li></ul></div>
+<div class="rv"><h4>ASR (3×)</h4><ul><li>MFCC (39/frame, 25 ms / 10 ms)</li><li>Acoustic model + lexicon + LM + decoder</li><li>HMM–GMM → DNN–HMM → CTC / attention / Whisper</li><li>BRNN: past + future context; WER = (S+D+I)/N</li></ul></div>
+<div class="rv"><h4>SNA terms and centrality (3×)</h4><ul><li>Degree deg/(n−1); closeness (n−1)/Σd</li><li>Betweenness Σσ<sub>st</sub>(v)/σ<sub>st</sub>; eigenvector; PageRank</li><li>Density 2m/[n(n−1)]; diameter; clustering 2e/[k(k−1)]</li></ul></div>
+<div class="rv"><h4>Key numbers</h4><ul><li>Conv out ⌊(W−F+2P)/S⌋+1; 32→28 with 5×5</li><li>Softmax [2,1,0.1] → [0.66, 0.24, 0.10]</li><li>MF r̂ = p·q = 2.4; frames(1 s) = 98</li><li>Fig 6.6: C<sub>D</sub>(A) = 0.75, C<sub>B</sub>(A) = 4</li></ul></div>
+<div class="rv"><h4>Real-world anchors</h4><ul><li>Google Photos / Plantix: image classification</li><li>YouTube, Amazon, Netflix, Spotify: recommenders</li><li>Gmail Smart Compose; Google Translate: NLP</li><li>"People you may know": SNA; Siri / Whisper: ASR</li></ul></div>
+<div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 6.1 CNN classifier pipeline · Fig 6.2 three recommender types · Fig 6.3 NCF · Fig 6.4 CNN and BiLSTM NLP frameworks · Fig 6.5 GCN message passing · Fig 6.7 ASR pipeline · Fig 6.6 centrality example</li></ul></div>
 </div>
 </section>
 
