@@ -1,0 +1,1 @@
+unitN.html (unit3.html to unit6.html) is the source of truth for the Mobile Computing notes. build_pdf.py reads unitN.html and suppN.html (syllabus supplement, inserted before the FAQ). The older authoring fragments (_head.html, _u3a.html ... _u6b.html) are kept in _archive/ and do NOT contain later edits (write-ready answers, syllabus index, May/Jun 2026, etc.).
