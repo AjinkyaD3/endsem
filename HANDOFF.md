@@ -8,7 +8,7 @@ Five subjects, each with 8 end-semester papers (70 marks): Nov/Dec 2022, May/Jun
 
 | Folder | Subject | Sub-questions | Pages per unit (3 / 4 / 5 / 6) |
 |---|---|---|---|
-| `Deep Learning/` | Deep Learning | 136 | 30 / 34 / 31 / 27 |
+| `Deep Learning/` | Deep Learning | 136 | 33 / 37 / 35 / 33 |
 | `Information & Storage Retrieval/` | ISR | 153 | 29 / 32 / 29 / 22 |
 | `Mobile Computing - Ele III/` | Mobile Computing | 128 | 27 / 34 / 38 / 28 |
 | `Software Project Management/` | SPM | 142 | 32 / 32 / 32 / 31 |
@@ -58,3 +58,13 @@ Known open items:
 - Deep Learning notes contain no code (no past question asked for it).
 - `pipeline/helpers/patch_counts.py` needs the data from before a new paper was added (`questions.before_m26.json`, deleted from git). When a new paper is added, copy `questions.json` to `questions.before_m26.json` first.
 - The 24 `*.html.before_m26` backups are still tracked in git; they can be deleted.
+
+## DL surprise pack (Nov 2026)
+
+Branch `dl-surprise-pack`. Syllabus-only material for Deep Learning, marked "SYLLABUS ONLY / NOT YET ASKED"; no PYQ topic section, `questions.json` or paper was changed.
+
+- New `Deep Learning/src/supp3.html` (S3.1 GRU vs LSTM with equations and Fig 3.9, S3.2 LSTM variants, S3.3 applications by RNN type), `supp4.html` (S4.1 convolutional AE, Fig 4.11; S4.2 stacked AE, Fig 4.12; S4.3 AE vs VAE vs GAN) and `supp6.html` (S6.1 object detection: tasks table, R-CNN family vs YOLO, IoU, NMS, Figs 6.8-6.9; S6.2 face recognition, Fig 6.10; S6.3 end-to-end ASR with CTC, Fig 6.11; drills S6.4 centrality (Fig 6.12), S6.5 user-based CF, S6.6 IoU (Fig 6.13)). `supp5.html` keeps S5.1-S5.4 and adds S5.5 ResNet vs DenseNet, S5.6 transfer learning in practice, S5.7 RBM and DBN (Fig 5.10), S5.8 CNN output-size drill.
+- Each drill: formula, substitution, answer, interpretation, then 2 practice questions with answers. All numbers were recomputed in Python.
+- In `unitN.html` only three places changed: one row in the syllabus-order index (also added to `pipeline/helpers/insert_index.py`, which now also carries the DL5 spill-over row), "Possible new question (syllabus only)" rows with Asked = "new" in the likely-questions table, and one full-width "Syllabus only" card at the end of the revision sheet (marked `<!--SURPRISE-->`). Index rows are kept to one line on purpose: with longer rows the PYQ pages re-flow and DL6 page 9 drops to 0.549.
+- Checks: verify finds every PYQ (only the known DL6 May/Jun 2026 Q8 b table-wrap line); PYQ topic pages have the same fill as before; no page under 55% except allowed ones (DL3 p26, 18% filled, is the page before the FAQ); revision sheets 0.69 / 0.70 / 0.77 / 0.72 with fonts unchanged; tail order unchanged; `cover.py` DL: 136 of 136, 0 missing, 0 mark mismatches.
+- Wider than the literal syllabus text (flagged in the notes): GAN (only as the VAE comparison), object detection and face recognition (extensions of "image classification").

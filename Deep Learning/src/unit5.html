@@ -13,7 +13,7 @@
 <table style="font-size:8.6pt">
 <colgroup><col style="width:66%"><col style="width:34%"></colgroup>
 <tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
-<tr><td>Greedy layer-wise pre-training</td><td><b>5.1</b></td></tr><tr><td>Transfer learning</td><td><b>5.2</b></td></tr><tr><td>Domain adaptation</td><td><b>5.3</b></td></tr><tr><td>Distributed representation</td><td><b>5.6</b></td></tr><tr><td>Variants of CNN: DenseNet</td><td><b>5.4, 5.5</b></td></tr><tr><td>Also asked: representation learning, vanishing gradient</td><td><b>5.7, 5.8</b></td></tr><tr><td>Unit I / II spill-over: activation functions, momentum, L1 / L2, dropout, DropConnect, early stopping, initialisation, AlexNet</td><td><b>Supplement S5.1 to S5.4 (also 4.9)</b></td></tr>
+<tr><td>Greedy layer-wise pre-training</td><td><b>5.1</b></td></tr><tr><td>Transfer learning</td><td><b>5.2</b></td></tr><tr><td>Domain adaptation</td><td><b>5.3</b></td></tr><tr><td>Distributed representation</td><td><b>5.6</b></td></tr><tr><td>Variants of CNN: DenseNet</td><td><b>5.4, 5.5</b></td></tr><tr><td>Also asked: representation learning, vanishing gradient</td><td><b>5.7, 5.8</b></td></tr><tr><td>Unit I / II spill-over: activation functions, momentum, L1 / L2, dropout, DropConnect, early stopping, initialisation, AlexNet</td><td><b>Supplement S5.1 to S5.4 (also 4.9)</b></td></tr><tr><td>Not yet asked: ResNet vs DenseNet, TL in practice, RBM / DBN, CNN sizes</td><td><b>Supplement S5.5 to S5.8</b></td></tr>
 </table>
 <!--IDX-END-->
 
@@ -1044,6 +1044,8 @@
 <tr><td>DenseNet architecture; need; good for classification?</td><td class="c">7×</td><td>5.4</td></tr>
 <tr><td>Distributed representation with example</td><td class="c">4×</td><td>5.6</td></tr>
 <tr><td>Representation learning role / challenges</td><td class="c">4×</td><td>5.7</td></tr>
+<tr><td>Possible new question (syllabus only): ResNet vs DenseNet; feature extraction vs fine-tuning</td><td class="c">new</td><td>S5.5, S5.6</td></tr>
+<tr><td>Possible new question (syllabus only): RBM / DBN; CNN output-size numerical</td><td class="c">new</td><td>S5.7, S5.8</td></tr>
 </table>
 
 <h3>Exam-writing tips for Unit 5</h3>
@@ -1082,5 +1084,6 @@
 <li>Conv out = ⌊(W − F + 2P)/S⌋ + 1; conv params = (F·F·C<sub>in</sub> + 1)·C<sub>out</sub>; ResNet y = F(x) + x</li>
 <li>Vanishing: ∂L/∂W<sub>1</sub> ∝ Π σ′(z<sub>l</sub>)W<sub>l</sub>, σ′ ≤ 0.25 → 0.25<sup>10</sup> ≈ 9.5×10<sup>−7</sup> &nbsp;·&nbsp; Distributed: n binary units → 2<sup>n</sup> patterns</li></ul></div>
 <div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 5.1 TL with frozen/fine-tuned layers · Fig 5.4 greedy layer-wise stages · Fig 5.5 DANN · Fig 5.2 dense block · Fig 5.3 DenseNet-121 · Fig 5.6 one-hot vs distributed · Fig 5.7 representation hierarchy · Fig 5.9 residual block + inception · Fig 5.8 sigmoid derivative</li></ul></div>
+<!--SURPRISE--><div class="rv" style="grid-column: span 2"><h4>Syllabus only, not yet asked (supplement)</h4><ul><li>TL: small + similar data &rarr; freeze all, train head; large &rarr; fine-tune top (lr 10<sup>&minus;4</sup>) &middot; RBM: CD-1; DBN = stacked RBMs</li><li>CNN: 32&times;32&times;3, 16 filters 5&times;5 &rarr; 28&times;28&times;16, 1 216 params; pool 2 &rarr; 14&times;14&times;16</li></ul></div>
 </div>
 </section>

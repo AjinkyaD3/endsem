@@ -13,7 +13,7 @@
 <table style="font-size:8.6pt">
 <colgroup><col style="width:66%"><col style="width:34%"></colgroup>
 <tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
-<tr><td>Image classification</td><td><b>6.1</b></td></tr><tr><td>Social network analysis</td><td><b>6.4, 6.5</b></td></tr><tr><td>Speech recognition</td><td><b>6.6</b></td></tr><tr><td>Recommender systems</td><td><b>6.2</b></td></tr><tr><td>Natural language processing</td><td><b>6.3</b></td></tr>
+<tr><td>Image classification</td><td><b>6.1</b></td></tr><tr><td>Social network analysis</td><td><b>6.4, 6.5</b></td></tr><tr><td>Speech recognition</td><td><b>6.6</b></td></tr><tr><td>Recommender systems</td><td><b>6.2</b></td></tr><tr><td>Natural language processing</td><td><b>6.3</b></td></tr><tr><td>Not yet asked: object detection, face recognition, CTC; numerical drills</td><td><b>Supplement S6.1 to S6.6</b></td></tr>
 </table>
 <!--IDX-END-->
 
@@ -816,6 +816,7 @@
 <div class="rv"><h4>Key numbers</h4><ul><li>Conv out ⌊(W−F+2P)/S⌋+1; 32→28 with 5×5</li><li>Softmax [2,1,0.1] → [0.66, 0.24, 0.10]</li><li>MF r̂ = p·q = 2.4; frames(1 s) = 98</li><li>Fig 6.6: C<sub>D</sub>(A) = 0.75, C<sub>B</sub>(A) = 4</li></ul></div>
 <div class="rv"><h4>Real-world anchors</h4><ul><li>Google Photos / Plantix: image classification</li><li>YouTube, Amazon, Netflix, Spotify: recommenders</li><li>Gmail Smart Compose; Google Translate: NLP</li><li>"People you may know": SNA; Siri / Whisper: ASR</li></ul></div>
 <div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 6.1 CNN classifier pipeline · Fig 6.2 three recommender types · Fig 6.3 NCF · Fig 6.4 CNN and BiLSTM NLP frameworks · Fig 6.5 GCN message passing · Fig 6.7 ASR pipeline · Fig 6.6 centrality example</li></ul></div>
+<!--SURPRISE--><div class="rv" style="grid-column: span 2"><h4>Syllabus only, not yet asked (supplement)</h4><ul><li>Detection: R-CNN &rarr; Fast (RoI pool) &rarr; Faster (RPN) two-stage; YOLO one pass, S&times;S grid; IoU = overlap/union &ge; 0.5; NMS</li><li>Face: detect &rarr; align &rarr; embed (FaceNet 128-d, triplet loss) &rarr; match d &lt; &tau; &middot; ASR: MFCC &rarr; CNN + BiRNN &rarr; CTC (merge, drop blank) &rarr; LM</li><li>Drills: Fig 6.12 D: C<sub>C</sub> = 0.714, C<sub>B</sub> = 6.5 &middot; CF r&#770; = 4.50 &middot; IoU = 0.231</li></ul></div>
 </div>
 </section>
 
@@ -864,6 +865,9 @@
 <tr><td>Social network analysis using deep learning (GCN)</td><td class="c">4×</td><td>6.4</td></tr>
 <tr><td>ASR architecture; traditional vs DL; BRNN</td><td class="c">3×</td><td>6.6</td></tr>
 <tr><td>Centrality measures and SNA terminology</td><td class="c">3×</td><td>6.5</td></tr>
+<tr><td>Possible new question (syllabus only): object detection (R-CNN vs YOLO, IoU, NMS)</td><td class="c">new</td><td>S6.1</td></tr>
+<tr><td>Possible new question (syllabus only): face recognition pipeline; end-to-end ASR with CTC</td><td class="c">new</td><td>S6.2, S6.3</td></tr>
+<tr><td>Possible new numerical (syllabus only): centrality, collaborative filtering, IoU</td><td class="c">new</td><td>S6.4 to S6.6</td></tr>
 </table>
 
 <h3>Exam-writing tips for Unit 6</h3>

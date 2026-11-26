@@ -14,7 +14,7 @@
 <table style="font-size:8.6pt">
 <colgroup><col style="width:66%"><col style="width:34%"></colgroup>
 <tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
-<tr><td>Types of recurrent neural networks</td><td><b>3.1</b></td></tr><tr><td>Feed-forward vs recurrent neural networks</td><td><b>3.2</b></td></tr><tr><td>Long Short-Term Memory (LSTM)</td><td><b>3.3 (vanishing gradient: 3.4)</b></td></tr><tr><td>Encoder-decoder architectures</td><td><b>3.5</b></td></tr><tr><td>Recursive neural networks</td><td><b>3.6</b></td></tr><tr><td>Also asked: advantages of RNN</td><td><b>3.7</b></td></tr>
+<tr><td>Types of recurrent neural networks</td><td><b>3.1</b></td></tr><tr><td>Feed-forward vs recurrent neural networks</td><td><b>3.2</b></td></tr><tr><td>Long Short-Term Memory (LSTM)</td><td><b>3.3 (vanishing gradient: 3.4)</b></td></tr><tr><td>Encoder-decoder architectures</td><td><b>3.5</b></td></tr><tr><td>Recursive neural networks</td><td><b>3.6</b></td></tr><tr><td>Also asked: advantages of RNN</td><td><b>3.7</b></td></tr><tr><td>Not yet asked: GRU vs LSTM, LSTM variants, applications by RNN type</td><td><b>Supplement S3.1 to S3.3</b></td></tr>
 </table>
 <!--IDX-END-->
 
@@ -1128,6 +1128,8 @@ h<sub>0</sub> = 0; the hidden state carries information forward; the network is 
 <tr><td>FFNN vs RNN table</td><td class="c">6×</td><td>3.2</td></tr>
 <tr><td>How the seq2seq / encoder–decoder model works</td><td class="c">5×</td><td>3.5</td></tr>
 <tr><td>Vanishing gradient and how LSTM overcomes it</td><td class="c">3×</td><td>3.4 (also Unit 5)</td></tr>
+<tr><td>Possible new question (syllabus only): compare GRU and LSTM with equations</td><td class="c">new</td><td>S3.1</td></tr>
+<tr><td>Possible new question (syllabus only): LSTM variants; applications of each RNN type</td><td class="c">new</td><td>S3.2, S3.3</td></tr>
 </table>
 
 <h3>Exam-writing tips for Unit 3</h3>
@@ -1167,6 +1169,7 @@ h<sub>0</sub> = 0; the hidden state carries information forward; the network is 
 <li>RvNN: p = tanh(W[c<sub>1</sub>; c<sub>2</sub>] + b) &nbsp;·&nbsp; Seq2seq: c = h<sub>T</sub>; s<sub>t</sub> = f(y<sub>t−1</sub>, s<sub>t−1</sub>, c); L = −Σ log P(y<sub>t</sub><sup>*</sup>) &nbsp;·&nbsp; Attention: c<sub>t</sub> = Σ<sub>i</sub> α<sub>t,i</sub>h<sub>i</sub></li>
 <li>Vanishing gradient: ∂L/∂h<sub>k</sub> = ∂L/∂h<sub>T</sub> Π diag(1−h<sub>t</sub><sup>2</sup>)W<sub>hh</sub> &nbsp;·&nbsp; LSTM path: ∂C<sub>t</sub>/∂C<sub>t−1</sub> = f<sub>t</sub></li></ul></div>
 
+<!--SURPRISE--><div class="rv" style="grid-column: span 2"><h4>Syllabus only, not yet asked (supplement)</h4><ul><li>GRU: gates z, r; h<sub>t</sub> = (1&minus;z)&odot;h<sub>t&minus;1</sub> + z&odot;h&#771;<sub>t</sub>; 3 weight blocks vs LSTM 4 (74 112 vs 98 816 for n = 128, m = 64); faster</li><li>Variants: peephole (gates see C<sub>t&minus;1</sub>), CIFG (i = 1 &minus; f), BiLSTM, stacked &middot; Apps: 1-N captioning, N-1 sentiment, N-N NER / translation / speech</li></ul></div>
 </div>
 </section>
 

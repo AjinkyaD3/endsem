@@ -13,7 +13,7 @@
 <table style="font-size:8.6pt">
 <colgroup><col style="width:66%"><col style="width:34%"></colgroup>
 <tr><th>Syllabus item</th><th>Where in these notes (topic number)</th></tr>
-<tr><td>Undercomplete autoencoders</td><td><b>4.3</b></td></tr><tr><td>Regularised autoencoders: sparse</td><td><b>4.4, 4.5</b></td></tr><tr><td>Stochastic encoders and decoders</td><td><b>4.8</b></td></tr><tr><td>Denoising autoencoders</td><td><b>4.6</b></td></tr><tr><td>Contractive autoencoders</td><td><b>4.7</b></td></tr><tr><td>Applications of autoencoders</td><td><b>4.2</b></td></tr><tr><td>Also asked: basics, hyperparameters, autoencoder vs PCA</td><td><b>4.1, 4.9, 4.10</b></td></tr>
+<tr><td>Undercomplete autoencoders</td><td><b>4.3</b></td></tr><tr><td>Regularised autoencoders: sparse</td><td><b>4.4, 4.5</b></td></tr><tr><td>Stochastic encoders and decoders</td><td><b>4.8</b></td></tr><tr><td>Denoising autoencoders</td><td><b>4.6</b></td></tr><tr><td>Contractive autoencoders</td><td><b>4.7</b></td></tr><tr><td>Applications of autoencoders</td><td><b>4.2</b></td></tr><tr><td>Also asked: basics, hyperparameters, autoencoder vs PCA</td><td><b>4.1, 4.9, 4.10</b></td></tr><tr><td>Not yet asked: convolutional AE, stacked AE, AE vs VAE vs GAN</td><td><b>Supplement S4.1 to S4.3</b></td></tr>
 </table>
 <!--IDX-END-->
 
@@ -1207,6 +1207,8 @@ So the usual AE losses are special cases.</li>
 <tr><td>Contractive AE: concept, need, applications</td><td class="c">6×</td><td>4.7</td></tr>
 <tr><td>Sparse AE; purpose of sparsity; vs undercomplete</td><td class="c">6×</td><td>4.5, 4.3</td></tr>
 <tr><td>Regularised AE: structure, where used</td><td class="c">4×</td><td>4.4</td></tr>
+<tr><td>Possible new question (syllabus only): convolutional autoencoder with diagram</td><td class="c">new</td><td>S4.1</td></tr>
+<tr><td>Possible new question (syllabus only): stacked autoencoders; AE vs VAE vs GAN</td><td class="c">new</td><td>S4.2, S4.3</td></tr>
 </table>
 
 <h3>Exam-writing tips for Unit 4</h3>
@@ -1240,6 +1242,7 @@ So the usual AE losses are special cases.</li>
 <div class="rv"><h4>Hyperparameters (3×)</h4><ul><li>Code size, layers, nodes/layer, loss</li><li>Activation, lr, batch, early stopping, init</li><li>Xavier 2/(n<sub>in</sub>+n<sub>out</sub>), He 2/n<sub>in</sub></li></ul></div>
 <div class="rv"><h4>Unsupervised; vs PCA, clustering (3×)</h4><ul><li>Target = input, no labels</li><li>AE non-linear, PCA linear (eigen/SVD)</li><li>Clustering → discrete labels</li></ul></div>
 <div class="rv" style="grid-column: span 2"><h4>Must-draw diagrams</h4><ul><li>Fig 4.1 hourglass AE · Fig 4.2 DAE with clean-target loss · Fig 4.3 CAE contraction · Fig 4.4 sparse hidden layer · Fig 4.7 AE family tree · Fig 4.10 VAE · Fig 4.5 IR pipeline · Fig 4.8 early stopping</li></ul></div>
+<!--SURPRISE--><div class="rv" style="grid-column: span 2"><h4>Syllabus only, not yet asked (supplement)</h4><ul><li>ConvAE: conv + pool shrink, transposed conv grows, O = (I&minus;1)S &minus; 2P + F; 2 257 vs 50 992 params &middot; Stacked AE: AE1 &rarr; freeze &rarr; AE2 on h1 &rarr; stack &rarr; fine-tune</li><li>AE: reconstruct, no generation &middot; VAE: &mu;, &sigma;, z = &mu; + &sigma;&epsilon;, loss + KL, generates &middot; GAN: G vs D min-max, sharpest, unstable</li></ul></div>
 </div>
 </section>
 

@@ -1,0 +1,105 @@
+<h2 class="topic section-break" id="supplement"><span class="tno">+</span>Syllabus supplement: topics in the syllabus not yet asked</h2>
+<div class="supp-intro"><b>SYLLABUS ONLY / NOT YET ASKED.</b> The syllabus item "Long Short-Term Memory Networks" and "Types of Recurrent Neural Networks" also cover the <b>GRU</b>, the common <b>LSTM variants</b> and the <b>applications of each RNN type</b>. No past paper (8 papers, 2022 to 2026) has asked them directly, but they are textbook material (Goodfellow ch. 10, Patterson ch. 4) and fit a 6 to 9 mark "compare" or "explain with applications" question.</div>
+
+<h3 class="supp">S3.1 GRU vs LSTM <span class="prio p5">Syllabus only &middot; not yet asked</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>The <b>Gated Recurrent Unit (GRU)</b> (Cho et al., 2014) is a simpler gated RNN cell with <b>two gates (update z and reset r)</b> and <b>no separate cell state</b>. The <b>LSTM</b> (Hochreiter and Schmidhuber, 1997) has <b>three gates (forget, input, output)</b> and a separate <b>cell state C<sub>t</sub></b>. Both solve the vanishing-gradient problem of a simple RNN with an additive, gated update.</p></div>
+<p><b>Explanation.</b> The GRU <b>merges the forget and input gates into one update gate</b>: z<sub>t</sub> decides how much of the new candidate to take, and (1 &minus; z<sub>t</sub>) is how much of the old state is kept, so "forget" and "write" are coupled. The <b>reset gate</b> r<sub>t</sub> decides how much of the past state is used when the candidate is computed (r &asymp; 0 means "start fresh", useful at a sentence boundary). The GRU has no output gate: the whole state h<sub>t</sub> is exposed.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 236" width="640">
+  <rect x="10" y="8" width="322" height="220" rx="10" fill="#eef4ff" stroke="#bcd0f5"/>
+  <rect x="348" y="8" width="322" height="220" rx="10" fill="#effbf3" stroke="#b6e3c5"/>
+  <text x="171" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">LSTM: 3 gates + cell state</text>
+  <text x="509" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15803d">GRU: 2 gates, no cell state</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="96" y="40" width="150" height="24" rx="5" fill="#fff" stroke="#94a3b8"/><text x="171" y="56">inputs h<tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> (+ C</tspan><tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3">)</tspan></text>
+    <rect x="22" y="88" width="66" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="55" y="102">forget f</text><text x="55" y="116" font-size="10">&#963;</text>
+    <rect x="98" y="88" width="66" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="131" y="102">input i</text><text x="131" y="116" font-size="10">&#963;</text>
+    <rect x="174" y="88" width="66" height="34" rx="5" fill="#ede9fe" stroke="#7c3aed"/><text x="207" y="102">candidate</text><text x="207" y="116" font-size="10">tanh</text>
+    <rect x="250" y="88" width="70" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="285" y="102">output o</text><text x="285" y="116" font-size="10">&#963;</text>
+    <rect x="40" y="146" width="262" height="24" rx="5" fill="#fff" stroke="#2563eb"/><text x="171" y="162">C<tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> = f &#8857; C</tspan><tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3"> + i &#8857; C&#771;</tspan><tspan dy="3" font-size="8">t</tspan></text>
+    <rect x="40" y="190" width="262" height="24" rx="5" fill="#fff" stroke="#2563eb"/><text x="171" y="206">h<tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> = o &#8857; tanh(C</tspan><tspan dy="3" font-size="8">t</tspan><tspan dy="-3">)   &#8594; outputs C</tspan><tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> and h</tspan><tspan dy="3" font-size="8">t</tspan></text>
+    <rect x="434" y="40" width="150" height="24" rx="5" fill="#fff" stroke="#94a3b8"/><text x="509" y="56">inputs h<tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="8">t</tspan></text>
+    <rect x="380" y="88" width="110" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="435" y="102">reset r</text><text x="435" y="116" font-size="10">&#963;</text>
+    <rect x="528" y="88" width="110" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="583" y="102">update z</text><text x="583" y="116" font-size="10">&#963; (forget + input)</text>
+    <rect x="378" y="146" width="262" height="24" rx="5" fill="#fff" stroke="#7c3aed"/><text x="509" y="162">h&#771;<tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> = tanh(W[r &#8857; h</tspan><tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="8">t</tspan><tspan dy="-3">])</tspan></text>
+    <rect x="378" y="190" width="262" height="24" rx="5" fill="#fff" stroke="#16a34a"/><text x="509" y="206">h<tspan dy="3" font-size="8">t</tspan><tspan dy="-3"> = (1 &#8722; z) &#8857; h</tspan><tspan dy="3" font-size="8">t&#8722;1</tspan><tspan dy="-3"> + z &#8857; h&#771;</tspan><tspan dy="3" font-size="8">t</tspan><tspan dy="-3">  &#8594; output h</tspan><tspan dy="3" font-size="8">t</tspan></text>
+  </g>
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="140" y1="64" x2="62" y2="86" marker-end="url(#ar)"/><line x1="155" y1="64" x2="131" y2="86" marker-end="url(#ar)"/>
+    <line x1="187" y1="64" x2="207" y2="86" marker-end="url(#ar)"/><line x1="202" y1="64" x2="280" y2="86" marker-end="url(#ar)"/>
+    <line x1="131" y1="122" x2="150" y2="144" marker-end="url(#ar)"/><line x1="207" y1="122" x2="190" y2="144" marker-end="url(#ar)"/>
+    <line x1="171" y1="170" x2="171" y2="188" marker-end="url(#ar)"/>
+    <line x1="490" y1="64" x2="440" y2="86" marker-end="url(#ar)"/><line x1="528" y1="64" x2="578" y2="86" marker-end="url(#ar)"/>
+    <line x1="435" y1="122" x2="470" y2="144" marker-end="url(#ar)"/>
+    <line x1="509" y1="170" x2="509" y2="188" marker-end="url(#ar)"/>
+  </g>
+  <line x1="55" y1="122" x2="70" y2="144" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr)"/>
+  <polyline points="285,122 285,132 320,132 320,202 304,202" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#ar)"/>
+  <polyline points="638,105 656,105 656,202 642,202" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#arg)"/>
+</svg>
+<figcaption><b>Fig 3.9</b> LSTM and GRU side by side: the GRU drops the cell state and the output gate, and one update gate z does the work of the forget and input gates.</figcaption>
+</figure>
+<div class="cols2">
+<div class="box formula"><div class="bh">LSTM equations</div>
+<div class="eq">f<sub>t</sub> = &sigma;(W<sub>f</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>f</sub>)</div>
+<div class="eq">i<sub>t</sub> = &sigma;(W<sub>i</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>i</sub>)</div>
+<div class="eq">C&#771;<sub>t</sub> = tanh(W<sub>C</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>C</sub>)</div>
+<div class="eq">C<sub>t</sub> = f<sub>t</sub> &odot; C<sub>t&minus;1</sub> + i<sub>t</sub> &odot; C&#771;<sub>t</sub></div>
+<div class="eq">o<sub>t</sub> = &sigma;(W<sub>o</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>o</sub>)</div>
+<div class="eq">h<sub>t</sub> = o<sub>t</sub> &odot; tanh(C<sub>t</sub>)</div></div>
+<div class="box formula"><div class="bh">GRU equations</div>
+<div class="eq">z<sub>t</sub> = &sigma;(W<sub>z</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>z</sub>) &nbsp;(update)</div>
+<div class="eq">r<sub>t</sub> = &sigma;(W<sub>r</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>r</sub>) &nbsp;(reset)</div>
+<div class="eq">h&#771;<sub>t</sub> = tanh(W<sub>h</sub>[r<sub>t</sub> &odot; h<sub>t&minus;1</sub>, x<sub>t</sub>] + b<sub>h</sub>)</div>
+<div class="eq">h<sub>t</sub> = (1 &minus; z<sub>t</sub>) &odot; h<sub>t&minus;1</sub> + z<sub>t</sub> &odot; h&#771;<sub>t</sub></div>
+<p style="font-size:8.8pt">Some books swap the roles: h<sub>t</sub> = z<sub>t</sub> &odot; h<sub>t&minus;1</sub> + (1 &minus; z<sub>t</sub>) &odot; h&#771;<sub>t</sub>. Both are correct if used consistently; state which one you use.</p></div>
+</div>
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>LSTM</th><th>GRU</th></tr>
+<tr><td>Year, authors</td><td>1997, Hochreiter and Schmidhuber (forget gate: Gers et al., 2000)</td><td>2014, Cho et al.</td></tr>
+<tr><td>Gates</td><td><b>3</b>: forget f, input i, output o</td><td><b>2</b>: update z, reset r</td></tr>
+<tr><td>Memory</td><td>Separate <b>cell state C<sub>t</sub></b> + hidden state h<sub>t</sub></td><td>Only the <b>hidden state h<sub>t</sub></b> (cell and hidden merged)</td></tr>
+<tr><td>Forget vs write</td><td>Independent gates f and i</td><td>Coupled: keep (1 &minus; z), write z</td></tr>
+<tr><td>Output control</td><td>Output gate decides how much of C<sub>t</sub> is shown</td><td>No output gate; full h<sub>t</sub> is shown</td></tr>
+<tr><td>Parameters per layer</td><td>4[n(n + m) + n] (4 weight blocks)</td><td>3[n(n + m) + n] (3 weight blocks), about <b>25% fewer</b></td></tr>
+<tr><td>Speed</td><td>Slower per step; more memory</td><td><b>Faster</b> to train and run</td></tr>
+<tr><td>Accuracy</td><td>Often slightly better on very long or complex sequences and large data</td><td>Similar on most tasks; often better on small data</td></tr>
+<tr><td>When to use</td><td>Long dependencies, large data set (translation, speech, long documents)</td><td>Small data, limited compute, mobile / real-time, quick baseline</td></tr></table>
+<div class="box numerical"><div class="bh">Solved numerical: parameters and one GRU step</div>
+<p><b>Formula:</b> one gate block has n(n + m) + n weights and biases (n hidden units, m inputs). LSTM = 4 blocks, GRU = 3 blocks.</p>
+<p><b>Substitution:</b> n = 128, m = 64: block = 128 &times; 192 + 128 = 24 704. LSTM = 4 &times; 24 704 = <b>98 816</b>; GRU = 3 &times; 24 704 = <b>74 112</b>; simple RNN = 24 704.</p>
+<p><b>One GRU step (scalar):</b> z = 0.8, h<sub>t&minus;1</sub> = 0.5, h&#771;<sub>t</sub> = &minus;0.2: h<sub>t</sub> = (1 &minus; 0.8)(0.5) + 0.8(&minus;0.2) = 0.10 &minus; 0.16 = <b>&minus;0.06</b>.</p>
+<p><b>Interpretation:</b> the GRU saves 24 704 parameters (25%) at this size; z = 0.8 means the cell mostly takes the new candidate and keeps only 20% of the old state.</p></div>
+<div class="box exam"><div class="bh">If asked: "Compare GRU and LSTM" (6M / 9M split)</div><p><b>6M:</b> definitions (1) + comparison table of 6 points (3) + equations of both (2). <b>9M:</b> add Fig 3.9 (2) and when to use each with one example (1). Always write "LSTM 3 gates, GRU 2 gates".</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">GRU (Cho 2014)</span><span class="chip">update gate z</span><span class="chip">reset gate r</span><span class="chip">no cell state</span><span class="chip">coupled forget/write</span><span class="chip">3 vs 4 weight blocks</span><span class="chip">faster</span></div>
+
+<h3 class="supp">S3.2 LSTM variants <span class="prio p5">Syllabus only &middot; not yet asked</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p><b>LSTM variants</b> are small changes to the standard LSTM cell (extra connections, merged gates, or different arrangement of cells) made to improve timing, speed or context.</p></div>
+<table>
+<colgroup><col style="width:22%"><col style="width:46%"><col style="width:32%"></colgroup>
+<tr><th>Variant</th><th>What changes (one line)</th><th>Why</th></tr>
+<tr><td><b>Peephole LSTM</b> (Gers and Schmidhuber, 2000)</td><td>Gates also "peep" at the cell state: f<sub>t</sub> = &sigma;(W<sub>f</sub>[h<sub>t&minus;1</sub>, x<sub>t</sub>] + p<sub>f</sub> &odot; C<sub>t&minus;1</sub> + b<sub>f</sub>), same for i and o (o uses C<sub>t</sub>)</td><td>Better at precise timing and counting tasks</td></tr>
+<tr><td><b>Coupled forget / input gate (CIFG)</b></td><td>Input gate is tied to the forget gate: i<sub>t</sub> = 1 &minus; f<sub>t</sub>, so C<sub>t</sub> = f<sub>t</sub> &odot; C<sub>t&minus;1</sub> + (1 &minus; f<sub>t</sub>) &odot; C&#771;<sub>t</sub></td><td>Writes new values only where old ones are forgotten; fewer parameters</td></tr>
+<tr><td><b>GRU</b></td><td>Coupled gates + cell and hidden state merged (S3.1)</td><td>Simplest, fastest</td></tr>
+<tr><td><b>Bidirectional LSTM</b></td><td>One LSTM reads forward, one backward; outputs are concatenated</td><td>Uses past and future context (NER, speech)</td></tr>
+<tr><td><b>Stacked (deep) LSTM</b></td><td>Several LSTM layers; h<sub>t</sub> of one layer is the input of the next</td><td>Learns higher-level features</td></tr></table>
+<p><b>Note:</b> a large study (Greff et al., "LSTM: A Search Space Odyssey") found that no variant is clearly better than the standard LSTM; the <b>forget gate</b> and the <b>output activation</b> are the most important parts.</p>
+<div class="box exam"><div class="bh">If asked: "Explain variants of LSTM" (6M / 9M split)</div><p><b>6M:</b> standard LSTM equations (2) + peephole with formula (2) + CIFG with formula (2). <b>9M:</b> add GRU, BiLSTM and stacked LSTM with one line and one use each (3).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">peephole connections</span><span class="chip">p &odot; C<sub>t&minus;1</sub></span><span class="chip">CIFG: i = 1 &minus; f</span><span class="chip">BiLSTM</span><span class="chip">stacked LSTM</span></div>
+
+<h3 class="supp">S3.3 Applications of RNNs mapped to the RNN type <span class="prio p5">Syllabus only &middot; not yet asked</span></h3>
+<div class="box def"><div class="bh">Definition</div>
+<p>An RNN type is named by the <b>shape of its input and output</b>: one or many inputs, one or many outputs. Each real application fits exactly one shape, so naming the type tells the examiner how the network is wired (Fig 3.2).</p></div>
+<table>
+<colgroup><col style="width:22%"><col style="width:24%"><col style="width:54%"></colgroup>
+<tr><th>RNN type</th><th>Input &rarr; output</th><th>Applications (with what goes in and out)</th></tr>
+<tr><td><b>One-to-one</b></td><td>one &rarr; one</td><td>Plain classification of a fixed input (image classification); not really a sequence task</td></tr>
+<tr><td><b>One-to-many</b></td><td>one &rarr; sequence</td><td><b>Image captioning</b> (image &rarr; words), music generation from a seed note, text generation from a topic</td></tr>
+<tr><td><b>Many-to-one</b></td><td>sequence &rarr; one</td><td><b>Sentiment analysis</b> (review &rarr; positive / negative), spam detection, video activity recognition, speaker identification, next-day stock or weather value</td></tr>
+<tr><td><b>Many-to-many, same length</b> (synchronised)</td><td>sequence &rarr; sequence, one output per input</td><td><b>Named-entity recognition</b> and POS tagging (one tag per word), frame-by-frame video labelling</td></tr>
+<tr><td><b>Many-to-many, different length</b> (encoder-decoder)</td><td>sequence &rarr; sequence of another length</td><td><b>Machine translation</b> (English &rarr; Hindi), <b>speech recognition</b> (audio frames &rarr; characters, with CTC or seq2seq), summarisation, chatbots, question answering</td></tr></table>
+<div class="box exam"><div class="bh">If asked: "Applications of RNN" (6M / 9M split)</div><p><b>6M:</b> list the four types with a small sketch each (2) + two applications per type with input and output named (4). <b>9M:</b> add one application in detail, for example sentiment analysis (embedding &rarr; LSTM &rarr; h<sub>T</sub> &rarr; softmax) (3).</p></div>
+<div class="chips"><span class="lbl">Keywords</span><span class="chip">one-to-many: captioning</span><span class="chip">many-to-one: sentiment</span><span class="chip">many-to-many: NER, translation, speech</span><span class="chip">encoder-decoder</span><span class="chip">CTC</span></div>
