@@ -3,7 +3,11 @@
 
 <h3 class="supp">S4.1 Traditional WAP networking environment <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p>The <b>traditional WAP networking environment</b> (WAP 1.x) is the arrangement in which a <b>WAP device</b> reaches Internet content only through a <b>WAP gateway</b> that translates between the wireless WAP protocols (WSP / WTP / WTLS / WDP) and the wired Web protocols (HTTP / TCP / IP). It supports <b>pull</b> (the device requests content) and <b>push</b> (the network sends content through a <b>Push Proxy Gateway</b>).</p></div>
+<p>The <b>traditional WAP networking environment</b> (WAP 1.x, now <b>legacy</b>) lets a mobile phone reach Internet content through a <b>WAP gateway</b>. The gateway translates between the wireless WAP protocols (WSP / WTP / WTLS / WDP) and the wired Web protocols (HTTP / TCP / IP).</p>
+<ul>
+<li><b>Pull</b>: the device requests the content.</li>
+<li><b>Push</b>: the network sends content to the device through a <b>Push Proxy Gateway (PPG)</b>.</li>
+</ul></div>
 <figure class="fig">
 <svg viewBox="0 0 680 235" width="650">
   <g font-size="10.5" text-anchor="middle">
@@ -34,12 +38,26 @@
 </table>
 <div class="box numerical"><div class="bh">Solved numerical: SMS segments of a push message (assumed sizes)</div>
 <p>A WAP push message of 400 bytes is sent over SMS; assume 140 bytes per SMS with a 6-byte concatenation header, so 134 usable bytes per segment: 400 / 134 = 2.99, so <b>3 SMS segments</b>. At 1 SMS per second the push takes about 3 s, which is why push content is kept short.</p></div>
-<div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div><p>Definition (1) + Fig 4.12 (3) + pull and push steps (3) + WAP 1.x vs 2.0 table and WAP gap (2). Combine with topic 4.1 (WAP model and architecture).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">WAP 1.x</span><span class="chip">WAP gateway</span><span class="chip">Push Proxy Gateway</span><span class="chip">PAP</span><span class="chip">pull and push</span><span class="chip">WAP gap</span></div>
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): Traditional WAP networking environment <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p><b>Definition.</b> The traditional WAP environment (WAP 1.x) is the set-up in which a mobile phone with a micro-browser reaches web content through a <b>WAP gateway</b>. WAP is <b>legacy</b>; today phones use the normal mobile web.</p>
+<p><b>Need.</b> Early phones had small screens, little memory and slow links (SMS, CSD, GPRS), so they could not run HTTP / TCP and HTML directly. A gateway did the heavy work for them.</p>
+<p><b>Components (draw Fig 4.12).</b> WAP device, wireless bearer network, <b>WAP gateway</b> (protocol translation, encoder / decoder), <b>origin server</b> (WML / HTML, CGI) and, for push, the <b>push initiator</b> and <b>Push Proxy Gateway (PPG)</b>.</p>
+<p><b>Working.</b> <i>Pull:</i> (1) the device sends an encoded WSP request over the bearer, because the radio link is slow and needs compact messages; (2) the gateway decodes it and sends an HTTP request to the origin server, because the server speaks only Web protocols; (3) the server replies with WML / HTML; (4) the gateway converts it into compact binary and returns it, to save air-time. <i>Push:</i> (1) the push initiator sends the content to the PPG using the Push Access Protocol (PAP); (2) the PPG delivers it over SMS or WDP without the user asking, for example a news alert.</p>
+<p><b>Security.</b> WTLS protects the wireless leg and TLS the wired leg. The gateway decrypts and re-encrypts, so the data is exposed there (the <b>"WAP gap"</b>).</p>
+<p><b>WAP 1.x vs 2.0.</b> WAP 1.x needs the gateway, uses WML and the WSP / WTP / WTLS / WDP stack; WAP 2.0 uses XHTML Mobile Profile and HTTP / TLS / TCP / IP, with an optional proxy and end-to-end TLS.</p>
+<p><b>Advantages.</b> Compact data, usable on weak devices and slow links, push service. <b>Disadvantages.</b> WAP gap, gateway is a bottleneck and single point of failure, limited content.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 4.12 (3) + pull and push steps (3) + WAP 1.x vs 2.0 and WAP gap (1 to 2). For a shorter answer drop the advantages and the 1.x vs 2.0 line.</p>
+</div></div>
 
 <h3 class="supp">S4.2 Thread (based on IEEE 802.15.4) <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Thread</b> is an <b>IPv6-based, low-power wireless mesh networking protocol</b> for smart-home and IoT devices, built on <b>IEEE 802.15.4</b> (2.4 GHz, 250 kb/s) and <b>6LoWPAN</b> header compression. It was developed by the Thread Group (2014), is <b>self-healing, has no single point of failure</b>, and secures traffic with <b>AES-128</b>. The Matter smart-home standard runs over Thread.</p></div>
+<p><b>Thread</b> is an <b>IPv6-based, low-power wireless mesh network</b> for smart-home and IoT (Internet of Things) devices. It runs on <b>IEEE 802.15.4</b> radio (2.4 GHz, 250 kb/s) and uses <b>6LoWPAN</b> header compression to carry IPv6.</p>
+<ul>
+<li>The mesh is <b>self-healing</b> and is designed to avoid a single point of failure.</li>
+<li>Traffic is secured with <b>AES-128 (CCM)</b> encryption.</li>
+<li>The <b>Matter</b> smart-home standard can run over Thread.</li>
+</ul></div>
 <figure class="fig">
 <svg viewBox="0 0 680 215" width="650">
   <g stroke="#94a3b8" stroke-width="1.6"><line x1="150" y1="60" x2="260" y2="60"/><line x1="260" y1="60" x2="370" y2="60"/><line x1="150" y1="60" x2="200" y2="150"/><line x1="260" y1="60" x2="200" y2="150"/><line x1="260" y1="60" x2="320" y2="150"/><line x1="370" y1="60" x2="320" y2="150"/><line x1="200" y1="150" x2="320" y2="150"/><line x1="370" y1="60" x2="450" y2="110"/><line x1="320" y1="150" x2="450" y2="110"/></g>
@@ -63,17 +81,31 @@
 <tr><td><b>Radio</b></td><td>IEEE 802.15.4, 2.4 GHz, 250 kb/s</td><td>Zigbee: 802.15.4; Z-Wave: sub-1 GHz proprietary</td></tr>
 <tr><td><b>Network layer</b></td><td>IPv6 over 6LoWPAN; every device has an IP address</td><td>Own non-IP network layers</td></tr>
 <tr><td><b>Topology</b></td><td>Self-healing mesh, no single point of failure</td><td>Mesh with coordinator / controller</td></tr>
-<tr><td><b>Security</b></td><td>AES-128, commissioning with a passphrase / QR code</td><td>AES-128 (Zigbee), S2 (Z-Wave)</td></tr>
+<tr><td><b>Security</b></td><td>AES-128 (CCM), commissioning with a passphrase / QR code</td><td>AES-128 (Zigbee), S2 (Z-Wave)</td></tr>
 <tr><td><b>Use</b></td><td>Smart home, Matter, sensors, locks</td><td>Smart home</td></tr>
 </table>
 <div class="box numerical"><div class="bh">Solved numerical: sending an IPv6 packet over 802.15.4 (assumed sizes)</div>
 <p>802.15.4 frames are at most 127 bytes, but IPv6 requires an MTU of 1280 bytes. If about 96 bytes of each frame carry IPv6 payload (after MAC and 6LoWPAN headers), a 1280-byte packet needs 1280 / 96 = 13.3, so <b>14 fragments</b>. 6LoWPAN header compression shrinks the 40-byte IPv6 header to about 2 to 7 bytes, so most small sensor messages fit in <b>one frame</b>. At 250 kb/s a 127-byte frame takes 127 &times; 8 / 250,000 = <b>4.1 ms</b>.</p></div>
-<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + Fig 4.13 and device roles (3) + features: IPv6, mesh, low power, security (2) + comparison and use (2).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">Thread</span><span class="chip">IEEE 802.15.4</span><span class="chip">6LoWPAN</span><span class="chip">IPv6</span><span class="chip">mesh</span><span class="chip">Border Router</span><span class="chip">REED</span><span class="chip">Matter</span></div>
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): Thread (based on IEEE 802.15.4) <span class="mk">6 to 8 marks</span></div><div class="ab">
+<p><b>Definition.</b> Thread is an <b>IPv6-based, low-power mesh network</b> for smart-home and IoT devices. It runs on <b>IEEE 802.15.4</b> (2.4 GHz, 250 kb/s) and uses <b>6LoWPAN</b> to compress IPv6 headers so that IPv6 fits in small radio frames.</p>
+<p><b>Need.</b> Battery devices (locks, sensors, bulbs) need an IP network that is cheap in power, covers a whole house and keeps working if one device fails. Thread gives each device its own IPv6 address, so it can be reached directly without a special hub protocol.</p>
+<p><b>Device roles (draw Fig 4.13).</b> (1) <b>Border Router</b>: links the mesh to Wi-Fi / Ethernet and the Internet. (2) <b>Router</b>: always on, forwards packets for other devices; one router acts as the <b>Leader</b> and manages router IDs. (3) <b>REED</b> (Router-Eligible End Device): an end device that can be promoted to router when needed. (4) <b>Sleepy End Device</b>: battery powered, sleeps most of the time and polls its parent router for data.</p>
+<p><b>Working.</b> Routers form a mesh, so each message can take several paths. If a router fails, the mesh re-forms and a REED is promoted. This is <b>self-healing</b>. Small sensor messages fit in one 802.15.4 frame (127 bytes) after header compression; large IPv6 packets are fragmented.</p>
+<p><b>Security.</b> Devices join through <b>commissioning</b> (passphrase or QR code), and all traffic is encrypted with <b>AES-128 (CCM)</b>.</p>
+<p><b>Comparison.</b> Zigbee also uses 802.15.4 but has its own non-IP network layer; Thread is IP-based. Matter, the smart-home standard, can use Thread as one of its networks.</p>
+<p><b>Advantages.</b> IP-native, low power, self-healing, secure. <b>Disadvantages.</b> Low data rate (250 kb/s) and short range per hop, so it suits small messages only.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 4.13 and device roles (3) + features: IPv6, mesh, low power, security (2) + comparison and use (1 to 2). For a short note give definition, roles and features only.</p>
+</div></div>
 
 <h3 class="supp">S4.3 RTCP: RTP Control Protocol <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p><b>RTP (Real-time Transport Protocol, RFC 3550)</b> carries real-time audio / video over UDP with sequence numbers and timestamps. <b>RTCP</b> is its companion <b>control protocol</b>: participants periodically send <b>reports on quality of service</b> (packet loss, jitter, delay), <b>identify</b> the sources, and let receivers <b>synchronise audio and video</b>. RTCP carries <b>no media</b>, and its traffic is limited to about <b>5%</b> of the session bandwidth.</p></div>
+<p><b>RTP (Real-time Transport Protocol, RFC 3550)</b> carries real-time audio and video over UDP. <b>RTCP</b> is its companion <b>control protocol</b>. It carries <b>no media</b>; it only sends periodic <b>reports</b>.</p>
+<ul>
+<li>Reports give <b>quality of service</b> feedback (packet loss, jitter, delay).</li>
+<li>It <b>identifies</b> the sources and lets the receiver <b>synchronise audio and video</b>.</li>
+<li>RTCP traffic is limited to about <b>5%</b> of the session bandwidth.</li>
+</ul></div>
 <table>
 <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
 <tr><th>RTCP packet</th><th>Purpose</th></tr>
@@ -85,17 +117,36 @@
 </table>
 <ul>
 <li><b>Functions</b>: (1) QoS feedback so senders can adapt the codec or rate; (2) source identification (CNAME) to link a participant's streams; (3) media synchronisation; (4) session size estimation to scale the report interval.</li>
-<li>RTP uses an even UDP port, RTCP the next odd port.</li>
+<li>RTP normally uses an even UDP port and RTCP the next odd port.</li>
 </ul>
 <div class="box formula"><div class="bh">Formulas</div><div class="eq">RTCP bandwidth = 5% of session bandwidth (25% for senders, 75% for receivers) &nbsp;&nbsp; Calculated interval T<sub>d</sub> = max(T<sub>min</sub>, n &times; average report size / bandwidth share), T<sub>min</sub> = 5 s &nbsp;&nbsp; Jitter: J = J + (|D| - J) / 16</div></div>
 <div class="box numerical"><div class="bh">Solved numerical: RTCP interval and jitter</div>
 <p>Session bandwidth 1 Mb/s: RTCP total = 0.05 &times; 1,000,000 = <b>50 kb/s</b>. With 1 sender and 99 receivers (100 members) the senders are at most 25% of the members, so the sender gets 25% = 12.5 kb/s and the receivers share 75% = 37.5 kb/s, i.e. 379 b/s each. <b>Computed interval</b> for a receiver with 100-byte (800-bit) reports: 99 &times; 800 / 37,500 = 800 / 379 = <b>2.1 s</b>. RFC 3550 section 6.2 recommends a fixed <b>minimum interval T<sub>min</sub> = 5 s</b> (the delay before the first report may be set to half of it, 2.5 s). An implementation may also scale the minimum down to a <b>reduced minimum</b> of 360 / session bandwidth in kb/s (360 / 1000 = 0.36 s here), with these limits: <b>for multicast sessions only active data senders may use the reduced minimum</b>; <b>for unicast sessions it may also be used by participants that are not active senders, and the delay before the initial report may be zero</b>; <b>for all sessions the fixed 5 s minimum is still used for the participant timeout interval</b>. Here the receiver is in a <b>multicast</b> session, so it must use the fixed minimum: T<sub>d</sub> = max(T<sub>min</sub>, 2.1 s) = <b>5 s</b>. <b>Final interval for a receiver in a multicast session: 5 s</b>; the actual sending time is randomised between 0.5 and 1.5 times this value to avoid synchronised reports. (In a unicast session the same receiver could use the reduced minimum, and its interval would stay at the computed 2.1 s.) Jitter update: current J = 4 ms, new transit-time difference |D| = 10 ms: J = 4 + (10 - 4) / 16 = <b>4.375 ms</b>.</p></div>
-<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>RTP in two lines (1) + RTCP definition and 4 functions (2) + packet types table (3) + bandwidth rule and example (2).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">RTP</span><span class="chip">RTCP</span><span class="chip">Sender / Receiver Report</span><span class="chip">jitter</span><span class="chip">SDES / CNAME</span><span class="chip">5% bandwidth</span><span class="chip">synchronisation</span></div>
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): RTCP: RTP Control Protocol <span class="mk">6 to 8 marks</span></div><div class="ab">
+<p><b>Definition.</b> RTCP (RTP Control Protocol, RFC 3550) is the companion of <b>RTP</b>. RTP carries real-time audio / video over UDP; RTCP carries <b>no media</b> and only sends periodic <b>control reports</b> between the participants.</p>
+<p><b>Need.</b> UDP gives no feedback, so a sender cannot know whether packets are lost or delayed. RTCP supplies this feedback.</p>
+<p><b>Functions.</b> (1) <b>QoS feedback</b>: receivers report loss and jitter so the sender can change the codec or rate. (2) <b>Source identification</b>: the CNAME links the audio and video streams of one participant. (3) <b>Media synchronisation</b>: sender reports carry NTP and RTP timestamps, so lip-sync is possible. (4) <b>Session size estimation</b>: members count the participants and slow down their reports as the group grows.</p>
+<table>
+<tr><th>RTCP packet</th><th>Purpose</th></tr>
+<tr><td>SR (Sender Report)</td><td>From active senders: timestamps, packet and byte counts</td></tr>
+<tr><td>RR (Receiver Report)</td><td>From receivers: fraction lost, cumulative lost, jitter, delay since last SR</td></tr>
+<tr><td>SDES</td><td>Source description: CNAME, name, e-mail</td></tr>
+<tr><td>BYE</td><td>A participant leaves</td></tr>
+<tr><td>APP</td><td>Application-specific use</td></tr>
+</table>
+<p><b>Bandwidth rule.</b> RTCP traffic is limited to about <b>5%</b> of the session bandwidth, so the control traffic does not crowd out the media; of this, senders get <b>25%</b> and receivers 75%. Example: a 1 Mb/s session gives 50 kb/s to RTCP. RTCP normally uses the next odd UDP port above the RTP port.</p>
+<p><b>Suggested split:</b> RTP in two lines (1) + RTCP definition and 4 functions (2) + packet types table (3) + bandwidth rule and example (1 to 2). For a short note drop the table rows for APP and BYE.</p>
+</div></div>
 
 <h3 class="supp">S4.4 RTSP: Real Time Streaming Protocol <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p><b>RTSP (RFC 2326 / 7826)</b> is an <b>application-layer control protocol</b> that works like a <b>"network remote control"</b> for streaming media servers: it sets up, plays, pauses and tears down streams. It is <b>text based like HTTP</b>, <b>stateful</b> (session id), uses <b>TCP port 554</b> for control and <b>SDP</b> to describe media, while the media itself is carried by <b>RTP / RTCP over UDP</b>.</p></div>
+<p><b>RTSP (Real Time Streaming Protocol, RFC 2326; RTSP 2.0 is RFC 7826)</b> is an <b>application-layer control protocol</b>. It works like a <b>"network remote control"</b> for a streaming media server: set up, play, pause and tear down a stream.</p>
+<ul>
+<li>It is <b>text based like HTTP</b> and <b>stateful</b> (it keeps a session id).</li>
+<li>Control messages usually use <b>TCP, default port 554</b>; <b>SDP</b> (Session Description Protocol) describes the media.</li>
+<li>The media itself usually goes over <b>RTP / RTCP</b>, not over RTSP.</li>
+</ul></div>
 <figure class="fig">
 <svg viewBox="0 0 680 255" width="650">
   <g font-size="11" text-anchor="middle" font-weight="700"><text x="130" y="16">Client (player)</text><text x="550" y="16">Media server</text></g>
@@ -127,5 +178,17 @@
 </table>
 <div class="box numerical"><div class="bh">Solved numerical: start-up delay of an RTSP stream</div>
 <p>RTT = 100 ms, control over TCP. TCP connect: 1 RTT; then OPTIONS, DESCRIBE, SETUP (audio), SETUP (video), PLAY = 5 request / response pairs = 5 RTT. Total before media starts = 6 &times; 100 ms = <b>600 ms</b>; with the first RTP packet one-way (50 ms) playback begins after about <b>650 ms</b>. Dropping OPTIONS saves 100 ms.</p></div>
-<div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + Fig 4.14 (3) + methods table (2) + relation with RTP / RTCP / SDP and comparison with HTTP (2).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">RTSP</span><span class="chip">port 554</span><span class="chip">DESCRIBE / SETUP / PLAY</span><span class="chip">TEARDOWN</span><span class="chip">SDP</span><span class="chip">RTP / RTCP</span><span class="chip">streaming</span></div>
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): RTSP: Real Time Streaming Protocol <span class="mk">6 to 8 marks</span></div><div class="ab">
+<p><b>Definition.</b> RTSP (Real Time Streaming Protocol, RFC 2326; version 2.0 is RFC 7826) is an <b>application-level "network remote control"</b> for streaming servers. It starts, pauses, seeks and stops a stream but does not carry the media itself.</p>
+<p><b>Need.</b> A player needs a standard way to ask a server for a movie or live feed and to control playback. RTSP gives it, while <b>RTP / RTCP</b> carry the media and RTCP gives feedback.</p>
+<p><b>Features.</b> Text based like HTTP; <b>stateful</b> (a Session ID is created at SETUP); default port <b>554</b>, usually over TCP; media description in <b>SDP</b>; either side can send requests. Used by IP cameras, video on demand and internet radio.</p>
+<p><b>Working (draw Fig 4.14).</b> (1) <b>OPTIONS</b>: the client asks which methods the server supports. (2) <b>DESCRIBE</b>: the server replies with an SDP description (media types, codecs), so the client knows what it will get. (3) <b>SETUP</b>: the client chooses the transport (RTP ports, unicast / multicast) and the server returns a Session ID, which identifies all later requests. (4) <b>PLAY</b>: delivery starts from a given range and media flows over RTP. (5) <b>PAUSE</b>: delivery stops but the session stays. (6) <b>TEARDOWN</b>: the stream ends and the server frees the session.</p>
+<table>
+<tr><th>Point</th><th>RTSP</th><th>HTTP</th></tr>
+<tr><td>State</td><td>Stateful (Session ID)</td><td>Stateless</td></tr>
+<tr><td>Data path</td><td>Separate, RTP / UDP</td><td>Same connection</td></tr>
+<tr><td>Control</td><td>Play, pause, seek</td><td>Mostly download</td></tr>
+</table>
+<p><b>Suggested split:</b> definition (1) + Fig 4.14 and methods (3) + features, RTP / RTCP / SDP (2) + table (1 to 2).</p>
+</div></div>

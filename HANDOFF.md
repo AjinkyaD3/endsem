@@ -9,7 +9,7 @@ Two subjects, each with 8 end-semester papers (70 marks): Nov/Dec 2022, May/Jun 
 | Folder | Subject | Sub-questions | Pages per unit (3 / 4 / 5 / 6) |
 |---|---|---|---|
 | `Mobile Computing - Ele III/` | Mobile Computing | 128 | 32 / 39 / 46 / 34 |
-| `Wireless Communication - Ele IV/` | Wireless | 128 | 20 / 29 / 28 / 19 |
+| `Wireless Communication - Ele IV/` | Wireless | 128 | 22 / 34 / 32 / 21 |
 
 Removed subjects: Deep Learning, Information & Storage Retrieval and Software Project Management were deleted on 29 Nov 2026 (commit `d2539a9`). They are still in git history; restore one with `git checkout e6272f9 -- "Deep Learning"` (same for `"Information & Storage Retrieval"` and `"Software Project Management"`). Restoring the DL surprise pack material needs commit `2216a39` instead of `e6272f9`. Notes about them in `Review_Summary_All_Subjects.md`, `Deep_Learning_and_ISR_May_Jun_2026_update.md` and the helper scripts are kept for that case.
 
@@ -31,6 +31,15 @@ Done after an outside review; details and every correction are in `Mobile Comput
 - Legacy platforms (Palm OS, Symbian, BlackBerry, Windows Phone, WAP) are labelled legacy.
 - Final pass (second outside review): fixes for FR1 range, NOMA / full-duplex as emerging, 5G count double-counting, GRE overhead, MTU with DF bit, Snooping TCP wording, Mathis estimate, mobile-transaction ACID; small subpoints added only where missing (hard vs soft handover, SC-FDMA uplink reason, 5G core roles, deregistration and registration expiry, stale DSR caches, flow vs congestion vs error control, why 3 duplicate ACKs, I-TCP proxy crash, persist timer, WTP class examples, SACK example, strong vs weak mobility, constraint and threat tables in Unit 6, authentication vs authorisation). The duplicate "If asked: answer plan" boxes of S5.1, S5.3, S5.4 were removed (their model answers carry the split).
 - Written by Sonnet helpers (one per unit, source only), reviewed and corrected, then built and checked: 32/32 questions found in every unit; revision sheets one page.
+
+## Wireless Communication rewrite (29 Nov 2026)
+
+Same approach as Mobile Computing, in one pass (Sonnet helper per unit plus one for `supp4.html`, then review, build, verify).
+- Every topic asked 2 or more times now has a complete written answer in its model-answer box (4.8, 4.9 and 6.6, asked once, keep outlines). The former write-ready answers (3.1, 3.3, 4.1, 4.4, 5.1, 5.2, 6.1, 6.3) were moved into their boxes; the "Write-ready answers" heading holds a pointer.
+- Never-asked syllabus topics got "Model answer (syllabus topic, not yet asked)" boxes: 5.9 molecular communication, 5.10 distributed ledger, 5.11 WEP and WPA2 (their boxes keep the Nov/Dec 2023 "Fits" line), and S4.1 to S4.4 in `supp4.html` (their duplicate "If asked: answer plan" boxes were removed).
+- Definitions simplified for all those topics.
+- Accuracy: 6G technologies (quantum, STAR-RIS, HMIMOS), molecular communication and IDMA labelled research; WAP, WEP, AMPS labelled legacy; 5G 20 Gb/s / 1 ms called IMT-2020 targets (also in the Unit 6 summary and revision sheet); "unbreakable" quantum keys, "secure" Li-Fi / NFC and similar absolutes softened; MIMO capacity marked ideal; GSM roaming exposes Kc over SS7; PQC with FIPS 203 / 204 / 205 (Aug 2024); 1024-QAM is Release 17; Unit 6 revision-sheet figure labels 6.4 / 6.5 corrected.
+- Layout: three pre-FAQ pages spilled to a few lines; fixed by trimming table rows and "Suggested split" lines of the last answer in WC3 (IDMA), WC4 (S4.4 RTSP) and WC5 (5.11). Result 22 / 34 / 32 / 21 = 109 pages (was 96); 32/32 questions found per unit; revision sheets one page.
 
 ## How to rebuild
 
@@ -61,6 +70,5 @@ Verified: coverage and marks for all 8 PDFs; worked numericals in Mobile Computi
 Known open items:
 - UPI merchant fee (Mobile Computing, Unit 6): announced by NPCI for 15 Oct 2026, reported postponed until after Diwali; the new date and the circular text were not confirmed.
 - Textbook wording (Yi-Bin Lin, Singal, Garg) was not checked; 6G material is overview level.
-- Wireless Communication still has outlines with mark splits for most topics (written answers only for the two most-asked topics per unit); the Mobile Computing approach above could be repeated there.
 - Time advice: about 1.45 minutes per mark in both subjects.
 - `pipeline/helpers/patch_counts.py` needs the data from before a new paper was added (`questions.before_m26.json`). When a new paper is added, copy `questions.json` to `questions.before_m26.json` first.

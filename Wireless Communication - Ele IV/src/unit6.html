@@ -21,7 +21,10 @@
 <!--TOPIC 6.1-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>5G</b> is the fifth generation of mobile networks (defined by ITU IMT-2020 and standardised by 3GPP from Release 15) designed for <b>very high data rates, ultra-low latency and massive connectivity</b>. <b>5G NR (New Radio)</b> is the <b>new air interface</b> of 5G, based on <b>OFDM with flexible numerology, massive MIMO, beamforming and operation from sub-6 GHz to millimetre waves</b>. Together with the <b>5G Core (5GC)</b> it forms an end-to-end network supporting eMBB, URLLC and mMTC services.</p>
+<p><b>5G</b> is the fifth generation of mobile networks. It is defined by the ITU (International Telecommunication Union) under IMT-2020 and standardised by 3GPP (3rd Generation Partnership Project) from Release 15 (2018). <b>5G NR (New Radio)</b> is the <b>new air interface</b> of 5G. It uses <b>OFDM (Orthogonal Frequency Division Multiplexing) with flexible numerology, massive MIMO (Multiple Input Multiple Output) and beamforming</b>, and works from sub-6 GHz to millimetre waves.</p>
+<ul>
+<li>Together with the <b>5G Core (5GC)</b> it supports <b>eMBB</b> (enhanced mobile broadband), <b>URLLC</b> (ultra-reliable low-latency communication) and <b>mMTC</b> (massive machine-type communication).</li>
+</ul>
 </div>
 
 <h3>How a 5G network works (architecture)</h3>
@@ -62,7 +65,7 @@
 <tr><td><b>Flexible numerology</b></td><td>OFDM with subcarrier spacing 15·2<sup>μ</sup> kHz (15, 30, 60, 120, 240 kHz); slot duration 1 ms / 2<sup>μ</sup>; 14 OFDM symbols per slot; mini-slots for low latency.</td></tr>
 <tr><td><b>Massive MIMO and beamforming</b></td><td>Many antenna elements (64 to 256) form narrow beams, multi-user MIMO, beam management.</td></tr>
 <tr><td><b>Channel coding</b></td><td><b>LDPC</b> for data channels, <b>Polar codes</b> for control channels.</td></tr>
-<tr><td><b>Modulation</b></td><td>QPSK to 256-QAM (1024-QAM optional).</td></tr>
+<tr><td><b>Modulation</b></td><td>QPSK to 256-QAM (1024-QAM added in Release 17).</td></tr>
 <tr><td><b>Flexible duplex / TDD</b></td><td>Dynamic UL/DL slot allocation; self-contained slots.</td></tr>
 <tr><td><b>Network slicing, NFV/SDN, MEC</b></td><td>Virtualised, cloud-native core; edge computing near the user.</td></tr>
 </table>
@@ -80,6 +83,7 @@
 <tr><td><b>Energy efficiency</b></td><td>baseline</td><td>up to 100× better per bit</td></tr>
 </table>
 <ul>
+<li>The 5G column shows <b>IMT-2020 targets</b> (theoretical peaks); real networks deliver less.</li>
 <li><b>eMBB</b> (enhanced mobile broadband): 4K/8K video, AR/VR. <b>URLLC</b>: autonomous vehicles, remote surgery, industrial control. <b>mMTC</b>: massive IoT sensors, smart cities.</li>
 </ul>
 
@@ -106,7 +110,11 @@
 
 <div class="answer"><div class="ah">Model answer: How 5G network / 5G NR works, with benefits <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q7 a, May/Jun 2023 Q8 a, Nov/Dec 2025 Q8 a ("how 5G network works"); Nov/Dec 2023 Q7 a, May/Jun 2024 Q7 a, Nov/Dec 2024 Q7 a, May/Jun 2025 Q8 a ("5G NR working and benefits"; the paper prints "New Redio" in 2025); May/Jun 2026 Q8 a (9M).</p>
-<p>Definition (1) + Fig 6.1 and steps (3) + NR technologies (2) + benefits table (2) + applications and numerical (1).</p>
+<p><b>5G NR.</b> New Radio is the <b>air interface</b> of 5G, standardised by 3GPP from Release 15 (2018). It connects the user equipment (UE) to the 5G base station (<b>gNB</b>) and is designed for three services: <b>eMBB</b> (very high speed), <b>URLLC</b> (ultra-reliable low latency) and <b>mMTC</b> (massive IoT).</p>
+<p><b>Working (draw Fig 6.1).</b> (1) The UE connects over the NR radio to the <b>gNB</b>. (2) NR uses <b>OFDM with flexible numerology</b>: subcarrier spacing 15 &times; 2<sup>&mu;</sup> kHz (15, 30, 60, 120 kHz), short slots and mini-slots, so that delay can be kept low. (3) It works in <b>FR1</b> (sub-6 GHz, 410 MHz to 7.125 GHz, for wide coverage) and <b>FR2</b> (millimetre wave, 24.25 to 52.6 GHz, for very high speed). (4) <b>Massive MIMO and beamforming</b> create narrow beams that follow users, which raises capacity and range. (5) <b>LDPC</b> codes for data and <b>polar</b> codes for control give efficient error correction. (6) The gNB connects to the <b>5G Core</b>: the AMF handles access and mobility, the SMF handles sessions, and the UPF carries user data. (7) <b>Network slicing</b> creates a virtual network per service, and <b>edge computing (MEC)</b> puts servers near the user. Deployment can be <b>non-standalone</b> (NR with the 4G core) or <b>standalone</b> (NR with the 5G Core).</p>
+<p><b>Numerical.</b> &mu; = 1: 30 kHz spacing, slot 0.5 ms; a 100 MHz carrier has 273 resource blocks &times; 12 = 3,276 subcarriers; with 256-QAM, 4 layers and code rate 0.75 the rate is about 2.2 Gbit/s (before overheads).</p>
+<p><b>Benefits.</b> IMT-2020 targets: peak rate about 20 Gbit/s (theoretical), latency about 1 ms, up to 10<sup>6</sup> devices per km<sup>2</sup>; real networks deliver less. Other benefits: better energy efficiency, network slicing, and support for autonomous vehicles, remote surgery, AR / VR, smart cities and Industry 4.0.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 6.1 and working steps (3) + NR technologies (2) + benefits (2) + applications and numerical (1). For a shorter variant ("how 5G network works" only), drop the numerical and shorten the benefits.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">5G NR</span><span class="chip">gNB</span><span class="chip">5G Core</span><span class="chip">eMBB / URLLC / mMTC</span><span class="chip">massive MIMO</span><span class="chip">numerology</span><span class="chip">mmWave</span><span class="chip">network slicing</span><span class="chip">MEC</span></div>
@@ -116,7 +124,11 @@
 <!--TOPIC 6.3-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>STAR (Simultaneous Transmission and Reflection)</b>, realised by <b>STAR-RIS</b> (STAR Reconfigurable Intelligent Surfaces, also called STARS), is a <b>programmable metasurface made of many passive elements that can both reflect and transmit (refract) the incident signal at the same time</b>. By controlling the amplitude and phase of each element, it splits the incoming wave into a reflected part and a transmitted part, giving <b>full 360-degree coverage</b> around the surface, unlike a conventional RIS that only reflects (half-space coverage).</p>
+<p><b>STAR (Simultaneous Transmission and Reflection)</b> is realised by a <b>STAR-RIS</b> (STAR Reconfigurable Intelligent Surface). It is a programmable metasurface whose elements <b>reflect part of the incident signal and transmit (refract) the rest at the same time</b>. It therefore serves users on both sides of the surface, giving <b>360-degree coverage</b>; a conventional RIS only reflects and covers one side.</p>
+<ul>
+<li>The amplitude and phase of each element are controlled to split the wave.</li>
+<li>STAR-RIS is a research-stage technology proposed for 6G, not yet widely deployed.</li>
+</ul>
 </div>
 
 <figure class="fig">
@@ -172,7 +184,7 @@
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>A STAR-RIS film on a building's glass window reflects the outdoor signal to users on the street and transmits (refracts) it to users inside the office, so a single surface gives coverage on both sides without extra base stations.</p>
+<p>In a proposed (research-stage) deployment, a STAR-RIS film on a building's glass window reflects the outdoor signal to users on the street and transmits (refracts) it to users inside the office, so a single surface gives coverage on both sides without extra base stations.</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -183,7 +195,13 @@
 
 <div class="answer"><div class="ah">Model answer: STAR for 360º coverage <span class="mk">8 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q8 b, May/Jun 2023 Q8 b, May/Jun 2024 Q7 b, Nov/Dec 2024 Q7 b, May/Jun 2025 Q8 b, Nov/Dec 2025 Q7 b; May/Jun 2026 Q7 b (8M).</p>
-<p>Definition (1) + Fig 6.2 (2) + working (2) + protocols table (2) + advantages/applications/challenges (1).</p>
+<p><b>Background.</b> A <b>reconfigurable intelligent surface (RIS)</b> is a thin surface of many low-cost passive elements whose phase can be controlled so that it reflects a signal in a chosen direction. A conventional reflecting-only RIS covers only users on <b>one side</b> (a half-space).</p>
+<p><b>STAR-RIS (draw Fig 6.2).</b> A <b>Simultaneously Transmitting and Reflecting RIS</b> splits the incident signal at every element: part is <b>reflected</b> to users in front and part is <b>transmitted (refracted)</b> through the surface to users behind it. Together this gives <b>360 degree coverage</b>, which is the aim of STAR. The reflected and transmitted signals are controlled by choosing the amplitude and phase of each element. STAR-RIS is a research-stage 6G technology, not yet widely deployed.</p>
+<p><b>Operating protocols.</b> (1) <b>Energy splitting (ES):</b> every element divides the incident power between reflection and transmission (for example 60 : 40); the sum is the incident power for a lossless ideal surface. (2) <b>Mode switching (MS):</b> each element is set either to full reflection or to full transmission, and the elements are divided into two groups. (3) <b>Time switching (TS):</b> all elements reflect for part of the time and transmit for the rest.</p>
+<p><b>Advantages.</b> Full-space coverage, passive and low power (no RF chain per element), better coverage in blocked areas, cheaper than extra base stations, flexible deployment on glass windows and walls. <b>Challenges.</b> Channel estimation for many elements, optimisation of amplitude and phase, coupling between the reflected and transmitted signals, hardware limits.</p>
+<p><b>Numerical.</b> Incident power 1 mW with a 60 : 40 split gives 0.6 mW transmitted to the user behind and 0.4 mW reflected to the user in front. With N = 100 aligned elements the gain grows as N<sup>2</sup> = 10<sup>4</sup>, which is 40 dB.</p>
+<p><b>Applications:</b> indoor and outdoor coverage in 5G / 6G, smart buildings, vehicles, IoT.</p>
+<p><b>Suggested split:</b> definition and background (1) + Fig 6.2 (2) + working (2) + protocols (2) + advantages, applications and challenges (1). For a shorter variant, drop the numerical.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">STAR-RIS</span><span class="chip">metasurface</span><span class="chip">360° coverage</span><span class="chip">energy splitting</span><span class="chip">mode switching</span><span class="chip">time switching</span><span class="chip">reflection / transmission</span><span class="chip">passive beamforming</span></div>
@@ -193,7 +211,11 @@
 <!--TOPIC 6.2-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Quantum technology</b> uses the principles of <b>quantum mechanics (superposition, entanglement, quantum measurement)</b> to build devices for <b>computing, communication and sensing</b> that outperform classical ones for certain tasks. In <b>5G/6G wireless networks</b> it is applied to <b>unbreakable-key security (quantum communication), faster optimisation (quantum computing), and ultra-precise sensing and timing (quantum sensing)</b>.</p>
+<p><b>Quantum technology</b> uses the rules of quantum mechanics (superposition, entanglement and quantum measurement) to build devices for <b>computing, communication and sensing</b>. For certain tasks these devices can outperform classical ones.</p>
+<ul>
+<li>In 5G/6G it is proposed for <b>physics-based key distribution (QKD, quantum key distribution), faster optimisation, and ultra-precise sensing and timing</b>.</li>
+<li>It is mostly at the research or early stage; it is not yet a deployed part of 5G networks.</li>
+</ul>
 </div>
 
 <figure class="fig">
@@ -214,7 +236,7 @@
 <colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup>
 <tr><th>Quantum technology</th><th>Principle and use in 5G/6G</th><th>Example</th></tr>
 <tr><td><b>Quantum computing</b></td><td>Qubits in superposition/entanglement solve some NP-hard problems faster (QAOA, annealing, Grover): <b>resource allocation, beamforming optimisation, user scheduling, routing, channel estimation, multi-user detection</b>; quantum machine learning for network management.</td><td>Optimising thousands of beams in real time</td></tr>
-<tr><td><b>Quantum communication (QKD)</b></td><td><b>BB84</b> sends polarised photons; any eavesdropping disturbs the states (no-cloning) and raises the error rate, so keys are provably secure; satellite QKD (Micius) and fibre QKD for backhaul and core.</td><td>Secure keys for 6G backhaul</td></tr>
+<tr><td><b>Quantum communication (QKD)</b></td><td><b>BB84</b> sends polarised photons; any eavesdropping disturbs the states (no-cloning) and raises the error rate, so the key's security rests on physics, not on computing power (real devices still have loopholes and limits); satellite QKD (Micius) and fibre QKD for backhaul and core.</td><td>Secure keys for 6G backhaul</td></tr>
 <tr><td><b>Entanglement and teleportation, quantum repeaters</b></td><td>Entangled pairs distribute correlation; teleportation transfers a quantum state; repeaters extend range; basis of the <b>quantum internet</b>.</td><td>Quantum network between data centres</td></tr>
 <tr><td><b>Quantum sensing</b></td><td>Sensors based on atoms/NV centres reach extreme precision: clocks for network synchronisation, positioning, radio spectrum sensing, <b>quantum radar</b>.</td><td>GPS-independent timing</td></tr>
 <tr><td><b>Quantum random number generators</b></td><td>True randomness for keys and authentication.</td><td>SIM and token security</td></tr>
@@ -222,7 +244,7 @@
 
 <h3>Benefits and challenges for 5G/6G</h3>
 <div class="cols2">
-<div class="pc good"><h4>Benefits</h4><ul><li>Unconditionally secure key distribution</li><li>Faster solution of huge optimisation problems</li><li>Ultra-precise sensing, synchronisation and localisation</li><li>Quantum-safe protection against future quantum attacks (with PQC)</li></ul></div>
+<div class="pc good"><h4>Benefits</h4><ul><li>Key distribution whose security rests on physics (information-theoretic in theory)</li><li>Faster solution of huge optimisation problems</li><li>Ultra-precise sensing, synchronisation and localisation</li><li>Quantum-safe protection against future quantum attacks (with PQC)</li></ul></div>
 <div class="pc bad"><h4>Challenges</h4><ul><li>Decoherence, errors; few qubits today (NISQ)</li><li>Photon loss in fibre (about 0.2 dB/km), limited key rate and distance</li><li>Cost, cryogenics, integration with 5G/6G networks</li><li>Standardisation; need for trusted nodes or repeaters</li></ul></div>
 </div>
 <div class="box numerical"><div class="bh">Solved numerical: BB84 key and fibre loss</div>
@@ -231,7 +253,7 @@
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>A telecom operator links two data centres 60 km apart with a QKD system: the keys are used with AES-256 to encrypt the 6G core backhaul. A university uses a quantum annealer to schedule resources for 1,000 users faster than a classical solver.</p>
+<p>A telecom operator links two data centres 60 km apart with a QKD system: the keys are used with AES-256 to encrypt the 6G core backhaul. Research groups also test quantum annealers on resource-scheduling problems for many users; this is still experimental.</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -242,7 +264,12 @@
 
 <div class="answer"><div class="ah">Model answer: Quantum technology for 5G/6G wireless networks <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q8 a, May/Jun 2023 Q7 a, May/Jun 2024 Q8 a, May/Jun 2025 Q7 a, Nov/Dec 2025 Q7 a; May/Jun 2026 Q7 a (9M).</p>
-<p>Definition and principles (1½) + Fig 6.3 and the four technologies (4) + QKD numerical (1) + benefits and challenges (2) + example (½).</p>
+<p><b>Definition.</b> Quantum technology uses quantum mechanics (superposition, entanglement, quantum measurement) to build computing, communication and sensing devices that can outperform classical ones for certain tasks. For 5G / 6G it is mostly a research and early-stage area, apart from a few QKD links.</p>
+<p><b>Technologies (draw Fig 6.3).</b> (1) <b>Quantum computing.</b> Qubits in superposition and entanglement can solve some hard optimisation problems faster, such as beamforming, user scheduling, resource allocation and routing, which become very large in dense networks. Today's machines are small and noisy, so this is still research. (2) <b>Quantum communication (QKD, BB84).</b> Alice sends photons polarised in randomly chosen bases and Bob measures in randomly chosen bases. They keep only the bits where the bases matched (about half; this is sifting) and compare a sample. Measuring a quantum state disturbs it, so an eavesdropper raises the quantum bit error rate (QBER); above about 11% the key is discarded. The security therefore rests on physics, not on computing power, although real devices have loopholes and limits. QKD can protect backhaul and core links over fibre or satellite. (3) <b>Entanglement, teleportation and quantum repeaters</b> are the building blocks of a future quantum internet. (4) <b>Quantum sensing</b> gives very precise clocks for synchronisation, positioning and spectrum sensing. (5) <b>Quantum random number generators</b> give truly random keys.</p>
+<p><b>Numerical.</b> 1,000 photons sent: about 500 bits remain after sifting. Fibre loss 0.2 dB/km: over 100 km the loss is 20 dB, so only 1% of photons arrive; hence repeaters or satellites are needed for long distances.</p>
+<p><b>Benefits.</b> Physics-based key distribution, faster optimisation, precise sensing, protection against future quantum attacks (together with post-quantum cryptography). <b>Challenges.</b> Decoherence and errors, few qubits today, photon loss, limited key rate and distance, cost, integration with 5G / 6G, no standards yet.</p>
+<p><b>Example.</b> An operator links two data centres 60 km apart with QKD and uses the keys with AES-256 to encrypt the core backhaul.</p>
+<p><b>Suggested split:</b> definition (1&frac12;) + Fig 6.3 and the technologies (4) + numerical (1) + benefits and challenges (2) + example (&frac12;). For a shorter variant, drop the numerical.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">qubit</span><span class="chip">superposition</span><span class="chip">entanglement</span><span class="chip">QKD / BB84</span><span class="chip">quantum computing</span><span class="chip">quantum sensing</span><span class="chip">quantum internet</span><span class="chip">decoherence</span></div>
@@ -252,7 +279,11 @@
 <!--TOPIC 6.4-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Holographic MIMO Surfaces (HMIMOS)</b> are <b>surfaces packed with a very large number of tiny (sub-wavelength) antenna or meta-atom elements that form a nearly continuous aperture</b> and control the amplitude and phase of electromagnetic waves like optical holography (recording and reconstructing the interference pattern of a reference and an object wave). They enable <b>extremely precise "holographic" beamforming</b> and are a key 6G technology. HMIMOS can act as a <b>transmitter, receiver or reconfigurable reflecting/refracting surface</b> (also called LIS, RIS, large intelligent surface).</p>
+<p><b>Holographic MIMO Surfaces (HMIMOS)</b> are surfaces made of a very large number of tiny sub-wavelength elements (meta-atoms) that form a nearly continuous aperture. They control the amplitude and phase of radio waves, like optical holography, for very precise beamforming.</p>
+<ul>
+<li>An HMIMOS can be a transmitter, a receiver or a reconfigurable reflecting surface (also called LIS, large intelligent surface, or RIS, reconfigurable intelligent surface), passive or active.</li>
+<li>It is a research-stage technology proposed for 6G.</li>
+</ul>
 </div>
 
 <figure class="fig">
@@ -296,7 +327,7 @@
 <tr><td><b>Ultra-massive beamforming for 6G</b></td><td>Very narrow, accurate beams give high spectral efficiency and Tbit/s links.</td></tr>
 <tr><td><b>Coverage extension / smart radio environment</b></td><td>Surfaces on walls and windows steer signals around obstacles (RIS role).</td></tr>
 <tr><td><b>Integrated sensing and communication (ISAC)</b></td><td>The same aperture senses (radar, imaging) and communicates.</td></tr>
-<tr><td><b>High-accuracy localisation</b></td><td>Near-field wavefronts give centimetre-level positioning indoors.</td></tr>
+<tr><td><b>High-accuracy localisation</b></td><td>Near-field wavefronts can give very accurate (potentially centimetre-level) indoor positioning.</td></tr>
 <tr><td><b>THz and mmWave communications</b></td><td>Large apertures compensate path loss and blockage at high frequencies.</td></tr>
 <tr><td><b>UAV and satellite links</b></td><td>Lightweight conformal surfaces on drones and satellites.</td></tr>
 <tr><td><b>Wireless power transfer and energy harvesting</b></td><td>Focused beams charge IoT devices.</td></tr>
@@ -309,7 +340,7 @@
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>A stadium installs HMIMOS panels on the roof: they create hundreds of narrow beams, each following a spectator's phone, to deliver 8K live replays to 50,000 users simultaneously.</p>
+<p>In a proposed stadium scenario, HMIMOS panels on the roof would create many narrow beams, each following a spectator's phone, to deliver high-rate live replays to thousands of users at once (research concept, not yet deployed).</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -320,7 +351,21 @@
 
 <div class="answer"><div class="ah">Model answer: Holographic MIMO surfaces and their applications <span class="mk">8–9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q7 b, May/Jun 2024 Q8 b (applications, 8M); Nov/Dec 2023 Q8 a (9M) and Nov/Dec 2024 Q8 b (8M) (what is HMIMOS, in detail); May/Jun 2026 Q8 b (8M).</p>
-<p>Definition (1½) + Fig 6.4 (1½) + comparison and working (2) + applications (3) + advantages/challenges (1).</p>
+<p><b>Definition.</b> Holographic MIMO surfaces (HMIMOS) are surfaces of very many tiny sub-wavelength elements (meta-atoms) forming a nearly continuous aperture, which shape radio waves by amplitude and phase control like optical holography. They are a research-stage technology proposed for 6G.</p>
+<p><b>Working (draw Fig 6.4).</b> (1) A feed (RF source) illuminates the surface with a reference wave. (2) Each meta-atom is tuned (for example with PIN diodes or varactors) so that the surface pattern acts like a hologram that turns the reference wave into the wanted beam. (3) A controller computes the pattern from channel information, so beams can be steered and focused on users, even in the near field, with low power because most elements need no full RF chain.</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Massive MIMO</th><th>HMIMOS</th></tr>
+<tr><td><b>Spacing</b></td><td>About &lambda;/2</td><td>Sub-wavelength, near-continuous</td></tr>
+<tr><td><b>Elements</b></td><td>64 to 256</td><td>Thousands or more</td></tr>
+<tr><td><b>Hardware</b></td><td>RF chain per element</td><td>Low-cost meta-atoms</td></tr>
+<tr><td><b>Power</b></td><td>High</td><td>Low</td></tr>
+<tr><td><b>Beam control</b></td><td>Discrete beams</td><td>Fine, near-field focusing</td></tr>
+<tr><td><b>Frequency</b></td><td>Sub-6 GHz, mmWave</td><td>mmWave, THz</td></tr>
+</table>
+<p><b>Applications.</b> (1) Ultra-massive beamforming for very high capacity. (2) Coverage extension by steering signals around obstacles (smart radio environment). (3) Integrated sensing and communication (ISAC): one aperture for radar and data. (4) High-accuracy localisation using near-field wavefronts. (5) THz and mmWave links, where large apertures offset path loss. (6) UAV and satellite links with light, conformal surfaces. (7) Wireless power transfer to IoT devices by focused beams. (8) Secure communication, as narrow beams and nulls reduce leakage to eavesdroppers. (9) XR and IoT backhaul.</p>
+<p><b>Advantages.</b> High capacity and resolution, low cost and power per element, thin and conformal. <b>Challenges.</b> Channel estimation for huge arrays, near-field modelling, hardware impairments, control overhead.</p>
+<p><b>Suggested split:</b> definition (1&frac12;) + Fig 6.4 (1&frac12;) + working and comparison (2) + applications (3) + advantages and challenges (1). For an "enlist and explain applications" question, shorten the working and the table and give all nine applications.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">HMIMOS</span><span class="chip">holographic beamforming</span><span class="chip">meta-atoms</span><span class="chip">sub-wavelength spacing</span><span class="chip">near-field</span><span class="chip">RIS / LIS</span><span class="chip">ISAC</span><span class="chip">THz</span></div>
@@ -330,7 +375,8 @@
 <!--TOPIC 6.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Wireless technology</b> transfers information between points <b>without wires</b>, using radio waves, microwaves, infrared or visible light. <b>Applications of wireless technology</b> are the many fields in which it is used: communication, healthcare, education, industry, agriculture, transport, security, entertainment, and more.</p>
+<p><b>Wireless technology</b> transfers information between points <b>without wires</b>, using radio waves, microwaves, infrared or visible light.</p>
+<p><b>Applications of wireless technology</b> are the fields in which it is used: communication, healthcare, education, industry, agriculture, transport, security and entertainment.</p>
 </div>
 
 <figure class="fig">
@@ -358,7 +404,7 @@
 <tr><td><b>Healthcare</b></td><td>Wearable monitors, remote patient monitoring, telemedicine, tele-surgery, hospital asset tracking</td><td>Bluetooth LE, 5G URLLC, RFID</td></tr>
 <tr><td><b>Industry and IoT</b></td><td>Smart factory, sensors, robots, predictive maintenance, smart meters, smart home</td><td>Zigbee, LoRaWAN, Wi-Fi 6, 5G mMTC</td></tr>
 <tr><td><b>Transportation</b></td><td>GPS navigation, V2X, fleet tracking, electronic toll (FASTag), railway signalling</td><td>GNSS, RFID, DSRC/C-V2X</td></tr>
-<tr><td><b>Agriculture</b></td><td>Soil and weather sensors, drone spraying, irrigation control, livestock tracking</td><td>LoRaWAN, SigFox, GPS</td></tr>
+<tr><td><b>Agriculture</b></td><td>Soil and weather sensors, drone spraying, irrigation control, livestock tracking</td><td>LoRaWAN, NB-IoT, GPS</td></tr>
 <tr><td><b>Education</b></td><td>E-learning, online classes, campus Wi-Fi, smart classrooms</td><td>Wi-Fi, 4G/5G</td></tr>
 <tr><td><b>Banking and payments</b></td><td>Mobile banking, UPI, contactless payment, POS terminals</td><td>NFC, cellular</td></tr>
 <tr><td><b>Defence, security and disaster</b></td><td>Military radios, radar, surveillance, emergency communication, early warning</td><td>Radio, satellite, mesh</td></tr>
@@ -382,7 +428,10 @@
 
 <div class="answer"><div class="ah">Model answer: Applications of wireless technology <span class="mk">8–9 marks</span></div><div class="ab">
 <p class="lead">Fits: May/Jun 2023 Q7 b, May/Jun 2025 Q7 b, Nov/Dec 2025 Q8 b (State and explain), Nov/Dec 2023 Q8 b (summarize, 8M), Nov/Dec 2024 Q8 a (enlist and explain in brief, 9M).</p>
-<p>Definition (1) + Fig 6.5 (1) + eight to ten applications with examples (5) + benefits and concerns (1–2).</p>
+<p><b>Definition.</b> Wireless technology transfers information without wires, using radio waves, microwaves, infrared or visible light. Its applications are the fields in which it is used (draw Fig 6.5 as a mind map).</p>
+<p><b>Applications.</b> (1) <b>Mobile and Internet:</b> voice, SMS, video calls, mobile broadband and Wi-Fi hotspots (2G to 5G, Wi-Fi). (2) <b>Healthcare:</b> wearable monitors, remote patient monitoring, telemedicine and hospital asset tracking (Bluetooth LE, 5G, RFID). (3) <b>Industry and IoT:</b> smart factories, sensors, robots, smart meters and smart homes (Zigbee, LoRaWAN, Wi-Fi 6, 5G mMTC). (4) <b>Transportation:</b> GPS navigation, V2X (vehicle to everything), fleet tracking, FASTag toll payment (GNSS, RFID, C-V2X). (5) <b>Agriculture:</b> soil and weather sensors, drone spraying, irrigation control (LoRaWAN, GPS). (6) <b>Education:</b> e-learning, online classes and campus Wi-Fi. (7) <b>Banking and payments:</b> mobile banking, UPI and contactless payment (NFC, cellular). (8) <b>Defence, security and disaster management:</b> military radios, radar, surveillance and emergency communication (radio, satellite, mesh). (9) <b>Entertainment:</b> streaming, gaming, AR/VR and broadcasting. (10) <b>Smart cities:</b> street lighting, traffic control and pollution monitoring (LPWAN, 5G).</p>
+<p><b>Benefits.</b> Mobility and convenience, easy and cheap installation, reach to remote areas, and support for IoT and automation. <b>Concerns.</b> Security and privacy, interference and limited spectrum, and reliability.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 6.5 (1) + eight to ten applications with technologies (5) + benefits and concerns (1 to 2). For a shorter variant (8 marks), give eight applications.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile broadband</span><span class="chip">IoT</span><span class="chip">telemedicine</span><span class="chip">smart city</span><span class="chip">V2X</span><span class="chip">precision agriculture</span><span class="chip">NFC payments</span><span class="chip">disaster management</span></div>
@@ -438,7 +487,7 @@
 <div class="pc"><h4>5G and 5G NR</h4><ul>
 <li>UE, gNB, 5G Core (AMF, SMF, UPF), slicing, MEC; NSA and SA.</li>
 <li>NR: FR1 and FR2, numerology 15·2<sup>μ</sup> kHz, massive MIMO, LDPC/Polar.</li>
-<li>20 Gbit/s peak, 1 ms latency, 10<sup>6</sup> devices/km<sup>2</sup>.</li></ul></div>
+<li>Targets: 20 Gbit/s peak (theoretical), 1 ms latency, 10<sup>6</sup> devices/km<sup>2</sup>.</li></ul></div>
 <div class="pc"><h4>6G technologies</h4><ul>
 <li>STAR-RIS: reflect + transmit, 360°, ES/MS/TS protocols.</li>
 <li>Holographic MIMO surfaces: sub-wavelength dense apertures, holographic beamforming.</li>
@@ -469,19 +518,19 @@
 <h3>Common mistakes in Unit 6 answers</h3>
 <div class="cols2">
 <div class="pc bad"><h4>Concept errors</h4><ul><li>Writing 5G NR as only "faster 4G": miss slicing, URLLC, mMTC.</li><li>Saying STAR-RIS only reflects (that is a conventional RIS).</li><li>Confusing HMIMOS with ordinary massive MIMO.</li><li>Writing quantum technology as only computing.</li></ul></div>
-<div class="pc use"><h4>Marks boosters</h4><ul><li>Always draw the architecture/figure.</li><li>Quote standard numbers (20 Gbit/s, 1 ms, 10<sup>6</sup>/km<sup>2</sup>).</li><li>Add benefits, challenges and an example.</li><li>For "enlist" questions give a list of 8+ applications with one line each.</li></ul></div>
+<div class="pc use"><h4>Marks boosters</h4><ul><li>Always draw the architecture/figure.</li><li>Quote the IMT-2020 targets (20 Gbit/s, 1 ms, 10<sup>6</sup>/km<sup>2</sup>).</li><li>Add benefits, challenges and an example.</li><li>For "enlist" questions give a list of 8+ applications with one line each.</li></ul></div>
 </div>
 
 <section class="revision" id="revision" style="font-size:11.88pt">
 <h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 6</h2>
 <div class="rv-grid">
-<div class="rv"><h4>5G / 5G NR (8×)</h4><ul><li>UE → gNB → 5GC (AMF, SMF, UPF)</li><li>eMBB, URLLC, mMTC; slicing; MEC</li><li>FR1 / FR2; 15·2<sup>μ</sup> kHz; LDPC / Polar</li><li>20 Gbit/s, 1 ms, 10<sup>6</sup>/km<sup>2</sup></li></ul></div>
+<div class="rv"><h4>5G / 5G NR (8×)</h4><ul><li>UE → gNB → 5GC (AMF, SMF, UPF)</li><li>eMBB, URLLC, mMTC; slicing; MEC</li><li>FR1 / FR2; 15·2<sup>μ</sup> kHz; LDPC / Polar</li><li>Targets: 20 Gbit/s, 1 ms, 10<sup>6</sup>/km<sup>2</sup></li></ul></div>
 <div class="rv"><h4>STAR (7×)</h4><ul><li>Reflect + transmit = 360°</li><li>ES, MS, TS protocols</li><li>β<sub>t</sub> + β<sub>r</sub> = 1; gain ∝ N<sup>2</sup></li></ul></div>
 <div class="rv"><h4>Quantum technology (6×)</h4><ul><li>Computing, communication (QKD), sensing</li><li>BB84; quantum internet</li><li>Challenges: decoherence, loss</li></ul></div>
 <div class="rv"><h4>Applications (5×)</h4><ul><li>Mobile, healthcare, IoT, transport</li><li>Agriculture, education, payments, defence</li></ul></div>
 <div class="rv"><h4>Holographic MIMO surfaces (5×)</h4><ul><li>Sub-wavelength, near-continuous aperture</li><li>Holographic beamforming, low power</li><li>Apps: ISAC, localisation, THz, WPT, UAV</li></ul></div>
 <div class="rv"><h4>Multimedia security (1×)</h4><ul><li>Content, transport, network, 6G layers</li><li>SRTP, watermark, DRM, 5G-AKA, SUCI</li></ul></div>
-<div class="rv" style="grid-column: span 3"><h4>Numbers and figures</h4><ul><li>Numerology μ = 1: 30 kHz, 0.5 ms, 3,276 subcarriers, 2.2 Gbit/s · STAR 60:40 · HMIMOS 8,700 vs 54,600 elements · BB84 500 bits, 1% after 100 km</li><li>Figs: 6.1 5G architecture · 6.2 STAR-RIS · 6.3 quantum · 6.4 applications · 6.5 HMIMOS · 6.6 multimedia security</li></ul></div>
+<div class="rv" style="grid-column: span 3"><h4>Numbers and figures</h4><ul><li>Numerology μ = 1: 30 kHz, 0.5 ms, 3,276 subcarriers, 2.2 Gbit/s · STAR 60:40 · HMIMOS 8,700 vs 54,600 elements · BB84 500 bits, 1% after 100 km</li><li>Figs: 6.1 5G architecture · 6.2 STAR-RIS · 6.3 quantum · 6.4 HMIMOS · 6.5 applications · 6.6 multimedia security</li></ul></div>
 </div>
 </section>
 
@@ -521,21 +570,12 @@
 <!--WR-START-->
 <section class="section-break" id="writeready">
 <h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
-<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and where to find the finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
 <div class="cols2">
 <div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>5G triangle E-U-M</b> = eMBB (speed), URLLC (low delay), mMTC (many devices). Targets: about 20 Gbit/s peak, 1 ms latency, 10<sup>6</sup> devices per km<sup>2</sup>.</li><li><b>5G NR numerology</b>: subcarrier spacing = 15 &times; 2<sup>&mu;</sup> kHz; slot = 1/2<sup>&mu;</sup> ms with 14 symbols. &mu; = 1 gives 30 kHz and 0.5 ms; 100 MHz at 30 kHz = 273 resource blocks.</li><li><b>5G network: UE &rarr; gNB &rarr; 5G Core (AMF, SMF, UPF)</b>; modes NSA (uses 4G core) and SA (own 5G core); slicing and edge computing.</li><li><b>STAR-RIS modes E-M-T</b> = <b>E</b>nergy splitting, <b>M</b>ode switching, <b>T</b>ime switching. A STAR surface <b>transmits and reflects at the same time</b> to cover both sides (360 degrees).</li><li><b>Quantum for 6G: computing, communication (QKD, BB84), sensing</b>; BB84 keeps about half the bits after sifting and rejects the key if the error rate is above about 11%.</li></ul></div>
 <div class="pc good"><h4>30-second sketches</h4><ul><li><b>5G architecture (25 s)</b>: UE &rarr; gNB (radio) &rarr; 5G Core box with three small boxes AMF, SMF, UPF &rarr; Data network; a separate small box 'MEC (edge)' beside the gNB.</li><li><b>STAR-RIS (20 s)</b>: a thin vertical surface in the middle; a signal arrow arriving from the left; one arrow reflected back to the left and one transmitted to the right; label 'user in front' and 'user behind'.</li></ul></div>
 </div>
 <h3>Write-ready answers</h3>
-<div class="answer"><div class="ah">Q: Explain how 5G NR (New Radio) works along with its benefits <span class="mk">9 marks</span></div><div class="ab"><p><b>5G NR.</b> New Radio is the <b>air interface</b> of 5G, standardised by 3GPP (Release 15 onwards). It connects user equipment (UE) to the 5G base station (<b>gNB</b>) and is designed for three services: <b>eMBB</b> (very high speed), <b>URLLC</b> (ultra-reliable low latency) and <b>mMTC</b> (massive IoT).</p>
-<p><b>Working (draw the architecture).</b> (1) The UE connects over the NR radio to the <b>gNB</b>. (2) NR uses <b>OFDM with flexible numerology</b>: subcarrier spacing 15 &times; 2<sup>&mu;</sup> kHz (15, 30, 60, 120 kHz), short slots and mini-slots for low latency. (3) It works in <b>sub-6 GHz</b> (wide coverage) and <b>millimetre-wave</b> (very high speed) bands. (4) <b>Massive MIMO and beamforming</b> create narrow beams that follow users. (5) <b>LDPC</b> codes for data and <b>polar</b> codes for control give efficient error correction. (6) The gNB connects to the <b>5G Core</b> (AMF for access and mobility, SMF for sessions, UPF for user data). (7) <b>Network slicing</b> creates virtual networks per service, and <b>edge computing (MEC)</b> puts servers near the user. Deployment can be <b>non-standalone</b> (with the 4G core) or <b>standalone</b>.</p>
-<p><b>Numerical.</b> &mu; = 1: 30 kHz spacing, slot 0.5 ms; a 100 MHz carrier has 273 resource blocks &times; 12 = 3,276 subcarriers; with 256-QAM, 4 layers and code rate 0.75 the rate is about 2.2 Gbit/s.</p>
-<p><b>Benefits.</b> Peak rate about 20 Gbit/s; latency about 1 ms; up to 10<sup>6</sup> devices per km<sup>2</sup>; better energy efficiency; network slicing; support for autonomous vehicles, remote surgery, AR / VR, smart cities and industry 4.0.</p></div></div>
-<div class="answer"><div class="ah">Q: Explain Simultaneous Transmission and Reflection (STAR) for 360 degree coverage in detail <span class="mk">8 marks</span></div><div class="ab"><p><b>Background.</b> A <b>reconfigurable intelligent surface (RIS)</b> is a thin surface of many low-cost passive elements whose phase can be controlled so that it reflects a signal in a chosen direction. A conventional reflecting-only RIS covers only users on <b>one side</b> (a half-space).</p>
-<p><b>STAR-RIS.</b> A <b>Simultaneously Transmitting and Reflecting RIS</b> splits the incident signal at every element so that part is <b>reflected</b> to users in front and part is <b>transmitted (refracted)</b> through the surface to users behind it. Together this gives <b>360 degree coverage</b>, which is the aim of STAR. The reflected and transmitted signals are controlled separately by choosing the amplitude and phase of each element.</p>
-<p><b>Operating protocols (draw).</b> (1) <b>Energy splitting (ES):</b> every element divides the incident power between reflection and transmission (for example 60 : 40); the sum is the incident power for a lossless ideal surface. (2) <b>Mode switching (MS):</b> each element is set either to full reflection or to full transmission, and the elements are divided into two groups. (3) <b>Time switching (TS):</b> all elements reflect for part of the time and transmit for the rest.</p>
-<p><b>Advantages.</b> Full-space coverage, passive and low power (no RF chain), better coverage in blocked areas, cheaper than extra base stations, flexible deployment on glass windows and walls. <b>Challenges.</b> Channel estimation for many elements, optimisation of amplitude and phase, coupling between the reflected and transmitted signals, hardware limits.</p>
-<p><b>Numerical.</b> Incident power 1 mW with a 60 : 40 split gives 0.6 mW transmitted to the user behind and 0.4 mW reflected to the user in front. With N = 100 aligned elements the gain grows as N<sup>2</sup> = 10<sup>4</sup>, which is 40 dB.</p>
-<p><b>Applications:</b> indoor and outdoor coverage in 5G / 6G, smart buildings, vehicles, IoT.</p></div></div>
+<p class="muted">The full written answers for topics 6.1 and 6.3 are now inside their model-answer boxes (topic 6.1 and 6.3).</p>
 </section>
 <!--WR-END-->

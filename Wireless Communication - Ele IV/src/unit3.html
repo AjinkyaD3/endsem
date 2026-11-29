@@ -20,7 +20,9 @@
 <!--TOPIC 3.1-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>TDMA (Time Division Multiple Access)</b> is a multiple access technique in which <b>the same frequency channel is shared by several users, each being given a different time slot</b> in a repeating frame. Users transmit <b>in bursts</b> only during their own slot, so there is no interference between them in time. Data is sent digitally, and the receiver of each user listens only in its slot.</p>
+<p><b>TDMA (Time Division Multiple Access)</b> lets several users share one frequency channel by giving each user a different time slot in a repeating frame.</p>
+<p>A user sends a short burst of digital data only in its own slot, so users do not interfere with each other in time.</p>
+<ul><li>Each receiver listens only in its own slot.</li><li>Guard time and synchronisation stop neighbouring slots from overlapping.</li></ul>
 </div>
 
 <h3>Principle of TDMA</h3>
@@ -64,7 +66,7 @@
 <tr><td><b>Transmission</b></td><td>Continuous</td><td>Burst</td><td>Continuous, spread</td></tr>
 <tr><td><b>Synchronisation</b></td><td>Not needed</td><td>Needed (strict)</td><td>Needed (code)</td></tr>
 <tr><td><b>Guard</b></td><td>Guard bands</td><td>Guard times</td><td>None (soft capacity)</td></tr>
-<tr><td><b>Example</b></td><td>AMPS (1G)</td><td>GSM, IS-136</td><td>IS-95, 3G WCDMA</td></tr>
+<tr><td><b>Example</b></td><td>AMPS (1G, legacy)</td><td>GSM, IS-136</td><td>IS-95, 3G WCDMA</td></tr>
 </table>
 
 <div class="box formula"><div class="bh">Frame efficiency</div>
@@ -93,7 +95,12 @@
 
 <div class="answer"><div class="ah">Model answer: Principle and features of TDMA; usefulness of TDMA <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q1 a, May/Jun 2023 Q1 b, May/Jun 2025 Q1 b, Nov/Dec 2025 Q1 a (principle + features); May/Jun 2024 Q1 b and Nov/Dec 2024 Q2 a (useful in wireless communication, with example/justification); May/Jun 2026 Q1 a (9M).</p>
-<p>Definition (1) + principle and steps with Fig 3.1 (3) + frame structure (1) + features (2) + GSM numerical or example (2). For "useful/justify": add advantages, applications and comparison with FDMA/CDMA.</p>
+<p><b>Definition.</b> Time Division Multiple Access is a multiple-access technique in which <b>one frequency channel is shared by several users, each given a different time slot</b> in a repeating frame. A user transmits a short burst only in its own slot; the digital data is compressed in time.</p>
+<p><b>Working (draw Fig 3.1).</b> (1) The carrier is divided into <b>frames</b>, each with N <b>slots</b>. (2) The base station assigns one slot per frame to each user. (3) The user sends a <b>burst</b> containing preamble, tail bits, training (synchronisation) bits, data and a <b>guard time</b>. (4) Guard times prevent overlap caused by different propagation delays; strict <b>synchronisation</b> is required. (5) Uplink and downlink use different carriers (FDD) or different slots (TDD).</p>
+<p><b>Features / usefulness.</b> Digital, burst transmission; many users on one carrier (higher capacity than FDMA); <b>battery saving</b> because the transmitter is off outside its slot; <b>easier handoff</b> because the mobile can monitor neighbouring cells in its idle slots; flexible data rate by giving more slots; no inter-user interference in time.</p>
+<p><b>Example: GSM.</b> A 200 kHz carrier is divided into frames of 4.615 ms with 8 slots, so a slot lasts 0.577 ms and holds 156.25 bit periods; the channel rate is 8 &times; 156.25 / 4.615 ms = 270.8 kb/s and 8 users share one carrier.</p>
+<p><b>Disadvantages.</b> Synchronisation overhead, guard-time loss, multipath problems at high rates. <b>Comparison.</b> FDMA gives each user a separate frequency; CDMA separates users by code in the same band and time; TDMA separates them by time.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 3.1 and working (3) + frame structure (1) + features (2) + GSM example (2). For "how is TDMA useful", give more space to usefulness, advantages, applications and the FDMA / CDMA comparison; for a shorter answer drop the frame structure and the comparison.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">time slot</span><span class="chip">frame</span><span class="chip">burst</span><span class="chip">guard time</span><span class="chip">synchronisation</span><span class="chip">preamble</span><span class="chip">frame efficiency</span><span class="chip">GSM</span></div>
@@ -103,7 +110,9 @@
 <!--TOPIC 3.3-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>OFDM (Orthogonal Frequency Division Multiplexing)</b> is a multicarrier modulation technique that <b>splits a high-rate data stream into many low-rate streams sent on closely spaced, mutually orthogonal subcarriers</b> in parallel. The subcarriers overlap in spectrum but do not interfere because the subcarrier spacing equals the reciprocal of the symbol duration. <b>OFDMA (Orthogonal Frequency Division Multiple Access)</b> is the multi-user version in which <b>different groups of subcarriers (and time slots) are assigned to different users</b>.</p>
+<p><b>OFDM (Orthogonal Frequency Division Multiplexing)</b> splits a high-rate data stream into many low-rate streams and sends them in parallel on closely spaced subcarriers.</p>
+<p>The subcarriers overlap in spectrum but do not interfere, because the subcarrier spacing equals 1 / (symbol duration); this is called orthogonality.</p>
+<p><b>OFDMA (Orthogonal Frequency Division Multiple Access)</b> is the multi-user version: different groups of subcarriers (and time slots) are given to different users.</p>
 </div>
 
 <h3>Principle</h3>
@@ -171,12 +180,12 @@
 <tr><td><b>QAM mapper</b></td><td>Maps bit groups to complex symbols (QPSK, 16-QAM, 64-QAM).</td></tr>
 <tr><td><b>Serial to parallel</b></td><td>Splits the symbol stream into N parallel streams for N subcarriers.</td></tr>
 <tr><td><b>IFFT</b></td><td>Generates the time signal as the sum of N orthogonal subcarriers; in OFDMA each user's symbols are placed on its assigned subcarriers.</td></tr>
-<tr><td><b>Cyclic prefix</b></td><td>Copy of the last part of the symbol placed in front; absorbs multipath delay spread.</td></tr>
+<tr><td><b>Cyclic prefix</b></td><td>Copy of the last part of the symbol placed in front; it removes inter-symbol interference as long as it is longer than the delay spread.</td></tr>
 <tr><td><b>FFT, equaliser, demapper (receiver)</b></td><td>FFT separates subcarriers; a simple one-tap equaliser per subcarrier corrects the channel; demapper and decoder recover the bits.</td></tr>
 </table>
 
 <div class="box numerical"><div class="bh">Solved numerical: IEEE 802.11a OFDM</div>
-<p>Bandwidth 20 MHz, FFT size N = 64 → subcarrier spacing Δf = 20 MHz / 64 = <b>312.5 kHz</b>; useful symbol time T = 1/Δf = <b>3.2 µs</b>; cyclic prefix 0.8 µs → OFDM symbol = <b>4 µs</b>. Of 64 subcarriers, 48 carry data (4 pilots, rest unused). With 64-QAM (6 bits) and code rate 3/4: bit rate = 48 × 6 × 0.75 / 4 µs = <b>54 Mb/s</b>.</p>
+<p>Bandwidth 20 MHz, FFT size N = 64 → subcarrier spacing Δf = 20 MHz / 64 = <b>312.5 kHz</b>; useful symbol time T = 1/Δf = <b>3.2 µs</b>; cyclic prefix 0.8 µs → OFDM symbol = <b>4 µs</b>. Of 64 subcarriers, 48 carry data (4 pilots, rest unused). With 64-QAM (6 bits) and code rate 3/4: peak (theoretical) bit rate = 48 × 6 × 0.75 / 4 µs = <b>54 Mb/s</b>.</p>
 </div>
 
 <div class="cols3">
@@ -197,7 +206,13 @@
 
 <div class="answer"><div class="ah">Model answer: OFDM, advantages, OFDMA transmitter and receiver <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q2 b, May/Jun 2023 Q1 a, May/Jun 2025 Q1 a, Nov/Dec 2025 Q2 a (OFDM + OFDMA Tx/Rx); May/Jun 2024 Q1 a (advantages + OFDM); Nov/Dec 2024 Q1 b (OFDM with example); May/Jun 2026 Q2 a (9M).</p>
-<p>Definition (1) + principle with Fig 3.2 (2) + transmitter and receiver with Fig 3.3 and block table (4) + advantages/disadvantages and applications (1) + numerical or example (1).</p>
+<p><b>Definition.</b> Orthogonal Frequency Division Multiplexing splits a high-rate data stream into <b>many low-rate streams sent in parallel on closely spaced orthogonal subcarriers</b>. The subcarrier spacing is &Delta;f = 1/T (T = useful symbol time), so the spectrum of each subcarrier is zero at the centre of every other subcarrier and the subcarriers can overlap without interference. Long symbols make OFDM tolerant to multipath fading.</p>
+<p><b>Transmitter (draw Fig 3.3).</b> Data bits &rarr; channel coding &rarr; <b>modulation</b> (QPSK / 16-QAM / 64-QAM) &rarr; <b>serial-to-parallel</b> conversion &rarr; <b>IFFT</b> (creates the time-domain OFDM symbol from the subcarrier values) &rarr; <b>add cyclic prefix</b> (a copy of the symbol's end placed in front; it guards against inter-symbol interference if it is longer than the delay spread) &rarr; parallel-to-serial &rarr; D/A converter &rarr; RF up-conversion and antenna.</p>
+<p><b>Receiver.</b> RF down-conversion &rarr; A/D &rarr; <b>remove cyclic prefix</b> &rarr; serial-to-parallel &rarr; <b>FFT</b> &rarr; <b>one-tap equaliser</b> per subcarrier &rarr; demodulation &rarr; decoding &rarr; data.</p>
+<p><b>OFDMA.</b> Orthogonal Frequency Division Multiple Access is the multi-user form of OFDM: the subcarriers are <b>divided into groups and different groups (or time slots) are assigned to different users</b>, according to their channel quality. The base station's transmitter maps each user's data to its own subcarriers before the IFFT; each user's receiver demodulates only its own subcarriers. Used in LTE downlink, Wi-Fi 6 and WiMAX.</p>
+<p><b>Numerical (802.11a).</b> 20 MHz / 64 = 312.5 kHz spacing; T = 3.2 &micro;s; with 0.8 &micro;s prefix the symbol is 4 &micro;s; 48 data subcarriers &times; 6 bits &times; 3/4 / 4 &micro;s = 54 Mb/s (peak, theoretical).</p>
+<p><b>Advantages.</b> Robust to multipath, efficient use of spectrum, simple equalisation with FFT. <b>Disadvantages.</b> High PAPR, sensitive to frequency offset, cyclic prefix overhead.</p>
+<p><b>Suggested split:</b> definition (1) + principle with Fig 3.2 (2) + transmitter and receiver with Fig 3.3 and block table (4) + advantages, disadvantages and applications (1) + numerical or example (1). For "advantages of OFDM" questions expand the advantages; for "OFDM with example" use the LTE subcarrier example instead of the numerical; for a shorter answer drop the numerical.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">orthogonal subcarriers</span><span class="chip">IFFT / FFT</span><span class="chip">cyclic prefix</span><span class="chip">OFDMA</span><span class="chip">PAPR</span><span class="chip">QAM</span><span class="chip">subcarrier spacing</span><span class="chip">multipath</span></div>
@@ -207,7 +222,8 @@
 <!--TOPIC 3.4-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>MIMO (Multiple Input Multiple Output)</b> is a wireless technique that uses <b>multiple antennas at both the transmitter and the receiver</b> to increase <b>data rate (capacity), reliability (range)</b> or both, without extra bandwidth or power. It exploits multipath propagation, treating independent paths between antenna pairs as parallel channels.</p>
+<p><b>MIMO (Multiple Input Multiple Output)</b> uses multiple antennas at both the transmitter and the receiver. It increases data rate, reliability or both, without extra bandwidth or transmit power.</p>
+<p>It works because multipath gives several independent paths between antenna pairs, and these paths act as parallel channels.</p>
 </div>
 
 <h3>Two formats (techniques) of MIMO</h3>
@@ -223,7 +239,7 @@
     <text x="300" y="138" font-size="9.5">Rx antennas</text>
   </g>
   <g stroke="#475569" stroke-width="1.3"><line x1="70" y1="45" x2="268" y2="45" marker-end="url(#ar)"/><line x1="70" y1="45" x2="268" y2="95" marker-end="url(#ar)"/><line x1="70" y1="95" x2="268" y2="45" marker-end="url(#ar)"/><line x1="70" y1="95" x2="268" y2="95" marker-end="url(#ar)"/></g>
-  <text x="170" y="165" text-anchor="middle" font-size="10" fill="#334155">different data on each antenna</text><text x="170" y="180" text-anchor="middle" font-size="10" fill="#15803d">capacity ∝ min(Nt, Nr)</text><text x="170" y="195" text-anchor="middle" font-size="10" fill="#334155">needs rich scattering, high SNR</text>
+  <text x="170" y="165" text-anchor="middle" font-size="10" fill="#334155">different data on each antenna</text><text x="170" y="180" text-anchor="middle" font-size="10" fill="#15803d">ideal capacity ∝ min(Nt, Nr)</text><text x="170" y="195" text-anchor="middle" font-size="10" fill="#334155">needs rich scattering, high SNR</text>
   <line x1="345" y1="22" x2="345" y2="215" stroke="#d7dee8" stroke-dasharray="4 4"/>
   <text x="515" y="14" text-anchor="middle" font-size="11" font-weight="600">(b) Spatial diversity</text>
   <g font-size="10.5" text-anchor="middle">
@@ -249,10 +265,10 @@
 <p style="font-size:9pt"><b>MIMO configurations</b>: SISO (1×1), SIMO (1×N, receive diversity), MISO (N×1, transmit diversity) and MIMO (N×M). Another classification: <b>SU-MIMO</b> (one user gets all streams) and <b>MU-MIMO</b> (streams to several users at once), as in LTE, Wi-Fi 5/6 and 5G massive MIMO.</p>
 
 <div class="box formula"><div class="bh">MIMO capacity</div>
-<div class="eq">SISO: C = B log<sub>2</sub>(1 + SNR) &nbsp;&nbsp;&nbsp; MIMO (equal per-stream SNR): C ≈ min(N<sub>t</sub>, N<sub>r</sub>) · B log<sub>2</sub>(1 + SNR)</div>
+<div class="eq">SISO: C = B log<sub>2</sub>(1 + SNR) &nbsp;&nbsp;&nbsp; MIMO (ideal case: independent paths, equal per-stream SNR): C ≈ min(N<sub>t</sub>, N<sub>r</sub>) · B log<sub>2</sub>(1 + SNR)</div>
 </div>
 <div class="box numerical"><div class="bh">Solved numerical: capacity gain</div>
-<p>B = 20 MHz, SNR = 15 dB = 31.6. SISO: C = 20 × log<sub>2</sub>(32.6) = 20 × 5.03 ≈ <b>100.6 Mb/s</b>. 2×2 MIMO: ≈ 2 × 100.6 = <b>201 Mb/s</b>. 4×4 MIMO: ≈ <b>402 Mb/s</b>: capacity grows linearly with the number of antennas, not with extra bandwidth or power.</p>
+<p>B = 20 MHz, SNR = 15 dB = 31.6. SISO: C = 20 × log<sub>2</sub>(32.6) = 20 × 5.03 ≈ <b>100.6 Mb/s</b>. 2×2 MIMO: ≈ 2 × 100.6 = <b>201 Mb/s</b>. 4×4 MIMO: ≈ <b>402 Mb/s</b>: in the ideal case capacity grows linearly with the number of antennas (real gains are lower and need independent paths and good SNR), not with extra bandwidth or power.</p>
 </div>
 
 <h3>Usefulness of MIMO in a multiple access environment (Nov/Dec 2023)</h3>
@@ -264,7 +280,7 @@
 </ul>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>A Wi-Fi 6 router with 4 antennas serves a phone with 2 antennas using 2 spatial streams (about double the speed of one antenna), and can serve two laptops at the same time using MU-MIMO.</p>
+<p>A Wi-Fi 6 router with 4 antennas serves a phone with 2 antennas using 2 spatial streams (up to about double the speed of one antenna), and can serve two laptops at the same time using MU-MIMO.</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -275,7 +291,23 @@
 
 <div class="answer"><div class="ah">Model answer: MIMO and its two formats <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q2 a, May/Jun 2024 Q2 a, Nov/Dec 2024 Q2 b, May/Jun 2025 Q2 a, Nov/Dec 2025 Q1 b; Nov/Dec 2023 Q1 b ("usefulness of MIMO in multiple access"); May/Jun 2026 Q1 b (9M).</p>
-<p>Definition (1) + configurations (1) + two formats with Fig 3.4 (4) + capacity formula and numerical (2) + advantages/applications (1). For "usefulness in multiple access" use the bullets above.</p>
+<p><b>Definition.</b> MIMO (Multiple Input Multiple Output) uses several antennas at both the transmitter and the receiver. It improves data rate, reliability or both, without extra bandwidth or transmit power.</p>
+<p><b>Need.</b> Spectrum is limited and fading makes a single-antenna link unreliable. MIMO uses the space dimension: multipath, normally a problem, gives several independent paths that act as parallel channels.</p>
+<p><b>Configurations.</b> SISO (1x1), SIMO (1xN, receive diversity), MISO (Nx1, transmit diversity) and MIMO (NxM). SU-MIMO gives all streams to one user; MU-MIMO sends streams to several users at once.</p>
+<p><b>Two formats (draw Fig 3.4).</b> (1) <b>Spatial multiplexing</b>: different data streams are sent from different antennas at the same time and frequency, and the receiver separates them using the channel estimate; the data rate increases (V-BLAST is an example). (2) <b>Spatial diversity</b>: the same information, coded across antennas (for example the Alamouti space-time block code), is sent over several paths; because the paths fade independently, the chance that all are weak at once is small, so the error rate falls and range improves.</p>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Spatial multiplexing</th><th>Spatial diversity</th></tr>
+<tr><td><b>Idea</b></td><td>Independent streams on each antenna</td><td>Same information coded across antennas</td></tr>
+<tr><td><b>Gain</b></td><td>Multiplexing gain (data rate)</td><td>Diversity gain (lower BER)</td></tr>
+<tr><td><b>Improves</b></td><td>Throughput</td><td>Reliability and range</td></tr>
+<tr><td><b>Works best</b></td><td>High SNR, rich scattering</td><td>Low SNR, cell edge</td></tr>
+<tr><td><b>Example</b></td><td>V-BLAST</td><td>Alamouti STBC</td></tr>
+<tr><td><b>Receiver</b></td><td>Needs channel estimate to separate streams</td><td>Combines copies of the same data</td></tr>
+</table>
+<p><b>Capacity.</b> SISO: C = B log<sub>2</sub>(1 + SNR). Ideal MIMO: C &asymp; min(N<sub>t</sub>, N<sub>r</sub>) &middot; B log<sub>2</sub>(1 + SNR), which needs independent paths and good SNR (real gains are lower). For B = 20 MHz and SNR = 15 dB: SISO &asymp; 100.6 Mb/s, 2x2 &asymp; 201 Mb/s, 4x4 &asymp; 402 Mb/s (ideal).</p>
+<p><b>Advantages.</b> Higher capacity and reliability without extra spectrum; better coverage. <b>Disadvantages.</b> More antennas, RF chains and processing; gain depends on the channel. <b>Applications.</b> LTE, 5G NR, Wi-Fi 4/5/6, WiMAX.</p>
+<p><b>Suggested split:</b> definition (1) + configurations (1) + two formats with Fig 3.4 and table (4) + capacity formula and numerical (2) + advantages and applications (1). For "usefulness of MIMO in multiple access" write the four bullets of this topic (more capacity, spatial separation of users with MU-MIMO, less interference and fading, MIMO-OFDM); for a shorter answer drop the table.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">MIMO</span><span class="chip">spatial multiplexing</span><span class="chip">spatial diversity</span><span class="chip">Alamouti STBC</span><span class="chip">beamforming</span><span class="chip">MU-MIMO</span><span class="chip">capacity</span><span class="chip">SNR</span></div>
@@ -285,7 +317,8 @@
 <!--TOPIC 3.2-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>CDMA (Code Division Multiple Access)</b> is a multiple access technique in which <b>all users transmit at the same time on the same frequency band, each user's signal being spread by a unique code</b> (spreading sequence). The receiver recovers a user's data by <b>correlating the received signal with that user's code</b>; signals with other codes appear as low-level noise. It is based on <b>direct-sequence spread spectrum (DSSS)</b>. (The papers write "implanted" for "implemented".)</p>
+<p><b>CDMA (Code Division Multiple Access)</b> lets all users transmit at the same time on the same frequency band. Each user's signal is spread by a unique spreading code, using direct-sequence spread spectrum (DSSS).</p>
+<p>The receiver recovers one user's data by correlating the received signal with that user's code. The signals of other users look like low-level noise. (The papers write "implanted" for "implemented".)</p>
 </div>
 
 <h3>How CDMA is implemented while accessing a channel</h3>
@@ -332,12 +365,12 @@
 <tr><td><b>Frequency reuse</b></td><td>Reuse factor 1 (all cells same band)</td><td>Reuse pattern (e.g., 7)</td></tr>
 <tr><td><b>Capacity</b></td><td>Soft: interference-limited, graceful degradation</td><td>Hard: fixed slots</td></tr>
 <tr><td><b>Handoff</b></td><td>Soft handoff</td><td>Hard handoff</td></tr>
-<tr><td><b>Security and interference</b></td><td>Good (spread signal)</td><td>Moderate</td></tr>
+<tr><td><b>Security and interference</b></td><td>Resists narrowband interference, harder to intercept (spread signal)</td><td>Moderate</td></tr>
 <tr><td><b>Complexity</b></td><td>Power control, codes, RAKE</td><td>Synchronisation, equaliser</td></tr>
 </table>
 
 <div class="cols3">
-<div class="pc good"><h4>Advantages</h4><ul><li>High capacity, reuse 1</li><li>Soft handoff, multipath resistance</li><li>Secure, interference resistant</li></ul></div>
+<div class="pc good"><h4>Advantages</h4><ul><li>High capacity, reuse 1</li><li>Soft handoff, multipath resistance</li><li>Harder to intercept, resists narrowband interference</li></ul></div>
 <div class="pc bad"><h4>Disadvantages</h4><ul><li>Near-far problem, needs power control</li><li>Self interference with many users</li><li>Complex receivers</li></ul></div>
 <div class="pc use"><h4>Applications</h4><ul><li>IS-95 (cdmaOne), CDMA2000</li><li>3G WCDMA / UMTS</li><li>GPS</li></ul></div>
 </div>
@@ -354,7 +387,13 @@
 
 <div class="answer"><div class="ah">Model answer: How CDMA is implemented / works, with example <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2022 Q1 b, May/Jun 2023 Q2 b, May/Jun 2025 Q2 b, Nov/Dec 2025 Q2 b ("implanted... with example"); Nov/Dec 2024 Q1 a ("how CDMA works with diagram"); Nov/Dec 2023 Q2 a (CDMA vs SDMA, with Topic 3.5).</p>
-<p>Definition (1) + Fig 3.5 (2) + five steps (2) + numerical example with codes (2) + processing gain, comparison with TDMA, advantages (2). For CDMA vs SDMA write the table from Topic 3.5.</p>
+<p><b>Definition.</b> Code Division Multiple Access lets many users transmit at the same time in the same frequency band. Each user's data is spread by a unique code, and the receiver picks out one user by using the same code. It is based on direct-sequence spread spectrum.</p>
+<p><b>Need.</b> FDMA and TDMA give every user a separate frequency or slot, so capacity is a hard limit. CDMA lets every cell reuse the same band (reuse factor 1) and capacity degrades gradually as users are added.</p>
+<p><b>Working (draw Fig 3.5).</b> (1) Each user gets a unique spreading code, such as a Walsh code (orthogonal) or a PN sequence, with N chips per data bit. (2) <b>Spreading</b>: each data bit is multiplied by the code, giving a chip stream N times faster, so the bandwidth widens N times; N is the processing gain. (3) All users transmit together in the same band and their signals add in the channel. (4) <b>De-spreading</b>: the receiver multiplies the sum by the wanted user's code and integrates over one bit; the wanted bit adds up, and other users' signals average to near zero because the codes are orthogonal. (5) <b>Power control</b> keeps all received powers about equal, to avoid the <b>near-far problem</b> (a strong nearby user swamps a weak distant one); a <b>RAKE receiver</b> combines multipath components; <b>soft handover</b> lets a mobile use two base stations on the same frequency.</p>
+<p><b>Example.</b> With 4-chip Walsh codes, A sends +1 with code [+1 -1 +1 -1], so the chips are [+1 -1 +1 -1]. B sends -1 with code [+1 +1 -1 -1], so the chips are [-1 -1 +1 +1]. The channel sum is [0, -2, +2, 0]. De-spreading with A's code gives (0 + 2 + 2 + 0)/4 = +1; with B's code it gives (0 - 2 - 2 + 0)/4 = -1. Both bits are recovered.</p>
+<p><b>Processing gain.</b> G<sub>p</sub> = chip rate / data rate = W/R. For IS-95: 1.2288 Mcps / 9.6 kb/s = 128 = 21 dB.</p>
+<p><b>Advantages.</b> High capacity with reuse 1; soft handover; multipath resistance with RAKE; harder to intercept. <b>Disadvantages.</b> Near-far problem and power control; self-interference as users increase; complex receivers. <b>Applications.</b> IS-95 (cdmaOne), CDMA2000, 3G WCDMA, GPS.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 3.5 (2) + five steps (2) + numerical example with codes (2) + processing gain, advantages and disadvantages (2). For "CDMA vs SDMA" write the table of Topic 3.5; for a shorter answer drop the processing-gain line and the applications.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">spread spectrum</span><span class="chip">spreading code</span><span class="chip">Walsh code</span><span class="chip">processing gain</span><span class="chip">orthogonality</span><span class="chip">power control</span><span class="chip">near-far problem</span><span class="chip">RAKE receiver</span></div>
@@ -364,7 +403,8 @@
 <!--TOPIC 3.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>SDMA (Space Division Multiple Access)</b> is a multiple access technique that <b>separates users by their spatial location or direction</b>, using <b>directional (smart, adaptive) antenna arrays and beamforming</b> to create narrow beams towards individual users. Different users in different beams can then use the <b>same frequency, time slot and code</b> at the same time.</p>
+<p><b>SDMA (Space Division Multiple Access)</b> separates users by their location or direction. A smart (adaptive) antenna array with beamforming forms narrow beams towards individual users.</p>
+<p>Users in different beams can use the same frequency, time slot and code at the same time.</p>
 </div>
 
 <figure class="fig">
@@ -423,7 +463,24 @@
 
 <div class="answer"><div class="ah">Model answer: SDMA, characteristics and comparison with CDMA <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: May/Jun 2023 Q2 a, Nov/Dec 2023 Q1 a (SDMA + characteristics); Nov/Dec 2023 Q2 a (CDMA vs SDMA, with Topic 3.2); May/Jun 2026 Q2 b (9M).</p>
-<p>Definition (1) + Fig 3.6 and working (3) + characteristics (2) + advantages/disadvantages (1) + example (1) + (for the comparison) table of 8 points.</p>
+<p><b>Definition.</b> Space Division Multiple Access separates users by their <b>location or direction</b>. A base station with a smart antenna array and beamforming forms narrow beams towards individual users, so users in different beams can use the same frequency, time slot and code at the same time.</p>
+<p><b>Need.</b> Spectrum is limited, and in FDMA, TDMA and CDMA one resource serves one user at a time inside a cell. SDMA adds the space dimension, so the same resource is reused inside the cell.</p>
+<p><b>Working (draw Fig 3.6).</b> (1) The base station uses an <b>antenna array</b> with adaptive signal processing, to be able to shape beams. (2) It estimates each user's <b>direction of arrival (DoA)</b> or channel, to know where to point. (3) <b>Beamforming</b>: weights applied to the array elements form a beam towards each user and <b>nulls</b> towards interferers, to limit interference. (4) Users well separated in angle are served together; users close in angle are separated by other means (time, frequency or code).</p>
+<p><b>Characteristics.</b> Uses the spatial dimension, so frequency is reused within a cell; needs smart antennas and DSP; gives more capacity and range with less interference; tracks user location or channel; often combined with other access methods and with MU-MIMO.</p>
+<p><b>Example.</b> A 5G base station with a large antenna array sends separate beams to three phones in different directions on the same frequency at the same moment.</p>
+<p><b>Advantages.</b> More capacity without more spectrum; antenna gain (8 elements give about 9 dB); lower transmit power. <b>Disadvantages.</b> Complex hardware and algorithms; users close in angle cannot be separated; mobility makes beam tracking hard.</p>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>CDMA</th><th>SDMA</th></tr>
+<tr><td><b>Users separated by</b></td><td>Unique spreading codes</td><td>Space: direction / location (beams)</td></tr>
+<tr><td><b>Resources shared</b></td><td>Same time and frequency</td><td>Same time and frequency in different beams</td></tr>
+<tr><td><b>Key technology</b></td><td>Spread spectrum, power control, RAKE</td><td>Smart antennas, beamforming, DoA</td></tr>
+<tr><td><b>Interference</b></td><td>Multiple access (self) interference</td><td>Inter-beam interference</td></tr>
+<tr><td><b>Bandwidth</b></td><td>Wide (spread)</td><td>Normal bandwidth</td></tr>
+<tr><td><b>Complexity</b></td><td>Codes, synchronisation</td><td>Antenna array and DSP</td></tr>
+<tr><td><b>Handoff</b></td><td>Soft handoff</td><td>Beam handoff</td></tr>
+</table>
+<p><b>Suggested split:</b> definition (1) + Fig 3.6 and working (3) + characteristics (2) + advantages, disadvantages and example (2) + the CDMA vs SDMA table when it is asked (1). For a plain "What is SDMA" answer drop the table; for a shorter answer drop the example.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">SDMA</span><span class="chip">smart antenna</span><span class="chip">beamforming</span><span class="chip">direction of arrival</span><span class="chip">spatial reuse</span><span class="chip">antenna array</span><span class="chip">nulls</span></div>
@@ -433,7 +490,9 @@
 <!--TOPIC 3.6-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>IDMA (Interleave Division Multiple Access)</b> is a multiple access scheme in which <b>users are distinguished by their user-specific interleavers</b> (random permutations of the coded chips) instead of by spreading codes. All users transmit simultaneously in the same band; the receiver separates them by <b>iterative chip-by-chip multi-user detection</b>. It is considered a special case of CDMA with the advantages of low-cost receivers and flexible rates.</p>
+<p><b>IDMA (Interleave Division Multiple Access)</b> separates users by user-specific interleavers (different random permutations of the coded chips) instead of spreading codes.</p>
+<p>All users transmit together in the same band, and the receiver separates them by iterative chip-by-chip multi-user detection.</p>
+<ul><li>It can be viewed as a variant of CDMA with a low-cost receiver and flexible rates.</li><li>It is mainly a research-level scheme, not widely deployed.</li></ul>
 </div>
 
 <figure class="fig">
@@ -487,7 +546,7 @@
 <div class="cols3">
 <div class="pc good"><h4>Advantages</h4><ul><li>Low-complexity multi-user detection</li><li>No orthogonal codes needed</li><li>Easy rate and power adaptation</li></ul></div>
 <div class="pc bad"><h4>Disadvantages</h4><ul><li>Iterations cause delay</li><li>Needs interleaver management</li><li>Performance depends on user load</li></ul></div>
-<div class="pc use"><h4>Applications</h4><ul><li>Candidate for 4G/5G uplink (NOMA family)</li><li>Satellite and sensor networks</li><li>Research systems</li></ul></div>
+<div class="pc use"><h4>Applications</h4><ul><li>Studied as a candidate for 5G / beyond uplink (NOMA family); research-level</li><li>Satellite and sensor networks</li><li>Research systems</li></ul></div>
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
@@ -502,7 +561,21 @@
 
 <div class="answer"><div class="ah">Model answer: IDMA in detail <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: Nov/Dec 2023 Q2 b, May/Jun 2024 Q2 b.</p>
-<p>Definition (1½) + Fig 3.7 (2½) + working steps (2) + IDMA vs CDMA table (2) + advantages and applications (1).</p>
+<p><b>Definition.</b> Interleave Division Multiple Access distinguishes users by <b>user-specific interleavers</b> (random permutations of the coded chips) instead of spreading codes. All users transmit together in the same band and the receiver separates them by iterative chip-by-chip multi-user detection.</p>
+<p><b>Need.</b> In CDMA, optimal multi-user detection is very complex and code design limits rates. IDMA keeps a simple receiver, and the interleaver is easy to generate for many users.</p>
+<p><b>Working (draw Fig 3.7).</b> (1) Each user's data is <b>FEC-encoded</b> and spread by a low-rate code or repetition; all users may use the same spreading, because it is not the user signature. (2) The chips are permuted by a <b>user-specific interleaver</b> &pi;<sub>k</sub>; the interleaver is the only user signature, so the interleavers must be different and known to the base station. (3) Users transmit together in the same band. (4) At the receiver an <b>elementary signal estimator (ESE)</b> separates users chip by chip; then each user's de-interleaver and decoder work, and <b>extrinsic information</b> is fed back for several iterations until the decisions converge, as in turbo decoding. (5) The complexity grows only linearly with the number of users.</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>IDMA</th><th>CDMA</th></tr>
+<tr><td><b>User signature</b></td><td>User-specific interleaver</td><td>User-specific spreading code</td></tr>
+
+<tr><td><b>Receiver</b></td><td>Iterative chip-by-chip detection (low complexity)</td><td>Correlation, RAKE; multi-user detection is complex</td></tr>
+
+<tr><td><b>Maturity</b></td><td>Research level</td><td>Deployed (IS-95, WCDMA)</td></tr>
+</table>
+
+<p><b>Advantages.</b> Low-complexity multi-user detection; no orthogonal codes needed; easy rate and power adaptation. <b>Disadvantages.</b> Iterations add delay; interleavers must be managed; performance depends on the user load. <b>Applications.</b> Studied for 5G / beyond uplink (NOMA family), satellite and sensor networks; research level.</p>
+<p><b>Suggested split:</b> definition (1&frac12;) + Fig 3.7 (2&frac12;) + working (2) + table (2) + advantages (1).</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">IDMA</span><span class="chip">interleaver</span><span class="chip">chip-by-chip detection</span><span class="chip">iterative decoding</span><span class="chip">ESE</span><span class="chip">user signature</span><span class="chip">FEC</span></div>
@@ -596,22 +669,12 @@
 <!--WR-START-->
 <section class="section-break" id="writeready">
 <h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
-<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and where to find the finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
 <div class="cols2">
 <div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>Multiple access F-T-C-S</b> = <b>F</b>requency (FDMA), <b>T</b>ime (TDMA), <b>C</b>ode (CDMA), <b>S</b>pace (SDMA); IDMA = <b>I</b>nterleaver, OFDMA = <b>O</b>rthogonal subcarriers per user.</li><li><b>GSM TDMA numbers</b>: 200 kHz carrier, 8 slots, frame 4.615 ms, slot 0.577 ms, 156.25 bit periods per slot, 270.8 kb/s.</li><li><b>OFDM in one line</b>: subcarrier spacing &Delta;f = 1/T, so each subcarrier's peak falls on the zeros of the others (orthogonal). <b>Transmitter: IFFT + cyclic prefix; receiver: remove prefix + FFT.</b></li><li><b>Cyclic prefix guards against inter-symbol interference</b>; drawback of OFDM is a high peak-to-average power ratio (PAPR).</li><li><b>MIMO: multiplexing = more speed, diversity = more reliability.</b> Capacity grows about linearly with min(N<sub>t</sub>, N<sub>r</sub>).</li><li><b>CDMA: spread, add, de-spread</b>; users share the same band and time; codes are orthogonal (Walsh).</li></ul></div>
 <div class="pc good"><h4>30-second sketches</h4><ul><li><b>TDMA frame (15 s)</b>: a long box divided into 8 slots with 'User 1 ... User 8'; write 'frame = 4.615 ms' and 'guard time' between slots.</li><li><b>OFDM spectrum (20 s)</b>: five overlapping sinc-shaped humps, each peak sitting where the others cross zero.</li><li><b>OFDM transmitter (30 s)</b>: Data &rarr; Encoder &rarr; QAM mapper &rarr; Serial-to-parallel &rarr; IFFT &rarr; Add cyclic prefix &rarr; D/A &rarr; RF; the receiver is the same chain reversed.</li></ul></div>
 </div>
 <h3>Write-ready answers</h3>
-<div class="answer"><div class="ah">Q: What is TDMA? Explain how TDMA is useful in wireless communication with a suitable example <span class="mk">9 marks</span></div><div class="ab"><p><b>Definition.</b> Time Division Multiple Access is a multiple-access technique in which <b>one frequency channel is shared by several users, each given a different time slot</b> in a repeating frame. A user transmits a short burst only in its own slot; the digital data is compressed in time.</p>
-<p><b>Working (draw the frame).</b> (1) The carrier is divided into <b>frames</b>, each with N <b>slots</b>. (2) The base station assigns one slot per frame to each user. (3) The user sends a <b>burst</b> containing preamble, tail bits, training (synchronisation) bits, data and a <b>guard time</b>. (4) Guard times prevent overlap caused by different propagation delays; strict <b>synchronisation</b> is required. (5) Uplink and downlink use different carriers (FDD) or different slots (TDD).</p>
-<p><b>Features / usefulness.</b> Digital, burst transmission; many users on one carrier (higher capacity than FDMA); <b>battery saving</b> because the transmitter is off outside its slot; <b>easier handoff</b> because the mobile can monitor neighbouring cells in its idle slots; flexible data rate by giving more slots; no inter-user interference in time.</p>
-<p><b>Example: GSM.</b> A 200 kHz carrier is divided into frames of 4.615 ms with 8 slots, so a slot lasts 0.577 ms and holds 156.25 bit periods; the channel rate is 8 &times; 156.25 / 4.615 ms = 270.8 kb/s and 8 users share one carrier.</p>
-<p><b>Disadvantages:</b> synchronisation overhead, guard-time loss, multipath problems at high rates. Compare briefly with FDMA and CDMA.</p></div></div>
-<div class="answer"><div class="ah">Q: What is OFDM? Also explain the OFDMA transmitter and receiver <span class="mk">9 marks</span></div><div class="ab"><p><b>Definition.</b> Orthogonal Frequency Division Multiplexing splits a high-rate data stream into <b>many low-rate streams sent in parallel on closely spaced orthogonal subcarriers</b>. The subcarrier spacing is &Delta;f = 1/T (T = useful symbol time), so the spectrum of each subcarrier is zero at the centre of every other subcarrier and the subcarriers can overlap without interference. Long symbols make OFDM tolerant to multipath fading.</p>
-<p><b>Transmitter (draw the blocks).</b> Data bits &rarr; channel coding &rarr; <b>modulation</b> (QPSK / 16-QAM / 64-QAM) &rarr; <b>serial-to-parallel</b> conversion &rarr; <b>IFFT</b> (creates the time-domain OFDM symbol from the subcarrier values) &rarr; <b>add cyclic prefix</b> (a copy of the symbol's end placed in front, as a guard against inter-symbol interference) &rarr; parallel-to-serial &rarr; D/A converter &rarr; RF up-conversion and antenna.</p>
-<p><b>Receiver.</b> RF down-conversion &rarr; A/D &rarr; <b>remove cyclic prefix</b> &rarr; serial-to-parallel &rarr; <b>FFT</b> &rarr; <b>one-tap equaliser</b> per subcarrier &rarr; demodulation &rarr; decoding &rarr; data.</p>
-<p><b>OFDMA.</b> Orthogonal Frequency Division Multiple Access is the multi-user form of OFDM: the subcarriers are <b>divided into groups and different groups (or time slots) are assigned to different users</b>, according to their channel quality. The base station's transmitter maps each user's data to its own subcarriers before the IFFT; each user's receiver demodulates only its own subcarriers. Used in LTE downlink, Wi-Fi 6 and WiMAX.</p>
-<p><b>Numerical (802.11a).</b> 20 MHz / 64 = 312.5 kHz spacing; T = 3.2 &micro;s; with 0.8 &micro;s prefix the symbol is 4 &micro;s; 48 data subcarriers &times; 6 bits &times; 3/4 / 4 &micro;s = 54 Mb/s.</p>
-<p><b>Advantages:</b> robust to multipath, efficient spectrum, simple equalisation with FFT. <b>Disadvantages:</b> high PAPR, sensitive to frequency offset, cyclic prefix overhead.</p></div></div>
+<p class="muted">The full written answers for topics 3.1 and 3.3 are now inside their model-answer boxes (topic 3.1 and 3.3).</p>
 </section>
 <!--WR-END-->
