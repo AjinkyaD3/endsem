@@ -25,7 +25,7 @@
 <li><b>Route Request (RREQ)</b> is broadcast with source address and sequence number, <b>broadcast id</b>, destination address and last known destination sequence number, hop count. Each node <b>records the reverse route</b> to the source (next hop = the neighbour it came from) and drops duplicates (same source and broadcast id).</li>
 <li>The destination, or an intermediate node with a <b>fresh enough route</b> (destination sequence number at least as large), answers with a <b>Route Reply (RREP)</b> sent <b>unicast along the reverse path</b>; each node on the way installs the <b>forward route</b> to the destination.</li>
 <li>Data is forwarded <b>hop by hop</b> using the next-hop entries; unused routes expire after the <b>active route timeout</b>.</li>
-<li><b>Route maintenance</b>: nodes detect a broken link by <b>HELLO messages</b> or link-layer feedback and send a <b>Route Error (RERR)</b> to the <b>precursors</b> (nodes that use that route); the source re-discovers if still needed.</li>
+<li><b>Route maintenance</b>: nodes detect a broken link by <b>HELLO messages</b> or link-layer feedback and send a <b>Route Error (RERR)</b> to the <b>precursors</b> (nodes that use that route), which delete it; the source starts a new route discovery if it still needs the route.</li>
 <li><b>Expanding ring search</b> limits RREQ flooding by increasing the TTL step by step.</li>
 </ol>
 <table>
@@ -72,7 +72,7 @@
 <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
 <tr><th>Point</th><th>ODMRP (mesh)</th><th>Tree-based (e.g. MAODV)</th></tr>
 <tr><td><b>Structure</b></td><td>Mesh, multiple paths</td><td>Single tree</td></tr>
-<tr><td><b>Mobility</b></td><td>Robust: redundancy</td><td>Tree breaks, needs repair</td></tr>
+<tr><td><b>Mobility</b></td><td>Robust: several redundant paths through the forwarding group, so one broken link does not cut off receivers</td><td>Tree breaks, needs repair</td></tr>
 <tr><td><b>Data overhead</b></td><td>Higher: redundant forwarding</td><td>Lower</td></tr>
 <tr><td><b>Control</b></td><td>Periodic flooding of JOIN QUERY</td><td>Tree maintenance messages</td></tr>
 </table>

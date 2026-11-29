@@ -21,7 +21,12 @@
 <!--TOPIC 5.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Indirect TCP (I-TCP)</b> splits the TCP connection between a fixed host and a mobile host into <b>two separate TCP connections</b> at the <b>access point (foreign agent)</b>: a standard TCP connection over the wired network and a (possibly optimised) TCP connection over the wireless link. <b>Snooping TCP</b> keeps <b>one end-to-end TCP connection</b> but places a <b>snooping agent</b> at the base station that <b>buffers packets, retransmits locally and hides wireless losses</b> from the sender. Both aim to stop TCP from treating <b>wireless losses as congestion</b>.</p>
+<p><b>Indirect TCP (I-TCP)</b> splits a TCP (Transmission Control Protocol) connection into two: one over the wired network and one over the wireless link. <b>Snooping TCP</b> keeps one end-to-end connection; a <b>snooping agent</b> at the access point caches packets and retransmits lost ones locally over the wireless link. Both reduce the effect of wireless loss on TCP.</p>
+<ul>
+<li>In I-TCP the split is made at the <b>access point (foreign agent)</b>, which acts as a proxy for the mobile host.</li>
+<li>In Snooping TCP the agent also <b>suppresses duplicate ACKs</b>, so the sender does not cut its window for a wireless loss.</li>
+<li>The common problem: standard TCP treats <b>wireless losses as congestion</b>.</li>
+</ul>
 </div>
 
 <h3>Indirect TCP</h3>
@@ -46,6 +51,7 @@
 <li>Data is <b>buffered at the AP</b>; the AP <b>acknowledges the FH</b> as soon as it has the data, then forwards it to the MH and retransmits locally if the wireless link loses it.</li>
 <li>On <b>handover</b> the old AP forwards its connection state and buffered data to the new AP; the MH keeps its address.</li>
 </ol>
+<p><b>If the I-TCP proxy crashes:</b> it may already have ACKed data to the fixed host that it has not yet delivered to the mobile host. That data is lost and the fixed host will not resend it, because it believes the data arrived. This is why I-TCP breaks end-to-end semantics.</p>
 
 <h3>Snooping TCP</h3>
 <figure class="fig">
@@ -67,9 +73,10 @@
 <ol class="steps">
 <li>The agent <b>snoops</b> (watches) the TCP data packets going to the MH and ACKs coming back, and keeps a <b>local cache</b> of unacknowledged packets.</li>
 <li>If a packet is <b>lost on the wireless link</b> (duplicate ACK or local timer), the agent <b>retransmits it from its cache</b> immediately; its timer is much shorter than the sender's.</li>
-<li>It <b>suppresses the duplicate ACKs</b> so the fixed sender never starts fast retransmit and never reduces its congestion window.</li>
+<li>It <b>suppresses the duplicate ACKs</b> so the fixed sender does not start fast retransmit and avoids an unnecessary cut of its congestion window, as long as local recovery succeeds before the sender's own timer expires.</li>
 <li>For <b>MH to FH</b> traffic the agent sees missing sequence numbers and sends a <b>NACK</b> (negative acknowledgement) to the MH for selective retransmission.</li>
 </ol>
+<p><b>Loss in the wired part:</b> Snooping TCP does nothing special. The sender's normal TCP recovery (duplicate ACKs, timeout) handles it, because the agent only sees and caches what reaches the access point.</p>
 
 <table>
 <colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
@@ -84,7 +91,7 @@
 </table>
 
 <div class="cols2">
-<div class="pc good"><h4>Advantages</h4><ul><li><b>I-TCP</b>: no change in FH; wireless errors never reach the fixed network; tuned wireless TCP; works with long delays</li><li><b>Snooping</b>: end-to-end semantics; no change in FH or MH software; simple handover; fast local recovery</li></ul></div>
+<div class="pc good"><h4>Advantages</h4><ul><li><b>I-TCP</b>: no change in FH; wireless errors never reach the fixed network; tuned wireless TCP; works with long delays</li><li><b>Snooping</b>: end-to-end semantics; no change in FH software; MH unchanged for downlink data (uplink NACKs need MH support); simple handover; fast local recovery</li></ul></div>
 <div class="pc bad"><h4>Disadvantages</h4><ul><li><b>I-TCP</b>: loss of end-to-end semantics; extra delay; heavy state transfer on handover; AP crash loses data; needs trusted AP</li><li><b>Snooping</b>: wireless link not fully hidden (sender may still time out); needs NACK for MH to FH; fails if TCP headers are encrypted (IPsec), HTTPS/TLS is fine</li></ul></div>
 </div>
 
@@ -92,7 +99,7 @@
 <div class="eq">Throughput &asymp; (MSS / RTT) &times; (1.22 / &radic;p)</div>
 </div>
 <div class="box numerical"><div class="bh">Solved numerical: why splitting or local recovery helps</div>
-<p>MSS = 1460 bytes = 11,680 bits, wireless loss p = 1%. End-to-end RTT = wired 100 ms + wireless 10 ms = <b>110 ms</b>: throughput &asymp; (11,680 / 0.110) &times; 1.22 / 0.1 = <b>1.30 Mb/s</b>. With I-TCP (or local retransmission by the snooping agent) the wireless loss is recovered within the <b>10 ms</b> wireless RTT: throughput on that segment &asymp; (11,680 / 0.010) &times; 12.2 = <b>14.2 Mb/s</b>, so the wireless hop no longer limits TCP. Recovery of a lost packet takes about 10 ms (local) instead of &ge; 110 ms plus the sender's timeout (end-to-end).</p>
+<p>MSS = 1460 bytes = 11,680 bits, wireless loss p = 1%. End-to-end RTT = wired 100 ms + wireless 10 ms = <b>110 ms</b>: throughput &asymp; (11,680 / 0.110) &times; 1.22 / 0.1 = <b>1.30 Mb/s</b>. With I-TCP (or local retransmission by the snooping agent) the wireless loss is recovered within the <b>10 ms</b> wireless RTT: throughput on that segment &asymp; (11,680 / 0.010) &times; 12.2 = <b>14.2 Mb/s</b>, so the wireless hop no longer limits TCP (an idealised estimate for that segment only; end-to-end throughput is still limited by the wired path and the rest of the connection). Recovery of a lost packet takes about 10 ms (local) instead of &ge; 110 ms plus the sender's timeout (end-to-end).</p>
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
@@ -108,7 +115,11 @@
 
 <div class="answer"><div class="ah">Model answer: Indirect TCP and Snooping TCP with diagram <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q5 b, M23 Q5 b, N23 Q5 a (second half).</p>
-<p>Problem statement: TCP treats wireless loss as congestion (1) + I-TCP: Fig 5.1, steps, advantages, disadvantages (4) + Snooping TCP: Fig 5.2, steps, advantages, disadvantages (4). M23 marking: I-TCP 5M (diagram 2 + explanation 3), Snooping TCP 4M (diagram 2 + explanation 2). For "Can Snooping TCP be a transparent TCP?" add: yes, because the agent is invisible to FH and MH, keeps one end-to-end connection and ACK semantics; limits: encrypted headers, NACK support at MH.</p>
+<p><b>Problem.</b> Standard TCP assumes that packet loss means congestion. On a wireless link, loss is mostly caused by bit errors and handovers, so TCP wrongly reduces its window and throughput falls. Both schemes improve TCP over wireless links.</p>
+<p><b>1. Indirect TCP (I-TCP).</b> The TCP connection is <b>split into two</b> at the access point (foreign agent): a normal TCP connection between the fixed host and the access point, and a second, wireless-optimised connection between the access point and the mobile host. The access point acts as a proxy: it acknowledges the fixed host's data and forwards it on the wireless side. <i>Advantages:</i> the wired TCP is not affected by wireless errors, the wireless side can use its own tuned protocol, and losses are repaired locally and quickly. <i>Disadvantages:</i> <b>end-to-end semantics are lost</b> (the fixed host may get an ACK before the mobile receives the data); the access point must buffer data, and if it fails, data it has acknowledged but not delivered is lost; the state must move with the user at handover.</p>
+<p><b>2. Snooping TCP.</b> The TCP connection stays <b>end to end</b>. A <b>snooping agent</b> at the access point watches (snoops) the packets and ACKs in both directions and <b>caches</b> unacknowledged data. When it sees a lost packet (duplicate ACKs or a local timer), it <b>retransmits locally</b> and suppresses the duplicate ACKs so that the sender does not reduce its window. <i>Advantages:</i> end-to-end semantics are kept, there is no change to the fixed host, and the state is soft (loss of the agent only reduces performance). <i>Disadvantages:</i> it does not help against long disconnections, it may need extra support (selective NACKs) at the mobile, and snooping is not possible with encrypted TCP headers.</p>
+<p>Draw both diagrams (Fig 5.1 and Fig 5.2) and end with a 5-row comparison table (connection, semantics, buffering, handover, disconnection).</p>
+<p><b>Suggested split:</b> problem statement (1) + I-TCP: Fig 5.1, steps, advantages, disadvantages (4) + Snooping TCP: Fig 5.2, steps, advantages, disadvantages (4). M23 marking: I-TCP 5M (diagram 2 + explanation 3), Snooping TCP 4M (diagram 2 + explanation 2). For "Can Snooping TCP be a transparent TCP?" add: yes, because the agent is invisible to FH and MH and keeps one end-to-end connection and ACK semantics; limits: encrypted headers, NACK support at MH. For a shorter variant drop the comparison table and keep two advantages and two disadvantages per scheme.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">I-TCP</span><span class="chip">snooping TCP</span><span class="chip">split connection</span><span class="chip">access point proxy</span><span class="chip">local retransmission</span><span class="chip">duplicate ACK suppression</span><span class="chip">NACK</span><span class="chip">end-to-end semantics</span><span class="chip">handover</span></div>
@@ -118,7 +129,12 @@
 <!--TOPIC 5.6-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Mobile TCP (M-TCP)</b> is a TCP enhancement for wireless networks with <b>frequent and long disconnections</b>. It splits the connection like I-TCP, with a <b>Supervisory Host (SH)</b> in the wired network: <b>unmodified TCP between the fixed host and the SH</b>, and an <b>optimised TCP (M-TCP) between the SH and the mobile host</b>. When the mobile host disconnects, the SH <b>shrinks the sender's window to zero</b> so the sender stops and waits (<b>persist mode</b>) instead of timing out, and the sender resumes at full speed when the connection returns, while <b>end-to-end semantics are kept</b>.</p>
+<p><b>Mobile TCP (M-TCP)</b> is a TCP enhancement for wireless links with <b>frequent and long disconnections</b>. It places a <b>Supervisory Host (SH)</b> in the wired network and splits the connection in two parts. When the mobile host disconnects, the SH sets the sender's window to zero, so the sender waits (<b>persist mode</b>) instead of timing out. When the link returns, the sender resumes at full speed.</p>
+<ul>
+<li>Between the fixed host and the SH: <b>unmodified TCP</b> (SH-TCP).</li>
+<li>Between the SH and the mobile host: <b>optimised TCP</b> (M-TCP).</li>
+<li>End-to-end semantics are kept, because the SH does not acknowledge data that the mobile host has not acknowledged.</li>
+</ul>
 </div>
 
 <h3>Working of M-TCP</h3>
@@ -147,6 +163,7 @@
 <li>When the MH <b>reconnects</b>, the SH sends an ACK with the <b>old window size</b>; the sender immediately <b>resumes at full rate</b> (no slow start).</li>
 <li>Losses on the wireless link are handled by the sender's normal retransmission (the SH does not do local retransmission).</li>
 </ol>
+<p><b>Persist timer and zero-window probes:</b> while rwnd = 0, the sender runs a persist timer and sends small window probes. It does not time out or shrink cwnd. When the SH advertises a non-zero window, the sender resumes.</p>
 
 <table>
 <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
@@ -183,7 +200,12 @@
 
 <div class="answer"><div class="ah">Model answer: Working of Mobile TCP with advantages and disadvantages <span class="mk">8 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q5 a, N25 Q5 a (and the M-TCP part of the compare questions in 5.7).</p>
-<p>Definition (1) + Fig 5.3 (2) + working steps 1 to 5 (3) + advantages (1) + disadvantages (1). Mention supervisory host, SH-TCP / M-TCP, persist mode, no slow start.</p>
+<p><b>Aim.</b> M-TCP is designed for <b>frequent and long disconnections</b> (tunnels, dead spots) in which plain TCP would time out, reduce its window to one segment and restart with slow start.</p>
+<p><b>Working (draw Fig 5.3).</b> Like I-TCP, the connection is <b>split</b> at a <b>supervisory host (SH)</b>, normally near the foreign agent. (1) Between the fixed host and the SH, an <b>unmodified TCP</b> is used (the <i>SH-TCP</i>). (2) Between the SH and the mobile host, an <b>optimised TCP</b> (the <i>M-TCP</i>) is used. (3) The SH does <b>not acknowledge the last byte</b> it receives until the mobile host has acknowledged it. (4) When the SH detects that the mobile is <b>disconnected</b> (no ACKs), it sets the sender's <b>window to zero</b> by sending an ACK for the last byte with window size 0; the sender enters persist mode and <b>freezes</b> (no timeout, no slow start, window kept). (5) When the mobile reconnects, the SH reopens the window and the sender continues at <b>full speed</b>.</p>
+<p><b>Advantages.</b> Preserves end-to-end semantics for acknowledged data (the last byte is not ACKed early); no timeout or slow start after disconnection; the SH needs no retransmission buffer; works well for long outages.</p>
+<p><b>Disadvantages.</b> Loss on the wireless link is not repaired locally, so the sender must retransmit it; the SH is extra equipment with extra state; TCP software on the mobile side must be modified; the SH must be handed over when the user moves.</p>
+<p><b>Example.</b> For a 20-second disconnection, standard TCP stays idle until its next retransmission at the 31st second and then slow-starts, losing about 13 seconds in total; M-TCP resumes at once when the link returns (see the solved numerical above).</p>
+<p><b>Suggested split:</b> definition (1) + Fig 5.3 (2) + working steps 1 to 5 (3) + advantages (1) + disadvantages (1). Mention supervisory host, SH-TCP / M-TCP, persist mode and no slow start. For a shorter variant drop the example and keep two advantages and two disadvantages.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">M-TCP</span><span class="chip">supervisory host</span><span class="chip">SH-TCP</span><span class="chip">zero window</span><span class="chip">persist mode</span><span class="chip">withheld ACK</span><span class="chip">disconnection</span><span class="chip">no slow start</span><span class="chip">end-to-end semantics</span></div>
@@ -228,6 +250,12 @@
 <li><b>Fast recovery</b>: set <b>ssthresh = cwnd / 2</b>, cwnd = ssthresh + 3; each extra duplicate ACK adds 1; when the new ACK arrives, cwnd = ssthresh and <b>congestion avoidance</b> continues (no slow start).</li>
 <li><b>Timeout</b>: the severe case: ssthresh = cwnd / 2 and <b>cwnd = 1</b>, back to slow start.</li>
 </ol>
+<p><b>Why three duplicate ACKs?</b> One or two duplicate ACKs can come from simple reordering of segments in the network. Three suggest a real loss, so the sender retransmits at once without waiting for the RTO.</p>
+<ul>
+<li><b>cwnd</b> (congestion window): how much the network can carry; set by the sender.</li>
+<li><b>rwnd</b> (receiver window): how much the receiver can buffer; advertised by the receiver.</li>
+<li><b>ssthresh</b>: the cwnd value at which slow start ends and congestion avoidance begins.</li>
+</ul>
 
 <table>
 <colgroup><col style="width:20%"><col style="width:26%"><col style="width:27%"><col style="width:27%"></colgroup>
@@ -423,7 +451,29 @@
 
 <div class="answer"><div class="ah">Model answer: Compare I-TCP, Snooping TCP and M-TCP <span class="mk">8 to 9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q6 b, N24 Q5 b, N25 Q6 b, M26 Q5 b.</p>
-<p>One line on each scheme and the problem solved (2) + Fig 5.6 (2) + table of 8 points (4) + conclusion on when to use which (1). For 9M add the advantages and disadvantages of each in one line.</p>
+<p><b>Principle of each scheme.</b> All three stop TCP from treating wireless problems as congestion. <b>I-TCP</b> splits the connection into two at the access point (AP). <b>Snooping TCP</b> keeps one end-to-end connection and a snooping agent at the AP caches and retransmits lost packets locally. <b>M-TCP</b> uses a supervisory host (SH) that sets the sender's window to zero during a disconnection, so the sender freezes instead of timing out.</p>
+<table>
+<colgroup><col style="width:18%"><col style="width:27%"><col style="width:27%"><col style="width:28%"></colgroup>
+<tr><th>Point</th><th>I-TCP</th><th>Snooping TCP</th><th>M-TCP</th></tr>
+<tr><td><b>Approach</b></td><td>Split into two TCP connections at the AP (proxy)</td><td>Transparent agent snoops, caches, retransmits locally</td><td>SH splits the connection and freezes the sender with a zero window</td></tr>
+<tr><td><b>End-to-end semantics</b></td><td>Lost: FH may get the ACK before the MH has the data</td><td>Kept</td><td>Kept: last ACK is held until the MH acknowledges</td></tr>
+<tr><td><b>Changes needed</b></td><td>AP (proxy); FH unchanged</td><td>Agent at the AP; NACK support at the MH for uplink data</td><td>SH, and TCP software at the MH</td></tr>
+<tr><td><b>Buffering</b></td><td>AP buffers data it has acknowledged</td><td>Agent caches unacknowledged packets</td><td>SH does not buffer data</td></tr>
+<tr><td><b>Handover</b></td><td>Complex: state and buffered data must move</td><td>Simple: cache is lost, TCP recovers</td><td>Simple: no data buffered at the SH</td></tr>
+<tr><td><b>Long disconnection</b></td><td>AP buffers data, but the wireless-side connection can still time out</td><td>Not handled well: sender may time out</td><td>Handled well: persist mode, resume at once</td></tr>
+<tr><td><b>Encryption</b></td><td>AP must read TCP headers: breaks end-to-end encryption</td><td>Cannot snoop encrypted headers</td><td>SH also works on TCP headers, so header encryption (IPsec) is a problem</td></tr>
+<tr><td><b>Best use</b></td><td>Wired and wireless parts tuned independently</td><td>Frequent short wireless losses</td><td>Long disconnections: trains, tunnels</td></tr>
+</table>
+<p><b>Which to use when.</b></p>
+<table>
+<colgroup><col style="width:55%"><col style="width:45%"></colgroup>
+<tr><th>Situation</th><th>Choice</th></tr>
+<tr><td>Frequent wireless loss</td><td>Snooping TCP</td></tr>
+<tr><td>Long disconnections</td><td>M-TCP</td></tr>
+<tr><td>Tune wired and wireless parts independently</td><td>I-TCP</td></tr>
+<tr><td>Keep end-to-end ACK semantics</td><td>Snooping TCP or M-TCP</td></tr>
+</table>
+<p><b>Suggested split:</b> one line on each scheme and the problem solved (2) + Fig 5.6 (2) + table of 8 points (4) + conclusion on when to use which (1). For 9M add the advantages and disadvantages of each in one line. For a shorter variant keep five table rows and drop the "which to use" table.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">I-TCP</span><span class="chip">Snooping TCP</span><span class="chip">M-TCP</span><span class="chip">end-to-end semantics</span><span class="chip">proxy</span><span class="chip">supervisory host</span><span class="chip">zero window</span><span class="chip">local retransmission</span><span class="chip">comparison</span></div>
@@ -533,7 +583,7 @@
 <tr><td><b>Bearers</b></td><td>GSM CSD, SMS, USSD, GPRS, CDMA: the networks that carry the bits</td></tr>
 </table>
 <p><b>WTP.</b> WTP gives reliability for one request and its response without the connection set-up of TCP. TCP needs a 3-way handshake and a 4-message close, which is wasteful on a slow, high-latency link. Features: transaction ID (TID) for duplicate detection, retransmission until ACK, segmentation and reassembly, abort.</p>
-<p><b>WTP classes.</b> <i>Class 0:</i> unreliable invoke, no result (no ACK, no retransmission). <i>Class 1:</i> reliable invoke, no result (Invoke, then ACK). <i>Class 2:</i> reliable invoke with reliable result, the normal request / response (Get).</p>
+<p><b>WTP classes.</b> <i>Class 0:</i> unreliable invoke, no result (no ACK, no retransmission). <i>Class 1:</i> reliable invoke, no result (Invoke, then ACK). <i>Class 2:</i> reliable invoke with reliable result, the normal request / response (Get). Examples: class 0 is an unreliable push or non-critical notification; class 1 is a reliable one-way push that needs delivery confirmation; class 2 is a normal page request and response.</p>
 <p><b>Working of class 2 (draw Fig 5.8).</b> (1) The initiator (client) sends an Invoke PDU carrying the request and a TID. (2) If the result will take time, the responder sends an optional hold-on ACK, so the initiator does not retransmit. (3) The responder sends the Result PDU with the response data. (4) The initiator sends the final ACK, which completes the transaction. Only 3 packets are needed (Invoke, Result, Ack), against 9 or more for a TCP / HTTP exchange.</p>
 <p><b>Advantages.</b> Light and efficient on slow links; bearer independent; fewer messages than TCP. <b>Disadvantages.</b> Needs a gateway to reach the Web; WTLS to TLS translation exposes data at the gateway.</p>
 <p><b>Suggested split:</b> definition (1) + Fig 5.7 (2) + layer table (5) + comparison with the Internet stack (1). For N23 (WTP + snooping TCP) keep the WTP paragraphs and Fig 5.8 (about 5 marks), cut the table to one line per layer, and answer Snooping TCP from topic 5.5.</p>
@@ -602,6 +652,13 @@
 <li><b>RTT estimation</b>: smoothed RTT and variance give the timer: <b>RTO = SRTT + 4 &times; RTTVAR</b>.</li>
 <li><b>Termination</b>: FIN / ACK in each direction (four messages).</li>
 </ol>
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:27%"><col style="width:27%"></colgroup>
+<tr><th>Point</th><th>Flow control</th><th>Congestion control</th><th>Error control</th></tr>
+<tr><td><b>Purpose</b></td><td>Protect the receiver</td><td>Protect the network</td><td>Reliable delivery</td></tr>
+<tr><td><b>Mechanism</b></td><td>Receiver window (rwnd)</td><td>cwnd with slow start, congestion avoidance, etc.</td><td>Sequence numbers, ACKs, retransmission and RTO</td></tr>
+<tr><td><b>Example problem</b></td><td>Receiver buffer full</td><td>Router queue full</td><td>Lost or corrupted segment</td></tr>
+</table>
 
 <table>
 <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
@@ -924,6 +981,7 @@
 <tr><td><b>Transaction-oriented TCP (T/TCP)</b></td><td>Combines connection set-up, data and teardown into fewer packets for short transactions.</td></tr>
 <tr><td><b>I-TCP, Snooping, M-TCP</b></td><td>See topics 5.5 to 5.7.</td></tr>
 </table>
+<p><b>SACK example:</b> segments 1 to 5 are sent and segment 3 is lost. The receiver reports through SACK that 3 is missing, and the sender resends only segment 3, not segments 3 to 5. <b>Freezing versus retransmission:</b> freezing stops the timers and sending during an outage and keeps cwnd, whereas retransmission resends data that was actually lost.</p>
 
 <div class="box formula"><div class="bh">Formula: time lost without freezing</div>
 <div class="eq">Idle time = time of next RTO after reconnection - reconnection time &nbsp;&nbsp; RTO times: 2<sup>n</sup> - 1 seconds (initial RTO = 1 s)</div>
@@ -1005,6 +1063,7 @@
 <li><b>Execution</b> at the host inside a secure sandbox using local resources; the agent may <b>clone</b> itself or communicate with others.</li>
 <li><b>Return / retract</b>: the agent comes back (or messages) with the result; it is then <b>disposed</b>.</li>
 </ol>
+<p><b>Strong versus weak mobility:</b> in <b>strong</b> mobility the code, data and execution state move, so the agent resumes exactly where it stopped. In <b>weak</b> mobility only code and data move, and the agent restarts from a defined entry point.</p>
 
 <table>
 <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
@@ -1227,20 +1286,12 @@
 <!--WR-START-->
 <section class="section-break" id="writeready">
 <h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
-<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and where to find the finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
 <div class="cols2">
 <div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>I-TCP splits, Snooping spies, M-TCP freezes.</b> Indirect TCP <b>splits</b> the connection at the access point; Snooping TCP <b>spies</b> (buffers and retransmits locally, no split); Mobile TCP <b>freezes</b> the sender during disconnection.</li><li><b>Why plain TCP fails on wireless</b>: it treats every loss as congestion, so it shrinks the window even when the loss was a bit error or a handover.</li><li><b>I-TCP breaks end-to-end semantics</b> (the ACK to the sender may arrive before the data reaches the mobile); <b>Snooping TCP keeps it</b>.</li><li><b>Slow start doubles; congestion avoidance adds 1 per round; 3 duplicate ACKs &rarr; halve (fast retransmit and recovery); timeout &rarr; back to 1.</b></li><li><b>M-TCP trick</b>: when the mobile is disconnected, set the sender's window to <b>zero</b> (the sender is persist-mode frozen); when it returns, reopen the window.</li></ul></div>
 <div class="pc good"><h4>30-second sketches</h4><ul><li><b>I-TCP (25 s)</b>: Fixed host &mdash; (TCP connection 1) &mdash; Access point / base station &mdash; (TCP connection 2, wireless) &mdash; Mobile host. Mark the middle box 'splits'.</li><li><b>Snooping TCP (20 s)</b>: same chain but one dashed connection end to end and a small box 'snooping agent: buffer and retransmit' on the access point.</li><li><b>cwnd graph (20 s)</b>: axes round trips and cwnd; exponential rise to ssthresh, linear rise after, drop to half on 3 duplicate ACKs, drop to 1 on timeout.</li></ul></div>
 </div>
 <h3>Write-ready answers</h3>
-<div class="answer"><div class="ah">Q: Explain Indirect TCP and Snooping TCP <span class="mk">9 marks</span></div><div class="ab"><p><b>Problem.</b> Standard TCP assumes that packet loss means congestion. On a wireless link, loss is mostly caused by bit errors and handovers, so TCP wrongly reduces its window and throughput falls. Both schemes improve TCP over wireless links.</p>
-<p><b>1. Indirect TCP (I-TCP).</b> The TCP connection is <b>split into two</b> at the access point (foreign agent): a normal TCP connection between the fixed host and the access point, and a second, wireless-optimised connection between the access point and the mobile host. The access point acts as a proxy: it acknowledges the fixed host's data and forwards it on the wireless side. <i>Advantages:</i> the wired TCP is not affected by wireless errors, the wireless side can use its own tuned protocol, losses are repaired locally and quickly. <i>Disadvantages:</i> <b>end-to-end semantics are lost</b> (the fixed host may get an ACK before the mobile receives the data), the access point must buffer data and can fail, and the state must move with the user at handover.</p>
-<p><b>2. Snooping TCP.</b> The TCP connection stays <b>end to end</b>. A <b>snooping agent</b> at the access point watches (snoops) the packets and ACKs in both directions, <b>caches</b> unacknowledged data and, when it sees a lost packet (duplicate ACKs or a local timer), <b>retransmits locally</b> and suppresses the duplicate ACKs so that the sender does not reduce its window. <i>Advantages:</i> end-to-end semantics are kept, no change to the fixed host, the state is soft (loss of the agent only reduces performance). <i>Disadvantages:</i> does not help against long disconnections, may need extra support (selective NACKs) for the mobile, and snooping is not possible with encrypted headers.</p>
-<p>Draw both diagrams and end with a 5-row comparison table (connection, semantics, buffering, handover, disconnection).</p></div></div>
-<div class="answer"><div class="ah">Q: Explain Mobile TCP (M-TCP): working, advantages and disadvantages <span class="mk">8 marks</span></div><div class="ab"><p><b>Aim.</b> M-TCP is designed for <b>frequent and long disconnections</b> (tunnels, dead spots) in which plain TCP would time out, reduce its window to one segment and restart with slow start.</p>
-<p><b>Working (draw).</b> Like I-TCP, the connection is <b>split</b> at a <b>supervisory host (SH)</b>, normally near the foreign agent. (1) Between the fixed host and the SH, an <b>unmodified TCP</b> is used (called the <i>SH-TCP</i>). (2) Between the SH and the mobile host, an <b>optimised TCP</b> (called <i>M-TCP</i>) is used. (3) The SH does <b>not acknowledge the last byte</b> it receives until the mobile host has acknowledged it. (4) When the SH detects that the mobile is <b>disconnected</b> (no ACKs), it sets the sender's <b>window to zero</b> by sending an ACK for the last byte with window size 0; the sender enters persist mode and <b>freezes</b> (no timeout, no slow start, window kept). (5) When the mobile reconnects, the SH reopens the window and the sender continues at <b>full speed</b>.</p>
-<p><b>Advantages.</b> Preserves end-to-end semantics for acknowledged data (the last byte is not ACKed early); no timeout or slow start after disconnection; the SH needs no retransmission buffer; works well for long outages.</p>
-<p><b>Disadvantages.</b> Loss on the wireless link is not repaired locally, so the wireless TCP needs its own handling; the SH is extra equipment and state; the changes needed on the mobile side; the SH must move at handover.</p>
-<p><b>Example.</b> A 20-second disconnection costs standard TCP about 13 seconds of lost time (idle until the 31st second plus slow start); M-TCP saves about 11 + 2 = 13 seconds.</p></div></div>
+<p class="muted">The full written answers for topics 5.5 and 5.6 are now inside their model-answer boxes (topic 5.5 and topic 5.6).</p>
 </section>
 <!--WR-END-->

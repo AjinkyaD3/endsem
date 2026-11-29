@@ -87,3 +87,12 @@ The `Deep Learning/`, `Information & Storage Retrieval/` and `Software Project M
 folders are missing from disk (90 tracked files shown as deleted). They are still in git;
 `git restore "Deep Learning" "Information & Storage Retrieval" "Software Project Management"`
 brings them back. Ask the user before restoring.
+
+## Phase 4: final refinement after a second outside review (DONE 29 Nov)
+
+Technical fixes (FR1, NOMA / full-duplex, 5G count, GRE overhead, MTU / DF, Snooping wording, Mathis,
+ACID); write-ready answers moved into topic boxes for 3.1, 3.5, 4.1, 4.2, 5.5, 5.6, 6.1, 6.2 with
+simplified definitions; new 5.7 comparison answer; small subpoints added only where missing (see
+HANDOFF). Review fixes on helper output: I-TCP long-disconnection cell. Layout: removed duplicate
+answer-plan boxes in supp5 to stop a 10% pre-FAQ page. Result: 32 / 39 / 46 / 34 = 151 pages;
+32/32 questions found per unit; revision sheets one page.

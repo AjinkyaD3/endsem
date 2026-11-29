@@ -8,7 +8,7 @@ Two subjects, each with 8 end-semester papers (70 marks): Nov/Dec 2022, May/Jun 
 
 | Folder | Subject | Sub-questions | Pages per unit (3 / 4 / 5 / 6) |
 |---|---|---|---|
-| `Mobile Computing - Ele III/` | Mobile Computing | 128 | 31 / 38 / 45 / 32 |
+| `Mobile Computing - Ele III/` | Mobile Computing | 128 | 32 / 39 / 46 / 34 |
 | `Wireless Communication - Ele IV/` | Wireless | 128 | 20 / 29 / 28 / 19 |
 
 Removed subjects: Deep Learning, Information & Storage Retrieval and Software Project Management were deleted on 29 Nov 2026 (commit `d2539a9`). They are still in git history; restore one with `git checkout e6272f9 -- "Deep Learning"` (same for `"Information & Storage Retrieval"` and `"Software Project Management"`). Restoring the DL surprise pack material needs commit `2216a39` instead of `e6272f9`. Notes about them in `Review_Summary_All_Subjects.md`, `Deep_Learning_and_ISR_May_Jun_2026_update.md` and the helper scripts are kept for that case.
@@ -21,15 +21,16 @@ Other files: `build_pdf.py`, `template.css` (builder and style; `pipeline/templa
 
 Cover and contents (one page), syllabus-order index, topics sorted by how often they were asked (PYQ box, definition, explanation, figure, table, numerical, exam tips, model answer, keywords), syllabus supplement (topics in the syllabus never asked), FAQ listing every PYQ, chapter summary, last-minute keywords with likely questions and tips, quick revision sheet, then memory aids, 30-second sketches and two written answers for the two most-asked topics. The Mobile Computing May/Jun 2023 paper prints no topic names for 5 sub-questions; these are flagged `inferred` and shown as "(includes 1 inferred)".
 
-## Mobile Computing rewrite (28-29 Nov 2026)
+## Mobile Computing rewrite (28-29 Nov 2026, four passes)
 
 Done after an outside review; details and every correction are in `Mobile Computing - Ele III/IMPROVEMENT_PLAN.md`.
 - Technical fixes: 5G 1 ms / 20 Gb/s are targets and peak theoretical values; Snooping TCP fails only with encrypted TCP headers (IPsec), not HTTPS; M-TCP sets rwnd = 0 (cwnd unchanged); mobile OS uses little or no disk swap (compressed RAM), not "no swap".
-- Every PYQ topic's model-answer box is now a complete written answer (bold lead-ins, numbered steps with reasons, example, pros and cons, "Suggested split" line) instead of a mark-split outline, and its definition box is rewritten in short sentences. Exceptions: 3.1, 3.5, 4.1, 4.2, 5.5, 5.6, 6.1, 6.2 keep their outline because the "Write-ready answers" section at the end of the unit already has the full answer; 5.7 (I-TCP vs Snooping vs M-TCP comparison, asked 4 times) keeps its outline and relies on the two Unit 5 write-ready answers (I-TCP + Snooping, M-TCP); 3.7 and 5.12 (asked once) still have outlines.
+- Every PYQ topic's model-answer box is now a complete written answer (bold lead-ins, numbered steps with reasons, example, pros and cons, "Suggested split" line) instead of a mark-split outline, and its definition box is rewritten in short sentences. Only 3.7 and 5.12 (asked once) still have outlines. The former write-ready answers (3.1, 3.5, 4.1, 4.2, 5.5, 5.6, 6.1, 6.2) were moved into their topic boxes; the "Write-ready answers" heading at the end of each unit now holds a one-line pointer. 5.7 has its own comparison answer with a "which to use when" table.
 - Unit 4 uses one running Mobile IP example (MN 192.0.2.10, HA 192.0.2.1, COA 198.51.100.1, CN 203.0.113.20).
 - `supp5.html`: S5.1 (file systems, Coda), S5.3 (mobile databases) and S5.4 (WMLScript and WTA) gained "Model answer (syllabus topic, not yet asked)" boxes.
 - Legacy platforms (Palm OS, Symbian, BlackBerry, Windows Phone, WAP) are labelled legacy.
-- Written by Sonnet helpers (one per unit, source only), reviewed and corrected, then built and checked: 32/32 questions found in every unit; revision sheets one page (67 / 65 / 63 / 67%).
+- Final pass (second outside review): fixes for FR1 range, NOMA / full-duplex as emerging, 5G count double-counting, GRE overhead, MTU with DF bit, Snooping TCP wording, Mathis estimate, mobile-transaction ACID; small subpoints added only where missing (hard vs soft handover, SC-FDMA uplink reason, 5G core roles, deregistration and registration expiry, stale DSR caches, flow vs congestion vs error control, why 3 duplicate ACKs, I-TCP proxy crash, persist timer, WTP class examples, SACK example, strong vs weak mobility, constraint and threat tables in Unit 6, authentication vs authorisation). The duplicate "If asked: answer plan" boxes of S5.1, S5.3, S5.4 were removed (their model answers carry the split).
+- Written by Sonnet helpers (one per unit, source only), reviewed and corrected, then built and checked: 32/32 questions found in every unit; revision sheets one page.
 
 ## How to rebuild
 
@@ -49,7 +50,7 @@ Helper scripts in `pipeline/helpers/`: `reorder.py` (re-order topics after count
 ## Layout rules in force
 
 - Every unit has a one-page revision sheet: it starts on its own page and has a page break after it (`.revision` in `template.css`), and it is tuned per unit with an inline `font-size` on `<section class="revision" id="revision">` so that it fills 60% to 77% of the page. Do not remove that inline size without re-measuring.
-- No page may be less than 55% filled except the last page of a unit and the page just before the FAQ (Mobile Computing Unit 6 page 26 is that page, 27% filled). The other tail sections (supplement, keywords, write-ready answers) flow without forced page breaks, and the order of the tail sections (summary S, keywords K, write-ready W, revision R) is chosen per unit so that the page before the revision sheet is not left short: WC6 = S R K W, all other units S K R W. The cover rows follow the real order automatically (`SECTION_ORDER` in `build_pdf.py`).
+- No page may be less than 55% filled except the last page of a unit and the page just before the FAQ (Mobile Computing Unit 6 page 29 is that page, 27% filled). The other tail sections (supplement, keywords, write-ready answers) flow without forced page breaks, and the order of the tail sections (summary S, keywords K, write-ready W, revision R) is chosen per unit so that the page before the revision sheet is not left short: WC6 = S R K W, all other units S K R W. The cover rows follow the real order automatically (`SECTION_ORDER` in `build_pdf.py`).
 - Measuring: render each page at 30 dpi in gray, count a pixel as ink if its gray value is below 200, take the last ink row above 93% of the page height, fill = that row / page height.
 - If you change a unit's text and the tail sections move, re-run the measurement. `pipeline/helpers/tailorder.py "<subject folder>" <unit> <order>` re-arranges the tail sections (for example SKRW) and rebuilds the unit, and `pipeline/helpers/finalize_rev.py` re-tunes the revision sheet font per unit (both use the order table above and assume the repository path set at the top of `tailorder.py`).
 

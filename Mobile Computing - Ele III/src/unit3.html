@@ -21,7 +21,9 @@
 <!--TOPIC 3.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>5G (Fifth Generation)</b> is the fifth-generation mobile telecommunication standard (ITU name <b>IMT-2020</b>, 3GPP air interface <b>5G NR, New Radio</b>, from 3GPP Release 15). It is designed for <b>very high data rates (up to 20 Gb/s peak, theoretical), ultra-low latency (target about 1 ms), massive device density (1 million devices per sq. km) and flexible, software-defined networks</b>, serving three usage scenarios: <b>eMBB, URLLC and mMTC</b>.</p>
+<p><b>5G (Fifth Generation)</b> is the fifth generation of mobile communication. Its ITU name is <b>IMT-2020</b> (International Mobile Telecommunications-2020). Its radio technology is <b>5G NR (New Radio)</b>, standardised by 3GPP (3rd Generation Partnership Project) from Release 15.</p>
+<p>5G supports three service types: <b>eMBB</b> (enhanced Mobile Broadband), <b>URLLC</b> (Ultra-Reliable Low-Latency Communication) and <b>mMTC</b> (massive Machine-Type Communication).</p>
+<ul><li>Peak download speed: up to <b>20 Gb/s</b> (theoretical).</li><li>Latency: <b>1 ms</b> is a target for URLLC services.</li><li>Device density: a target of <b>1 million devices per sq. km</b>.</li><li>Networks are flexible and software-defined (slicing, SDN, NFV).</li></ul>
 </div>
 
 <h3>The three usage scenarios of 5G</h3>
@@ -40,13 +42,13 @@
 
 <h3>Advances in 5G (key technologies)</h3>
 <ol class="steps">
-<li><b>New spectrum</b>: FR1 (sub-6 GHz, e.g. 3.5 GHz band) for coverage and FR2 (<b>millimetre waves</b>, 24 to 52 GHz) for huge bandwidth (up to 400 MHz per carrier).</li>
+<li><b>New spectrum</b>: FR1 (410 MHz to 7.125 GHz, often called sub-6 GHz; e.g. 3.5 GHz band) for coverage and FR2 (<b>millimetre waves</b>, 24 to 52 GHz) for huge bandwidth (up to 400 MHz per carrier).</li>
 <li><b>Massive MIMO and beamforming</b>: 64 to 256 antenna elements steer narrow beams to each user (see 3.8).</li>
 <li><b>Small cells and ultra-dense networks</b>: many low-power cells (femto/pico) to overcome mmWave's short range.</li>
 <li><b>Flexible NR air interface</b>: scalable numerology (subcarrier spacing 15/30/60/120 kHz), mini-slots, <b>LDPC</b> (data) and <b>Polar</b> (control) channel coding.</li>
 <li><b>Network slicing, SDN and NFV</b>: virtual end-to-end networks on shared hardware, one slice per service (e.g. a URLLC slice for factory robots).</li>
 <li><b>Mobile (Multi-access) Edge Computing, MEC</b>: servers close to the user to cut latency; <b>Cloud-RAN</b> for centralised processing.</li>
-<li><b>Device-to-Device (D2D) and NOMA</b> for efficient use of resources; <b>full-duplex and dual connectivity</b> (LTE + NR).</li>
+<li><b>Dual connectivity</b> (LTE + NR) and <b>Device-to-Device (D2D)</b> communication; <b>NOMA</b> and <b>full-duplex</b> radio are emerging / research techniques, not standard features of every 5G network.</li>
 </ol>
 
 <h3>5G architecture</h3>
@@ -69,6 +71,13 @@
 <figcaption><b>Fig 3.2</b> Simplified 5G architecture: NG-RAN (gNB) and the service-based 5G Core.</figcaption>
 </figure>
 <p><b>Deployment options</b>: <b>NSA (Non-Standalone)</b> uses 5G NR radio with the existing 4G EPC (LTE as anchor); <b>SA (Standalone)</b> uses 5G NR with the full 5G Core and enables slicing and URLLC.</p>
+<p><b>Role of the 5G Core functions in Fig 3.2:</b></p>
+<ul>
+<li><b>AMF</b> (Access and Mobility Management Function): registers and authenticates the phone and tracks where it is.</li>
+<li><b>SMF</b> (Session Management Function): sets up and ends the data session and gives the phone its IP address.</li>
+<li><b>UPF</b> (User Plane Function): forwards the user data packets between the gNB and the data network.</li>
+<li><b>UDM / PCF</b>: the UDM (Unified Data Management) stores subscriber data; the PCF (Policy Control Function) supplies policy rules such as QoS.</li>
+</ul>
 
 <table>
 <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
@@ -102,14 +111,18 @@
 
 <div class="box exam"><div class="bh">Important for exam</div>
 <ul>
-<li>Asked <b>8 times</b> (includes 1 inferred), every year, and 2 more times combined with 4G (the "advancements in 4G and 5G" questions). Forms: "5G short note" (N22, M24), "5G with advantages and disadvantages" (N23), "different technologies under 5G" (M25), "advances in 5G in detail" (N25), "advancements in 4G and 5G" (N24, M26).</li>
+<li>Asked <b>8 times</b> (includes 1 inferred), every year; 2 of these are the combined "advancements in 4G and 5G" questions, also counted under 4G. Forms: "5G short note" (N22, M24), "5G with advantages and disadvantages" (N23), "different technologies under 5G" (M25), "advances in 5G in detail" (N25), "advancements in 4G and 5G" (N24, M26).</li>
 <li>Always draw <b>Fig 3.1</b> (three scenarios) and <b>Fig 3.2</b>, list the <b>key technologies</b> (mmWave, massive MIMO, small cells, slicing, MEC), give the KPI numbers (20 Gb/s, 1 ms, 1 million/sq. km) and <b>advantages, disadvantages</b>.</li>
 </ul>
 </div>
 
 <div class="answer"><div class="ah">Model answer: 5G (short note / technologies / advantages-disadvantages) <span class="mk">8 to 9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q2 a, M23 Q2 a, N23 Q2 b, M24 Q2 a, M25 Q2 b, N25 Q1 a (and the 5G half of N24 Q1 b, M26 Q1 b).</p>
-<p><b>8M:</b> definition and IMT-2020 (1) + three scenarios with Fig 3.1 (2) + key technologies (3) + advantages and disadvantages (2). <b>9M:</b> add the architecture Fig 3.2 with NSA/SA and the 4G vs 5G table. For "different technologies under 5G": expand the seven technology points in the steps above (one line each plus its benefit). For "advantage and disadvantages": give 5 points each, with the mmWave coverage and cost issues.</p>
+<p><b>Definition.</b> 5G is the fifth generation of mobile networks, named IMT-2020 by the ITU. Its radio standard is 3GPP New Radio (NR) from Release 15. It is designed for three kinds of use (draw Fig 3.1): <b>eMBB</b> (very high data rate), <b>URLLC</b> (ultra-reliable, very low latency) and <b>mMTC</b> (a huge number of IoT devices). Target figures: peak rate about 20 Gb/s (theoretical), latency about 1 ms (a URLLC target), up to 10<sup>6</sup> devices per km<sup>2</sup>.</p>
+<p><b>Key technologies (draw Fig 3.2).</b> (1) <b>Millimetre-wave and sub-6 GHz bands</b> give wide bandwidth. (2) <b>Massive MIMO</b>: many antennas serve many users at once. (3) <b>Beamforming</b>: narrow beams follow the user. (4) <b>Small cells</b>: dense low-power base stations (gNB), because mmWave has short range. (5) <b>Network slicing</b>: separate virtual networks for different services. (6) <b>SDN and NFV</b>: a software-defined, virtualised core (5G Core with AMF, SMF, UPF). (7) <b>Edge computing (MEC)</b> puts servers near users to cut delay. (8) <b>Flexible numerology</b>: subcarrier spacing 15 &times; 2<sup>&mu;</sup> kHz.</p>
+<p><b>Advantages.</b> Much higher speed, very low latency (remote surgery, autonomous cars), more connected devices (smart cities), better energy efficiency per bit, network slicing for business needs.</p>
+<p><b>Disadvantages.</b> High cost of deployment (many small cells, new spectrum), short range and poor penetration of mmWave, battery drain, security and privacy risks from a larger attack surface, device compatibility, and rural coverage gaps.</p>
+<p><b>Suggested split:</b> definition and IMT-2020 (1) + three scenarios with Fig 3.1 (2) + key technologies (3) + advantages and disadvantages (2). For 9M add the architecture Fig 3.2 with NSA/SA and the 4G vs 5G table. For "different technologies under 5G", expand the technology points with one line of benefit each. For "advantages and disadvantages", give 5 points each, including mmWave coverage and cost. For a shorter variant, drop the architecture figure and the table.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">IMT-2020</span><span class="chip">5G NR</span><span class="chip">eMBB</span><span class="chip">URLLC</span><span class="chip">mMTC</span><span class="chip">mmWave</span><span class="chip">massive MIMO</span><span class="chip">network slicing</span><span class="chip">MEC</span><span class="chip">gNB</span><span class="chip">NSA / SA</span></div>
@@ -153,6 +166,16 @@
 <li><b>Core network, packet-switched domain</b>: <b>SGSN</b> and <b>GGSN</b> carry IP data to the Internet.</li>
 <li><b>HLR / AuC / EIR</b> hold subscriber profiles, authentication keys and equipment identity.</li>
 </ol>
+
+<p><b>Handover (handoff)</b> keeps a call alive when the user moves from one cell to the next. All W-CDMA cells use the same frequency, which is why a phone can listen to two cells at once.</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Hard handover</th><th>Soft handover (W-CDMA)</th></tr>
+<tr><td><b>Method</b></td><td>Break-before-make: the old link is released, then the new one is set up</td><td>Make-before-break: the new link is set up before the old one is released</td></tr>
+<tr><td><b>Cells in use</b></td><td>One cell at a time (used by GSM and LTE)</td><td>Two or more cells at once</td></tr>
+<tr><td><b>Interruption</b></td><td>A very short break is possible</td><td>No noticeable break; the call is rarely dropped</td></tr>
+<tr><td><b>Radio resources</b></td><td>Fewer</td><td>More, because several cells carry the same call</td></tr>
+</table>
 
 <div class="cols2">
 <div class="pc use"><h4>Features of 3G</h4><ul><li><b>Higher data rates</b>: 144 kb/s to 2 Mb/s (HSPA: 14.4 Mb/s, HSPA+: 21 to 42 Mb/s)</li><li><b>Packet-switched data</b> with circuit-switched voice; always-on connection</li><li>Wideband CDMA, <b>soft handoff</b>, power control</li><li><b>Multimedia</b>: video call, mobile TV, MMS</li><li><b>QoS classes</b>: conversational, streaming, interactive, background</li><li><b>Global roaming</b> and a common standard (IMT-2000)</li><li>Improved security: mutual authentication, 128-bit keys</li></ul></div>
@@ -218,7 +241,8 @@
 <!--TOPIC 3.1-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Evolution of mobile communication</b> is the progression of cellular systems from <b>1G (analog voice, 1980s) to 2G (digital voice and SMS), 2.5G/3G (packet data and multimedia), 4G (all-IP broadband) and 5G (ultra-fast, low-latency, massive IoT)</b>. A <b>generation</b> is a new set of air-interface technology, services and standards, introduced roughly every ten years.</p>
+<p><b>Evolution of mobile communication</b> is the step-by-step change of cellular systems from 1G to 5G. A <b>generation</b> is a new set of radio technology, services and standards, and a new one appears roughly every ten years.</p>
+<ul><li><b>1G</b> (1980s): analog voice. <b>2G</b>: digital voice and SMS.</li><li><b>2.5G / 3G</b>: packet data and multimedia. <b>4G</b>: all-IP broadband.</li><li><b>5G</b>: ultra-fast, low-latency links and massive IoT (huge numbers of connected devices).</li></ul>
 </div>
 
 <h3>Timeline of generations</h3>
@@ -247,7 +271,7 @@
 <tr><th>Point</th><th>1G</th><th>2G / 2.5G</th><th>3G</th><th>4G</th><th>5G</th></tr>
 <tr><td><b>Decade</b></td><td>1980s</td><td>1990s</td><td>2000s</td><td>2010s</td><td>2020s</td></tr>
 <tr><td><b>Signal</b></td><td>Analog</td><td>Digital</td><td>Digital</td><td>Digital</td><td>Digital</td></tr>
-<tr><td><b>Access</b></td><td>FDMA</td><td>TDMA, CDMA</td><td>W-CDMA</td><td>OFDMA, SC-FDMA</td><td>OFDMA (NR), NOMA</td></tr>
+<tr><td><b>Access</b></td><td>FDMA</td><td>TDMA, CDMA</td><td>W-CDMA</td><td>OFDMA, SC-FDMA</td><td>OFDMA (NR); NOMA under research</td></tr>
 <tr><td><b>Switching</b></td><td>Circuit</td><td>Circuit (GPRS: packet)</td><td>Circuit + packet</td><td>All packet (IP)</td><td>All IP, cloud native</td></tr>
 <tr><td><b>Data rate</b></td><td>2.4 kb/s</td><td>9.6 to 171 kb/s (EDGE 384)</td><td>0.384 to 2 Mb/s</td><td>100 Mb/s to 1 Gb/s</td><td>up to 20 Gb/s</td></tr>
 <tr><td><b>Bandwidth</b></td><td>30 kHz</td><td>200 kHz (GSM)</td><td>5 MHz</td><td>up to 20 MHz (100 CA)</td><td>up to 400 MHz</td></tr>
@@ -264,6 +288,16 @@
 <div class="pc good"><h4>Advances in 2G / 2.5G</h4><ul><li>Digital voice, <b>SMS</b>, encryption (A5), SIM, roaming</li><li>Higher capacity with TDMA/CDMA</li><li><b>2.5G</b>: GPRS packet data, MMS, WAP, always-on</li><li><b>2.75G</b>: EDGE, 8-PSK, 384 kb/s</li></ul></div>
 <div class="pc good"><h4>Advances in 3G</h4><ul><li>W-CDMA, 2 Mb/s, <b>packet + circuit</b></li><li>Video calls, mobile Internet, QoS classes</li><li>Soft handoff, global roaming (IMT-2000)</li><li>HSPA/HSPA+ up to 42 Mb/s (3.5G, 3.75G)</li></ul></div>
 </div>
+
+<p><b>Why each generation was replaced:</b> each step fixed one main problem of the one before.</p>
+<table>
+<colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+<tr><th>Step</th><th>Main problem</th><th>Fix</th></tr>
+<tr><td><b>1G to 2G</b></td><td>Analog, no security, low capacity</td><td>Digital voice, encryption, TDMA / CDMA, SMS</td></tr>
+<tr><td><b>2G to 3G</b></td><td>Very low data rate, circuit switching wastes channels</td><td>W-CDMA, packet data, 384 kb/s to 2 Mb/s, video calls</td></tr>
+<tr><td><b>3G to 4G</b></td><td>Only a few Mb/s, separate circuit and packet cores, latency near 100 ms</td><td>All-IP network, OFDMA, MIMO, about 10 ms latency</td></tr>
+<tr><td><b>4G to 5G</b></td><td>Cannot serve huge numbers of devices or very low-delay services</td><td>NR with mmWave, massive MIMO and slicing: eMBB, URLLC, mMTC</td></tr>
+</table>
 
 <div class="box formula"><div class="bh">Formula: download time</div>
 <div class="eq">Time = file size (bits) / data rate (bits per second)</div>
@@ -285,7 +319,15 @@
 
 <div class="answer"><div class="ah">Model answer: Evolution / comparison of mobile generations <span class="mk">9 to 10 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q1 b, N24 Q1 a, N24 Q2 a, M25 Q1 a, N25 Q1 b, M26 Q1 a, M26 Q2 a.</p>
-<p><b>10M (evolution 1G to 3G + challenges and advances):</b> definition (1) + Fig 3.4 (2) + one short paragraph for each of 1G, 2G, 2.5G, 3G with technology, rate, standards (3) + challenges and advances of 2G, 2.5G, 3G (3) + download-time example (1). <b>9M (evolution in detail / compare all):</b> add 4G and 5G rows and the comparison table. <b>"Difference between 2G, 3G, 4G":</b> use only the 2G/3G/4G columns plus switching, access method, bandwidth, data rate, services, standards (8 to 10 rows).</p>
+<p><b>Evolution.</b> Each generation (about every ten years) changed the radio technology and the services. Draw Fig 3.4, then compare:</p>
+<table><tr><th>Generation</th><th>Period</th><th>Technology</th><th>Switching / access</th><th>Rate (peak, theoretical)</th><th>Main service</th></tr>
+<tr><td>1G</td><td>1980s</td><td>AMPS, NMT, TACS (analog)</td><td>Circuit, FDMA</td><td>about 2.4 kb/s</td><td>Voice only</td></tr>
+<tr><td>2G / 2.5G</td><td>1990s</td><td>GSM, IS-95, GPRS, EDGE (digital)</td><td>Circuit (2.5G adds packet), TDMA / CDMA</td><td>9.6 kb/s; GPRS 171.2 kb/s</td><td>Voice, SMS, low-speed data</td></tr>
+<tr><td>3G</td><td>2000s</td><td>UMTS / W-CDMA, CDMA2000, HSPA</td><td>Packet + circuit, CDMA</td><td>384 kb/s to 2 Mb/s (HSPA about 14 Mb/s)</td><td>Mobile internet, video calls</td></tr>
+<tr><td>4G</td><td>2010s</td><td>LTE, LTE-Advanced (OFDMA, MIMO)</td><td>All-IP packet</td><td>100 Mb/s to 1 Gb/s</td><td>HD video, streaming, VoLTE</td></tr>
+<tr><td>5G</td><td>2020s</td><td>NR (mmWave, massive MIMO)</td><td>All-IP, slicing</td><td>1 to 20 Gb/s</td><td>eMBB, URLLC, mMTC</td></tr></table>
+<p><b>Trend.</b> From analog to digital, from voice to data, from circuit to packet switching, from FDMA to TDMA to CDMA to OFDMA, and from kilobits to gigabits per second. <b>Example:</b> a 100 MB file takes about 92 hours on 1G, 23 hours on 2G and about 8 seconds on 4G (peak rates).</p>
+<p><b>Suggested split:</b> <b>10M (evolution 1G to 3G + challenges and advances):</b> definition (1) + Fig 3.4 (2) + one short paragraph for each of 1G, 2G, 2.5G, 3G with technology, rate, standards (3) + challenges and advances of 2G, 2.5G, 3G (3) + download-time example (1). <b>9M (evolution in detail / compare all):</b> add 4G and 5G rows and the comparison table. <b>"Difference between 2G, 3G, 4G":</b> use only the 2G/3G/4G columns plus switching, access method, bandwidth, data rate, services, standards (8 to 10 rows). For a shorter variant, drop the example and the 1G and 5G rows.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">1G analog</span><span class="chip">2G digital</span><span class="chip">GPRS / EDGE</span><span class="chip">3G / HSPA</span><span class="chip">4G LTE</span><span class="chip">5G NR</span><span class="chip">circuit vs packet</span><span class="chip">FDMA / TDMA / CDMA / OFDMA</span><span class="chip">data rate</span><span class="chip">latency</span></div>
@@ -326,7 +368,7 @@
 </figure>
 <ol class="steps">
 <li>The <b>UE</b> attaches to the nearest <b>eNodeB</b>; the MME authenticates it and the P-GW gives it an <b>IP address</b>.</li>
-<li>On the <b>downlink</b> the eNodeB splits the user data across many orthogonal subcarriers (<b>OFDMA</b>); on the <b>uplink</b> <b>SC-FDMA</b> is used because it has a lower peak-to-average power ratio and saves handset battery.</li>
+<li>On the <b>downlink</b> the eNodeB splits the user data across many orthogonal subcarriers (<b>OFDMA</b>); on the <b>uplink</b> <b>SC-FDMA</b> is used. <b>Why:</b> OFDMA has a high peak-to-average power ratio (PAPR), which needs a linear, power-hungry amplifier. SC-FDMA has a lower PAPR, so the phone's amplifier is more efficient and its battery lasts longer. The base station has mains power, so it can afford OFDMA.</li>
 <li><b>MIMO</b> (multiple antennas) sends several data streams in parallel (spatial multiplexing) or one robust stream (diversity).</li>
 <li>The scheduler picks <b>adaptive modulation and coding</b> (QPSK to 64QAM) every 1 ms per user according to channel quality, and <b>HARQ</b> retransmits errors quickly.</li>
 <li>Data travels as IP packets through <b>S-GW and P-GW</b> to the Internet; voice uses <b>VoLTE</b> over IMS.</li>
@@ -390,7 +432,7 @@
 <p class="lead">Fits: M24 Q1 a, N25 Q2 b.</p>
 <p><b>Definition.</b> 4G is the ITU IMT-Advanced generation: an all-IP, packet-switched mobile broadband network giving about 100 Mb/s (high mobility) and 1 Gb/s (low mobility), with about 10 ms latency. Accepted systems are LTE-Advanced (3GPP Release 10) and WiMAX 2 (IEEE 802.16m). Note: LTE Release 8 is often marketed as 4G, but strictly only LTE-Advanced meets IMT-Advanced.</p>
 <p><b>Need.</b> 3G (W-CDMA) kept separate circuit and packet domains, gave only a few Mb/s and had latency near 100 ms, which could not support HD video and online gaming. 4G removed the circuit domain and raised rate and capacity.</p>
-<p><b>Working (draw Fig 3.5).</b> (1) The UE attaches to the nearest eNodeB; the MME authenticates it and the P-GW gives it an IP address, so all services run over IP. (2) Downlink uses <b>OFDMA</b>: data is split over many orthogonal subcarriers, which resists multipath fading. (3) Uplink uses <b>SC-FDMA</b>, which has a low peak-to-average power ratio and saves handset battery. (4) <b>MIMO</b> sends parallel streams (spatial multiplexing) or one robust stream (diversity). (5) Every 1 ms the scheduler picks modulation and coding per user from the channel quality, and HARQ retransmits errors quickly. (6) Packets go through S-GW and P-GW to the Internet; voice is VoLTE over IMS. (7) Handover over X2, and to 3G/2G, keeps the service continuous.</p>
+<p><b>Working (draw Fig 3.5).</b> (1) The UE attaches to the nearest eNodeB; the MME authenticates it and the P-GW gives it an IP address, so all services run over IP. (2) Downlink uses <b>OFDMA</b>: data is split over many orthogonal subcarriers, which resists multipath fading. (3) Uplink uses <b>SC-FDMA</b>: its lower peak-to-average power ratio (PAPR) lets the phone's amplifier work efficiently and saves battery, while the mains-powered base station can afford the high-PAPR OFDMA. (4) <b>MIMO</b> sends parallel streams (spatial multiplexing) or one robust stream (diversity). (5) Every 1 ms the scheduler picks modulation and coding per user from the channel quality, and HARQ retransmits errors quickly. (6) Packets go through S-GW and P-GW to the Internet; voice is VoLTE over IMS. (7) Handover over X2, and to 3G/2G, keeps the service continuous.</p>
 <p><b>Specifications.</b> Peak (theoretical) values; real-world speeds are lower.</p>
 <table><tr><th>Parameter</th><th>4G (LTE-Advanced)</th></tr>
 <tr><td>Peak rate</td><td>100 Mb/s (high mobility), 1 Gb/s (low mobility)</td></tr>
@@ -665,6 +707,7 @@
 <div class="pc use"><h4>Types of antenna systems</h4><ul><li><b>SISO</b>: 1 transmit, 1 receive antenna</li><li><b>SIMO</b>: 1 Tx, many Rx (receive diversity)</li><li><b>MISO</b>: many Tx, 1 Rx (transmit diversity)</li><li><b>MIMO</b>: many Tx, many Rx</li><li><b>SU-MIMO</b>: all streams to one user; <b>MU-MIMO</b>: streams to different users at once</li></ul></div>
 <div class="pc use"><h4>MIMO gains</h4><ul><li><b>Spatial multiplexing</b>: parallel streams, rate up to min(Nt, Nr) times (ideal)</li><li><b>Diversity</b> (e.g. Alamouti STBC): reliability</li><li><b>Beamforming</b>: array gain, less interference</li><li>Same bandwidth and power, no extra spectrum</li></ul></div>
 </div>
+<p><b>Beamforming vs Massive MIMO:</b> Massive MIMO means many antennas serving many users at the same time. Beamforming means shaping the signal toward one user, and Massive MIMO uses beamforming to give each user its own beam. <b>A higher rate needs:</b> independent spatial paths, rich scattering (many reflections), good SNR and accurate channel knowledge at the transmitter.</p>
 
 <h3>How Massive MIMO works</h3>
 <ol class="steps">
@@ -902,23 +945,12 @@
 <!--WR-START-->
 <section class="section-break" id="writeready">
 <h2 class="topic"><span class="tno">&#9998;</span>Memory aids, 30-second sketches and write-ready answers</h2>
-<p class="muted">Short tricks to remember the points, quick drawing recipes, and finished answers for the two most-asked questions of this unit. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
+<p class="muted">Short tricks to remember the points, quick drawing recipes, and where to find the finished answers for the two most-asked questions. Use the answers as a model: keep the same order of headings, figure, formulas and example.</p>
 <div class="cols2">
 <div class="pc use"><h4>Memory aids and tricks</h4><ul><li><b>One-line each: 1G analog voice, 2G digital voice + SMS, 3G mobile data and video, 4G all-IP broadband, 5G very fast + very low delay + huge number of devices.</b></li><li><b>Technology names A-G-W-L-N</b> = <b>A</b>MPS (1G), <b>G</b>SM (2G), <b>W</b>-CDMA / UMTS (3G), <b>L</b>TE (4G), <b>N</b>R (5G).</li><li><b>5G triangle E-U-M</b> = <b>e</b>MBB (enhanced mobile broadband), <b>U</b>RLLC (ultra-reliable low-latency), <b>m</b>MTC (massive machine-type communication).</li><li><b>5G key technologies</b>: mmWave, massive MIMO, beamforming, small cells, network slicing, SDN / NFV, edge computing. Target figures: about 20 Gbit/s peak, 1 ms latency, 10<sup>6</sup> devices per km<sup>2</sup>.</li><li><b>Rates to remember</b>: 1G 2.4 kb/s, 2G 9.6 kb/s, 2.5G GPRS 171.2 kb/s, 3G 384 kb/s (up to 2 Mb/s), 4G 100 Mb/s to 1 Gb/s, 5G 1 to 20 Gb/s (peak, theoretical).</li><li><b>Switching</b>: 1G / 2G voice use circuit switching; 4G is fully packet (IP) switched; 2.5G added packet data (GPRS).</li></ul></div>
 <div class="pc good"><h4>30-second sketches</h4><ul><li><b>Generations timeline (20 s)</b>: a horizontal arrow with five ticks 1G, 2G, 3G, 4G, 5G; under each write the technology (AMPS, GSM, UMTS, LTE, NR) and the main service.</li><li><b>5G triangle (15 s)</b>: draw a triangle with eMBB, URLLC, mMTC at the corners and a use case beside each (video, self-driving, sensors).</li></ul></div>
 </div>
 <h3>Write-ready answers</h3>
-<div class="answer"><div class="ah">Q: Explain 5G: technologies, advantages and disadvantages <span class="mk">8-9 marks</span></div><div class="ab"><p><b>Definition.</b> 5G is the fifth generation of mobile networks (standard: 3GPP New Radio, NR). It is designed for three kinds of use: <b>eMBB</b> (very high data rate), <b>URLLC</b> (ultra-reliable, very low latency) and <b>mMTC</b> (a huge number of IoT devices). Target figures: peak rate about 20 Gbit/s, latency about 1 ms, up to 10<sup>6</sup> devices per km<sup>2</sup>.</p>
-<p><b>Key technologies (draw the architecture).</b> (1) <b>Millimetre-wave and sub-6 GHz bands</b> give wide bandwidth. (2) <b>Massive MIMO</b>: many antennas serve many users at once. (3) <b>Beamforming</b>: narrow beams follow the user. (4) <b>Small cells</b>: dense low-power base stations (the gNB) because mmWave has short range. (5) <b>Network slicing</b>: separate virtual networks for different services. (6) <b>SDN and NFV</b>: software-defined, virtualised core (5G Core with AMF, SMF, UPF). (7) <b>Edge computing (MEC)</b> puts servers near users to cut delay. (8) <b>Flexible numerology</b>: subcarrier spacing 15 &times; 2<sup>&mu;</sup> kHz.</p>
-<p><b>Advantages.</b> Much higher speed, very low latency (remote surgery, autonomous cars), more connected devices (smart cities), better energy efficiency per bit, network slicing for business needs.</p>
-<p><b>Disadvantages.</b> High cost of deployment (many small cells, new spectrum), short range and poor penetration of mmWave, battery drain, security and privacy of a larger attack surface, device compatibility, and rural coverage gaps.</p></div></div>
-<div class="answer"><div class="ah">Q: Explain the evolution of mobile generations from 1G to 5G and compare them <span class="mk">9-10 marks</span></div><div class="ab"><p><b>Evolution.</b> Each generation (about every ten years) changed the radio technology and the services.</p>
-<table><tr><th>Generation</th><th>Period</th><th>Technology</th><th>Switching / access</th><th>Rate</th><th>Main service</th></tr>
-<tr><td>1G</td><td>1980s</td><td>AMPS, NMT, TACS (analog)</td><td>Circuit, FDMA</td><td>about 2.4 kb/s</td><td>Voice only</td></tr>
-<tr><td>2G / 2.5G</td><td>1990s</td><td>GSM, IS-95, GPRS, EDGE (digital)</td><td>Circuit (2.5G adds packet), TDMA / CDMA</td><td>9.6 kb/s; GPRS 171.2 kb/s</td><td>Voice, SMS, low-speed data</td></tr>
-<tr><td>3G</td><td>2000s</td><td>UMTS / W-CDMA, CDMA2000, HSPA</td><td>Packet + circuit, CDMA</td><td>384 kb/s to 2 Mb/s (HSPA about 14 Mb/s)</td><td>Mobile internet, video calls</td></tr>
-<tr><td>4G</td><td>2010s</td><td>LTE, LTE-Advanced (OFDMA, MIMO)</td><td>All-IP packet</td><td>100 Mb/s to 1 Gb/s</td><td>HD video, streaming, VoLTE</td></tr>
-<tr><td>5G</td><td>2020s</td><td>NR (mmWave, massive MIMO)</td><td>All-IP, slicing</td><td>1 to 20 Gb/s</td><td>eMBB, URLLC, mMTC</td></tr></table>
-<p><b>Trend.</b> From analog to digital, from voice to data, from circuit to packet switching, from FDMA to TDMA to CDMA to OFDMA, and from kilobits to gigabits per second. <b>Example:</b> a 100 MB file takes about 92 hours on 1G, 23 hours on 2G and about 8 seconds on 4G (peak rates).</p></div></div>
+<p class="muted">The full written answers for topics 3.5 and 3.1 are now inside their model-answer boxes (topic 3.5 and 3.1).</p>
 </section>
 <!--WR-END-->
