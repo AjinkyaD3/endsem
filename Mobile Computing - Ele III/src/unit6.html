@@ -596,7 +596,11 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 <!--TOPIC 6.4-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>The <b>Android application framework</b> (the <b>Java API framework</b> layer) is the set of <b>APIs and system services</b> through which apps use the Android system: managers for activities, windows, resources, location, telephony and notifications, plus the <b>four app components</b> (Activities, Services, Broadcast Receivers, Content Providers). It sits above the native libraries and Android Runtime and the Linux kernel.</p>
+<p>The <b>Android application framework</b> (the <b>Java API framework</b> layer) is the set of <b>APIs and system services</b> that apps use to access the Android system. It contains managers for activities, windows, resources, location, telephony and notifications. It sits above the native libraries, the Android Runtime (ART) and the Linux kernel.</p>
+<ul>
+<li>Apps are built from <b>four components</b>: Activity, Service, Broadcast Receiver and Content Provider.</li>
+<li>Components are started by <b>Intents</b> (messages) and declared in <b>AndroidManifest.xml</b>.</li>
+</ul>
 </div>
 
 <h3>Android software stack</h3>
@@ -677,7 +681,23 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 
 <div class="answer"><div class="ah">Model answer: Application framework of Android OS <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q7 a, N25 Q7 a.</p>
-<p>Android overview and the 5 layers (1) + Fig 6.8 (2) + framework managers table (3) + four components and intents (2) + life cycle and features (1).</p>
+<p><b>Definition.</b> Android is an open-source, Linux-based mobile OS. Its application framework is the Java API layer that gives apps ready-made managers and services, so apps do not talk to hardware directly.</p>
+<p><b>Android stack (draw Fig 6.8, bottom to top).</b> (1) <b>Linux kernel</b>: drivers, memory and power management, security, Binder IPC. (2) <b>HAL</b>: standard interfaces to camera, audio, Bluetooth and sensors. (3) <b>Native C/C++ libraries</b> (SQLite, OpenGL ES, WebView, media) and <b>ART</b>, the runtime that runs app bytecode (Dalvik before Android 5.0). (4) <b>Java API framework</b> (below). (5) <b>Applications</b>: system apps (dialer, browser, camera) and third-party apps.</p>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Framework component</th><th>Function</th></tr>
+<tr><td><b>Activity Manager</b></td><td>Life cycle of activities and the back stack</td></tr>
+<tr><td><b>Window Manager</b></td><td>Windows, surfaces and display</td></tr>
+<tr><td><b>View System</b></td><td>UI widgets and layouts</td></tr>
+<tr><td><b>Content Providers</b></td><td>Share data (contacts, media) between apps by URI</td></tr>
+<tr><td><b>Package Manager</b></td><td>Installed apps and their permissions</td></tr>
+<tr><td><b>Telephony, Location, Resource, Notification Managers</b></td><td>Calls and SMS; GPS and network location; strings and images; status-bar alerts</td></tr>
+</table>
+<p><b>Four app components.</b> <b>Activity</b>: one screen with a UI. <b>Service</b>: background work without UI (music, sync). <b>Broadcast Receiver</b>: reacts to events such as low battery or SMS. <b>Content Provider</b>: shared structured data. An <b>Intent</b> is the message that starts a component; AndroidManifest.xml declares the components and permissions.</p>
+<p><b>Activity life cycle (Fig 6.9).</b> onCreate, onStart, onResume (running), onPause, onStop, onDestroy; onRestart when a stopped activity returns.</p>
+<p><b>Example: opening the camera app.</b> (1) The user taps the camera icon; the launcher app sends an Intent. (2) The Activity Manager (framework) finds the camera app through the Package Manager, checks permission and starts its main Activity. (3) The View System and Window Manager draw the preview screen. (4) The app calls the camera API; the call passes through ART and native libraries to the camera HAL. (5) The HAL calls the Linux kernel camera driver, which reads the sensor. Calls between processes use Binder IPC.</p>
+<p><b>Features.</b> Reusable, replaceable components; each app in its own process sandbox; resources separate from code; permission model.</p>
+<p><b>Suggested split:</b> Android overview and the 5 layers (1) + Fig 6.8 (2) + framework managers table (3) + four components and intents (2) + life cycle and features (1). For a shorter variant, keep the table and the four components and drop the example and the life cycle.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">Android stack</span><span class="chip">Activity</span><span class="chip">Service</span><span class="chip">Broadcast Receiver</span><span class="chip">Content Provider</span><span class="chip">Intent</span><span class="chip">AndroidManifest</span><span class="chip">ART</span><span class="chip">Binder</span><span class="chip">life cycle</span></div>
@@ -687,7 +707,8 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 <!--TOPIC 6.8-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>In a <b>monolithic kernel</b> design the <b>entire operating system (process and memory management, file systems, device drivers, networking) runs in kernel space as one large program</b>, with services calling each other directly. In a <b>microkernel</b> design the kernel keeps <b>only the minimum</b> (address-space and thread management, inter-process communication and basic scheduling); the <b>file system, device drivers and network stack run as separate servers in user space</b> and communicate by <b>message passing</b>.</p>
+<p>A <b>monolithic kernel</b> runs the <b>entire operating system in kernel space as one large program</b>. This includes process and memory management, file systems, device drivers and networking, and the services call each other directly.</p>
+<p>A <b>microkernel</b> keeps <b>only the minimum</b> in the kernel: address-space and thread management, inter-process communication (IPC) and basic scheduling. The <b>file system, device drivers and network stack run as separate servers in user space</b> and communicate by <b>message passing</b>.</p>
 </div>
 
 <h3>Monolithic versus microkernel design</h3>
@@ -748,7 +769,22 @@ class MainActivity : AppCompatActivity() {   struct ContentView: View {
 
 <div class="answer"><div class="ah">Model answer: Monolithic versus microkernel design <span class="mk">8 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q7 b, M26 Q7 b.</p>
-<p>Definitions (1) + Fig 6.10 a and b (3) + explanation of each design (1) + comparison table of 6 rows (2) + examples and hybrid kernels (1).</p>
+<p><b>Definition.</b> The kernel is the core of the OS that manages the CPU, memory and devices. In a <b>monolithic</b> kernel all OS services (scheduler, memory manager, file system, drivers, network stack) run in kernel space as one program. In a <b>microkernel</b> only the minimum (address spaces, scheduling, IPC) stays in the kernel; the other services run as servers in user space and communicate by message passing. Draw Fig 6.10 with panels (a) and (b).</p>
+<p><b>Working.</b> Monolithic: (1) an app makes a system call; (2) the CPU switches to kernel mode; (3) the file system and driver, both inside the kernel, serve it by direct function calls; (4) the result returns to the app. Microkernel: (1) the app sends a message to the file server; (2) the microkernel passes it by IPC; (3) the file server messages the driver server, which talks to the hardware; (4) replies come back by messages. This costs extra mode and context switches.</p>
+<table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>Point</th><th>Monolithic kernel</th><th>Microkernel</th></tr>
+<tr><td><b>Structure</b></td><td>All services in one kernel-space program</td><td>Minimal kernel; services as user-space servers</td></tr>
+<tr><td><b>Communication</b></td><td>Direct function calls</td><td>Message passing (IPC)</td></tr>
+<tr><td><b>Performance</b></td><td>Fast, few context switches</td><td>Slower because of IPC overhead</td></tr>
+<tr><td><b>Reliability</b></td><td>A faulty driver can crash the whole OS</td><td>A failed server can be restarted; kernel survives</td></tr>
+<tr><td><b>Security</b></td><td>Large trusted code base</td><td>Small trusted kernel, easier to verify</td></tr>
+<tr><td><b>Examples</b></td><td>Linux (Android), classic Unix</td><td>QNX, MINIX 3, L4, Symbian (EKA2), HarmonyOS (microkernel based)</td></tr>
+</table>
+<p><b>Hybrid kernels.</b> Windows NT and Apple XNU (iOS, macOS) combine both ideas: a microkernel-style structure with many services kept in kernel space for speed.</p>
+<p><b>Advantages and disadvantages.</b> Monolithic: speed and simple design, but a large code base and a bug in one part can crash everything. Microkernel: reliability, security and modularity, but IPC overhead and more complex design.</p>
+<p><b>Conclusion.</b> Use monolithic where speed and wide hardware support matter (Android on Linux); use a microkernel where safety and reliability matter (QNX in cars).</p>
+<p><b>Suggested split:</b> definitions (1) + Fig 6.10 a and b (3) + explanation of each design (1) + comparison table of 6 rows (2) + examples and hybrid kernels (1). For a shorter variant, drop the working steps and write the table with 4 rows.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">monolithic kernel</span><span class="chip">microkernel</span><span class="chip">kernel space</span><span class="chip">user space</span><span class="chip">IPC</span><span class="chip">message passing</span><span class="chip">hybrid kernel</span><span class="chip">QNX</span><span class="chip">Linux</span><span class="chip">XNU</span></div>

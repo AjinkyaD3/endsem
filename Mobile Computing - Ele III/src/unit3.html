@@ -618,7 +618,13 @@
 <!--TOPIC 3.8-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>MIMO (Multiple-Input Multiple-Output)</b> uses <b>multiple antennas at both the transmitter and the receiver</b> to send several data streams over the same frequency and time (spatial multiplexing) or to improve reliability (diversity). <b>Massive MIMO</b> is MIMO with a <b>very large antenna array at the base station (typically 64, 128 or more elements)</b> that serves <b>many users at the same time and frequency</b> using narrow beams (beamforming). It is a core technology of 5G.</p>
+<p><b>MIMO (Multiple-Input Multiple-Output)</b> uses <b>multiple antennas at both the transmitter and the receiver</b>. It improves data rate or reliability on the same frequency and time, without extra bandwidth.</p>
+<p><b>Massive MIMO</b> is MIMO with a <b>very large antenna array at the base station</b>, from tens to hundreds of elements (for example 64T64R). It serves <b>many users at the same time and frequency</b> (MU-MIMO) using narrow beams, and it is a core technology of 5G.</p>
+<ul>
+<li><b>Spatial diversity</b>: the same data on several antennas, for more reliability.</li>
+<li><b>Spatial multiplexing</b>: different streams on different antennas, for a higher data rate.</li>
+<li><b>Beamforming</b>: focuses signal energy toward a user.</li>
+</ul>
 </div>
 
 <h3>MIMO and Massive MIMO</h3>
@@ -657,7 +663,7 @@
 
 <div class="cols2">
 <div class="pc use"><h4>Types of antenna systems</h4><ul><li><b>SISO</b>: 1 transmit, 1 receive antenna</li><li><b>SIMO</b>: 1 Tx, many Rx (receive diversity)</li><li><b>MISO</b>: many Tx, 1 Rx (transmit diversity)</li><li><b>MIMO</b>: many Tx, many Rx</li><li><b>SU-MIMO</b>: all streams to one user; <b>MU-MIMO</b>: streams to different users at once</li></ul></div>
-<div class="pc use"><h4>MIMO gains</h4><ul><li><b>Spatial multiplexing</b>: parallel streams, rate multiplied by min(Nt, Nr)</li><li><b>Diversity</b> (e.g. Alamouti STBC): reliability</li><li><b>Beamforming</b>: array gain, less interference</li><li>Same bandwidth and power, no extra spectrum</li></ul></div>
+<div class="pc use"><h4>MIMO gains</h4><ul><li><b>Spatial multiplexing</b>: parallel streams, rate up to min(Nt, Nr) times (ideal)</li><li><b>Diversity</b> (e.g. Alamouti STBC): reliability</li><li><b>Beamforming</b>: array gain, less interference</li><li>Same bandwidth and power, no extra spectrum</li></ul></div>
 </div>
 
 <h3>How Massive MIMO works</h3>
@@ -675,7 +681,7 @@
 <tr><td><b>Users per resource</b></td><td>1 to 4</td><td>10 to 40 at once (MU-MIMO)</td></tr>
 <tr><td><b>Processing</b></td><td>spatial multiplexing / diversity</td><td>beamforming with linear precoding</td></tr>
 <tr><td><b>Beams</b></td><td>wide / sector</td><td>narrow, per user</td></tr>
-<tr><td><b>Capacity gain</b></td><td>about min(Nt, Nr) times</td><td>10 times or more per cell</td></tr>
+<tr><td><b>Capacity gain</b></td><td>up to min(Nt, Nr) times (ideal)</td><td>10 times or more per cell</td></tr>
 <tr><td><b>Used in</b></td><td>LTE, Wi-Fi 4/5</td><td>5G NR (mid-band, mmWave)</td></tr>
 </table>
 
@@ -704,7 +710,23 @@
 
 <div class="answer"><div class="ah">Model answer: MIMO and Massive MIMO <span class="mk">8 to 9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q2 b (Massive MIMO, 9M), N25 Q2 a (MIMO, 8M).</p>
-<p><b>Massive MIMO 9M:</b> definition (1) + Fig 3.8 b (2) + working steps (3) + table with MIMO (1) + advantages and disadvantages (1) + numerical (1). <b>MIMO 8M:</b> definition (1) + Fig 3.8 a with channel matrix (2) + types and gains (3) + formula/numerical (1) + advantages (1).</p>
+<p><b>Definition.</b> MIMO uses several antennas at the transmitter and the receiver to raise data rate or reliability without extra bandwidth. Massive MIMO is MIMO with tens to hundreds of base-station antennas (for example 64T64R) serving many users at once; it is used in 5G NR.</p>
+<p><b>Types.</b> SISO (1 Tx, 1 Rx), SIMO (1 Tx, many Rx), MISO (many Tx, 1 Rx) and MIMO (many Tx, many Rx). SU-MIMO sends all streams to one user; MU-MIMO sends streams to different users at the same time. Draw Fig 3.8 a: a 2x2 link with channel matrix H, where y = Hx + n.</p>
+<p><b>Techniques.</b> (1) <b>Spatial diversity</b>: the same data is sent over several antennas (for example Alamouti STBC), so at least one path is likely to be good; this gives reliability, not speed. (2) <b>Spatial multiplexing</b>: different streams are sent from different antennas on the same frequency, and the receiver separates them using H; this gives data rate. The ideal capacity gain is at most min(Nt, Nr) times, and the real gain depends on SNR and on how independent the paths are. Example (theoretical): 20 MHz, SNR 20 dB: one stream 133.2 Mb/s, ideal 4x4 about 532.7 Mb/s. (3) <b>Beamforming</b>: the weights of the antennas are set to focus energy toward one user; array gain = 10 log<sub>10</sub>(M) dB, which is 18.1 dB for M = 64.</p>
+<p><b>Massive MIMO working (draw Fig 3.8 b).</b> (1) The base station has M = 64 or more antennas, many more than the number of users K. (2) Users send pilot signals in the uplink; in TDD the base station uses channel reciprocity to learn the downlink channel. (3) It computes precoding weights (maximum ratio transmission or zero-forcing) and forms one narrow beam per user. (4) All K users are served on the same time-frequency resource (MU-MIMO); with large M the user channels become nearly orthogonal, so interference is low.</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>MIMO (conventional)</th><th>Massive MIMO</th></tr>
+<tr><td><b>Antennas at BS</b></td><td>2 to 8</td><td>64 to 256 or more</td></tr>
+<tr><td><b>Users per resource</b></td><td>1 to 4</td><td>many users at once (MU-MIMO)</td></tr>
+<tr><td><b>Main technique</b></td><td>multiplexing / diversity</td><td>beamforming, linear precoding</td></tr>
+<tr><td><b>Beams</b></td><td>wide / sector</td><td>narrow, per user</td></tr>
+<tr><td><b>Capacity gain</b></td><td>up to min(Nt, Nr) times (ideal)</td><td>large per-cell gain</td></tr>
+<tr><td><b>Used in</b></td><td>LTE, Wi-Fi 4/5</td><td>5G NR</td></tr>
+</table>
+<p><b>Example.</b> A 64-element 5G base station at a stadium sends a separate beam to each phone on the same channel.</p>
+<p><b>Advantages.</b> Higher capacity and rate, better energy efficiency, less interference, no extra spectrum. <b>Disadvantages.</b> Pilot contamination (reused pilots), complex hardware with many RF chains to calibrate, heavy baseband processing, channel estimation is practical mainly in TDD (reciprocity) and harder in FDD.</p>
+<p><b>Suggested split:</b> Massive MIMO 9M: definition (1) + Fig 3.8 b (2) + working steps (3) + table with MIMO (1) + advantages and disadvantages (1) + numerical (1). MIMO 8M: definition (1) + Fig 3.8 a with channel matrix (2) + types and techniques (3) + formula or numerical (1) + advantages (1). For a shorter variant, drop the table (MIMO question) or the types paragraph (Massive MIMO question).</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">MIMO</span><span class="chip">Massive MIMO</span><span class="chip">spatial multiplexing</span><span class="chip">diversity</span><span class="chip">beamforming</span><span class="chip">MU-MIMO</span><span class="chip">channel matrix H</span><span class="chip">pilot contamination</span><span class="chip">TDD reciprocity</span><span class="chip">array gain</span></div>

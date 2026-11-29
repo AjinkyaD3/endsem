@@ -3,7 +3,7 @@
 
 <h3 class="supp">S5.1 Support for mobility: file systems and consistency <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p>A <b>mobile file system</b> lets a user access and update files from a mobile device that is often <b>disconnected or weakly connected</b>. It uses <b>caching and hoarding</b> of files on the device, allows <b>disconnected operation</b>, and keeps data <b>consistent</b> with the server by detecting and resolving conflicts when the device reconnects. The classic example is <b>Coda</b>.</p></div>
+<p>A <b>mobile file system</b> lets a user read and update files from a device that is often <b>disconnected or weakly connected</b>. The device keeps local copies of files by <b>caching and hoarding</b>. It allows <b>disconnected operation</b>. When the link returns, it detects and resolves conflicts so the data is <b>consistent</b> with the server again. The classic example is <b>Coda</b> (Carnegie Mellon University).</p></div>
 <figure class="fig">
 <svg viewBox="0 0 680 200" width="650">
   <g font-size="10.5" text-anchor="middle">
@@ -30,6 +30,17 @@
 <div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div><p>Need (1) + Fig 5.16 (3) + caching, hoarding, consistency, conflict handling (3) + Coda example and numerical (2).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">Coda</span><span class="chip">hoarding</span><span class="chip">disconnected operation</span><span class="chip">reintegration</span><span class="chip">callbacks</span><span class="chip">optimistic replication</span><span class="chip">version vector</span></div>
 
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): Mobile file systems and consistency (Coda) <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p><b>Definition.</b> A mobile file system lets a user read and update files from a device that is often disconnected or weakly connected, and keeps them consistent with the server. Coda, from Carnegie Mellon University, is the classic example.</p>
+<p><b>Need.</b> Wireless links are slow, costly and drop often. The client must keep working from local copies instead of failing when the link is lost.</p>
+<p><b>Working.</b> Draw Fig 5.16. A Coda client is always in one of three states. (1) <i>Hoarding</i>: while connected, it caches the files the user is likely to need. A hoard profile with priorities decides what to keep, and a periodic hoard walk refreshes the cache. Callbacks tell the client when a cached file changes on the server. (2) <i>Emulation</i>: when the link is lost, the client serves reads and writes from the cache and records every update in a client modification log. (3) <i>Reintegration</i>: when the link returns, the log is replayed to the server. Conflicts are detected with version vectors, resolved, and the cache is refreshed. The client then goes back to hoarding.</p>
+<p><b>Consistency models.</b> Strong consistency (locking, always the latest copy) cannot be kept while disconnected. Coda therefore uses <b>weak / optimistic replication</b>: updates are allowed on any replica and conflicts are detected later. A conflict (two users changed the same file) is resolved by an application-specific resolver, which merges automatically where it can, and otherwise by the user. On a slow link, updates are sent in the background (write-disconnected mode, trickle reintegration).</p>
+<p><b>Numerical value of caching.</b> With cache access 2 ms, server access 500 ms and hit ratio 0.95, EAT = 0.95 &times; 2 + 0.05 &times; 500 = 26.9 ms, against 500 ms with no cache. While disconnected, a miss is a failure, so hoarding raises the hit ratio before disconnection.</p>
+<p><b>Other examples.</b> Little Work, Ficus, Bayou and InterMezzo use similar ideas.</p>
+<p><b>Advantages.</b> Work continues offline; faster access; less wireless traffic. <b>Disadvantages.</b> Stale data and conflicts that may need manual repair; hoarding mistakes cause misses while disconnected.</p>
+<p><b>Suggested split:</b> definition and need (1) + Fig 5.16 with the three states (3) + consistency and conflict resolution (3) + example and numerical (1) + advantages and disadvantages (1). For a shorter variant drop the numerical and the other examples.</p>
+</div></div>
+
 <h3 class="supp">S5.2 World Wide Web: HTTP, HTML and approaches for wireless access <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
 <p>The <b>WWW</b> uses <b>HTTP</b> (request / response protocol over TCP, text based, stateless) to transfer <b>HTML</b> (markup language) documents. HTTP and HTML were designed for fast wired networks and large screens, so on wireless links they are inefficient: <b>large text headers, many TCP connections, heavy pages and images</b>. Several <b>approaches</b> reduce this: caching, compression, header reduction, proxies / transcoding and special protocols such as WAP.</p></div>
@@ -50,7 +61,12 @@
 
 <h3 class="supp">S5.3 Mobile databases <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p>A <b>mobile database</b> is a database that can be <b>accessed and updated from mobile devices over wireless links</b>, with a local copy on the device that works even when disconnected. The architecture has <b>fixed hosts / database servers</b>, <b>base stations (mobile support stations)</b>, and <b>mobile units</b> with a small local DBMS (e.g. SQLite, Oracle Lite).</p></div>
+<p>A <b>mobile database</b> is a database that mobile devices can <b>access and update over wireless links</b>. The device keeps a local copy, so it still works when disconnected. The architecture has three parts:</p>
+<ul>
+<li><b>Fixed hosts / database servers</b> that hold the main database.</li>
+<li><b>Base stations (mobile support stations)</b> that connect the wireless cell to the wired network.</li>
+<li><b>Mobile units</b> with a small local DBMS (database management system), for example SQLite.</li>
+</ul></div>
 <figure class="fig">
 <svg viewBox="0 0 680 190" width="650">
   <g font-size="10.5" text-anchor="middle">
@@ -79,9 +95,27 @@
 <div class="box exam"><div class="bh">If asked: answer plan (8 to 9 marks)</div><p>Definition (1) + Fig 5.17 (3) + issues and techniques (3) + advantages and disadvantages (1) + example (1).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile database</span><span class="chip">replication</span><span class="chip">data broadcasting</span><span class="chip">Kangaroo transaction</span><span class="chip">synchronisation</span><span class="chip">SyncML</span><span class="chip">SQLite</span><span class="chip">location-dependent query</span></div>
 
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): Mobile databases <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p><b>Definition.</b> A mobile database is a database that mobile devices can access and update over wireless links. The device keeps a local copy, so it still works when disconnected.</p>
+<p><b>Architecture.</b> Draw Fig 5.17: a database server (fixed host) on the wired network, a base station (mobile support station) connected to it, and mobile units with a local DBMS and cache, linked to the base station by wireless. Label the wireless side "disconnections, low bandwidth, battery".</p>
+<p><b>Issues and techniques.</b></p>
+<ul>
+<li><b>Caching and replication:</b> frequently used data is kept on the device to hide latency and disconnection.</li>
+<li><b>Synchronisation:</b> changes made on the device and on the server are merged when a link is available. SyncML (OMA Data Synchronization) is the legacy standard protocol; modern sync engines follow the same idea.</li>
+<li><b>Conflict resolution:</b> two copies of one record may both change. Common rules are timestamps with last-writer-wins, merging field by field, or asking the user.</li>
+<li><b>Consistency and transactions:</b> a transaction may span a disconnection or a move between cells, so strict ACID (atomicity, consistency, isolation, durability) is relaxed. Models such as Kangaroo transactions, reporting and co-transactions use sub-transactions and compensating actions.</li>
+<li><b>Data broadcasting:</b> the server repeats popular data over the air and many clients listen at no uplink cost. For N items in a flat cycle the average wait is N / 2 slots (1000 items of 10 ms: 5 s).</li>
+<li><b>Location-dependent queries:</b> the answer depends on where the user is, for example "nearest petrol pump". The DBMS must store and update location data.</li>
+</ul>
+<p><b>Example.</b> A field-sales app keeps orders in a local SQLite database while offline and synchronises them to the central server when it reconnects.</p>
+<p><b>Advantages.</b> Work offline; fast local access; less wireless traffic. <b>Disadvantages.</b> Conflicts and stale data; limited device storage and battery; harder security and transaction management.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 5.17 (3) + issues and techniques (3) + advantages and disadvantages (1) + example (1). For a shorter variant keep four issues and drop broadcasting.</p>
+</div></div>
+
 <h3 class="supp">S5.4 WMLScript and WTA (Wireless Telephony Application) <span class="prio p5">Syllabus only</span></h3>
 <div class="box def"><div class="bh">Definition</div>
-<p><b>WMLScript</b> is the <b>client-side scripting language of WAP</b> (based on JavaScript / ECMAScript): scripts are <b>compiled to byte code by the gateway</b> and run in the micro-browser to check input, do calculations and control the device without a network round trip. <b>WTA (Wireless Telephony Application)</b> is the framework that lets WAP content <b>control telephony functions</b> (make a call, send SMS, use the phonebook) through the <b>WTAI</b> library.</p></div>
+<p><b>WMLScript</b> is the <b>client-side scripting language of WAP</b> (Wireless Application Protocol, legacy technology). It is based on ECMAScript (JavaScript). The gateway <b>compiles scripts to byte code</b>, and the micro-browser runs them. They check input and do calculations <b>without a network round trip</b>.</p>
+<p><b>WTA (Wireless Telephony Application)</b> is a telephony extension of WAE (Wireless Application Environment). It lets WAP content <b>control phone functions</b> such as making a call or using the phonebook. It does this through the <b>WTAI (WTA Interface)</b> library.</p></div>
 <pre class="code">extern function check(age) {            // called from WML: script.wmls#check($(age))
   if (Lang.parseInt(age) &lt; 18) {
     Dialogs.alert("Age must be 18 or more");
@@ -102,3 +136,13 @@
 <p>A form with 3 fields: without script, each invalid submission costs a full request / response (RTT = 1 s on GSM), so 3 mistakes cost <b>3 s</b> plus 3 page loads. With a WMLScript validation function the errors are caught on the phone: <b>0 s</b> network delay and the <b>3 round trips are saved</b>.</p></div>
 <div class="box exam"><div class="bh">If asked: answer plan (6 to 8 marks)</div><p>Definition (1) + features and libraries (3) + example code (1) + WTA framework and WTAI (2) + comparison table (1).</p></div>
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">WMLScript</span><span class="chip">byte code</span><span class="chip">Lang / String / Dialogs</span><span class="chip">WTA</span><span class="chip">WTAI</span><span class="chip">click-to-dial</span></div>
+<div class="answer"><div class="ah">Model answer (syllabus topic, not yet asked): WMLScript and WTA <span class="mk">8 to 9 marks</span></div><div class="ab">
+<p><b>Legacy note.</b> Both belong to WAP (Wireless Application Protocol), a legacy technology. Today the same jobs are done by JavaScript in the phone browser and by native apps.</p>
+<p><b>WMLScript.</b> It is the client-side scripting language of WAP, based on ECMAScript (JavaScript). The WAP gateway compiles it to byte code, and the micro-browser runs it. It is used for input validation and local calculation without a network round trip, so it saves time on slow links. It is called from WML and can set WML variables. Standard libraries: <i>Lang</i> (conversions, math), <i>Float</i>, <i>String</i>, <i>URL</i>, <i>WMLBrowser</i> (read and set variables, go to a card) and <i>Dialogs</i> (alert, confirm, prompt).</p>
+<p><b>Example.</b> Write the check() function shown above: it validates an entered age on the phone, so three wrong entries cost no round trips instead of about 3 s at RTT 1 s.</p>
+<p><b>WTA (Wireless Telephony Application).</b> It is a telephony extension of WAE (Wireless Application Environment). It lets WAP content control the phone, for example click-to-dial a number on a page.</p>
+<p><b>Components.</b> The <i>WTA user agent</i> in the phone runs WTA services. The <i>WTA server</i> delivers and pushes content, and can send an event such as an incoming call or a voice mail notification. A <i>repository</i> on the phone stores WTA content and event handlers, so the phone can respond without a network fetch.</p>
+<p><b>WTAI (WTA Interface).</b> It is the function library that WML or WMLScript calls. Public functions include make call, send DTMF (touch tones) and add a phonebook entry. Network-specific functions cover SMS and call control.</p>
+<p><b>Security.</b> Telephony is sensitive, so only trusted WTA servers (normally the operator's) may use the WTA functions.</p>
+<p><b>Suggested split:</b> definition and legacy note (1) + WMLScript features and libraries (3) + example code (1) + WTA, components and WTAI (3) + security (1). For a shorter variant give WTAI as two or three functions only.</p>
+</div></div>

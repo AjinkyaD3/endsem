@@ -753,7 +753,12 @@
 <!--TOPIC 5.4-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>WML (Wireless Markup Language)</b> is the <b>XML-based markup language of WAP</b> used to write content for small mobile devices. A WML document is a <b>deck of cards</b>: the <b>deck</b> is the unit downloaded from the server, and the user sees and interacts with <b>one card at a time</b>. WML supports text, images, user input, navigation, variables and events, and works together with <b>WMLScript</b> for client-side logic.</p>
+<p><b>WML (Wireless Markup Language)</b> is an <b>XML-based markup language</b> used in WAP (Wireless Application Protocol) 1.x to write content for small mobile phones.</p>
+<p>A WML document is a <b>deck of cards</b>. The <b>deck</b> is the unit downloaded from the server, and the user sees <b>one card at a time</b>.</p>
+<ul>
+<li>WML handles text, images, input, navigation, variables and events; <b>WMLScript</b> adds client-side logic.</li>
+<li>It is a <b>legacy</b> markup: WAP 2.0 replaced it with XHTML MP (Mobile Profile).</li>
+</ul>
 </div>
 
 <h3>WML deck and cards</h3>
@@ -829,7 +834,25 @@
 
 <div class="answer"><div class="ah">Model answer: WML and its features <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q5 a, M23 Q5 a.</p>
-<p>Definition and deck / card concept (1) + Fig 5.12 (2) + sample code (1) + features (4) + comparison with HTML and advantages (1). For M23: Explanation 3M (definition, deck, card, WMLScript) and Features 6M (language and system features).</p>
+<p><b>Definition.</b> WML (Wireless Markup Language) is an XML-based markup language of WAP 1.x for writing content for small mobile phones. A WML document is a deck of cards: the deck is the unit sent by the server and the phone shows one card at a time. WML is legacy; WAP 2.0 replaced it with XHTML Mobile Profile. Draw Fig 5.12 (deck of three cards and a link to the next deck).</p>
+<p><b>Working.</b> (1) The micro-browser in the phone requests the deck URL. (2) The WAP gateway fetches the WML from the web server and compiles it into compact binary WML (WBXML), because binary is smaller to send over a slow link. (3) The phone receives the whole deck in one download and shows the first card. (4) Moving to another card of the same deck is local, with no network round trip. (5) A link to a different deck makes a new request through the gateway.</p>
+<p><b>Example.</b> Write a short deck: card "home" with a link <code>&lt;a href="#menu"&gt;</code>; card "menu" with <code>&lt;input name="user"/&gt;</code> and <code>&lt;do type="accept"&gt;&lt;go href="#result"/&gt;&lt;/do&gt;</code>; card "result" showing <code>$(user)</code>.</p>
+<p><b>Features.</b></p>
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>Feature</th><th>Meaning</th></tr>
+<tr><td><b>Deck and cards</b></td><td>Many screens in one download, so fewer round trips</td></tr>
+<tr><td><b>XML based</b></td><td>Strict, case-sensitive, well-formed tags</td></tr>
+<tr><td><b>Binary form</b></td><td>Gateway compiles WML to WBXML to save bandwidth</td></tr>
+<tr><td><b>Text and images</b></td><td>Simple formatting and WBMP (1-bit) bitmaps</td></tr>
+<tr><td><b>User input</b></td><td>Input fields, select / option lists</td></tr>
+<tr><td><b>Navigation and tasks</b></td><td>Anchors; tasks go, prev, refresh; softkeys through do</td></tr>
+<tr><td><b>Variables</b></td><td>State kept as <code>$(name)</code> and used in text and URLs</td></tr>
+<tr><td><b>Events</b></td><td>onenterforward, onenterbackward, ontimer, onpick</td></tr>
+<tr><td><b>WMLScript</b></td><td>JavaScript-like client scripting, compiled to bytecode</td></tr>
+</table>
+<p><b>Advantages.</b> Small and fast on slow links; simple for devices with small screens and little memory. <b>Disadvantages.</b> Limited layout and media; strict syntax; legacy, replaced by XHTML MP.</p>
+<p><b>Suggested split:</b> definition and deck / card concept (1) + Fig 5.12 (2) + sample code (1) + features (4) + comparison with HTML and advantages (1). For M23: Explanation 3M (definition, deck, card, WMLScript) and Features 6M (the table). For a shorter variant drop the working steps and the code.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">WML</span><span class="chip">deck</span><span class="chip">card</span><span class="chip">WMLScript</span><span class="chip">WBXML</span><span class="chip">WBMP</span><span class="chip">variables $(x)</span><span class="chip">do / go</span><span class="chip">WTA</span><span class="chip">XML</span></div>
@@ -839,7 +862,11 @@
 <!--TOPIC 5.9-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>In the mobile transport layer, <b>fast retransmit / fast recovery</b> misbehave because TCP interprets <b>packet loss and delay caused by handover</b> as congestion; and <b>time-out freezing</b> addresses the problem that <b>long disconnections</b> make TCP time out, back off exponentially and restart in slow start. The proposed solutions are <b>forced fast retransmit</b> (for short loss at handover) and <b>transmission / time-out freezing</b> (for long interruptions).</p>
+<p>TCP treats every packet loss as <b>congestion</b>, but in a mobile network loss is often caused by <b>handover</b> or a <b>weak or broken link</b>.</p>
+<ul>
+<li>After a short handover loss, TCP falls back to slow start; <b>forced fast retransmit</b> makes the sender retransmit at once.</li>
+<li>After a long disconnection, TCP times out and backs off exponentially; <b>transmission / time-out freezing</b> stops the timers until the link returns.</li>
+</ul>
 </div>
 
 <h3>Problem 1: fast retransmit and fast recovery after handover</h3>
@@ -917,7 +944,21 @@
 
 <div class="answer"><div class="ah">Model answer: Fast retransmit and time-out freezing in the mobile transport layer <span class="mk">10 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q6 a, M26 Q6 a.</p>
-<p>Why TCP fails in mobile networks (1) + fast retransmit problem and forced fast retransmit (3) + time-out problem and time-out freezing with Fig 5.13 (3) + comparison table (1) + numerical (1) + other schemes in one line (1).</p>
+<p><b>Why TCP fails.</b> TCP was designed for wired networks, where loss almost always means congestion. It reacts to loss by shrinking its window (slow start) and backing off its timer. In a mobile network, loss and delay are often caused by handover or a broken link, so TCP reduces throughput without any congestion.</p>
+<p><b>Problem 1: fast retransmit after handover.</b> (1) During handover, packets sent to the old foreign agent are lost or delayed, and the mobile host cannot send ACKs for a short time. (2) The fixed sender sees missing ACKs, assumes congestion, reduces ssthresh and cwnd or times out into slow start. (3) Even after the host is reachable again, the sender waits for its retransmission timer (RTO, often 1 s or more).</p>
+<p><b>Solution: forced fast retransmit.</b> As soon as the mobile host (or the new foreign agent) receives the first packet after handover, it sends duplicate ACKs on purpose (three, to reach the fast retransmit threshold). The correspondent node then retransmits the lost segment at once, without waiting for the timer and without slow start. It is simple and cross-layer, but it does not separate wireless loss from congestion, and it helps only after a short break.</p>
+<p><b>Problem 2: timeout during disconnection.</b> Draw Fig 5.13. (1) While the link is down, the sender keeps retransmitting and doubles the RTO each time (1, 2, 4, 8, 16 s), so retransmissions happen at about 1, 3, 7, 15 and 31 s. (2) After the link returns, it still waits for the next scheduled retransmission. (3) It then restarts in slow start, so throughput is lost for the whole back-off.</p>
+<p><b>Solution: transmission / time-out freezing.</b> The MAC layer detects the interruption and tells TCP. TCP freezes its retransmission timers, cwnd and ssthresh and sends nothing. When the link returns, the MAC layer informs TCP and it resumes at once from the same state.</p>
+<table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>Point</th><th>Forced fast retransmit</th><th>Time-out freezing</th></tr>
+<tr><td><b>Problem</b></td><td>Handover loss, wait for RTO</td><td>Long outage, back-off, slow start</td></tr>
+<tr><td><b>Who acts</b></td><td>Mobile host or FA sends duplicate ACKs</td><td>MAC layer tells TCP to freeze</td></tr>
+<tr><td><b>Pro</b></td><td>Simple; restart in about 1 RTT</td><td>Independent of data; works with encryption; no slow start</td></tr>
+<tr><td><b>Con</b></td><td>Loss still taken as congestion</td><td>Needs TCP change at the mobile host; MAC must detect the outage</td></tr>
+</table>
+<p><b>Numerical.</b> For a 20 s outage, plain TCP is idle 11 s (next RTO at 31 s) and then slow-starts; with freezing it restarts at 20 s.</p>
+<p><b>Suggested split:</b> why TCP fails (1) + fast retransmit problem and solution (3) + time-out problem, solution and Fig 5.13 (3) + comparison table (1) + numerical (1) + other schemes (SACK, T/TCP) in one line (1). For a shorter variant drop the numerical and the table.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">forced fast retransmit</span><span class="chip">3 duplicate ACKs</span><span class="chip">time-out freezing</span><span class="chip">RTO back-off</span><span class="chip">slow start restart</span><span class="chip">MAC layer notification</span><span class="chip">handover</span><span class="chip">SACK</span><span class="chip">T/TCP</span></div>
@@ -927,7 +968,8 @@
 <!--TOPIC 5.11-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>A <b>mobile agent</b> is a <b>software program that can move (migrate) autonomously from host to host in a network</b>, carrying its <b>code, data and execution state</b>, to perform a task on behalf of its owner, and then return with the result. It runs on each visited host inside an <b>agent platform (agent server)</b>. Instead of sending many requests across the network, the computation goes to the data.</p>
+<p>A <b>mobile agent</b> is a <b>program that migrates from host to host</b> in a network, carrying its <b>code, data and execution state</b>, to do a task for its owner.</p>
+<p>It runs on each visited host inside an <b>agent platform (agent server)</b> and then returns with the result. The computation goes to the data instead of the data coming to the computation.</p>
 </div>
 
 <h3>Mobile agent versus client-server</h3>
@@ -999,7 +1041,25 @@
 
 <div class="answer"><div class="ah">Model answer: Mobile agent and its features <span class="mk">8 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q6 a, N25 Q6 a.</p>
-<p>Definition (1) + Fig 5.14 (2) + features (3) + life-cycle (1) + advantages, disadvantages, application (1).</p>
+<p><b>Definition.</b> A mobile agent is a program that migrates from host to host in a network, carrying its code, data and execution state, to perform a task on behalf of its owner. It runs on each host inside an agent platform (agent server) and returns with the result.</p>
+<p><b>Need.</b> In client-server communication, every step is a request and reply over a slow, costly wireless link, and the connection must stay up. With an agent, the owner sends one agent, may disconnect, and receives one result. Draw Fig 5.14 (client-server on the left, agent visiting hosts A, B, C on the right).</p>
+<p><b>Working.</b> (1) The owner creates the agent with its task and itinerary and dispatches it. (2) The agent server serialises the agent (code, data, state) and sends it to the next host. (3) At each host the agent runs in a sandbox, uses local resources, and may clone itself or talk to other agents. (4) It returns with the result and is then disposed.</p>
+<p><b>Features.</b></p>
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>Feature</th><th>Meaning</th></tr>
+<tr><td><b>Mobile</b></td><td>Moves with code, data and (in strong mobility) execution state</td></tr>
+<tr><td><b>Autonomous</b></td><td>Acts and decides on its own, without the owner</td></tr>
+<tr><td><b>Asynchronous</b></td><td>Owner can disconnect and collect the result later</td></tr>
+<tr><td><b>Lower load and latency</b></td><td>Processing near the data, fewer messages over the wireless link</td></tr>
+<tr><td><b>Disconnected operation</b></td><td>Works while the owner's device is offline</td></tr>
+<tr><td><b>Reactive, pro-active</b></td><td>Senses its environment and pursues its goal</td></tr>
+<tr><td><b>Social, adaptive</b></td><td>Communicates with agents and hosts; adapts to the host</td></tr>
+<tr><td><b>Platform independent</b></td><td>Often Java-based; parallel work by cloning</td></tr>
+</table>
+<p><b>Example.</b> A shopping agent sent from a phone visits several online shops, compares prices locally, and returns the best price. Aglets (IBM, Java-based) is a known agent platform.</p>
+<p><b>Advantages.</b> Saves bandwidth and time on slow links; works with intermittent connection. <b>Disadvantages.</b> Security risk for both sides: a malicious agent can attack the host, and a malicious host can read or change the agent. Every host needs an agent platform, and migration has overhead.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 5.14 (2) + features (3) + life-cycle (1) + advantages, disadvantages, application (1). For a shorter variant give five features and drop the working steps.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile agent</span><span class="chip">agent server</span><span class="chip">migration</span><span class="chip">autonomy</span><span class="chip">asynchronous</span><span class="chip">itinerary</span><span class="chip">clone</span><span class="chip">Aglets</span><span class="chip">sandbox</span></div>

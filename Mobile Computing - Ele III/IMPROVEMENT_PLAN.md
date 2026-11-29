@@ -65,7 +65,17 @@ How:
 
 Time: about 2.5 h done in one session, or about 1-1.5 h with one helper per unit in parallel.
 
-## Phase 3: optional
+## Phase 3 (DONE 29 Nov)
+
+Full answers for 11 topics asked twice (3.8, 4.5-4.9, 5.4, 5.9, 5.11, 6.4, 6.8; 5.5 and 5.6 already
+had write-ready answers) and model-answer boxes for the never-asked syllabus topics S5.1 (file systems,
+Coda), S5.3 (mobile databases), S5.4 (WMLScript and WTA). Review fixes: RTO back-off values vs
+retransmission times; MIMO TDD wording and user count; binding warning goes from the old FA to the
+HA; WMLScript answer points to the example above instead of repeating it (removed a 16% pre-FAQ page).
+Result: pages 31 / 38 / 45 / 32 = 146; 32/32 questions found per unit; revision sheets one page
+(67 / 65 / 63 / 67%). Unit 6 page 26 (before the FAQ) is 27% full: allowed by the layout rules.
+
+Original Phase 3 plan:
 
 - Full answers for the 13 topics asked twice (3.8, 4.5-4.9, 5.4-5.6, 5.9, 5.11, 6.4, 6.8).
 - Full answers for syllabus topics never asked: mobile file systems and consistency,

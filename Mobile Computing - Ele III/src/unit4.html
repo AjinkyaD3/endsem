@@ -459,7 +459,12 @@
 <!--TOPIC 4.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>DHCP (Dynamic Host Configuration Protocol, RFC 2131)</b> is an application-layer client-server protocol that <b>automatically assigns an IP address and other network settings (subnet mask, default gateway, DNS server, lease time)</b> to hosts from a pool, for a limited <b>lease</b> time. It runs over UDP (server port 67, client port 68). In Mobile IP it gives a mobile node a <b>co-located care-of address</b> in a foreign network.</p>
+<p><b>DHCP (Dynamic Host Configuration Protocol, RFC 2131)</b> is an application-layer client-server protocol. It automatically gives a host an IP address and other network settings. The address is <b>leased</b> from a pool for a limited time, then renewed or returned.</p>
+<ul>
+<li>Settings supplied: <b>subnet mask, default gateway, DNS server and lease time</b>.</li>
+<li>It runs over UDP: <b>server port 67, client port 68</b>.</li>
+<li>Messages follow the four-step <b>DORA</b> exchange (Discover, Offer, Request, Acknowledge).</li>
+</ul>
 </div>
 
 <h3>DHCP protocol mechanism (DORA)</h3>
@@ -521,7 +526,15 @@
 
 <div class="answer"><div class="ah">Model answer: DHCP protocol mechanism <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N23 Q3 b, M25 Q3 b.</p>
-<p>Definition and ports (1) + Fig 4.8 (3) + four steps with message contents (3) + lease renewal, relay agent, other messages (1) + advantages / disadvantages and use in Mobile IP (1).</p>
+<p><b>Definition.</b> DHCP (Dynamic Host Configuration Protocol, RFC 2131) is a client-server protocol that automatically gives a host an IP address, subnet mask, default gateway, DNS server and a lease time. It runs over UDP: server port 67, client port 68.</p>
+<p><b>Need.</b> Manual (static) configuration is slow and error-prone, and a roaming host would need new settings in every network. A DHCP server leases addresses from a pool and reuses them when hosts leave.</p>
+<p><b>Working (DORA).</b> Draw Fig 4.8. (1) <b>Discover</b>: a new client has no address, so it broadcasts DHCPDISCOVER (source 0.0.0.0:68, destination 255.255.255.255:67) to find a server. (2) <b>Offer</b>: each server that hears it replies with DHCPOFFER carrying an unused address, mask, gateway, DNS server and lease time. (3) <b>Request</b>: the client picks one offer and broadcasts DHCPREQUEST naming that server, so the other servers withdraw their offers. (4) <b>Acknowledge</b>: the chosen server sends DHCPACK, the lease starts and the client configures its interface. A DHCPNAK refuses the request.</p>
+<p><b>Lease and other messages.</b> At <b>T1 = 50%</b> of the lease the client asks the same server to renew. If that fails, at <b>T2 = 87.5%</b> it broadcasts to any server (rebinding). If the lease expires, it must stop using the address and start again with DHCPDISCOVER. DHCPRELEASE returns an address early; DHCPDECLINE reports an address conflict.</p>
+<p><b>Relay agent.</b> Broadcasts do not cross routers. A relay agent on the client's subnet forwards the client's messages as unicast to a server on another subnet, so one server can serve many subnets.</p>
+<p><b>Example.</b> A phone joins college Wi-Fi and is offered 192.168.1.57 for 8 hours. It renews at 4 h (T1) and rebinds at 7 h (T2).</p>
+<p><b>Role in Mobile IP.</b> DHCP only allocates addresses; it is not mobility management and does not keep TCP sessions alive when the address changes. Mobile IP can use it to obtain a co-located care-of address in a foreign network.</p>
+<p><b>Advantages.</b> No manual set-up, efficient reuse of the address pool, central management. <b>Disadvantages.</b> The server is a single point of failure, the address can change between leases, and rogue servers can spoof replies.</p>
+<p><b>Suggested split:</b> 9M: definition and ports 1 + Fig 4.8 3 + four steps with message contents 3 + lease renewal, relay agent, other messages 1 + advantages / disadvantages and use in Mobile IP 1. For a shorter variant keep the definition, Fig 4.8 and the four steps, and drop the relay agent and the example.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">DHCP</span><span class="chip">DORA</span><span class="chip">DISCOVER</span><span class="chip">OFFER</span><span class="chip">REQUEST</span><span class="chip">ACK</span><span class="chip">lease</span><span class="chip">T1 / T2</span><span class="chip">UDP 67 / 68</span><span class="chip">relay agent</span></div>
@@ -531,7 +544,7 @@
 <!--TOPIC 4.6-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Triangular routing</b> is the <b>inefficient path</b> in basic Mobile IP: packets <b>from a correspondent node (CN) to the mobile node (MN)</b> go first to the home network and the <b>home agent (HA)</b>, which tunnels them to the care-of address, while packets <b>from the MN to the CN</b> go directly. The forward and return paths form a <b>triangle</b> (CN - HA - MN - CN), even when CN and MN are close to each other.</p>
+<p><b>Triangular routing</b> is the inefficient path used in basic Mobile IP. Packets from a <b>correspondent node (CN)</b> to the <b>mobile node (MN)</b> go first to the <b>home agent (HA)</b>, which tunnels them to the care-of address (COA). Packets from the MN to the CN go directly, so the two directions form a triangle (CN - HA - MN - CN), even when the CN and MN are close to each other.</p>
 </div>
 
 <h3>The problem and its solution</h3>
@@ -607,7 +620,14 @@
 
 <div class="answer"><div class="ah">Model answer: Problem of triangular routing and the solution <span class="mk">7 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q4 b, M26 Q4 b.</p>
-<p>Definition and Fig 4.9 a (2) + problems (2) + solution: route optimisation with binding update, binding cache, smooth handoff (2) + comparison or numerical (1). For "summarise" give the short version: definition, 3 problems, 3-line solution.</p>
+<p><b>Definition.</b> Triangular routing is the inefficient path of basic Mobile IP: CN to MN traffic goes CN - HA - COA - MN, while MN to CN traffic goes directly.</p>
+<p><b>Working of the problem.</b> Draw Fig 4.9 (a). Example addresses: MN home address 192.0.2.10, HA 192.0.2.1, COA 198.51.100.1, CN 203.0.113.20. (1) The CN sends a packet to 192.0.2.10; normal IP routing delivers it to the home network. (2) The HA intercepts it and tunnels it (encapsulation) to the COA 198.51.100.1. (3) The foreign agent decapsulates it and delivers it to the MN. (4) The MN replies straight to 203.0.113.20 with source address 192.0.2.10, without the HA.</p>
+<p><b>Problems.</b> (a) Longer path and delay, even if CN and MN are in the same city. (b) Every packet loads the HA, a bottleneck and single point of failure. (c) <b>Ingress filtering</b>: the MN's direct packets carry the home address as source, which a foreign-network firewall or router may drop because it does not belong to that network.</p>
+<p><b>Solution 1: route optimisation.</b> Draw Fig 4.9 (b). (1) When the HA tunnels a packet, it sends the CN a <b>binding update</b> with the MN's current COA. (2) The CN stores it in a <b>binding cache</b> and tunnels later packets directly to the COA, bypassing the HA. (3) When the MN moves, the old binding is stale: the old FA, still receiving tunnelled packets, sends a <b>binding warning</b> to the HA, and the HA sends the CN a new binding update (a <b>binding request</b> asks the HA for the current binding; a <b>binding acknowledge</b> confirms an update); the previous FA can forward in-flight packets (smooth handoff). (4) Binding updates must be <b>authenticated</b>, otherwise an attacker could redirect traffic.</p>
+<p><b>Solution 2: reverse tunnelling.</b> The MN tunnels its packets to the HA (through the FA), which forwards them to the CN. The source address is then topologically correct, so ingress filters accept it, and the path is symmetric. It is longer, so it solves filtering, not delay.</p>
+<p><b>Example.</b> Assume CN-HA 40 ms, HA-FA 50 ms, FA-MN 5 ms and direct CN-FA 10 ms. Triangular: CN to MN = 95 ms. With route optimisation: 10 + 5 = 15 ms, about 6 times faster.</p>
+<p><b>Advantages.</b> Shorter path, less HA load. <b>Disadvantages.</b> Binding update overhead, CN support and authentication needed.</p>
+<p><b>Suggested split:</b> 7M: definition and Fig 4.9 (a) 2 + problems 2 + route optimisation with binding update, binding cache and smooth handoff 2 + comparison or numerical 1. For "summarise" give the definition, three problems and a three-line solution (route optimisation, reverse tunnelling, authentication).</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">triangular routing</span><span class="chip">route optimisation</span><span class="chip">binding update</span><span class="chip">binding cache</span><span class="chip">binding warning</span><span class="chip">reverse tunnel</span><span class="chip">ingress filtering</span><span class="chip">smooth handoff</span></div>
@@ -617,7 +637,11 @@
 <!--TOPIC 4.7-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>A <b>VANET (Vehicular Ad hoc Network)</b> is a special type of mobile ad hoc network in which <b>vehicles act as mobile nodes</b>, communicating with each other (<b>V2V</b>) and with <b>roadside units (RSUs)</b> and infrastructure (<b>V2I</b>) over short-range wireless links (IEEE 802.11p / DSRC, C-V2X) to provide <b>road safety, traffic efficiency and infotainment</b>. It is the basis of Intelligent Transportation Systems (ITS).</p>
+<p>A <b>VANET (Vehicular Ad hoc Network)</b> is a special type of mobile ad hoc network (MANET) in which <b>vehicles are the mobile nodes</b>. Vehicles communicate with each other (<b>V2V</b>) and with <b>roadside units (RSUs)</b> and other infrastructure (<b>V2I</b>) over short-range wireless links.</p>
+<ul>
+<li>Radio technologies: <b>IEEE 802.11p / DSRC (Dedicated Short-Range Communications)</b> and <b>C-V2X (cellular vehicle-to-everything)</b>.</li>
+<li>Purpose: <b>road safety, traffic efficiency and infotainment</b>; it is the basis of Intelligent Transportation Systems (ITS).</li>
+</ul>
 </div>
 
 <h3>VANET architecture</h3>
@@ -686,7 +710,14 @@
 
 <div class="answer"><div class="ah">Model answer: VANET architecture in detail <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q3 b, N25 Q3 a.</p>
-<p>Definition and difference from MANET (1) + Fig 4.10 (3) + components and domains (2) + communication modes and standards (1) + applications (1) + challenges (1).</p>
+<p><b>Definition.</b> A VANET is a MANET in which vehicles are the nodes. Unlike a general MANET, vehicles move fast along roads, have a vehicle battery (power is not the main limit) and can use GPS and digital maps, so the topology changes very quickly.</p>
+<p><b>Architecture.</b> Draw Fig 4.10. It has three domains. (1) <b>In-vehicle domain</b>: an <b>OBU (On-Board Unit)</b> with radio, GPS and processor, connected to an <b>AU (Application Unit)</b> that runs safety and infotainment applications, and to vehicle sensors. (2) <b>Ad hoc (V2V) domain</b>: OBUs of nearby vehicles talk directly, multi-hop if needed, with no infrastructure. (3) <b>Infrastructure (V2I) domain</b>: OBUs talk to fixed <b>RSUs (Road-Side Units)</b>, which act as access points and gateways to the Internet, a cellular tower and the <b>trusted authority</b>. The trusted authority issues certificates and handles privacy and revocation.</p>
+<p><b>Communication modes and standards.</b> <b>V2V</b> (vehicle to vehicle), <b>V2I</b> (vehicle to RSU or cellular) and <b>V2X</b> (vehicle to everything, including pedestrians). <b>IEEE 802.11p (DSRC, 5.9 GHz band)</b> with the <b>IEEE 1609 WAVE</b> stack is the classic short-range standard; <b>C-V2X</b> is the cellular alternative.</p>
+<p><b>Working.</b> Each OBU broadcasts short periodic beacons with position, speed and direction, and event messages (for example emergency braking). Nearby vehicles and RSUs receive them and warn the driver or the controller. RSUs relay important messages to a traffic-control centre.</p>
+<p><b>Applications.</b> Safety (collision and emergency-brake warning), efficiency (traffic information, tolling, route advice) and infotainment (Internet, media).</p>
+<p><b>Challenges.</b> Security and privacy of vehicle identity, short contact time and intermittent links, scalability in dense traffic, routing and very low latency for safety messages (well under 100 ms).</p>
+<p><b>Example.</b> A car ahead brakes hard in fog. Its OBU broadcasts a warning and the vehicles behind are alerted before the brake lights are visible.</p>
+<p><b>Suggested split:</b> 9M: definition and difference from MANET 1 + Fig 4.10 3 + components and domains 2 + communication modes and standards 1 + applications 1 + challenges 1. For a shorter variant keep the figure, components and one line each of modes, applications and challenges.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">VANET</span><span class="chip">OBU</span><span class="chip">RSU</span><span class="chip">V2V</span><span class="chip">V2I</span><span class="chip">802.11p</span><span class="chip">DSRC 5.9 GHz</span><span class="chip">WAVE</span><span class="chip">ITS</span><span class="chip">C-V2X</span></div>
@@ -696,7 +727,12 @@
 <!--TOPIC 4.8-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>ZRP (Zone Routing Protocol)</b> is a <b>hybrid routing protocol</b> for ad hoc networks that combines <b>proactive routing inside a limited zone</b> around each node and <b>reactive routing between zones</b>. A node's <b>routing zone</b> consists of all nodes within <b>zone radius &rho; hops</b>. Routes inside the zone are always known (IARP); routes to nodes outside are found on demand by sending the query only to the <b>peripheral (border) nodes</b> of the zone (IERP with bordercasting, BRP).</p>
+<p><b>ZRP (Zone Routing Protocol)</b> is a <b>hybrid routing protocol</b> for ad hoc networks. It uses <b>proactive routing inside a limited zone</b> around each node and <b>reactive routing between zones</b>. The zone is all nodes within <b>zone radius &rho; hops</b>.</p>
+<ul>
+<li><b>IARP</b> (Intra-zone Routing Protocol) keeps routes inside the zone up to date.</li>
+<li><b>IERP</b> (Inter-zone Routing Protocol) finds routes outside the zone on demand.</li>
+<li><b>BRP</b> (Bordercast Resolution Protocol) sends the query only to the <b>peripheral (border) nodes</b> of the zone.</li>
+</ul>
 </div>
 
 <h3>ZRP architecture and routing zone</h3>
@@ -778,7 +814,13 @@
 
 <div class="answer"><div class="ah">Model answer: Hybrid routing: ZRP with architecture <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q4 a, N25 Q4 b.</p>
-<p>Definition and hybrid idea (1) + Fig 4.11 zone with interior and peripheral nodes (2) + Fig 4.12 and components NDP, IARP, IERP, BRP (3) + working steps with bordercast (2) + comparison, advantages and disadvantages (1).</p>
+<p><b>Definition.</b> ZRP is a hybrid MANET routing protocol. Pure proactive protocols (such as DSDV) waste bandwidth updating the whole network, and pure reactive protocols (such as DSR) flood the whole network on every discovery. ZRP keeps routes proactively only inside a small zone and searches reactively outside it.</p>
+<p><b>Routing zone.</b> Draw Fig 4.11. The zone of node S is all nodes within &rho; hops (here &rho; = 2: A, B, C, D). Nodes at distance less than &rho; are <b>interior</b> nodes (A, B); nodes at distance exactly &rho; are <b>peripheral</b> nodes (C, D).</p>
+<p><b>Architecture.</b> Draw Fig 4.12. (1) <b>NDP</b> (neighbour discovery) finds 1-hop neighbours by beacons and reports link up or down. (2) <b>IARP</b> exchanges proactive link-state updates only inside the zone. (3) <b>IERP</b> finds routes to nodes outside the zone on demand. (4) <b>BRP</b> delivers IERP queries by bordercasting to the peripheral nodes.</p>
+<p><b>Working.</b> (1) S wants a route to E. If E is inside S's zone, S routes at once from its table: no discovery delay. (2) If not (E is 3 hops away), S <b>bordercasts</b> a route request to its peripheral nodes C and D instead of flooding every node. (3) Each peripheral node checks its own zone; C finds E there and replies with the route S - A - C - E. Otherwise it bordercasts further. (4) Query-control (detection of queries already seen) stops the same query from re-entering covered zones. (5) &rho; is tunable: a small &rho; behaves like reactive routing and a very large &rho; like proactive routing.</p>
+<p><b>Comparison.</b> Control overhead: proactive high, reactive high flooding under heavy traffic, ZRP moderate. Start-up delay: none for proactive, high for reactive, none inside the zone and moderate outside for ZRP.</p>
+<p><b>Advantages.</b> Less overhead than pure proactive, less delay than pure reactive, tunable radius, bordercast reduces flooding. <b>Disadvantages.</b> A good &rho; is hard to choose, zone updates cost more with high mobility, four sub-protocols make it complex, and overlapping zones add redundancy.</p>
+<p><b>Suggested split:</b> 9M: definition and hybrid idea 1 + Fig 4.11 with interior and peripheral nodes 2 + Fig 4.12 and NDP, IARP, IERP, BRP 3 + working steps with bordercast 2 + comparison, advantages and disadvantages 1. For a shorter variant drop the comparison and give one line each of advantages and disadvantages.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">ZRP</span><span class="chip">hybrid routing</span><span class="chip">zone radius</span><span class="chip">IARP</span><span class="chip">IERP</span><span class="chip">BRP</span><span class="chip">NDP</span><span class="chip">bordercasting</span><span class="chip">peripheral node</span><span class="chip">query control</span></div>
@@ -788,7 +830,10 @@
 <!--TOPIC 4.9-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>Ad hoc wireless networks have special problems that wired networks do not have. The <b>hidden terminal problem</b> occurs when two nodes that cannot hear each other transmit to the same receiver, causing a collision at the receiver. The <b>exposed terminal problem</b> occurs when a node refrains from transmitting to another node because it hears a nearby transmission that would not actually interfere with its receiver. <b>Mobility of nodes</b> and <b>resource constraints</b> (battery, bandwidth, processing, memory) are the other major issues.</p>
+<p>Ad hoc wireless networks have problems that wired networks do not have. In the <b>hidden terminal problem</b>, two nodes that cannot hear each other send to the same receiver and their frames collide there. In the <b>exposed terminal problem</b>, a node needlessly defers because it hears a nearby transmission that would not interfere with its own receiver.</p>
+<ul>
+<li><b>Mobility of nodes</b> and <b>resource constraints</b> (battery, bandwidth, processing, memory) are the other major issues.</li>
+</ul>
 </div>
 
 <h3>Hidden and exposed terminal problems</h3>
@@ -867,7 +912,10 @@
 
 <div class="answer"><div class="ah">Model answer: Hidden / exposed terminal, mobility, resource constraints <span class="mk">9 marks (3 + 3 + 3)</span></div><div class="ab">
 <p class="lead">Fits: N22 Q4 a, M23 Q4 a.</p>
-<p><b>(i) Hidden and exposed terminal (3M):</b> Fig 4.13, one definition and effect for each, RTS/CTS. <b>(ii) Mobility (3M):</b> topology change, route breaks, effect on routing and TCP, remedies. <b>(iii) Resource constraints (3M):</b> battery, bandwidth, CPU/memory, remedies.</p>
+<p><b>(i) Hidden and exposed terminal (3M).</b> Draw Fig 4.13. <b>Hidden terminal:</b> A and C are both in range of B but cannot hear each other. Carrier sensing at A and C shows an idle channel, both send to B at the same time and the frames collide at B. The result is wasted bandwidth and retransmissions. <b>Remedy:</b> the RTS/CTS handshake: the sender sends a Request-To-Send, B answers with Clear-To-Send, and C, hearing the CTS, stays silent for the whole transfer. <b>Exposed terminal:</b> B is sending to A, and C wants to send to D. C hears B and defers, although its transmission would not reach A, so the wait is unnecessary and channel reuse and throughput fall. <b>Remedy:</b> RTS/CTS helps only partly (C hears no CTS from A, so it may send); directional antennas, separate data and control channels and power control also help.</p>
+<p><b>(ii) Mobility of nodes (3M).</b> Nodes move freely, so the topology changes continuously and links form and break. <b>Effects:</b> routes become stale, packets are lost, route re-discovery adds control traffic, and TCP mistakes the loss for congestion and slows down. <b>Remedies:</b> adaptive routing (DSDV, DSR, AODV, ZRP), link-layer feedback, location-aided and multipath routing, and route caching with local repair.</p>
+<p><b>(iii) Resource constraints (3M).</b> Nodes are small devices with limited <b>battery</b> (relaying drains energy), limited shared <b>bandwidth</b>, and limited <b>processing and memory</b>, so they cannot keep large routing tables. <b>Remedies:</b> energy-aware routing, sleep or power-save modes, data compression, lightweight protocols and clustering.</p>
+<p><b>Suggested split:</b> 9M = 3 + 3 + 3: part (i) figure, one definition and effect for each problem, and RTS/CTS 3; part (ii) cause, effects, remedies 3; part (iii) battery, bandwidth, CPU and memory, remedies 3. For a shorter variant give two lines per part and drop the exposed-terminal remedies other than RTS/CTS.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">hidden terminal</span><span class="chip">exposed terminal</span><span class="chip">RTS / CTS</span><span class="chip">MACA</span><span class="chip">carrier sensing</span><span class="chip">collision</span><span class="chip">node mobility</span><span class="chip">battery</span><span class="chip">bandwidth</span><span class="chip">energy-aware routing</span></div>
