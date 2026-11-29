@@ -21,7 +21,7 @@
 <!--TOPIC 3.5-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>5G (Fifth Generation)</b> is the fifth-generation mobile telecommunication standard (ITU name <b>IMT-2020</b>, 3GPP air interface <b>5G NR, New Radio</b>, from 3GPP Release 15). It is designed for <b>very high data rates (up to 20 Gb/s peak), ultra-low latency (about 1 ms), massive device density (1 million devices per sq. km) and flexible, software-defined networks</b>, serving three usage scenarios: <b>eMBB, URLLC and mMTC</b>.</p>
+<p><b>5G (Fifth Generation)</b> is the fifth-generation mobile telecommunication standard (ITU name <b>IMT-2020</b>, 3GPP air interface <b>5G NR, New Radio</b>, from 3GPP Release 15). It is designed for <b>very high data rates (up to 20 Gb/s peak, theoretical), ultra-low latency (target about 1 ms), massive device density (1 million devices per sq. km) and flexible, software-defined networks</b>, serving three usage scenarios: <b>eMBB, URLLC and mMTC</b>.</p>
 </div>
 
 <h3>The three usage scenarios of 5G</h3>
@@ -30,7 +30,7 @@
   <g font-size="11" text-anchor="middle">
     <rect x="250" y="95" width="180" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/><text x="340" y="118" font-weight="700" font-size="13">5G (IMT-2020)</text><text x="340" y="136" font-size="10">one network, many services</text>
     <rect x="20" y="15" width="220" height="74" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="130" y="36" font-weight="700">eMBB</text><text x="130" y="52" font-size="10">enhanced Mobile Broadband</text><text x="130" y="68" font-size="10">peak 20 Gb/s, 4K/8K video, AR/VR</text>
-    <rect x="440" y="15" width="220" height="74" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="550" y="36" font-weight="700">URLLC</text><text x="550" y="52" font-size="10">Ultra-Reliable Low-Latency Comm.</text><text x="550" y="68" font-size="10">1 ms latency, 99.999% reliability</text>
+    <rect x="440" y="15" width="220" height="74" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="550" y="36" font-weight="700">URLLC</text><text x="550" y="52" font-size="10">Ultra-Reliable Low-Latency Comm.</text><text x="550" y="68" font-size="10">1 ms target, 99.999% reliability</text>
     <rect x="230" y="178" width="220" height="68" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="198" font-weight="700">mMTC</text><text x="340" y="214" font-size="10">massive Machine-Type Comm.</text><text x="340" y="230" font-size="10">1 million devices per sq. km (IoT)</text>
   </g>
   <g stroke="#475569" stroke-width="1.4"><line x1="240" y1="85" x2="262" y2="100" marker-end="url(#ar)"/><line x1="440" y1="85" x2="418" y2="100" marker-end="url(#ar)"/><line x1="340" y1="176" x2="340" y2="153" marker-end="url(#ar)"/></g>
@@ -74,7 +74,7 @@
 <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
 <tr><th>Point</th><th>4G (LTE-Advanced)</th><th>5G (NR)</th></tr>
 <tr><td><b>Peak data rate</b></td><td>1 Gb/s</td><td>20 Gb/s (DL), 10 Gb/s (UL)</td></tr>
-<tr><td><b>Latency</b></td><td>about 10 ms</td><td>about 1 ms</td></tr>
+<tr><td><b>Latency</b></td><td>about 10 ms</td><td>1 ms (target)</td></tr>
 <tr><td><b>Spectrum</b></td><td>below 6 GHz</td><td>sub-6 GHz and mmWave (24 to 52 GHz)</td></tr>
 <tr><td><b>Device density</b></td><td>about 100,000 per sq. km</td><td>1 million per sq. km</td></tr>
 <tr><td><b>Core / services</b></td><td>EPC, broadband only</td><td>5GC, slicing: eMBB + URLLC + mMTC</td></tr>
@@ -82,7 +82,7 @@
 </table>
 
 <div class="cols3">
-<div class="pc good"><h4>Advantages</h4><ul><li>Very high speed, 1 ms latency</li><li>Huge capacity, massive IoT</li><li>Network slicing, flexible services</li><li>Better energy efficiency per bit</li><li>Enables remote surgery, V2X, Industry 4.0</li></ul></div>
+<div class="pc good"><h4>Advantages</h4><ul><li>Very high speed, very low latency (1 ms target)</li><li>Huge capacity, massive IoT</li><li>Network slicing, flexible services</li><li>Better energy efficiency per bit</li><li>Enables remote surgery, V2X, Industry 4.0</li></ul></div>
 <div class="pc bad"><h4>Disadvantages</h4><ul><li>High cost of dense infrastructure</li><li>mmWave: short range, blocked by walls/rain</li><li>Spectrum licence cost; coverage gaps</li><li>Higher device power consumption</li><li>New security and privacy risks (more entry points)</li></ul></div>
 <div class="pc use"><h4>Applications</h4><ul><li>AR/VR, 8K streaming, cloud gaming</li><li>Autonomous and connected vehicles</li><li>Smart cities, smart grid, smart farming</li><li>Telemedicine and remote surgery</li><li>Industrial automation (Industry 4.0)</li></ul></div>
 </div>
@@ -97,7 +97,7 @@
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>At a stadium, thousands of fans stream 4K replays on a 5G small cell (eMBB); a 5G-connected ambulance streams live patient video to the hospital with 1 ms latency (URLLC); and thousands of sensors in the same area report crowd data (mMTC), each on its own network slice.</p>
+<p>At a stadium, thousands of fans stream 4K replays on a 5G small cell (eMBB); a 5G-connected ambulance streams live patient video to the hospital with very low latency (URLLC); and thousands of sensors in the same area report crowd data (mMTC), each on its own network slice.</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -119,7 +119,8 @@
 <!--TOPIC 3.3-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Third Generation (3G)</b> wireless networks are digital mobile systems meeting the ITU <b>IMT-2000</b> requirements: <b>packet-switched high-speed data plus voice</b>, with minimum rates of <b>144 kb/s (vehicular), 384 kb/s (pedestrian) and 2 Mb/s (indoor/stationary)</b>, using <b>wideband CDMA</b>. Main standards: <b>UMTS/W-CDMA</b> (3GPP), <b>CDMA2000</b> (3GPP2) and <b>TD-SCDMA</b> (China).</p>
+<p><b>Third Generation (3G)</b> wireless networks are digital mobile systems that meet the <b>IMT-2000</b> (International Mobile Telecommunications-2000) requirements of the ITU. They carry voice and <b>packet-switched high-speed data</b> using <b>wideband CDMA</b> (Code Division Multiple Access). The minimum rates are <b>144 kb/s (vehicular), 384 kb/s (pedestrian) and 2 Mb/s (indoor/stationary)</b>.</p>
+<ul><li><b>UMTS/W-CDMA</b> (Universal Mobile Telecommunications System, standardised by 3GPP), <b>CDMA2000</b> (3GPP2) and <b>TD-SCDMA</b> (Time Division Synchronous CDMA, China) are the main standards.</li><li><b>HSPA</b> (High Speed Packet Access) is the 3.5G upgrade of UMTS.</li></ul>
 </div>
 
 <h3>Architecture of a 3G (UMTS) network</h3>
@@ -194,7 +195,20 @@
 
 <div class="answer"><div class="ah">Model answer: Third Generation (3G) wireless networks <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q2 b, M23 Q2 b, N23 Q2 a, M25 Q2 a.</p>
-<p>Definition and IMT-2000 rates (1) + Fig 3.3 with 5 architecture points (3) + features (2) + services (2) + standards table, advantages and disadvantages (1). For M23 (Explanation 3M, Features 3M, Services 3M) write the three parts under those exact headings with 4 to 5 points each.</p>
+<p><b>Definition.</b> 3G is the ITU IMT-2000 family of digital mobile networks that carry voice and high-speed packet data using wideband CDMA. The required minimum rates are 144 kb/s (vehicular), 384 kb/s (pedestrian) and 2 Mb/s (indoor). These are ITU target rates; real networks often delivered less.</p>
+<p><b>Need.</b> 2G gave only about 9.6 kb/s of circuit-switched data (GPRS up to 171.2 kb/s) and had several incompatible standards. 3G was introduced for faster packet data, video calls, mobile Internet and one global roaming standard.</p>
+<p><b>Architecture (draw Fig 3.3).</b> (1) <b>UE</b> (USIM + ME) connects to the Node B over the Uu interface using W-CDMA (5 MHz carrier, 3.84 Mcps). (2) <b>Node B</b> is the base station: spreading, modulation and power control. (3) <b>RNC</b> (Radio Network Controller) manages radio resources, admission control and <b>soft handoff</b>, where two cells serve the call at once so it does not drop; Node B + RNC form the UTRAN. (4) The <b>circuit domain</b> (MSC/VLR, GMSC) carries voice and video calls to the PSTN. (5) The <b>packet domain</b> (SGSN, GGSN) carries IP data to the Internet. (6) <b>HLR / AuC / EIR</b> hold the subscriber profile, authentication keys and equipment identity.</p>
+<p><b>Standards (IMT-2000 family).</b></p>
+<table><tr><th>Item</th><th>UMTS / W-CDMA</th><th>CDMA2000</th><th>TD-SCDMA</th></tr>
+<tr><td>Body, origin</td><td>3GPP, from GSM</td><td>3GPP2, from IS-95</td><td>China, GSM core</td></tr>
+<tr><td>Carrier</td><td>5 MHz, 3.84 Mcps</td><td>1.25 MHz</td><td>1.6 MHz, 1.28 Mcps</td></tr>
+<tr><td>Duplex</td><td>FDD</td><td>FDD</td><td>TDD</td></tr>
+<tr><td>Upgrade</td><td>HSPA, HSPA+</td><td>EV-DO</td><td>TD-HSPA</td></tr></table>
+<p><b>HSPA (3.5G)</b> raises UMTS to about 14.4 Mb/s, and HSPA+ to 21 to 42 Mb/s (peak).</p>
+<p><b>Features and services.</b> Always-on packet data, soft handoff, QoS classes (conversational, streaming, interactive, background), mutual authentication and global roaming. Services: video telephony, mobile Internet, e-mail, MMS, mobile TV, location-based services and m-commerce.</p>
+<p><b>Example.</b> A phone makes a video call through the circuit domain while browsing through the packet domain, and moves between two Node Bs by soft handoff.</p>
+<p><b>Advantages.</b> Much faster than 2G, video call and mobile Internet, better security, global roaming. <b>Disadvantages.</b> Costly licences and infrastructure, higher battery drain, rates far below 4G.</p>
+<p><b>Suggested split:</b> definition and rates (1) + Fig 3.3 with 5 to 6 architecture points (3) + standards table (2) + features and services (2) + advantages and disadvantages (1). For M23 (Explanation 3M, Features 3M, Services 3M) drop the table and write three headed parts of 4 to 5 points each.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">IMT-2000</span><span class="chip">UMTS</span><span class="chip">W-CDMA</span><span class="chip">Node B</span><span class="chip">RNC</span><span class="chip">SGSN / GGSN</span><span class="chip">HSPA</span><span class="chip">soft handoff</span><span class="chip">packet switching</span><span class="chip">video call</span></div>
@@ -221,7 +235,7 @@
     <circle cx="450" cy="60" r="7" fill="#d97706"/><text x="450" y="42" font-weight="700" font-size="12">4G</text><text x="450" y="26">2010s</text>
     <rect x="392" y="80" width="116" height="140" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="450" y="97">All-IP broadband</text><text x="450" y="113">OFDMA, MIMO</text><text x="450" y="129">LTE-A, WiMAX</text><text x="450" y="145">100 Mb/s to 1 Gb/s</text><text x="450" y="161">VoLTE, HD video</text><text x="450" y="184" fill="#15803d">low latency</text><text x="450" y="200" fill="#15803d">streaming</text>
     <circle cx="590" cy="60" r="7" fill="#7c3aed"/><text x="590" y="42" font-weight="700" font-size="12">5G</text><text x="590" y="26">2020s</text>
-    <rect x="522" y="80" width="136" height="140" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="590" y="97">eMBB, URLLC, mMTC</text><text x="590" y="113">NR, mmWave, mMIMO</text><text x="590" y="129">up to 20 Gb/s</text><text x="590" y="145">1 ms latency</text><text x="590" y="161">network slicing</text><text x="590" y="184" fill="#15803d">IoT at scale</text><text x="590" y="200" fill="#15803d">AR/VR, V2X</text>
+    <rect x="522" y="80" width="136" height="140" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="590" y="97">eMBB, URLLC, mMTC</text><text x="590" y="113">NR, mmWave, mMIMO</text><text x="590" y="129">up to 20 Gb/s</text><text x="590" y="145">1 ms target</text><text x="590" y="161">network slicing</text><text x="590" y="184" fill="#15803d">IoT at scale</text><text x="590" y="200" fill="#15803d">AR/VR, V2X</text>
   </g>
 </svg>
 <figcaption><b>Fig 3.4</b> Evolution of mobile communication from 1G to 5G.</figcaption>
@@ -239,7 +253,7 @@
 <tr><td><b>Bandwidth</b></td><td>30 kHz</td><td>200 kHz (GSM)</td><td>5 MHz</td><td>up to 20 MHz (100 CA)</td><td>up to 400 MHz</td></tr>
 <tr><td><b>Standards</b></td><td>AMPS, NMT, TACS</td><td>GSM, IS-95, IS-136</td><td>UMTS, CDMA2000</td><td>LTE-A, WiMAX 2</td><td>3GPP NR (Rel. 15+)</td></tr>
 <tr><td><b>Services</b></td><td>Voice only</td><td>Voice, SMS, MMS, email</td><td>Video call, Internet</td><td>HD video, VoLTE</td><td>AR/VR, IoT, V2X</td></tr>
-<tr><td><b>Latency</b></td><td>-</td><td>about 500 ms</td><td>about 100 ms</td><td>about 10 ms</td><td>about 1 ms</td></tr>
+<tr><td><b>Latency</b></td><td>-</td><td>about 500 ms</td><td>about 100 ms</td><td>about 10 ms</td><td>1 ms (target)</td></tr>
 </table>
 
 <div class="cols2">
@@ -259,7 +273,7 @@
 </div>
 
 <div class="box example"><div class="bh">Real-life example</div>
-<p>The same phone call story: in 1G a car phone dropped calls at cell edges and anyone with a scanner could listen; in 2G you could send an SMS; in 3G you could make a video call; in 4G you stream YouTube in HD on a train; in 5G a surgeon can operate remotely or a car can receive braking data in 1 ms.</p>
+<p>The same phone call story: in 1G a car phone dropped calls at cell edges and anyone with a scanner could listen; in 2G you could send an SMS; in 3G you could make a video call; in 4G you stream YouTube in HD on a train; in 5G a surgeon can operate remotely or a car can receive braking data within a few milliseconds.</p>
 </div>
 
 <div class="box exam"><div class="bh">Important for exam</div>
@@ -281,7 +295,8 @@
 <!--TOPIC 3.4-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>4G (Fourth Generation)</b> is the ITU <b>IMT-Advanced</b> generation of mobile networks: an <b>all-IP, packet-switched broadband system</b> that provides <b>about 100 Mb/s for high-mobility users and 1 Gb/s for low-mobility/stationary users</b>, with latency of about 10 ms. The two systems accepted as 4G are <b>LTE-Advanced (3GPP Release 10)</b> and <b>WirelessMAN-Advanced (WiMAX 2, IEEE 802.16m)</b>. It uses <b>OFDMA, SC-FDMA and MIMO</b> instead of the CDMA of 3G.</p>
+<p><b>4G (Fourth Generation)</b> is the mobile generation defined by the ITU (International Telecommunication Union) as <b>IMT-Advanced</b>. It is an <b>all-IP, packet-switched broadband system</b> with no circuit-switched part. It gives <b>about 100 Mb/s to high-mobility users and 1 Gb/s to low-mobility or stationary users</b>, with latency of about 10 ms.</p>
+<ul><li>The two systems accepted as 4G are <b>LTE-Advanced (3GPP Release 10)</b> and <b>WirelessMAN-Advanced (WiMAX 2, IEEE 802.16m)</b>.</li><li>The radio uses <b>OFDMA</b> (Orthogonal Frequency Division Multiple Access), <b>SC-FDMA</b> (Single-Carrier FDMA) and <b>MIMO</b> (Multiple Input Multiple Output antennas) instead of the CDMA of 3G.</li></ul>
 </div>
 
 <h3>How 4G works</h3>
@@ -373,11 +388,34 @@
 
 <div class="answer"><div class="ah">Model answer: What is 4G, how it works, specifications <span class="mk">8 to 9 marks</span></div><div class="ab">
 <p class="lead">Fits: M24 Q1 a, N25 Q2 b.</p>
-<p>Definition with IMT-Advanced (1) + Fig 3.5 (2) + working in 5 to 6 steps (2) + specification table of 8 rows (3) + advantages (1).</p>
+<p><b>Definition.</b> 4G is the ITU IMT-Advanced generation: an all-IP, packet-switched mobile broadband network giving about 100 Mb/s (high mobility) and 1 Gb/s (low mobility), with about 10 ms latency. Accepted systems are LTE-Advanced (3GPP Release 10) and WiMAX 2 (IEEE 802.16m). Note: LTE Release 8 is often marketed as 4G, but strictly only LTE-Advanced meets IMT-Advanced.</p>
+<p><b>Need.</b> 3G (W-CDMA) kept separate circuit and packet domains, gave only a few Mb/s and had latency near 100 ms, which could not support HD video and online gaming. 4G removed the circuit domain and raised rate and capacity.</p>
+<p><b>Working (draw Fig 3.5).</b> (1) The UE attaches to the nearest eNodeB; the MME authenticates it and the P-GW gives it an IP address, so all services run over IP. (2) Downlink uses <b>OFDMA</b>: data is split over many orthogonal subcarriers, which resists multipath fading. (3) Uplink uses <b>SC-FDMA</b>, which has a low peak-to-average power ratio and saves handset battery. (4) <b>MIMO</b> sends parallel streams (spatial multiplexing) or one robust stream (diversity). (5) Every 1 ms the scheduler picks modulation and coding per user from the channel quality, and HARQ retransmits errors quickly. (6) Packets go through S-GW and P-GW to the Internet; voice is VoLTE over IMS. (7) Handover over X2, and to 3G/2G, keeps the service continuous.</p>
+<p><b>Specifications.</b> Peak (theoretical) values; real-world speeds are lower.</p>
+<table><tr><th>Parameter</th><th>4G (LTE-Advanced)</th></tr>
+<tr><td>Peak rate</td><td>100 Mb/s (high mobility), 1 Gb/s (low mobility)</td></tr>
+<tr><td>Bandwidth</td><td>1.4 to 20 MHz per carrier, up to 100 MHz with carrier aggregation</td></tr>
+<tr><td>Access</td><td>OFDMA (downlink), SC-FDMA (uplink)</td></tr>
+<tr><td>Modulation</td><td>QPSK, 16-QAM, 64-QAM</td></tr>
+<tr><td>Antennas</td><td>MIMO up to 8x8 (DL), 4x4 (UL)</td></tr>
+<tr><td>Core, voice</td><td>all-IP packet switching (EPC), VoLTE</td></tr>
+<tr><td>Latency</td><td>user plane about 10 ms or less</td></tr>
+<tr><td>Duplex, mobility</td><td>FDD and TDD, up to about 350 km/h</td></tr></table>
+<p><b>Example.</b> A 4G user watches live HD video while a VoLTE call runs, all over one IP connection.</p>
+<p><b>Advantages.</b> Far faster than 3G, low latency, HD voice and video, better spectral efficiency, seamless handover. <b>Disadvantages.</b> New costly handsets and base stations, higher battery use, spectrum scarcity.</p>
+<p><b>Suggested split:</b> definition with IMT-Advanced (1) + Fig 3.5 (2) + working in 5 to 6 steps (2) + specification table of 8 rows (3) + advantages (1).</p>
 </div></div>
 <div class="answer"><div class="ah">Model answer: Advantages of advancements in 4G over earlier generations <span class="mk">7 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q2 b, M26 Q2 b (and N24 Q1 b, M26 Q1 b with the 5G half).</p>
-<p>List 7 advances with one line of reason each (OFDMA/SC-FDMA, MIMO, all-IP, latency, rate, VoLTE, seamless handover) (4) + the 2G/3G/4G table (2) + one example (1). For "advancements in 4G and 5G" (7M): half page 4G key techniques + half page 5G technologies + 4G vs 5G table.</p>
+<p><b>Introduction.</b> 4G (IMT-Advanced, LTE-Advanced) is an all-IP mobile broadband generation. Its advances over 2G and 3G come from new radio techniques and a simpler core. Rates are peak (theoretical).</p>
+<p><b>Advances and their benefit.</b> (1) <b>OFDMA / SC-FDMA</b> replace CDMA: orthogonal subcarriers resist multipath fading and use spectrum efficiently, and SC-FDMA saves handset battery. (2) <b>MIMO</b> (2x2 to 8x8 antennas) multiplies rate and reliability without extra spectrum. (3) <b>All-IP core</b>: one packet network for voice, video and data, with no circuit domain, so it is cheaper and simpler. (4) <b>Low latency</b> of about 10 ms (3G about 100 ms) suits gaming and video calls. (5) <b>High rate</b>: 100 Mb/s (high mobility) to 1 Gb/s (low mobility), many times faster than 3G. (6) <b>VoLTE</b> gives HD voice over IP. (7) <b>Seamless handover</b> between eNodeBs (X2) and to 3G/2G keeps sessions alive. (8) <b>Carrier aggregation</b> and scalable bandwidth (1.4 to 20 MHz, up to 100 MHz) add flexibility.</p>
+<table><tr><th>Point</th><th>2G</th><th>3G</th><th>4G</th></tr>
+<tr><td>Data rate</td><td>171 to 384 kb/s</td><td>0.384 to 14 Mb/s</td><td>100 Mb/s to 1 Gb/s</td></tr>
+<tr><td>Switching</td><td>circuit (GPRS packet)</td><td>circuit + packet</td><td>all packet (IP)</td></tr>
+<tr><td>Access</td><td>TDMA / CDMA</td><td>W-CDMA</td><td>OFDMA, SC-FDMA, MIMO</td></tr>
+<tr><td>Latency</td><td>about 500 ms</td><td>about 100 ms</td><td>about 10 ms</td></tr></table>
+<p><b>Example.</b> On a 4G phone one can stream a live HD match, take a video call and make a VoLTE call at the same time over one IP connection.</p>
+<p><b>Suggested split:</b> 7 advances with one line of reason each (4) + the 2G/3G/4G table (2) + example (1). For "advancements in 4G and 5G" (7M): drop the table, write half a page of 4G techniques plus half a page of 5G technologies and the 4G vs 5G table of topic 3.5.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">IMT-Advanced</span><span class="chip">LTE-Advanced</span><span class="chip">OFDMA</span><span class="chip">SC-FDMA</span><span class="chip">MIMO</span><span class="chip">all-IP</span><span class="chip">VoLTE</span><span class="chip">carrier aggregation</span><span class="chip">1 Gb/s</span><span class="chip">EPC</span></div>
@@ -387,7 +425,8 @@
 <!--TOPIC 3.2-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Second Generation (2G)</b> wireless communication is the first <b>fully digital</b> cellular technology (1990s). Voice is digitised and sent using <b>TDMA/FDMA (GSM, IS-136)</b> or <b>CDMA (IS-95)</b>, with services such as <b>SMS, encryption, SIM-based roaming and 9.6 kb/s data</b>. <b>2.5G</b> (GPRS, IS-95B) adds <b>packet-switched data</b>, and <b>2.75G</b> (EDGE) increases the rate to 384 kb/s.</p>
+<p><b>Second Generation (2G)</b> is the first <b>fully digital</b> cellular technology (1990s). Voice is digitised and sent by <b>TDMA/FDMA</b> (Time/Frequency Division Multiple Access: GSM, IS-136) or by <b>CDMA</b> (Code Division Multiple Access: IS-95). It added <b>SMS, encryption, SIM-based roaming and about 9.6 kb/s data</b>.</p>
+<ul><li><b>2.5G</b> (GPRS, General Packet Radio Service; IS-95B) adds <b>packet-switched data</b>.</li><li><b>2.75G</b> (EDGE, Enhanced Data rates for GSM Evolution) raises the rate to 384 kb/s.</li></ul>
 </div>
 
 <h3>GSM architecture (the main 2G standard)</h3>
@@ -464,7 +503,19 @@
 
 <div class="answer"><div class="ah">Model answer: Second Generation (2G) with its standards <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q1 b, M23 Q1 b, N23 Q1 b.</p>
-<p>Definition (1) + Fig 3.6 with GSM blocks (3) + 2G standards table (3) + 2.5G/2.75G evolution (1) + advantages and disadvantages (1). For M23 write "Explanation" in 3 lines (1M) and spend the rest on the standards (8M): each standard with region, access, channel, modulation and rate.</p>
+<p><b>Definition.</b> 2G is the first fully digital cellular generation (1990s). Voice is digitised, compressed and sent by TDMA/FDMA (GSM, IS-136) or CDMA (IS-95), with SMS, encryption and SIM-based roaming.</p>
+<p><b>Need.</b> 1G (AMPS) was analog: poor capacity, no security, eavesdropping and incompatible systems. Digital 2G gave clearer voice, higher capacity, encryption and small cheap handsets.</p>
+<p><b>Architecture (draw Fig 3.6, GSM).</b> (1) <b>MS</b> = mobile equipment + SIM (IMSI, keys); it talks to the BTS over the Um interface (200 kHz carriers, 8 TDMA slots). (2) <b>BSS</b>: the <b>BTS</b> is the radio transceiver of one cell; the <b>BSC</b> controls many BTSs, allocates channels and manages handover. (3) <b>NSS</b>: the <b>MSC</b> switches calls to the PSTN; <b>HLR</b> holds home subscribers, <b>VLR</b> visitors, <b>AuC</b> the authentication keys, <b>EIR</b> the valid or stolen IMEI list. (4) <b>OMC</b> handles operation and maintenance.</p>
+<p><b>2G standards.</b></p>
+<table><tr><th>Item</th><th>GSM</th><th>IS-136 (D-AMPS)</th><th>IS-95 (cdmaOne)</th><th>PDC</th></tr>
+<tr><td>Region</td><td>Europe, India, world</td><td>North America</td><td>USA, Korea</td><td>Japan</td></tr>
+<tr><td>Access</td><td>TDMA / FDMA</td><td>TDMA / FDMA</td><td>CDMA</td><td>TDMA / FDMA</td></tr>
+<tr><td>Channel</td><td>200 kHz, 8 slots</td><td>30 kHz, 3 slots</td><td>1.25 MHz</td><td>25 kHz, 3 slots</td></tr>
+<tr><td>Modulation</td><td>GMSK</td><td>&pi;/4 DQPSK</td><td>QPSK / OQPSK</td><td>&pi;/4 DQPSK</td></tr>
+<tr><td>Rate</td><td>270.8 kb/s</td><td>48.6 kb/s</td><td>1.2288 Mcps</td><td>42 kb/s</td></tr></table>
+<p><b>2.5G and 2.75G.</b> <b>GPRS</b> adds the packet SGSN and GGSN to GSM (Fig 3.6), giving always-on IP data up to 171.2 kb/s (peak, theoretical, 8 slots). <b>EDGE</b> adds 8-PSK modulation for 384 kb/s. IS-95B reaches 64 kb/s.</p>
+<p><b>Advantages.</b> Clear digital voice, higher capacity, encryption, SMS, roaming. <b>Disadvantages.</b> Low data rate, circuit switching wastes capacity, incompatible standards.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 3.6 with GSM blocks (3) + standards table (3) + 2.5G/2.75G (1) + advantages and disadvantages (1). For M23 write "Explanation" in 3 lines (1M) and spend the rest on the four standards (8M), each with region, access, channel, modulation and rate.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">GSM</span><span class="chip">TDMA / FDMA</span><span class="chip">IS-95</span><span class="chip">IS-136</span><span class="chip">PDC</span><span class="chip">BTS / BSC / MSC</span><span class="chip">HLR / VLR</span><span class="chip">SIM</span><span class="chip">GPRS</span><span class="chip">EDGE</span></div>
@@ -474,7 +525,8 @@
 <!--TOPIC 3.6-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>LTE (Long Term Evolution)</b> is the 3GPP standard (Release 8, 2008) for high-speed all-IP mobile broadband. Its network is called the <b>EPS (Evolved Packet System)</b>, with two parts: the radio access network <b>E-UTRAN</b> (made only of <b>eNodeBs</b>) and the core network <b>EPC (Evolved Packet Core)</b>, with <b>MME, S-GW, P-GW, HSS and PCRF</b>. It is a flat, all-packet architecture.</p>
+<p><b>LTE (Long Term Evolution)</b> is the 3GPP (3rd Generation Partnership Project) standard (Release 8, 2008) for high-speed all-IP mobile broadband. Its network is called the <b>EPS (Evolved Packet System)</b>. It has a flat, all-packet architecture with two parts.</p>
+<ul><li><b>E-UTRAN</b> (Evolved UMTS Terrestrial Radio Access Network) is the radio part, made only of <b>eNodeBs</b> (evolved Node B).</li><li><b>EPC (Evolved Packet Core)</b> is the core: <b>MME</b> (Mobility Management Entity), <b>S-GW</b> (Serving Gateway), <b>P-GW</b> (PDN Gateway), <b>HSS</b> (Home Subscriber Server) and <b>PCRF</b> (Policy and Charging Rules Function).</li></ul>
 </div>
 
 <h3>LTE network architecture</h3>
@@ -547,7 +599,16 @@
 
 <div class="answer"><div class="ah">Model answer: LTE network architecture <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q1 a, M23 Q1 a, N23 Q1 a.</p>
-<p>Definition (1) + Fig 3.7 neatly labelled (3) + explanation of eNodeB, MME, S-GW, P-GW, HSS, PCRF and interfaces (4) + LTE features / comparison with 3G (1). For M23: diagram 3M, explanation 6M (the six steps above).</p>
+<p><b>Definition.</b> LTE is the 3GPP Release 8 standard for all-IP mobile broadband. Its network, the EPS, has the radio part E-UTRAN (only eNodeBs) and the core EPC (MME, S-GW, P-GW, HSS, PCRF). There is no circuit-switched domain.</p>
+<p><b>Need.</b> 3G needed Node B + RNC, separate circuit and packet cores, and had latency near 100 ms. LTE flattened the network (fewer nodes, about 10 ms latency) and made everything IP.</p>
+<p><b>Architecture (draw Fig 3.7 with all interface names: LTE-Uu, X2, S1-MME, S1-U, S11, S5/S8, SGi, S6a, Gx).</b></p>
+<p><b>Radio side.</b> (1) <b>UE</b> (USIM + ME) connects over LTE-Uu. (2) <b>eNodeB</b> is the only radio node: scheduling, radio resource management, ciphering, header compression and handover decisions (it replaces Node B and RNC). eNodeBs talk to each other over <b>X2</b> for direct handover and to the core over <b>S1</b>.</p>
+<p><b>Control plane (signalling).</b> (3) <b>MME</b> does attach, authentication, paging, tracking area and bearer set-up and handover control over S1-MME; no user data passes through it. (4) <b>HSS</b> stores the subscriber profile and keys and answers the MME over S6a.</p>
+<p><b>User plane (data).</b> (5) <b>S-GW</b> carries user IP packets over S1-U and is the mobility anchor between eNodeBs and with 3G/2G. (6) <b>P-GW</b> gives the UE its IP address, connects to the Internet / IMS over SGi and enforces QoS and charging rules. (7) <b>PCRF</b> supplies these policy and charging rules to the P-GW over Gx.</p>
+<p><b>LTE features.</b> Peak 300 Mb/s downlink and 75 Mb/s uplink (20 MHz, 4x4; theoretical), 1.4 to 20 MHz bandwidth, OFDMA downlink, SC-FDMA uplink, FDD and TDD.</p>
+<p><b>Example.</b> At a video call the MME authenticates the UE with the HSS and sets up a bearer. Packets then flow UE, eNodeB, S-GW, P-GW, Internet; a move to a new cell is handed over by X2.</p>
+<p><b>Advantages.</b> High speed, low latency, simple flat design, efficient spectrum use, mobility to 2G/3G. <b>Disadvantages.</b> New equipment, voice needs VoLTE or CS fallback, battery drain.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 3.7 neatly labelled (3) + eNodeB, MME, S-GW, P-GW, HSS, PCRF and interfaces (4) + features or comparison with 3G (1). For M23 (diagram 3M, explanation 6M) write the seven numbered points as the explanation.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">EPS</span><span class="chip">E-UTRAN</span><span class="chip">eNodeB</span><span class="chip">EPC</span><span class="chip">MME</span><span class="chip">S-GW</span><span class="chip">P-GW</span><span class="chip">HSS</span><span class="chip">PCRF</span><span class="chip">X2 / S1</span></div>
@@ -736,7 +797,7 @@
 <li>LTE: eNodeB + EPC (MME, S-GW, P-GW, HSS, PCRF); X2, S1-MME, S1-U, S11, S5/S8, SGi.</li>
 <li>Resource block 180 kHz = 12 x 15 kHz; 20 MHz = 100 RBs.</li></ul></div>
 <div class="pc"><h4>5G</h4><ul>
-<li>IMT-2020: eMBB, URLLC, mMTC; 20 Gb/s, 1 ms, 1 million devices per sq. km.</li>
+<li>IMT-2020: eMBB, URLLC, mMTC; targets 20 Gb/s peak, 1 ms, 1 million devices per sq. km (real networks: hundreds of Mb/s, tens of ms).</li>
 <li>mmWave, massive MIMO, small cells, slicing, MEC, NR, NSA/SA.</li>
 <li>Drawbacks: cost, short mmWave range, spectrum, security.</li></ul></div>
 <div class="pc"><h4>MIMO</h4><ul>
@@ -803,7 +864,7 @@
 <section class="revision" id="revision">
 <h2 class="topic"><span class="tno">1-page</span>Revision sheet: Unit 3</h2>
 <div class="rv-grid">
-<div class="rv"><h4>5G (8x)</h4><ul><li>IMT-2020, NR; eMBB, URLLC, mMTC</li><li>20 Gb/s, 1 ms, 1 million/sq. km</li><li>mmWave, mMIMO, small cells, slicing, MEC</li><li>NSA (LTE anchor) / SA (5GC)</li></ul></div>
+<div class="rv"><h4>5G (8x)</h4><ul><li>IMT-2020, NR; eMBB, URLLC, mMTC</li><li>Targets: 20 Gb/s, 1 ms, 1 million/sq. km</li><li>mmWave, mMIMO, small cells, slicing, MEC</li><li>NSA (LTE anchor) / SA (5GC)</li></ul></div>
 <div class="rv"><h4>3G (7x)</h4><ul><li>IMT-2000; UMTS, CDMA2000, TD-SCDMA</li><li>UE, Node B, RNC, MSC, SGSN, GGSN</li><li>144 kb/s, 384 kb/s, 2 Mb/s; HSPA 14 Mb/s</li><li>Gp = 3.84 Mcps / R</li></ul></div>
 <div class="rv"><h4>Evolution (7x)</h4><ul><li>1G analog, 2G digital, 2.5G packet, 3G data, 4G IP, 5G IoT</li><li>2.4 kb/s, 9.6, 171, 384, 14 Mb/s, 100 Mb/s, 20 Gb/s</li><li>100 MB: 92.6 h, 23 h, 78 min, 35 min, 8 s, 0.8 s</li></ul></div>
 <div class="rv"><h4>4G (7x)</h4><ul><li>IMT-Advanced, LTE-A, WiMAX 2</li><li>OFDMA DL, SC-FDMA UL, MIMO, 64-QAM</li><li>100 Mb/s mobile, 1 Gb/s static, 10 ms</li><li>20 MHz, 4x4: 403 Mb/s raw</li></ul></div>

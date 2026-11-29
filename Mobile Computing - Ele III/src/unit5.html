@@ -85,7 +85,7 @@
 
 <div class="cols2">
 <div class="pc good"><h4>Advantages</h4><ul><li><b>I-TCP</b>: no change in FH; wireless errors never reach the fixed network; tuned wireless TCP; works with long delays</li><li><b>Snooping</b>: end-to-end semantics; no change in FH or MH software; simple handover; fast local recovery</li></ul></div>
-<div class="pc bad"><h4>Disadvantages</h4><ul><li><b>I-TCP</b>: loss of end-to-end semantics; extra delay; heavy state transfer on handover; AP crash loses data; needs trusted AP</li><li><b>Snooping</b>: wireless link not fully hidden (sender may still time out); needs NACK for MH to FH; fails with encrypted traffic</li></ul></div>
+<div class="pc bad"><h4>Disadvantages</h4><ul><li><b>I-TCP</b>: loss of end-to-end semantics; extra delay; heavy state transfer on handover; AP crash loses data; needs trusted AP</li><li><b>Snooping</b>: wireless link not fully hidden (sender may still time out); needs NACK for MH to FH; fails if TCP headers are encrypted (IPsec), HTTPS/TLS is fine</li></ul></div>
 </div>
 
 <div class="box formula"><div class="bh">Formula: TCP throughput under loss (Mathis)</div>
@@ -143,7 +143,7 @@
 <ol class="steps">
 <li>The <b>SH-TCP</b> part receives packets from the sender and forwards them to the <b>M-TCP</b> part, which sends them to the MH; the SH does <b>not buffer or acknowledge data on its own</b>.</li>
 <li>The SH forwards an ACK to the sender only when the <b>MH has acknowledged that data</b> (so end-to-end semantics are kept).</li>
-<li>When the SH detects that the MH is <b>disconnected</b> (no ACKs), it <b>withholds the last ACK</b> and sends a window of <b>zero</b>; the sender goes into <b>persist mode</b>, keeping its congestion window and timers (no retransmission timeout, no exponential back-off).</li>
+<li>When the SH detects that the MH is <b>disconnected</b> (no ACKs), it <b>withholds the last ACK</b> and advertises a <b>receiver window (rwnd) of zero</b> (cwnd is not changed); the sender goes into <b>persist mode</b>, keeping its congestion window and timers (no retransmission timeout, no exponential back-off).</li>
 <li>When the MH <b>reconnects</b>, the SH sends an ACK with the <b>old window size</b>; the sender immediately <b>resumes at full rate</b> (no slow start).</li>
 <li>Losses on the wireless link are handled by the sender's normal retransmission (the SH does not do local retransmission).</li>
 </ol>
@@ -193,7 +193,12 @@
 <!--TOPIC 5.1-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Slow start, fast retransmit and fast recovery</b> are TCP's <b>congestion-control mechanisms</b>. <b>Slow start</b> begins with a congestion window (cwnd) of 1 segment and <b>doubles it every round-trip time</b> until the slow-start threshold (ssthresh). <b>Fast retransmit</b> resends a lost segment after <b>3 duplicate ACKs</b>, without waiting for the timeout. <b>Fast recovery</b> then continues in congestion avoidance (cwnd = ssthresh + 3) instead of restarting from slow start.</p>
+<p><b>Slow start, fast retransmit and fast recovery</b> are the <b>congestion-control mechanisms</b> of TCP (Transmission Control Protocol). They control the <b>congestion window (cwnd)</b>, the amount of data the sender may have in the network without an acknowledgement (ACK).</p>
+<ul>
+<li><b>Slow start</b>: cwnd starts at 1 MSS (maximum segment size) and <b>doubles every round-trip time (RTT)</b> until the slow-start threshold (ssthresh).</li>
+<li><b>Fast retransmit</b>: a lost segment is resent after <b>3 duplicate ACKs</b>, without waiting for the timeout.</li>
+<li><b>Fast recovery</b>: after fast retransmit, ssthresh = cwnd / 2 and cwnd = ssthresh + 3 MSS; TCP then continues with congestion avoidance instead of restarting slow start.</li>
+</ul>
 </div>
 
 <h3>Congestion window behaviour</h3>
@@ -257,7 +262,14 @@
 
 <div class="answer"><div class="ah">Model answer: Slow start, fast retransmit and fast recovery in TCP <span class="mk">9 marks (3 + 3 + 3)</span></div><div class="ab">
 <p class="lead">Fits: N22 Q6 b, M23 Q6 b, N23 Q6 b, M25 Q6 a.</p>
-<p>Introduction on congestion control (1) + slow start with rule and doubling (2) + fast retransmit with 3 duplicate ACKs (2) + fast recovery with ssthresh and cwnd (2) + Fig 5.4 (1) + problem in mobile networks (1).</p>
+<p><b>Problem.</b> TCP treats every packet loss as congestion and cuts its sending rate. On wireless links, loss is often caused by bit errors, handover or disconnection, so this reaction is unnecessary. TCP limits the data in flight to min(cwnd, rwnd): <i>cwnd</i> (congestion window) protects the network, <i>rwnd</i> (receiver window) protects the receiver's buffer and is flow control, not congestion control.</p>
+<p><b>1. Slow start.</b> (1) cwnd starts at 1 MSS and ssthresh is set, for example 16 MSS. (2) For every ACK received, cwnd grows by 1 MSS, so it <b>doubles every RTT</b> (1, 2, 4, 8, 16). (3) When cwnd reaches ssthresh, <b>congestion avoidance</b> starts: cwnd grows by only 1 MSS per RTT, to probe for more capacity carefully.</p>
+<p><b>2. Fast retransmit.</b> (1) A segment is lost but later segments still arrive. (2) The receiver sees them out of order and repeats the last ACK for each one (a <b>duplicate ACK</b>). (3) After <b>3 duplicate ACKs</b> the sender retransmits the missing segment at once, instead of waiting for the retransmission timeout (RTO).</p>
+<p><b>3. Fast recovery (after 3 duplicate ACKs).</b> (1) ssthresh = cwnd / 2. (2) cwnd = ssthresh + 3 MSS, because the 3 segments that caused the duplicate ACKs have left the network. (3) Each further duplicate ACK adds 1 MSS, so the sender keeps transmitting. (4) When the new ACK arrives, cwnd = ssthresh and <b>linear growth</b> continues. There is no slow start, because data is still flowing.</p>
+<p><b>Timeout (a different case).</b> If no ACK arrives before the RTO, the network is assumed badly congested: ssthresh = cwnd / 2, <b>cwnd = 1 MSS</b> and slow start restarts. Fast recovery is used only for duplicate ACKs, never for a timeout.</p>
+<p><b>Example.</b> ssthresh = 16: cwnd = 1, 2, 4, 8, 16, then 17, 18, 19, 20. At 20, three duplicate ACKs arrive: retransmit, ssthresh = 10, cwnd = 10, then 11, 12, 13, 14. At 14 a timeout occurs: ssthresh = 7, cwnd = 1, and slow start runs up to 7. Draw <b>Fig 5.4</b> (cwnd against transmission rounds) and mark slow start, congestion avoidance, the 3-duplicate-ACK point and the timeout.</p>
+<p><b>Mobile networks.</b> A bit error or handover looks like congestion, so cwnd is halved or reset to 1 needlessly and throughput falls.</p>
+<p><b>Suggested split:</b> introduction (1) + slow start (2) + fast retransmit (2) + fast recovery (2) + Fig 5.4 (1) + mobile problem (1). For the 3 + 3 + 3 version (M23), give each mechanism equal space and shorten the example and mobile paragraphs.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">cwnd</span><span class="chip">ssthresh</span><span class="chip">slow start</span><span class="chip">congestion avoidance</span><span class="chip">3 duplicate ACKs</span><span class="chip">fast retransmit</span><span class="chip">fast recovery</span><span class="chip">timeout</span><span class="chip">additive increase</span></div>
@@ -267,7 +279,11 @@
 <!--TOPIC 5.2-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>WAP (Wireless Application Protocol)</b> is a set of protocols and a framework (WAP Forum, now OMA) that lets <b>mobile devices with small screens and low bandwidth access Internet content and services</b>. The <b>WAP model</b> is a <b>client - gateway - origin server</b> model: the <b>WAP client</b> (micro-browser) talks WAP protocols over the wireless network to a <b>WAP gateway</b>, which converts them to standard Web protocols (HTTP/TCP/IP) to reach the <b>origin (web) server</b>.</p>
+<p><b>WAP (Wireless Application Protocol)</b> is a set of protocols that lets mobile devices with small screens and low bandwidth access Internet content and services. The <b>WAP model</b> has three parts: the <b>WAP client</b>, the <b>WAP gateway</b> and the <b>origin server</b>. The client talks WAP protocols to the gateway over the wireless network. The gateway converts them to HTTP (Hypertext Transfer Protocol) over TCP/IP to reach the origin (web) server.</p>
+<ul>
+<li>WAP was defined by the WAP Forum, now part of the OMA (Open Mobile Alliance).</li>
+<li>The client runs a <b>micro-browser</b>, a small browser for the phone.</li>
+</ul>
 </div>
 
 <h3>WAP model architecture</h3>
@@ -323,7 +339,14 @@
 
 <div class="answer"><div class="ah">Model answer: WAP model and architecture <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N22 Q6 a, M23 Q6 a, N23 Q6 a, M25 Q6 b.</p>
-<p><b>"Briefly":</b> definition (1) + Fig 5.5 (3) + steps (3) + gateway role and features (2). <b>"In detail" (N23):</b> add the layered WAP architecture (WAE, WSP, WTP, WTLS, WDP, bearers) with Fig 5.7 from topic 5.3 and WML / WMLScript.</p>
+<p><b>Definition.</b> WAP (Wireless Application Protocol) lets mobile devices with small screens and low bandwidth access Internet content. It is a legacy (2000s) approach; modern phones use full HTTP/HTML over TCP/TLS. The WAP model is <b>client - gateway - origin server</b>.</p>
+<p><b>Architecture.</b> Draw Fig 5.5: three boxes (WAP client, WAP gateway, origin server). Label the left link "WAP protocols over the wireless network" and the right link "HTTP / TCP / IP over the wired network", with request and response arrows.</p>
+<p><b>Components.</b> <i>WAP client:</i> the phone with a micro-browser that displays WML (Wireless Markup Language) pages and runs WMLScript. <i>WAP gateway:</i> a proxy that converts WAP protocols to HTTP/TCP, compiles WML into compact binary form, compresses content, and may cache and push. <i>Origin server:</i> an ordinary web server holding WML or HTML content and applications.</p>
+<p><b>Working.</b> (1) The user enters a URL; the micro-browser sends an encoded request through the wireless bearer (GSM CSD, SMS or GPRS) to the gateway. (2) The gateway decodes it and sends a normal HTTP request to the origin server. (3) The server returns WML (or HTML, which is converted). (4) The gateway compiles it into binary WML and compresses it, because the wireless link is slow. (5) The micro-browser shows the first card; moving between cards of the deck needs no further network access.</p>
+<p><b>Why a gateway.</b> HTTP, TCP and HTML are too heavy for slow, high-latency, error-prone wireless links, and the gateway hides this from web servers.</p>
+<p><b>Client layers (add for "in detail").</b> Draw Fig 5.7. WAE (Wireless Application Environment) displays content and runs applications; WSP (Wireless Session Protocol) manages sessions; WTP (Wireless Transaction Protocol) gives light request / response transactions; WTLS (Wireless Transport Layer Security) gives security; WDP (Wireless Datagram Protocol) carries datagrams independent of the bearer; the bearers are GSM CSD, SMS, GPRS and similar networks.</p>
+<p><b>Advantages.</b> Internet access on simple phones; less bandwidth through binary encoding; bearer independent. <b>Disadvantages.</b> Security gap at the gateway (WTLS ends there, then TLS is used); the gateway is a bottleneck and a single point of failure; small display and limited content.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 5.5 (3) + working steps (3) + gateway role and features (2). For the shorter "briefly" version drop the client-layers paragraph; for "in detail" (N23) keep it and Fig 5.7.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">WAP</span><span class="chip">WAP client</span><span class="chip">micro-browser</span><span class="chip">WAP gateway</span><span class="chip">origin server</span><span class="chip">binary WML</span><span class="chip">encoder / decoder</span><span class="chip">protocol gateway</span><span class="chip">WAE</span></div>
@@ -410,7 +433,11 @@
 <!--TOPIC 5.3-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p>The <b>WAP protocol stack</b> is a <b>layered set of protocols</b> designed for wireless devices: <b>WAE</b> (application environment), <b>WSP</b> (session), <b>WTP</b> (transaction), <b>WTLS</b> (security), <b>WDP</b> (datagram / transport) over the <b>bearers</b> (SMS, CSD, GPRS, CDMA, USSD). It is the wireless counterpart of the Internet stack (HTML, HTTP, TLS, TCP, IP). <b>WTP (Wireless Transaction Protocol)</b> is the lightweight request / response transaction protocol that gives <b>reliability without the connection set-up of TCP</b>.</p>
+<p>The <b>WAP protocol stack</b> is a <b>layered set of lightweight protocols</b> for wireless devices. It is the wireless counterpart of the Internet stack (HTML, HTTP, TLS, TCP, IP). The layers are <b>WAE</b>, <b>WSP</b>, <b>WTP</b>, <b>WTLS</b> and <b>WDP</b>, running over the <b>bearers</b> (SMS, CSD, GPRS, CDMA, USSD).</p>
+<ul>
+<li><b>WTP (Wireless Transaction Protocol)</b> is the lightweight request / response protocol of the stack.</li>
+<li>WTP gives <b>reliability without the connection set-up of TCP</b>.</li>
+</ul>
 </div>
 
 <h3>WAP protocol stack</h3>
@@ -494,7 +521,22 @@
 
 <div class="answer"><div class="ah">Model answer: WAP protocol stack in detail; WTP <span class="mk">9 marks</span></div><div class="ab">
 <p class="lead">Fits: N23 Q5 a (WTP part), M24 Q5 b, N25 Q5 b.</p>
-<p><b>Protocol stack:</b> definition (1) + Fig 5.7 (2) + layer table with function of each (5) + comparison with Internet stack (1). <b>N23 (WTP + snooping):</b> WTP (about 5 marks): definition, 3 classes, Fig 5.8, features; Snooping TCP as transparent TCP (about 4 marks): see 5.5.</p>
+<p><b>Definition.</b> The WAP protocol stack is a layered set of lightweight protocols for wireless devices, the wireless counterpart of the Internet stack (HTML, HTTP, TLS, TCP, IP). WAP is a legacy (2000s) approach; modern phones use full HTTP/HTML over TCP/TLS. Draw Fig 5.7 (WAP stack beside the Internet stack) and explain the layers:</p>
+<table>
+<colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+<tr><th>Layer</th><th>Purpose in plain English</th></tr>
+<tr><td><b>WAE</b></td><td>Wireless Application Environment: displays content and runs applications (micro-browser, WML, WMLScript, WTA for telephony)</td></tr>
+<tr><td><b>WSP</b></td><td>Wireless Session Protocol: sessions, a binary form of HTTP (Get, Post), suspend and resume</td></tr>
+<tr><td><b>WTP</b></td><td>Wireless Transaction Protocol: lightweight reliable request / response transactions</td></tr>
+<tr><td><b>WTLS</b></td><td>Wireless Transport Layer Security: encryption, integrity, authentication (based on TLS)</td></tr>
+<tr><td><b>WDP</b></td><td>Wireless Datagram Protocol: UDP-like datagrams with ports, the same for every bearer</td></tr>
+<tr><td><b>Bearers</b></td><td>GSM CSD, SMS, USSD, GPRS, CDMA: the networks that carry the bits</td></tr>
+</table>
+<p><b>WTP.</b> WTP gives reliability for one request and its response without the connection set-up of TCP. TCP needs a 3-way handshake and a 4-message close, which is wasteful on a slow, high-latency link. Features: transaction ID (TID) for duplicate detection, retransmission until ACK, segmentation and reassembly, abort.</p>
+<p><b>WTP classes.</b> <i>Class 0:</i> unreliable invoke, no result (no ACK, no retransmission). <i>Class 1:</i> reliable invoke, no result (Invoke, then ACK). <i>Class 2:</i> reliable invoke with reliable result, the normal request / response (Get).</p>
+<p><b>Working of class 2 (draw Fig 5.8).</b> (1) The initiator (client) sends an Invoke PDU carrying the request and a TID. (2) If the result will take time, the responder sends an optional hold-on ACK, so the initiator does not retransmit. (3) The responder sends the Result PDU with the response data. (4) The initiator sends the final ACK, which completes the transaction. Only 3 packets are needed (Invoke, Result, Ack), against 9 or more for a TCP / HTTP exchange.</p>
+<p><b>Advantages.</b> Light and efficient on slow links; bearer independent; fewer messages than TCP. <b>Disadvantages.</b> Needs a gateway to reach the Web; WTLS to TLS translation exposes data at the gateway.</p>
+<p><b>Suggested split:</b> definition (1) + Fig 5.7 (2) + layer table (5) + comparison with the Internet stack (1). For N23 (WTP + snooping TCP) keep the WTP paragraphs and Fig 5.8 (about 5 marks), cut the table to one line per layer, and answer Snooping TCP from topic 5.5.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">WAE</span><span class="chip">WSP</span><span class="chip">WTP</span><span class="chip">WTLS</span><span class="chip">WDP</span><span class="chip">bearer</span><span class="chip">WTP class 0 / 1 / 2</span><span class="chip">Invoke / Result / Ack</span><span class="chip">TID</span><span class="chip">WCMP</span></div>
@@ -504,7 +546,12 @@
 <!--TOPIC 5.8-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Traditional TCP (Transmission Control Protocol)</b> is the <b>connection-oriented, reliable, byte-stream transport protocol</b> of the Internet (RFC 793). It provides <b>reliable in-order delivery</b> using sequence numbers, acknowledgements and retransmission, <b>flow control</b> with a sliding window, and <b>congestion control</b> (slow start, congestion avoidance, fast retransmit, fast recovery). It was designed for <b>wired networks</b> where packet loss almost always means congestion.</p>
+<p><b>Traditional TCP (Transmission Control Protocol)</b> is the <b>connection-oriented, reliable, byte-stream transport protocol</b> of the Internet (RFC 793). It gives <b>reliable in-order delivery</b> using sequence numbers, acknowledgements (ACKs) and retransmission.</p>
+<ul>
+<li><b>Flow control</b> uses a sliding window advertised by the receiver.</li>
+<li><b>Congestion control</b> uses slow start, congestion avoidance, fast retransmit and fast recovery.</li>
+<li>It was designed for <b>wired networks</b>, where packet loss almost always means congestion.</li>
+</ul>
 </div>
 
 <h3>TCP segment format</h3>
@@ -590,7 +637,21 @@
 
 <div class="answer"><div class="ah">Model answer: Traditional TCP: mechanisms, operations, advantages and disadvantages <span class="mk">9 to 10 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q5 a, M25 Q5 a, M26 Q5 a.</p>
-<p>Definition and features (1) + Fig 5.9 and Fig 5.10 (3) + mechanisms in 6 steps (3) + wireless-network problems table (1) + advantages and disadvantages (1) + numerical RTO (1, for 10M). For "Traditional TCP in detail" (9M) skip the numerical and expand congestion control with Fig 5.4.</p>
+<p><b>Core problem.</b> TCP treats every packet loss as congestion. On wireless links, loss is often caused by bit errors, handover or disconnection, so TCP wrongly cuts its window and throughput falls.</p>
+<p><b>Segment format.</b> Draw Fig 5.9: source and destination port, sequence number, acknowledgement number, header length, flags (URG, ACK, PSH, RST, SYN, FIN), window size, checksum, urgent pointer, options, data.</p>
+<p><b>Mechanisms (draw Fig 5.10).</b> (1) <i>Connection set-up:</i> 3-way handshake SYN, SYN + ACK, ACK, to agree initial sequence numbers and windows. (2) <i>Reliable transfer:</i> every byte is numbered, the receiver sends cumulative ACKs, and unacknowledged data is retransmitted after a timeout (RTO) or after 3 duplicate ACKs. (3) <i>Flow control:</i> the receiver advertises its window (rwnd), so a fast sender cannot overflow a slow receiver. (4) <i>Congestion control:</i> the sender keeps a congestion window (cwnd) and uses slow start, congestion avoidance, fast retransmit and fast recovery (Fig 5.4, topic 5.1); at most min(rwnd, cwnd) bytes are outstanding. (5) <i>Timer:</i> RTO = SRTT + 4 &times; RTTVAR, from measured round-trip times. (6) <i>Termination:</i> FIN and ACK in each direction (four messages).</p>
+<table>
+<colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup>
+<tr><th>Point</th><th>Wired network</th><th>Wireless / mobile network</th></tr>
+<tr><td><b>Loss cause</b></td><td>Congestion</td><td>Bit errors, handover, disconnection</td></tr>
+<tr><td><b>TCP reaction</b></td><td>Correct: reduce window</td><td>Wrong: window cut, slow start</td></tr>
+<tr><td><b>RTT</b></td><td>Stable</td><td>Variable, spurious timeouts</td></tr>
+<tr><td><b>Throughput</b></td><td>Good</td><td>Poor</td></tr>
+</table>
+<p><b>Advantages.</b> Reliable, ordered delivery; flow and congestion control; universal and well understood.</p>
+<p><b>Disadvantages (mobile).</b> Treats all loss as congestion; slow start after every timeout; long disconnections cause back-off and idle time; handshake and header overhead on slow links. Remedies: I-TCP, snooping TCP, M-TCP.</p>
+<p><b>Example (for 10M).</b> SRTT = 100 ms and RTTVAR = 20 ms give RTO = 100 + 4 &times; 20 = 180 ms (textbook formula; RFC 6298 also sets a 1 s minimum).</p>
+<p><b>Suggested split:</b> definition and features (1) + Fig 5.9 and Fig 5.10 (3) + mechanisms (3) + wireless problems (1) + advantages and disadvantages (1) + RTO numerical (1, for 10M). For "Traditional TCP in detail" (9M) skip the numerical and give congestion control more space with Fig 5.4.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">TCP</span><span class="chip">3-way handshake</span><span class="chip">sequence number</span><span class="chip">cumulative ACK</span><span class="chip">sliding window</span><span class="chip">flow control</span><span class="chip">congestion control</span><span class="chip">RTO</span><span class="chip">FIN</span><span class="chip">byte stream</span></div>
@@ -600,7 +661,7 @@
 <!--TOPIC 5.10-->
 
 <div class="box def"><div class="bh">Definition</div>
-<p><b>Mobile WWW (World Wide Web) system architecture</b> is the set of components that lets a mobile device access web content over a wireless network. In <b>WAP-based web access</b> the device uses a <b>micro-browser and WAP protocols</b> to reach a <b>WAP gateway</b>, which fetches content from the web server over HTTP; in <b>traditional web access</b> a full browser talks <b>HTTP over TCP/IP directly</b> to the web server with no gateway.</p>
+<p><b>Mobile WWW (World Wide Web) system architecture</b> is the set of components that lets a mobile device access web content over a wireless network. In <b>WAP-based web access</b> the device uses a <b>micro-browser and WAP protocols</b> to reach a <b>WAP gateway</b>, which fetches content from the web server over HTTP (Hypertext Transfer Protocol). In <b>traditional web access</b> a full browser talks <b>HTTP over TCP/IP directly</b> to the web server, with no gateway.</p>
 </div>
 
 <h3>WAP-based access vs traditional access</h3>
@@ -665,7 +726,24 @@
 
 <div class="answer"><div class="ah">Model answer: WAP-based vs traditional web access; mobile WWW architecture <span class="mk">8 to 9 marks</span></div><div class="ab">
 <p class="lead">Fits: N24 Q6 b, M25 Q5 b, M26 Q6 b.</p>
-<p><b>8M (illustrate how different):</b> Fig 5.11 a and b (3) + explanation of each flow (2) + table of 8 points (3). <b>9M (Mobile WWW architecture):</b> Fig 5.11 b (3) + components: device, wireless network, WAP gateway, web / application servers (3) + request / response flow (2) + advantages (1).</p>
+<p><b>Definition.</b> Mobile WWW architecture is the set of components that lets a mobile device reach web content over a wireless network. WAP-based access is a legacy (2000s) approach; WAP 2.0 moved to XHTML MP over standard HTTP/TCP, and modern phones use full HTML over HTTP and TLS directly.</p>
+<p><b>Architecture (draw Fig 5.11 b).</b> Components: (1) mobile device with a micro-browser, (2) wireless network (bearer), (3) WAP gateway, (4) web / application server. The wireless side uses light WAP protocols (WSP, WTP, WDP) and binary WML; the wired side uses HTTP / TCP / IP.</p>
+<p><b>Working.</b> (1) The user enters a URL; the micro-browser sends an encoded request to the gateway. (2) The gateway converts it to an HTTP request for the web server. (3) The server returns WML or HTML. (4) The gateway compiles it into compact binary WML, because the wireless link is slow and the display small. (5) The micro-browser shows the first card of the deck.</p>
+<p><b>Traditional access (draw Fig 5.11 a).</b> A full browser on a PC sends HTTP over TCP / IP directly to the web server and receives full HTML pages over a fast, reliable network. Comparison:</p>
+<table>
+<colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+<tr><th>Point</th><th>Traditional access</th><th>WAP-based access</th></tr>
+<tr><td><b>Client</b></td><td>Full browser on PC</td><td>Micro-browser on mobile device</td></tr>
+<tr><td><b>Markup / script</b></td><td>HTML, JavaScript</td><td>WML, WMLScript (binary)</td></tr>
+<tr><td><b>Protocols</b></td><td>HTTP, TLS, TCP, IP</td><td>WSP, WTP, WTLS, WDP</td></tr>
+<tr><td><b>Gateway</b></td><td>None, direct to server</td><td>WAP gateway converts and compresses</td></tr>
+<tr><td><b>Content size</b></td><td>Large text and scripts</td><td>Compact binary</td></tr>
+<tr><td><b>Navigation</b></td><td>One request per page</td><td>Deck of cards per request</td></tr>
+<tr><td><b>Network</b></td><td>Broadband, reliable</td><td>Slow, high latency, error-prone</td></tr>
+<tr><td><b>Security</b></td><td>End-to-end TLS</td><td>WTLS to gateway, then TLS (gap)</td></tr>
+</table>
+<p><b>Advantages of WAP access.</b> Efficient on slow links; works on simple phones; content adapted to the device. <b>Disadvantages.</b> Gateway dependency and delay; weak end-to-end security; separate WML content.</p>
+<p><b>Suggested split:</b> 8M (how different): Fig 5.11 a and b (3) + explanation of each flow (2) + table of 8 points (3). 9M (architecture): Fig 5.11 b (3) + components (3) + request / response flow (2) + advantages (1). For the 8M version give the table most space; for the 9M version shorten the table to 4 rows.</p>
 </div></div>
 
 <div class="chips"><span class="lbl">Keywords</span><span class="chip">mobile WWW</span><span class="chip">micro-browser</span><span class="chip">WAP gateway</span><span class="chip">HTTP / TCP</span><span class="chip">WML</span><span class="chip">binary encoding</span><span class="chip">content adaptation</span><span class="chip">WAP 2.0</span><span class="chip">XHTML</span></div>
